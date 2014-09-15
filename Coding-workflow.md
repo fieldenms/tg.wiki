@@ -6,22 +6,30 @@ This post provides more of a step-by-step instruction on how to apply the *gitfl
 
 ## Not just the master branch
 
-Instead of coding against the **master** branch, each new feature or even a change to an existing feature should have its own branch. All of such branches should be short-lived copies of the **development** branch that would integrate **all** features and fixes over the development life cycle. The **feature** branches are short-lived simply because they get merged into the **development** branch once corresponding features are completed, and then get deleted in order not to pollute the code tree.
+Instead of coding against the **master** branch, each new feature or even a change to an existing feature should have its own branch. All of such branches should be short-lived copies of the **develop** branch that would integrate **all** features and fixes over the development life cycle. The **feature** branches are short-lived simply because they get merged into the **develop** branch once corresponding features are completed, and then get deleted in order not to pollute the code tree.
 
 There are some other branches, which will be introduced in this post as we've need them.
 
-## From master to development
+## From master to develop
 
 Originally any repository has only a single branch -- the **master** branch. The same is true for TG repo, and all existing changes to the platform as of this writing are present on the **master** branch.
 
 Once the *gitflow* workflow is adopted, there should be no direct commits to the **master** branch. Instead, it would only receive new commits by getting merged with either some **hotfix** or **release-x.x** branches.
 
-Branch **development** gets created as a copy of branch **master** and is used to accumulate all future changes. But, this also does not happen by committing changes to **development** directly. 
+Branch **develop** gets created as a copy of branch **master** and is used to accumulate all future changes. But, this also does not happen by committing changes to **develop** directly. 
 
-Thus, so far, we know that branch **development** is a copy of **master**, which is illustrated in ASCII art below.
+Thus far, we know that branch **develop** is a copy of **master**, which is illustrated in ASCII art below.
 
 ```
 master ----------------------->
             \
-development -------------------->
+develop -------------------->
+```
+
+## Need a feature?
+
+Before starting the development of any new feature and assuming that the TG project is already cloned, one should make the **develop** branch to be the tracking branch for development (i.e. the current one) by executing the following command:
+
+```
+git checkout develop
 ```
