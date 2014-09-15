@@ -21,8 +21,8 @@ Branch **develop** gets created as a copy of branch **master** and is used to ac
 Thus far, we know that branch **develop** is a copy of **master**, which is illustrated in ASCII art below.
 
 ```
-master ----------------------->
-            \
+master ---------------->
+       \
 develop -------------------->
 ```
 
