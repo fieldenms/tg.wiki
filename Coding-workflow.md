@@ -42,5 +42,9 @@ For example, the following command creates a new ```feature``` branch to cover c
 git checkout -b Issue-#30 develop
 ```
 
-The token *develop* at the end of the command indicates that a newly created branch is branched out from branch ```develop```.
+The token *develop* at the end of the command indicates that a newly created branch is branched out from branch ```develop```, but this is still a local branch. The following command should be used in order to push it to a central repository:
+
+```
+git push -u origin Issue-#30
+```
 
