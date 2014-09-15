@@ -48,3 +48,13 @@ The token *develop* at the end of the command indicates that a newly created bra
 git push -u origin Issue-#30
 ```
 
+After the above changes, the code tree would look something like the ASCII art below:
+
+```
+master ----------->
+       \
+develop ---------->
+           \
+        Issue-#30 -->
+```
+
