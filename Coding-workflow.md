@@ -31,5 +31,6 @@ develop -------------------->
 Before starting the development of any new feature and assuming that the TG project is already cloned, one should make the **develop** branch to be the tracking branch for development (i.e. the current one) by executing the following command:
 
 ```
-git checkout develop
+git pull
+git checkout -b develop origin/develop
 ```
