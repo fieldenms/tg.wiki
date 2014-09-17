@@ -122,11 +122,7 @@ Assuming that there is already a ```feature``` branch like ```Issue-#30``` from 
 
 * You have finished all the current work, all changes pushed to the central repository and merged with branch ```develop```, and you can help with some other feature that is being develop on its own branch.
 
-  This is an easy case -- simply checkout a corresponding branch from origin (central repository) and start coding as usual.
-
-  ```
-   git checkout -b <feature-branch-name> origin/<feature-branch-name>
-  ```
+  This is an easy case -- simply checkout a corresponding branch from origin (central repository) and start coding as usual (commands are discussed below).
 
 * Your're developing some feature (work in progress), but need to switch to help with the development of some other feature.
 
