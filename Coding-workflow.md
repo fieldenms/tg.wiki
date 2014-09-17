@@ -118,11 +118,15 @@ develop ------------*---*-*->
 
 ### Would you like to help in developing/testing some other feature?
 
-Assuming that there is already a ```feature``` branch like ```Issue-#30``` from the above example, which is pushed to the central repository, any one can checkout that branch for code review or even to contribute some changes. Switching between branches locally is simple, but requires some discipline from a developer. There are several possible use cases.
+Assuming that there is already a ```feature``` branch like ```Issue-#30``` from the above example, which is pushed to the central repository, anyone can checkout that branch for code review or even to contribute some changes. Switching between branches locally is simple, but requires some discipline from a developer. There are several possible use cases.
 
 * You have finished all the current work, all changes pushed to the central repository and merged with branch ```develop```, and you can help with some other feature that is being develop on its own branch.
 
   This is an easy case -- simply checkout a corresponding branch from origin (central repository) and start coding as usual.
+
+  ```
+   git checkout -b <feature-branch-name> origin/<feature-branch-name>
+  ```
 
 * Your're developing some feature (work in progress), but need to switch to help with the development of some other feature.
 
