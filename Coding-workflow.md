@@ -58,6 +58,12 @@ develop ---------->
         Issue-#30 -->
 ```
 
+Once a feature branch is created and pushed to the central repository, several developers may start working on a corresponding feature if needed. The drill with a future branch is the same as before with the ```master``` branch -- do your changes, commit them and push to the central repository to share your changes with everyone who is concerned with that specific feature. No one else would be effected by these changes simply because they exists on a separate, specially designated branch.
+
+### What to do when feature is ready for prime time?
+
+
+
 ### Would you like to help in developing the feature?
 
 Assuming that there is already a ```feature``` branch like ```Issue-#30``` from the above example, which is pushed to the central repository, any one can checkout that branch for code review or even to contribute some changes. Switching between branches locally is simple, but requires some discipline from a developer. There are several possible use cases.
@@ -75,13 +81,23 @@ Assuming that there is already a ```feature``` branch like ```Issue-#30``` from 
 
   * Instead of switching to a different branch in you current workspace, simple clone the project repository into a different workspace, checkout a new branch you need to help with there, and make all the changes in an isolated manner without touching your current workspace setup. That additional workspace could be specifically preserved for such *need some help* occasions that is not directly related to your primary development responsibilities.
 
+***
+
 Alright, now we can discuss how to get an existing feature branch that was created by someone else into your local repository copy.
 
-The following command creates a local representation
+As usual make sure that the local copy is up to date:
 
 ```
-git checkout -b develop origin/develop
+git pull
 ```
 
-Once a feature branch is created and pushed to the central repository, several developers may start working on a corresponding feature if needed. The drill with a future branch is the same as before with the ```master``` branch -- do your changes, commit them and push to the central repository to share your changes with everyone who is concerned with that specific feature. No one else would be effected by these changes simply because they exists on a separate, specially designated branch.
+Then create (yes -- create) a local copy of the required feature branch from origin:
+
+```
+git checkout -b Issue-#10 origin/Issue-#10
+```
+
+The above command creates a local branch (flag -b) with the same name as the required remote branch, and associates it with the remote branch -- branch ```origin/Issue-#10``` in this case.
+
+This needs to be done just once, and the branch becomes the current one. The rest as usual -- make changes, commit, push (to share your changes with others).
 
