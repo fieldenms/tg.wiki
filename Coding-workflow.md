@@ -200,7 +200,21 @@ This needs to be done just once, and the branch becomes the current one. The res
 
 At some stage there would be a number of features merged into the ```develop``` branch worth releasing to the client. The release process might take some times (hours or even days), and it is necessary to make sure that the release would include only the currently present in the ```develop``` branch features, and would not be mixed up with some of the futures develop after the release features are agreed upon, but before the actual release takes place.
 
-In order to achieve this, a new ```release``` branch needs to be created as a copy of the current ```develop``` branch. This ways all future changes to the ```develop``` branch would not effect the release at all!
+In order to achieve this, a new ```release``` branch needs to be created as a copy of the current ```develop``` branch. This ways all future changes to the ```develop``` branch would not effect the release at all and the ```develop``` branch get cleared for incorporation of future features!
+
+The ```release``` branch may include the version of the product to be released in order to make this information more evident during the release preparation.
+
+For example:
+
+```
+git checkout -b release-1.2 develop
+```
+
+And don't forget to push the ```release``` branch to the origin in case some other developers need to be involved or if you're going to continue working on it from some other computer:
+
+```
+git push -u origin release-1.2
+```
 
 The following diagram outlines the discussed situation.
 
@@ -214,7 +228,7 @@ develop ------------*---*-*---*--*---*------*---*-->
 
 The ```release``` branch belongs to short lived branches like ```feature``` branches, which should be deleted immediately after being merged with the ```master``` and ```develop``` branches.
 
-Changes to branch ```release``` should be related minor changes of the code and documentation that might be required to polish the application before releasing. Making changes to the ```release``` branch is no different as to any feature branch.
+Changes to branch ```release``` should be relatively minor -- minor correction to the code and documentation that might be required to polish the application before releasing it. Making changes to the ```release``` branch is no different as to any feature branch.
 
 Once all changes are completed and the actual release should take place, the ```release``` branch should be merged with the ```master``` branch via a separate pull request, and the with the ```develop``` branch also via yet another pull request. The merge commit with the ```master``` branch should be tagged, indicating the release version number. Afterwards, the ```release``` branch needs to be deleted like any feature branch that is completed. 
 
