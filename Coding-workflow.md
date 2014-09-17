@@ -79,7 +79,7 @@ develop ---------->
         Issue-#30 --*---*-*->
 ```
 
-Once the future is accepted by others, the corresponding branch needs to be merged into the ```develop``` branch (**NOT** the master branch!). This can be done by either using github pull request interface or by executing the relevant command line commands:
+Once the future is accepted by others, the corresponding branch needs to be merged into the ```develop``` branch (**NOT** the master branch!). This can be done by either using github pull request's *merge* feature (preferred) or by executing the relevant command line commands:
 
 ```
 git checkout develop
@@ -87,6 +87,7 @@ git pull
 git pull origin Issue-#30
 git push
 ```
+
 The result should be like in the diagram below:
 
 ```
@@ -97,14 +98,15 @@ develop ------------*---*-*->
         Issue-#30 --*---*-*->
 ```
 
-Once the merge is done, the feature branch should be deleted in order not to pollute to code tree:
+Once the merge is done, the feature branch should be deleted in order not to pollute to code tree. There would be two branches with name ```Issue-#30``` -- one local and one in the central repository (the origin). Deleting local branch does not effect the remote branch, so it also needs to be deleted explicitly.
 
 ```
 git branch --delete Issue-#30
 git push origin --delete Issue-#30
 ```
+Please note that origin branch can also be deleted via a github interface -- a feature provided as part of the merged pull request.
 
-This would lead to a cleaner code tree:
+The deletion of the merged feature branch would lead to a cleaner code tree:
 
 ```
 master ----------->
