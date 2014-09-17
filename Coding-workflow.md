@@ -35,7 +35,7 @@ git pull
 git checkout -b develop origin/develop
 ```
 
-The above command need to be executed the very first time where there was no branch ```develop``` checkout before. In case it was then simply ```pull``` changes from that branch and switch to it:
+The above command need to be executed the very first time where there was no branch ```develop``` checkout before. In case it was, simply switch to it and ```pull``` changes:
 
 ```
 git checkout develop
