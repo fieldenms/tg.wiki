@@ -102,8 +102,6 @@ develop ------------*---*-*->
         Issue-#30 --*---*-*->
 ```
 
-Please note that there could be some merge conflicts, which need to be resolved as per usual.
-
 Once the merge is done, the feature branch should be deleted in order not to pollute to code tree or to be accidentally used for further development. There would be two branches with name ```Issue-#30``` -- one local and one in the central repository (the origin). Deleting local branch does not effect the remote branch and the other way around. Therefore, both branches need to be deleted explicitly.
 
 ```
@@ -118,6 +116,45 @@ The deletion of the merged feature branch leads to a cleaner code tree and preve
 master ----------->
        \
 develop ------------*---*-*->
+```
+
+### But what if there is a conflict?
+
+There could be a situation where the merge would not be possible due to conflicting changes in the feature branch and the ```develop``` branch. For example, some feature branched was merged into ```develop``` earlier, and the feature branch that you would like to merge conflicts with some of those changes.
+
+No worries -- Github is very intelligent and provide recommendations what commands need to be executed to resolve the conflict and proceed with merge. For this, the pull request page contains section **We can’t automatically merge this pull request.** with all the relevant details.
+
+For our example, let's lay there is a problem merging feature branch ```Issue-#39``` due to conflicting changes. In order to resolve do the following.
+
+1. Switch to the ```develop``` branch and synch it with the origin by pulling the changes in.
+
+```
+git checkout develop
+git pull
+```
+
+2. Try merging automatically branch ```develop``` with branch ```Issue-#39```.
+
+```
+git merge --no-ff Issue-#39
+```
+
+The ```--no-ff``` flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature.
+
+In case the conflict could not be resolved automatically, git would report something like this:
+
+```
+Auto-merging platform-dao/pom.xml
+CONFLICT (content): Merge conflict in platform-dao/pom.xml
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Running ```git status``` would reveal conflicting files than need to be edited manually. Make the necessary changes, commit and push them.
+
+```
+git add .
+git commit -m "#39 Resolved conflict to merge Issue-#39."
+git push
 ```
 
 ### Would you like to help in developing/testing some other feature?
