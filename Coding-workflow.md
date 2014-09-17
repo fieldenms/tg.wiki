@@ -100,7 +100,8 @@ develop ------------*---*-*->
 Once the merge is done, the feature branch should be deleted in order not to pollute to code tree:
 
 ```
-git branch -d Issue-#30
+git branch --delete Issue-#30
+git push origin --delete Issue-#30
 ```
 
 This would lead to a cleaner code tree:
