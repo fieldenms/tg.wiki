@@ -152,3 +152,21 @@ git checkout -b Issue-#10 origin/Issue-#10
 The above command creates a local branch (flag -b) with the same name as the required remote branch, and associates it with the remote branch -- branch ```origin/Issue-#10``` in this case.
 
 This needs to be done just once, and the branch becomes the current one. The rest as usual -- make changes, commit, push (to share your changes with others).
+
+## Ready for release?
+
+At some stage there would be a number of features merged into the ```develop``` branch worth releasing to the client. The release process might take some times (hours or even days), and it is necessary to make sure that the release would include only the currently present in the ```develop``` branch features, and would not be mixed up with some of the futures develop after the release features are agreed upon, but before the actual release takes place.
+
+In order to achieve this, a new ```release``` branch needs to be created as a copy of the current ```develop``` branch. This ways all future changes to the ```develop``` branch would not effect the release at all!
+
+The following diagram outlines the discussed situation.
+
+```
+
+master ----------->
+       \                         release ----->
+        \                               /
+develop ------------*---*-*---*--*---*------*---*-->
+                                          
+```
+
