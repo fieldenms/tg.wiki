@@ -226,7 +226,7 @@ develop ------------*---*-*---*--*---*------*---*-->
                                           
 ```
 
-The ```release``` branch belongs to short lived branches like ```feature``` branches, which should be deleted immediately after being merged with the ```master``` and ```develop``` branches.
+The ```release``` branch belongs to short lived branches like ```feature``` branches, which should be deleted immediately after being merged with the ```master``` branch and potentially even the ```develop``` branch.
 
 Changes to branch ```release``` should be relatively minor -- minor correction to the code and documentation that might be required to polish the application before releasing it. Making changes to the ```release``` branch is no different as to any feature branch.
 
