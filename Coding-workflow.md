@@ -62,9 +62,13 @@ Once a feature branch is created and pushed to the central repository, several d
 
 ### What to do when feature is ready for prime time?
 
+Commit all changes, push to the central repository and make a **pull request**. The **pull request** is a feature of github where the author basically request others to review and comment on the implemented changes. At this stage it's a good time for other developers to review changes, and even checkout the relevant feature branch to test the feature (refer the section below).
+
+Once the future is accepted by others, the corresponding branch needs to be merged into the ```develop``` branch (**NOT** the master branch!). This can be done by either using github pull request interface or by executing the relevant command line commands:
 
 
-### Would you like to help in developing the feature?
+
+### Would you like to help in developing/testing the feature?
 
 Assuming that there is already a ```feature``` branch like ```Issue-#30``` from the above example, which is pushed to the central repository, any one can checkout that branch for code review or even to contribute some changes. Switching between branches locally is simple, but requires some discipline from a developer. There are several possible use cases.
 
@@ -100,4 +104,3 @@ git checkout -b Issue-#10 origin/Issue-#10
 The above command creates a local branch (flag -b) with the same name as the required remote branch, and associates it with the remote branch -- branch ```origin/Issue-#10``` in this case.
 
 This needs to be done just once, and the branch becomes the current one. The rest as usual -- make changes, commit, push (to share your changes with others).
-
