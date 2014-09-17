@@ -69,8 +69,6 @@ Once a feature branch is created and pushed to the central repository, several d
 
 ### What to do when feature is ready for prime time?
 
-Commit all changes, push to the central repository and make a **pull request**. The **pull request** is a feature of github where the author basically request others to review and comment on the implemented changes. At this stage it's a good time for other developers to review changes, and even checkout the relevant feature branch to test the feature (refer the section below).
-
 ```
 master ----------->
        \
@@ -78,6 +76,9 @@ develop ---------->
            \
         Issue-#30 --*---*-*->
 ```
+Commit all changes, push to the central repository and make a **pull request**. The **pull request** is a feature of github where the author basically request others to review and comment on the implemented changes. At this stage it's a good time for other developers to review changes, and even checkout the relevant feature branch to test the feature (refer the section below).
+
+There would be a need to specify the ```base``` and ```compare``` branches upon creation of the **pull request**. In order correctly create a pull request for merging of a new feature, the value for ```base``` should be the ```develop``` branch, and the value for ```compare``` should be the name of the relevant feature branch (```Issue-#30``` in case of our example).
 
 Once the future is accepted by others, the corresponding branch needs to be merged into the ```develop``` branch (**NOT** the master branch!). This can be done by either using github pull request's *merge* feature (preferred) or by executing the relevant command line commands:
 
@@ -87,7 +88,6 @@ git pull
 git pull origin Issue-#30
 git push
 ```
-
 The result should be like in the diagram below:
 
 ```
@@ -98,7 +98,7 @@ develop ------------*---*-*->
         Issue-#30 --*---*-*->
 ```
 
-Once the merge is done, the feature branch should be deleted in order not to pollute to code tree. There would be two branches with name ```Issue-#30``` -- one local and one in the central repository (the origin). Deleting local branch does not effect the remote branch, so it also needs to be deleted explicitly.
+Once the merge is done, the feature branch should be deleted in order not to pollute to code tree or to be accidentally used for further development. There would be two branches with name ```Issue-#30``` -- one local and one in the central repository (the origin). Deleting local branch does not effect the remote branch and the other way around. Therefore, both branches need to be deleted explicitly.
 
 ```
 git branch --delete Issue-#30
@@ -106,15 +106,13 @@ git push origin --delete Issue-#30
 ```
 Please note that origin branch can also be deleted via a github interface -- a feature provided as part of the merged pull request.
 
-The deletion of the merged feature branch would lead to a cleaner code tree:
+The deletion of the merged feature branch leads to a cleaner code tree and prevents accidental use of discontinued branches:
 
 ```
 master ----------->
        \
 develop ------------*---*-*->
 ```
-
-
 
 ### Would you like to help in developing/testing some other feature?
 
@@ -169,4 +167,3 @@ master ----------->
 develop ------------*---*-*---*--*---*------*---*-->
                                           
 ```
-
