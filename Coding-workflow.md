@@ -116,7 +116,7 @@ develop ------------*---*-*->
 
 
 
-### Would you like to help in developing/testing the feature?
+### Would you like to help in developing/testing some other feature?
 
 Assuming that there is already a ```feature``` branch like ```Issue-#30``` from the above example, which is pushed to the central repository, any one can checkout that branch for code review or even to contribute some changes. Switching between branches locally is simple, but requires some discipline from a developer. There are several possible use cases.
 
