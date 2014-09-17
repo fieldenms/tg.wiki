@@ -190,9 +190,8 @@ The tag in git represents an immutable object, which is by nature is very simila
 
 ```
                                               v 1.0 
-master -----------------------------------------|>
+master -------------*---*-*---*--*---*----------|>
         \                               
 develop ------------*---*-*---*--*---*------*---*-->
                                           
 ```
-
