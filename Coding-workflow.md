@@ -164,7 +164,6 @@ In order to achieve this, a new ```release``` branch needs to be created as a co
 The following diagram outlines the discussed situation.
 
 ```
-
 master ----------->
        \                         release ----->
         \                               /
@@ -178,5 +177,22 @@ Changes to branch ```release``` should be related minor changes of the code and 
 
 Once all changes are completed and the actual release should take place, the ```release``` branch should be merged with the ```master``` branch via a separate pull request, and the with the ```develop``` branch also via yet another pull request. The merge commit with the ```master``` branch should be tagged, indicating the release version number. Afterwards, the ```release``` branch needs to be deleted like any feature branch that is completed. 
 
+```
+master ----------------------------------------->
+                                               /
+       \                         release ----->
+        \                               /
+develop ------------*---*-*---*--*---*------*---*-->
+                                          
+```
+
 The tag in git represents an immutable object, which is by nature is very similar to a branch, but cannot be changed (i.e. no commits can be taken out or put into it), and, thus, represent a proper way of marking release changes.
+
+```
+                                              v 1.0 
+master -----------------------------------------|>
+        \                               
+develop ------------*---*-*---*--*---*------*---*-->
+                                          
+```
 
