@@ -102,6 +102,8 @@ develop ------------*---*-*->
         Issue-#30 --*---*-*->
 ```
 
+Please note that there could be some merge conflicts, which need to be resolved as per usual.
+
 Once the merge is done, the feature branch should be deleted in order not to pollute to code tree or to be accidentally used for further development. There would be two branches with name ```Issue-#30``` -- one local and one in the central repository (the origin). Deleting local branch does not effect the remote branch and the other way around. Therefore, both branches need to be deleted explicitly.
 
 ```
