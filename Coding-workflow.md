@@ -71,6 +71,14 @@ Once a feature branch is created and pushed to the central repository, several d
 
 Commit all changes, push to the central repository and make a **pull request**. The **pull request** is a feature of github where the author basically request others to review and comment on the implemented changes. At this stage it's a good time for other developers to review changes, and even checkout the relevant feature branch to test the feature (refer the section below).
 
+```
+master ----------->
+       \
+develop ---------->
+           \
+        Issue-#30 --*---*-*->
+```
+
 Once the future is accepted by others, the corresponding branch needs to be merged into the ```develop``` branch (**NOT** the master branch!). This can be done by either using github pull request interface or by executing the relevant command line commands:
 
 ```
@@ -79,12 +87,31 @@ git checkout develop
 git pull origin Issue-#30
 git push
 ```
+The result should be like in the diagram below:
+
+```
+master ----------->
+       \
+develop ------------*---*-*->
+           \
+        Issue-#30 --*---*-*->
+```
 
 Once the merge is done, the feature branch should be deleted in order not to pollute to code tree:
 
 ```
 git branch -d Issue-#30
 ```
+
+This would lead to a cleaner code tree:
+
+```
+master ----------->
+       \
+develop ------------*---*-*->
+```
+
+
 
 ### Would you like to help in developing/testing the feature?
 
