@@ -135,7 +135,7 @@ Assuming that there is already a ```feature``` branch like ```Issue-#30``` from 
 
      This approach is fine, but has one annoyance -- during the development of your current feature, your Eclipse workspace would have multiple files open and positioned specifically, some debug session may be in progress etc. All of that would be lost upon switching to a different branch! Hence, an alternative approach could be more preferable.
 
-  * Instead of switching to a different branch in you current workspace, simple clone the project repository into a different workspace, checkout a new branch you need to help with there, and make all the changes in an isolated manner without touching your current workspace setup. That additional workspace could be specifically preserved for such *need some help* occasions that is not directly related to your primary development responsibilities.
+  * Instead of switching to a different branch in you current workspace, simply clone the project repository into a different workspace, checkout a new branch you need to help with there, and make all the changes in an isolated manner without touching your current workspace setup. That additional workspace could be specifically preserved for such *"need some help"* occasions that is not directly related to your primary development responsibilities.
 
 ***
 
