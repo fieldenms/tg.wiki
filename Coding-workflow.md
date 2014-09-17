@@ -42,7 +42,7 @@ For example, the following command creates a new ```feature``` branch to cover c
 git checkout -b Issue-#30 develop
 ```
 
-The token *develop* at the end of the command indicates that a newly created branch is branched out from branch ```develop```, but this is still a local branch. The following command should be used in order to push it to a central repository:
+The token *develop* at the end of the command indicates that a newly created branch is branched out from branch ```develop```, but this is still a local branch. The following command should be used in order to push it to the central repository:
 
 ```
 git push -u origin Issue-#30
@@ -58,4 +58,30 @@ develop ---------->
         Issue-#30 -->
 ```
 
-It is very important that branch ...
+### Would you like to help in developing the feature?
+
+Assuming that there is already a ```feature``` branch like ```Issue-#30``` from the above example, which is pushed to the central repository, any one can checkout that branch for code review or even to contribute some changes. Switching between branches locally is simple, but requires some discipline from a developer. There are several possible use cases.
+
+* You have finished all the current work, all changes pushed to the central repository and merged with branch ```develop```, and you can help with some other feature that is being develop on its own branch.
+
+  This is an easy case -- simply checkout a corresponding branch from origin (central repository) and start coding as usual.
+
+* Your're developing some feature (work in progress), but need to switch to help with the development of some other feature.
+
+  This is a tricky situation, which has two possible options.
+  * You may commit all your changes to the current branch, and even push it to the origin (not required strictly speaking, but preferable). Then, checkout the branch of the feature that needs your input, and start working on it as per usual -- modify, commit, push to that branch. Once completed, checkout the branch of the feature you were working originally.
+
+     This approach is fine, but has one annoyance -- during the development of your current feature, your Eclipse workspace would have multiple files open and positioned specifically, some debug session may be in progress etc. All of that would be lost upon switching to a different branch! Hence, an alternative approach could be more preferable.
+
+  * Instead of switching to a different branch in you current workspace, simple clone the project repository into a different workspace, checkout a new branch you need to help with there, and make all the changes in an isolated manner without touching your current workspace setup. That additional workspace could be specifically preserved for such *need some help* occasions that is not directly related to your primary development responsibilities.
+
+Alright, now we can discuss how to get an existing feature branch that was created by someone else into your local repository copy.
+
+The following command creates a local representation
+
+```
+git checkout -b develop origin/develop
+```
+
+Once a feature branch is created and pushed to the central repository, several developers may start working on a corresponding feature if needed. The drill with a future branch is the same as before with the ```master``` branch -- do your changes, commit them and push to the central repository to share your changes with everyone who is concerned with that specific feature. No one else would be effected by these changes simply because they exists on a separate, specially designated branch.
+
