@@ -35,6 +35,13 @@ git pull
 git checkout -b develop origin/develop
 ```
 
+The above command need to be executed the very first time where there was no branch ```develop``` checkout before. In case it was then simply ```pull``` changes from that branch and switch to it:
+
+```
+git pull origin develop
+git checkout develop
+```
+
 Next, it is needed to create a new ```feature``` branch that would accumulate all relevant changes for a specific feature. It is important to understand that a ```feature``` branch should exist no only locally, but shared with other developer by pushing it to the central repository. This makes it possible for several developers to work on the same feature. Also, there should be as many ```feature``` branches as necessary at the same time. These branches should be named uniquely, of course. It is strongly suggested that each feature be specified in a separate issue (could be an umbrella issue for smaller tasks), and thus a corresponding branch should be named ```Issue-#?```.
 
 For example, the following command creates a new ```feature``` branch to cover changes for issue #30:
@@ -66,7 +73,18 @@ Commit all changes, push to the central repository and make a **pull request**. 
 
 Once the future is accepted by others, the corresponding branch needs to be merged into the ```develop``` branch (**NOT** the master branch!). This can be done by either using github pull request interface or by executing the relevant command line commands:
 
+```
+git pull origin develop
+git checkout develop
+git pull origin Issue-#30
+git push
+```
 
+Once the merge is done, the feature branch should be deleted in order not to pollute to code tree:
+
+```
+git branch -d Issue-#30
+```
 
 ### Would you like to help in developing/testing the feature?
 
