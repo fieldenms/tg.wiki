@@ -276,6 +276,25 @@ develop ------------*---*-*---*--*---*------*---*--*--->
 
 Then fix it! This should be done on a new branch `hotfix` that should be created based on the `master` branch. Once all changes to `hotfix` are committed and pushed, make a pull request to merge that branch with `master`, and most likely `develop` to promote fixes into the main development branch.
 
+```
+                                                    1.2
+master -------------*---*-*---*--*---*-------------*-|----->
+                                                     \    /
+       \                                        hotfix -*->
+        \                                                 \
+develop ------------*---*-*---*--*---*------*---*--*------->
+                                          
+```
+
 Then, perform the next release and tag the `master` branch with appropriate tag. Branch `hotfix` should be deleted afterwards as any other completed `feature` branch.
+
+```
+                                                    1.2  1.2.1
+master -------------*---*-*---*--*---*-------------*-|---*-|->
+        \                               
+develop ------------*---*-*---*--*---*------*---*--*-----*--->
+                                          
+```
+
 
 Please note that the only difference with the `hotfix` branch comparing to other short lived branches is that it gets created as a copy of the `master` rather than `develop` branch. But, similarly to the `release` branch it gets merged with both `master` and `develop` branches.
