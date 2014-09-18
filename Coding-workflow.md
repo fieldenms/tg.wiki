@@ -4,11 +4,11 @@
 The proposed workflow is here to liberate developers from fear of making changes!
 ***
 
-1. [Not just the master branch](## Not just the master branch)
-2. [From master to develop](## From master to develop)
-3. [Need a feature?](## Need a feature?)
-  1. [But what if there is a conflict?](### But what if there is a conflict?)
-  2. [Would you like to help in developing/testing some other feature?](### Would you like to help in developing/testing some other feature?)
+1. [Not just the master branch](#not-just-the-master-branch)
+2. [From master to develop](#from-master-to-develop)
+3. [Need a feature?](#need-a-feature)
+  1. [But what if there is a conflict?](#but-what-if-there-is-a-conflict)
+  2. [Would you like to help in developing/testing some other feature?](#would-you-like-to-help-in-developing-testing-some-other-feature)
 4. [Ready for a release?](#ready-for-a-release)
 
 The complexity and the number of current and future features require a more robust approach to managing code versioning. Currently a *central server* model is used where all changes are made to a single ```master``` branch. In order to better control platform changes to avoid incompatibilities and broken state, a more comprehensive workflow is introduced, which is based on [gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). The referenced tutorial should be used to get familiarised with the *gitflow* workflow. 
