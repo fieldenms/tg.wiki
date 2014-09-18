@@ -1,8 +1,6 @@
 # Coding workflow
 
-***
-The proposed workflow is here to liberate developers from fear of making changes!
-***
+> The proposed workflow is here to liberate developers from fear of making changes!
 
 1. [Not just the master branch](#not-just-the-master-branch)
 2. [From master to develop](#from-master-to-develop)
