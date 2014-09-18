@@ -250,10 +250,20 @@ develop ------------*---*-*---*--*---*------*---*-->
                                           
 ```
 
-The tag in git represents an immutable object, which is by nature is very similar to a branch, but cannot be changed (i.e. no commits can be taken out or put into it), and, thus, represent a proper way of marking release changes.
+The tag in git represents an immutable object, which is by nature is very similar to a branch, but cannot be changed (i.e. no commits can be taken out or put into it), and, thus, represent a proper way of marking release changes. So, after the merge of the `release` branch with `master`, checkout `master`, pull changes from the central repository (that would be the merge changes if the merge was performed via github), and then tag it.
 
 ```
-                                                  v 1.0 
+git tag -a 1.2 -m "Release 1.2."
+```
+
+The tag is created locally and needs to be pushed to the central repository:
+
+```
+git push --tags
+```
+
+```
+                                                    1.2 
 master -------------*---*-*---*--*---*-------------*-|->
         \                               
 develop ------------*---*-*---*--*---*------*---*--*--->
