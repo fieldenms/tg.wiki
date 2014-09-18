@@ -8,6 +8,8 @@
   1. [But what if there is a conflict?](#but-what-if-there-is-a-conflict)
   2. [Would you like to help in developing/testing some other feature?](#would-you-like-to-help-in-developingtesting-some-other-feature)
 4. [Ready for a release?](#ready-for-a-release)
+5. [But what if the release has a bug?](#but-what-if-the-release-has-a-bug)
+
 
 The complexity and the number of current and future features require a more robust approach to managing code versioning. Currently a *central server* model is used where all changes are made to a single ```master``` branch. In order to better control platform changes to avoid incompatibilities and broken state, a more comprehensive workflow is introduced, which is based on [gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). The referenced tutorial should be used to get familiarised with the *gitflow* workflow. 
 
@@ -269,3 +271,11 @@ master -------------*---*-*---*--*---*-------------*-|->
 develop ------------*---*-*---*--*---*------*---*--*--->
                                           
 ```
+
+## But what if the release has a bug?
+
+Then fix it! This should be done on a new branch `hotfix` that should be created based on the `master` branch. Once all changes to `hotfix` are committed and pushed, make a pull request to merge that branch with `master`, and most likely `develop` to promote fixes into the main development branch.
+
+Then, perform the next release and tag the `master` branch with appropriate tag. Branch `hotfix` should be deleted afterwards as any other completed `feature` branch.
+
+Please not that the only difference with the `hotfix` branch comparing to other short lived branches is that get created as a copy of the `master` rather than `develop` branch. But, similarly to the `release` branch it gets merged with both `master` and `develop` branches.
