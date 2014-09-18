@@ -235,7 +235,11 @@ The ```release``` branch belongs to short lived branches like ```feature``` bran
 
 Changes to branch ```release``` should be relatively minor -- minor correction to the code and documentation that might be required to polish the application before releasing it. Making changes to the ```release``` branch is no different as to any feature branch.
 
-Once all changes are completed and the actual release should take place, the ```release``` branch should be merged with the ```master``` branch via a separate pull request, and the with the ```develop``` branch also via yet another pull request. The merge commit with the ```master``` branch should be tagged, indicating the release version number. Afterwards, the ```release``` branch needs to be deleted like any feature branch that is completed. 
+Once all changes are completed and the actual release should take place, the ```release``` branch should be merged with the ```master``` branch via a separate pull request, and the with the ```develop``` branch also via yet another pull request, but only if required.
+
+*The merge with the ```develop``` branch should be performed carefully, if at all, as the release would contain an updated release related project version. So, make sure that after the merge, the project version on the ```develop``` branch is update to the next SNAPSHOT!*
+
+The merge commit with the ```master``` branch should be tagged, indicating the release version number. Afterwards, the ```release``` branch needs to be deleted like any feature branch that is completed. 
 
 ```
 master -------------------------------------------->
