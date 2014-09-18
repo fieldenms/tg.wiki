@@ -278,4 +278,4 @@ Then fix it! This should be done on a new branch `hotfix` that should be created
 
 Then, perform the next release and tag the `master` branch with appropriate tag. Branch `hotfix` should be deleted afterwards as any other completed `feature` branch.
 
-Please not that the only difference with the `hotfix` branch comparing to other short lived branches is that get created as a copy of the `master` rather than `develop` branch. But, similarly to the `release` branch it gets merged with both `master` and `develop` branches.
+Please note that the only difference with the `hotfix` branch comparing to other short lived branches is that get created as a copy of the `master` rather than `develop` branch. But, similarly to the `release` branch it gets merged with both `master` and `develop` branches.
