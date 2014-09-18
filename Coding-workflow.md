@@ -203,7 +203,7 @@ The above command creates a local branch (flag -b) with the same name as the req
 
 This needs to be done just once, and the branch becomes the current one. The rest as usual -- make changes, commit, push (to share your changes with others).
 
-#Ready4Release
+## Ready for a release?
 
 At some stage there would be a number of features merged into the ```develop``` branch worth releasing to the client. The release process might take some times (hours or even days), and it is necessary to make sure that the release would include only the currently present in the ```develop``` branch features, and would not be mixed up with some of the futures develop after the release features are agreed upon, but before the actual release takes place.
 
