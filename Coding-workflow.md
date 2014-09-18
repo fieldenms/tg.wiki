@@ -9,7 +9,7 @@ The proposed workflow is here to liberate developers from fear of making changes
 3. [Need a feature?](## Need a feature?)
   1. [But what if there is a conflict?](### But what if there is a conflict?)
   2. [Would you like to help in developing/testing some other feature?](### Would you like to help in developing/testing some other feature?)
-4. [Ready for a release?](## Ready for a release?)
+4. [Ready for a release?](##Ready for a release?)
 
 The complexity and the number of current and future features require a more robust approach to managing code versioning. Currently a *central server* model is used where all changes are made to a single ```master``` branch. In order to better control platform changes to avoid incompatibilities and broken state, a more comprehensive workflow is introduced, which is based on [gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). The referenced tutorial should be used to get familiarised with the *gitflow* workflow. 
 
@@ -203,7 +203,7 @@ The above command creates a local branch (flag -b) with the same name as the req
 
 This needs to be done just once, and the branch becomes the current one. The rest as usual -- make changes, commit, push (to share your changes with others).
 
-## Ready for a release?
+##Ready for a release?
 
 At some stage there would be a number of features merged into the ```develop``` branch worth releasing to the client. The release process might take some times (hours or even days), and it is necessary to make sure that the release would include only the currently present in the ```develop``` branch features, and would not be mixed up with some of the futures develop after the release features are agreed upon, but before the actual release takes place.
 
