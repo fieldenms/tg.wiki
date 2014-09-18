@@ -4,6 +4,9 @@
 The proposed workflow is here to liberate developers from fear of making changes!
 ***
 
+
+1. [[Not just the master branch|## Not just the master branch]]
+
 The complexity and the number of current and future features require a more robust approach to managing code versioning. Currently a *central server* model is used where all changes are made to a single ```master``` branch. In order to better control platform changes to avoid incompatibilities and broken state, a more comprehensive workflow is introduced, which is based on [gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). The referenced tutorial should be used to get familiarised with the *gitflow* workflow. 
 
 This post provides more of a step-by-step instruction on how to apply the *gitflow* to the platform development, listing the relevant git commands for each of the steps.
