@@ -2,7 +2,7 @@ This is a step-by-step instruction for integrating Jasmine testing framework wit
 
 ### Requirements
 
-* JDK 1.6+
+* JDK 8+
 * Maven 3.0.4+
 
 ### Step 1: Configure POM file
@@ -45,7 +45,7 @@ Other `maven-jasmine-plugin` configuration options can be found at http://searls
 
 ### Step 2: Download and install PhantomJS
 
-Download PhantomJS for preferred operating system from http://phantomjs.org/download.html and install it.
+Download PhantomJS for preferred operating system from http://phantomjs.org/download.html (e.g. for Linux you can simple use `wget` such as `wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.7-linux-x86_64.tar.bz2`) and install it.
 After the installation please make sure that `phantomjs` executable is in your system's `PATH` by running `phantomjs` command in the terminal. Following is the instruction about how to install PhantomJS for Linux users.
 
  * Download PhantomJS from http://phantomjs.org/download.html for preferred linux distribution (for 64-bit or 32-bit systems).
