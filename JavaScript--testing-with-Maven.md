@@ -33,7 +33,15 @@ Augment `plgins` section of the project's pom file with the following instructio
 			</plugin>
 		</plugins>
 ```
-This instructions tells Maven to use `maven-jasmin-plugin` for testing JavaScript code.
+This instructions tells Maven to use `maven-jasmin-plugin` for testing JavaScript code. The most interesting part of these instructions is plugin `configuration`s. The following is an explanation of the configuration options used in this example:
+* `<webDriverClassName>...</webDriverClassName>` - tells plugin which web driver (web emulator) to use for running test cases. In our example `org.openqa.selenium.phantomjs.PhantomJSDriver` (PhantomJS web driver) is used. Next step shows where to download and how to install that web driver.
+* `<specRunnerTemplate>...</specRunnerTemplate>` - tells plugin which html template to use to run jasmine unit tests. Fortunately `maven-jasmine-plugin` has two predefined templates: `DEFAULT` and `REQUIRE_JS`. If your JavaScript code and test are wrapped in RequireJS module then `REQUIRE_JS` template should be used otherwise `DEFAULT` template can be used.
+* `<jsSrcDir>...</jsSrcDir>` - tells plugin where all JavaScript sources to test can be found. In our case all sources are in `src/main/web/ua/com/fielden/platform/web` directory.
+* `<jsTestSrcDir>...</jsTestSrcDir>` - tells plugin where all Jasmine tests can be found. In our case all tests are in `src/test/web/ua/com/fielden/platform/web` directory.
+* `<customRunnerConfiguration>...</customRunnerConfiguration>` - this option allows to specify file path that contains additional instructions for script loader (mostly file paths, a URL, or a classpaths). When testing RequireJS modules then this option must point to shim file. In our example shim file is located at `src/test/web/ua/com/fielden/platform/web/app/testspike/jasmine.txt`.
+* `<preloadSources><source>...</source></preloadSources>` - defines the list of JavaScript source files that must be loaded before test run (it might be some third party JavaScript libraries). In our example only RequireJS library must be preloaded.
+
+Other `maven-jasmine-plugin` configuration options can be found at http://searls.github.io/jasmine-maven-plugin/test-mojo.html
 
 ### Step 2: Download and install PhantomJS
 
