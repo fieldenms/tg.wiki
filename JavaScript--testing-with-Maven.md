@@ -49,7 +49,7 @@ Download PhantomJS for preferred operating system from http://phantomjs.org/down
 After the installation please make sure that `phantomjs` executable is in your system's `PATH` by running `phantomjs` command in the terminal. Following is the instruction about how to install PhantomJS for Linux users.
 
  * Download PhantomJS from http://phantomjs.org/download.html for preferred linux distribution (for 64-bit or 32-bit systems).
- * Unpack the downloaded archive in to `phantomjs-<version>` directory. `<version>` - version number (e.g. 1.9.7).
+ * Unpack the downloaded archive into `phantomjs-<version>` directory. `<version>` - version number (e.g. 1.9.7).
  * Move the directory `phantomjs-<version>` to the `/usr/local/phantomjs` directory using the following commands:
 ```
    sudo mkdir -p /usr/local/phantomjs
