@@ -5,11 +5,11 @@
 1. [Abstract](#abstract)
 2. [Prerequisites](#prerequisites)
 3. [Configuration of Eclipse](#configuration-of-eclipse)
-  1. [Install code completion template into Eclipse](#Install-code-completion-template-into-Eclipse)
-  2. [Install code formatting template into Eclipse](#Install-code-formatting-template-into-Eclipse)
-  3. [Configure Eclipse save actions](#Configure-Eclipse-save-actions---actions-performed-when-a-source-file-is-saved)
-  4. [Registering a new JRE](#Registering-a-new-JRE)
-  5. [Adding Java 8 support to Eclipse Kepler (4.3)](#Adding-Java-8-support-to-Eclipse-Kepler-(4.3))
+  1. [Install code completion template into Eclipse](#install-code-completion-template-into-eclipse)
+  2. [Install code formatting template into Eclipse](#install-code-formatting-template-into-eclipse)
+  3. [Configure Eclipse save actions](#configure-eclipse-save-actions---actions-performed-when-a-source-file-is-saved)
+  4. [Registering a new JRE](#registering-a-new-jre)
+  5. [Adding Java 8 support to Eclipse Kepler (4.3)](#adding-java-8-support-to-eclipse-kepler-43)
 
 ## Abstract
 
