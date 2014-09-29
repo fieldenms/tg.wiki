@@ -151,8 +151,8 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 1. Start a command prompt or shell.
 2. Navigate to the Eclipse workspace directory.
 3. Issue command: mvn archetype:generate -Dfilter=fielden:
-   1.
-```Choose archetype:
+   1. ```
+Choose archetype:
 1: local -> fielden:tg-application-archetype (This is a project template for constructing TG-based information systems.
 It provides templates for all application modules as per Trident Genesis platform specification.
 The development teams should use this template to significantly automate the initial creation of TG-based applications.)
