@@ -11,6 +11,7 @@
   4. [Registering a new JRE](#registering-a-new-jre)
   5. [Adding Java 8 support to Eclipse Kepler (4.3)](#adding-java-8-support-to-eclipse-kepler-43)
 4. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
+5. [Creating a new TG-based application from the archetype](#creating-a-new-tg-based-application-from-the-archetype)
 
 ## Abstract
 
@@ -131,14 +132,51 @@ This only needs to be done prior to generating a new TG-based application from t
 1. Start a command prompt or shell.
 2. Navigate to the Eclipse workspace directory.
 3. If tg-app-archetype is not already checkouted: 
-  1. Issue command: git clone ssh://gitolite@www.fielden.com.ua:10022/tg-app-archetype
-     <br/>
-     _Ensure that the command has finished successfully._
+   1. Issue command: git clone ssh://gitolite@www.fielden.com.ua:10022/tg-app-archetype
+      <br/>
+      _Ensure that the command has finished successfully._
 4. If tg-app-archetype is already checkouted: 
-  1. Change to tg-app-archetype directory within the Eclipse workspace.
-  2. Issue command: git pull
-     _Ensure that the command has finished successfully._
+   1. Change to tg-app-archetype directory within the Eclipse workspace.
+   2. Issue command: git pull
+      <br/>
+      _Ensure that the command has finished successfully._
 5. Change into the tg-app-archetype directory (if not already) and issue command: mvn install
+   <br/>
    _Ensure that the command has finished successfully._
 
+## Creating a new TG-based application from the archetype
+
+_Prerequisite: Ensure that the tg-app-archetype project is already checkouted and/or updated, and installed._
+
+1. Start a command prompt or shell.
+2. Navigate to the Eclipse workspace directory.
+3. Issue command: mvn archetype:generate -Dfilter=fielden:
+   1. Choose archetype:
+      '''1: local -> fielden:tg-application-archetype (This is a project template for constructing TG-based information systems.
+              It provides templates for all application modules as per Trident Genesis platform specification.
+              The development teams should use this template to significantly automate the initial creation of TG-based applications.)
+         Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :'''
+      Here there is only one archetype, select it by typing "1".
+   2. Define value for property 'groupId': :
+This should be a short name without any non-alpha characters, e.g. "fielden".
+c. Define value for property 'artifactId': :
+This is basically the (short) name of the project, without special characters e.g. "coolapp".
+d. Define value for property 'version':  1.0-SNAPSHOT: :
+Press enter to confirm the default.
+e. Define value for property 'package':  fielden: :
+The Java package name, often the same as the company name.  Press Enter to accept the default.
+f. Define value for property 'companyName': :
+The full name of the company e.g. "Fielden Management Services".
+g. Define value for property 'platformVersion': :
+The version of the TG platform that should be used.  Currently "1.2-SNAPSHOT".
+h. Define value for property 'projectName': :
+The full name of the project e.g. "Cool App"
+i. Define value for property 'projectWebSite': :
+The project's web site.  The site does not have to exist, but must be a full and valid URL e.g. http://www.fielden.com.au/coolapp
+
+j. Define value for property 'supportEmail': :
+The project's support email address.  The address does not have to exist, but must be a full and valid email address e.g. coolapp_support@fielden.com.au
+
+k. Maven will summarise the parameters, and prompt for final confirmation.  Press Enter to accept the default "Y" to confirm, or type "N" to go through the prompts again.
+l. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
 
