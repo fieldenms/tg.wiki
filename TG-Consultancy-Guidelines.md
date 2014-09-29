@@ -151,49 +151,45 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 1. Start a command prompt or shell.
 2. Navigate to the Eclipse workspace directory.
 3. Issue command: mvn archetype:generate -Dfilter=fielden:
-   1.
-      '''
-      Choose archetype:
+   1. ```Choose archetype:
       1: local -> fielden:tg-application-archetype (This is a project template for constructing TG-based information systems.
               It provides templates for all application modules as per Trident Genesis platform specification.
               The development teams should use this template to significantly automate the initial creation of TG-based applications.)
-         Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :
-      '''
+         Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :```
       Here there is only one archetype, select it by typing "1".
-   2.
-      '''
+   2. ```
       Define value for property 'groupId': :
-      '''
+      ```
       This should be a short name without any non-alpha characters, e.g. "fielden".
    3.
-      '''
+      ```
       Define value for property 'artifactId': :
-      '''
+      ```
       This is basically the (short) name of the project, without special characters e.g. "coolapp".
    4.
-      '''
+      ```
       Define value for property 'version':  1.0-SNAPSHOT: :
-      '''
+      ```
       Press enter to confirm the default.
    5.
-      '''
+      ```
       Define value for property 'package':  fielden: :
-      '''
+      ```
       The Java package name, often the same as the company name.  Press Enter to accept the default.
    6.
-      '''
+      ```
       Define value for property 'companyName': :
-      '''
+      ```
       The full name of the company e.g. "Fielden Management Services".
    7.
-      '''
+      ```
       Define value for property 'platformVersion': :
-      '''
+      ```
       The version of the TG platform that should be used.  Currently "1.2-SNAPSHOT".
    8.
-      '''
+      ```
       Define value for property 'projectName': :
-      '''
+      ```
       The full name of the project e.g. "Cool App"
 i. Define value for property 'projectWebSite': :
 The project's web site.  The site does not have to exist, but must be a full and valid URL e.g. http://www.fielden.com.au/coolapp
