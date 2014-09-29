@@ -7,7 +7,7 @@
 3. [Configuration of Eclipse](#configuration-of-eclipse)
   1. [Install code completion template into Eclipse](#install-code-completion-template-into-eclipse)
   2. [Install code formatting template into Eclipse](#install-code-formatting-template-into-eclipse)
-  3. [Configure Eclipse save actions](#configure-eclipse-save-actions---actions-performed-when-a-source-file-is-saved)
+  3. [Configure Eclipse save actions](#configure-eclipse-save-actions)
   4. [Registering a new JRE](#registering-a-new-jre)
   5. [Adding Java 8 support to Eclipse Kepler (4.3)](#adding-java-8-support-to-eclipse-kepler-43)
 
@@ -40,7 +40,7 @@ _All packages listed above should be appropriately configured._
 
 ## Configuration of Eclipse
 
-### Install code completion template into Eclipse:
+### Install code completion template into Eclipse
  
 [[tg_cons_guide_images/JavaEditorTemplates.png]]
 
@@ -55,7 +55,7 @@ _All packages listed above should be appropriately configured._
 
 Note that the latest templates can be found in the TG platform source, in directory ~/git/TG/platform-doc/eclipse-templates
 
-### Install code formatting template into Eclipse:
+### Install code formatting template into Eclipse
 
 [[tg_cons_guide_images/JavaCodeStyleFormatter.png]]
 
@@ -69,7 +69,9 @@ Note that the latest templates can be found in the TG platform source, in direct
 
 Note that the latest templates can be found in the TG platform source, in directory ~/git/TG/platform-doc/eclipse-templates
 
-### Configure Eclipse save actions - actions performed when a source file is saved:
+### Configure Eclipse save actions
+
+(actions performed when a source file is saved)
 
 [[tg_cons_guide_images/01_save_actions.png]]
 
@@ -91,7 +93,7 @@ Remove trailing whitespace on all lines and correct indentation.
 
 Use modifier "final" where possible.
 
-### Registering a new JRE:
+### Registering a new JRE
 
 [[tg_cons_guide_images/01_01_add_jre.png]]
 
@@ -101,7 +103,7 @@ Select Window - Preferences from the main menu, then select Java - Installed JRE
 
 It is suggested to have one workspace for Java 7 projects, and to have the respective JDK 7 checked in the above form.  It is suggested to have a separate workspace for Java 8 projects, and to have that respective JDK 8 checked.
 
-### Adding Java 8 support to Eclipse Kepler (4.3):
+### Adding Java 8 support to Eclipse Kepler (4.3)
 
 [[tg_cons_guide_images/02_01_eclipse_marketplace.png]]
 
