@@ -10,7 +10,7 @@
   3. [Configure Eclipse save actions](#configure-eclipse-save-actions)
   4. [Registering a new JRE](#registering-a-new-jre)
   5. [Adding Java 8 support to Eclipse Kepler (4.3)](#adding-java-8-support-to-eclipse-kepler-43)
-4. [Checkout/update tg-app-archetype](#checkout-update-tg-app-archetype)
+4. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
 
 ## Abstract
 
@@ -132,6 +132,7 @@ This only needs to be done prior to generating a new TG-based application from t
 2. Navigate to the Eclipse workspace directory.
 3. If tg-app-archetype is not already checkouted: 
   1. Issue command: git clone ssh://gitolite@www.fielden.com.ua:10022/tg-app-archetype
+     <br/>
      _Ensure that the command has finished successfully._
 4. If tg-app-archetype is already checkouted: 
   1. Change to tg-app-archetype directory within the Eclipse workspace.
