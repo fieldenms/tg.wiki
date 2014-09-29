@@ -1,10 +1,14 @@
 # TG Consultancy Guidelines
 
-[[tg_cons_guide_images/01_01_config_eclipse.png]]
-
 ## Contents
 
+[Abstract](#abstract)
 [Prerequisites](#prerequisites)
+[Configuration of Eclipse](#configuration of eclipse)
+
+## Abstract
+
+This document provides guidelines for performing TG-related consultancy activities.
 
 ## Prerequisites
 
@@ -21,12 +25,95 @@
 - GitHub.com account (self-signup, contact ML or Rowdy to add you to FMS company account)
 - ssh key registered at FMS.ua (to access FMS.ua Git repositories) (contact 0H to arrange)
 - TG plugin for Eclipse (place into eclipse/dropins directory and restart Eclipse)
-- A copy of the latest edition of The Book i.e. “TG or !TG - The Developer's Guide”
+- A copy of the latest edition of The Book i.e. "TG or !TG - The Developer's Guide"
 
-_Eclipse plugins are installed via Help – Install New Software..._
+_Eclipse plugins are installed via Help - Install New Software..._
 
 _All packages listed above should be on the path._
 
 _All packages listed above should be appropriately configured._
+
+## Configuration of Eclipse
+
+Install code completion template into Eclipse:
+ 
+[[tg_cons_guide_images/JavaEditorTemplates.png]]
+
+- Select: Windows - Preferences
+- Filter by: templates
+- Select: Java - Editor - Templates
+- Select all existing tg* templates and click Remove (otherwise they will duplicate)
+- Click Import ...
+- Browse to and select tg-templates.xml and click OK
+- Click Apply
+- This should add the tg* templates (seen in the above image)
+
+Note that the latest templates can be found in the TG platform source, in directory ~/git/TG/platform-doc/eclipse-templates
+
+Install code formatting template into Eclipse:
+
+[[tg_cons_guide_images/JavaCodeStyleFormatter.png]]
+
+- Select Window - Preferences
+- Filter by: formatter
+- Select: Java - Code Style - Formatter
+- Click Import...
+- Browse to and select code-formatting-template.xml and click OK
+- Click Apply
+- This should introduce "standard" Java code formatting
+
+Note that the latest templates can be found in the TG platform source, in directory ~/git/TG/platform-doc/eclipse-templates
+
+Configure Eclipse save actions - actions performed when a source file is saved:
+
+[[tg_cons_guide_images/01_save_actions.png]]
+
+- Select: Windows - Preferences
+- Filter by: action
+- Select Java - Editor - Save Actions
+- Enable save actions
+- Format source code
+- Format all lines (although some prefer only edited lines, to reduce the number of unrelated changes to a source file, however as everyone is supposed to be using the same code formatting styles, this should not be an issue)
+- Organise imports
+- Additional items
+- Click Configure... (and continue below)
+
+[[tg_cons_guide_images/02_code_organising.png]]
+
+Remove trailing whitespace on all lines and correct indentation.
+ 
+[[tg_cons_guide_images/03_code_style.png]]
+
+Use modifier "final" where possible.
+
+Registering a new JRE:
+
+[[tg_cons_guide_images/01_01_add_jre.png]]
+
+Select Window - Preferences from the main menu, then select Java - Installed JREs from the preferences treeview.  Click the "Add..." button to register a new JRE and select the JRE path by clicking the "Directory..." button in the above dialog.  The rest of the fields will be filled by default based on the selected JRE.  Click the Finish button to finish.
+ 
+[[tg_cons_guide_images/01_02_installed_jres.png]]
+
+It is suggested to have one workspace for Java 7 projects, and to have the respective JDK 7 checked in the above form.  It is suggested to have a separate workspace for Java 8 projects, and to have that respective JDK 8 checked.
+
+Adding Java 8 support to Eclipse Kepler (4.3):
+
+[[tg_cons_guide_images/02_01_eclipse_marketplace.png]]
+
+- Select Help - Eclipse Marketplace... from the main menu.
+- Scroll down to locate "Java 8 support for Eclipse Kepler SR2".
+- Click the respective Install button.
+ 
+[[tg_cons_guide_images/02_02_confirm_features.png]]
+
+Review and confirm the selected features.
+ 
+[[tg_cons_guide_images/02_03_review_licence.png]]
+
+Review and accept the terms of the licence agreement.
+ 
+[[tg_cons_guide_images/02_04restart_eclipse.png]]
+
+Eclipse likes to restart in this kind of situation.
 
 
