@@ -10,6 +10,7 @@
   3. [Configure Eclipse save actions](#configure-eclipse-save-actions)
   4. [Registering a new JRE](#registering-a-new-jre)
   5. [Adding Java 8 support to Eclipse Kepler (4.3)](#adding-java-8-support-to-eclipse-kepler-43)
+4. [Checkout/update tg-app-archetype](#checkout-update-tg-app-archetype)
 
 ## Abstract
 
@@ -122,5 +123,21 @@ Review and accept the terms of the licence agreement.
 [[tg_cons_guide_images/02_04_restart_eclipse.png]]
 
 Eclipse likes to restart in this kind of situation.
+
+## Checkout/update tg-app-archetype
+
+This only needs to be done prior to generating a new TG-based application from the archetype, and then only if the archetype is absent or changed since the last update.
+
+1. Start a command prompt or shell.
+2. Navigate to the Eclipse workspace directory.
+3. If tg-app-archetype is not already checkouted: 
+  1. Issue command: git clone ssh://gitolite@www.fielden.com.ua:10022/tg-app-archetype
+     _Ensure that the command has finished successfully._
+4. If tg-app-archetype is already checkouted: 
+  1. Change to tg-app-archetype directory within the Eclipse workspace.
+  2. Issue command: git pull
+     _Ensure that the command has finished successfully._
+5. Change into the tg-app-archetype directory (if not already) and issue command: mvn install
+   _Ensure that the command has finished successfully._
 
 
