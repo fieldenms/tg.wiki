@@ -1,10 +1,10 @@
 # TG Consultancy Guidelines
 
-[[tg_cons_guide_images/x.png]]
+[[tg_cons_guide_images/01_01_config_eclipse.png]]
 
 ## Contents
 
-[Prerequisites]#prerequisites
+[Prerequisites][prerequisites]
 
 ## Prerequisites
 
