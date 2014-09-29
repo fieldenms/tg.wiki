@@ -4,7 +4,7 @@
 
 ## Contents
 
-[Prerequisites][prerequisites]
+[Prerequisites](#prerequisites)
 
 ## Prerequisites
 
