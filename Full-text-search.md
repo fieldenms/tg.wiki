@@ -6,4 +6,7 @@ Therefore, a more adequate solutions are needed. One of the requirements for suc
 
 ## Basic notations/nomenclature and approaches
 
-A full text search mechanism preforms [**relevancy ranking**](http://en.wikipedia.org/wiki/Ranking_(information_retrieval)) for text based on the specified search criteria. The search result is usually stored in [**inverted index**](http://en.wikipedia.org/wiki/Inverted_index) for fast retrieval. 
+A full text search mechanism preforms [**relevancy ranking**](http://en.wikipedia.org/wiki/Ranking_(information_retrieval)) for text based on the specified search criteria. The search result is usually stored in [**inverted index**](http://en.wikipedia.org/wiki/Inverted_index) for fast retrieval. Basically, what the search mechanism does is indexes the data, which is in our case is stored in a relational database, and stores the result in a specialised data structure that is efficient specifically to perform very fast lookups that correspond to text search queries.
+
+Naturally, there should be a background process that would perform such indexing of the data from a designated relational database. This means that there would always be a discrepancy (potentially insignificant) between the actually **persisted data** and the **searchable data**.
+
