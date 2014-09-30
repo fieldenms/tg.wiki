@@ -10,3 +10,13 @@ A full text search mechanism preforms [**relevancy ranking**](http://en.wikipedi
 
 Naturally, there should be a background process that would perform such indexing of the data from a designated relational database. This means that there would always be a discrepancy (potentially insignificant) between the actually **persisted data** and the **searchable data**.
 
+These two concepts are clearly partitioned from a system design perspective, with a search mechanism complementing the relational data. For example, the inventory management is done via the relational database, but the inventory searching is done using a full text search mechanism. Due to RDBMS's ACID properties, actions such as creation of a purchase order or a new inventory entry are processed through the relational database while flexible searches are handled by some full text mechanism.
+
+# Available technologies
+
+There are many really cool and advanced algorithms to perform text relevancy ranking. However, instead of implementing something from scratch, at least at the beginning, an existing well proven technology such as [Lucene Search](http://lucene.apache.org/core/) should be used as the basis for incorporating a full text search into the platform.
+
+Lucene is a set of Java libraries that implement a variety of search algorithms -- all listed on the referenced site. There are already products that are build on top of Lucene and provide additional services, including integration with relational databases. 
+
+[Apache Solr](http://lucene.apache.org/solr/) is one of such products that is based on the Lucene engine. 
+The communication link between Solr and the RDBMS from an indexing perspective can be handled by Solr’s [DIH](https://cwiki.apache.org/confluence/display/solr/Uploading+Structured+Data+Store+Data+with+the+Data+Import+Handler) delta-import feature and a UNIX cron job to periodically invoke a Solr + DIH URL to index any changes or by pushing changes directly into Solr by POSTing updates.
