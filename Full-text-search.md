@@ -22,3 +22,7 @@ Lucene is a set of Java libraries that implement a variety of search algorithms 
 The communication link between Solr and the RDBMS from an indexing perspective can be handled by Solr’s [DIH](https://cwiki.apache.org/confluence/display/solr/Uploading+Structured+Data+Store+Data+with+the+Data+Import+Handler) delta-import feature and a UNIX cron job to periodically invoke a Solr + DIH URL to index any changes or by pushing changes directly into Solr by POSTing updates.
 
 In order to better understand the difference between Lucene (the engine) and Solr (the car) [this](http://www.lucenetutorial.com/lucene-vs-solr.html) site provides a comprehensive discussion.
+
+# Lucene capabilities
+
+Lucene provides a comprehensive query language to specify searches. This includes **Wildcard Searches**, **Regular Expression**, **Fuzzy Searches** and [more](http://lucene.apache.org/core/4_7_0/queryparser/org/apache/lucene/queryparser/classic/package-summary.html)
