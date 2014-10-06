@@ -53,7 +53,7 @@ git checkout develop
 git pull
 ```
 
-Next, it is needed to create a new ```feature``` branch that would accumulate all relevant changes for a specific feature. It is important to understand that a ```feature``` branch should exist no only locally, but shared with other developer by pushing it to the central repository. This makes it possible for several developers to work on the same feature. Also, there should be as many ```feature``` branches as necessary at the same time. These branches should be named uniquely, of course. It is strongly suggested that each feature be specified in a separate issue (could be an umbrella issue for smaller tasks), and thus a corresponding branch should be named ```Issue-#?```.
+Next, it is needed to create a new ```feature``` branch that would accumulate all relevant changes for a specific feature. It is important to understand that a ```feature``` branch should exist not only locally, but shared with other developers by pushing it to the central repository. This makes it possible for several developers to work on the same feature. Also, there should be as many ```feature``` branches as necessary at the same time. These branches should be named uniquely, of course. It is strongly suggested that each feature be specified in a separate issue (could be an umbrella issue for smaller tasks), and thus a corresponding branch should be named ```Issue-#?```.
 
 For example, the following command creates a new ```feature``` branch to cover changes for issue #30:
 ```
