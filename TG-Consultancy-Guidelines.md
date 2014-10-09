@@ -12,6 +12,7 @@
   5. [Adding Java 8 support to Eclipse Kepler (4.3)](#adding-java-8-support-to-eclipse-kepler-43)
 4. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
 5. [Creating a new TG-based application from the archetype](#creating-a-new-tg-based-application-from-the-archetype)
+6. [Importing a new project into Eclipse](#Importing-a-new-project-into-Eclipse)
 
 ## Abstract
 
@@ -202,4 +203,44 @@ The project's support email address.  The address does not have to exist, but mu
 
 k. Maven will summarise the parameters, and prompt for final confirmation.  Press Enter to accept the default "Y" to confirm, or type "N" to go through the prompts again.
 l. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
+
+## Importing a new project into Eclipse
+
+_Prerequisite: A new app has been created from the archetype._
+
+1. Start a command prompt or shell.
+2. Navigate to the Eclipse workspace directory, and then the project directory within the Eclipse workspace e.g. /workspace/coolapp
+3. Issue command: ```mvn eclipse:clean```
+Ensure that the command has finished successfully.
+4. Issue command: mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse
+Ensure that the command has finished successfully.
+5. Start Eclipse pointing to the workspace used for the above actions.
+6. Import the project using the steps outlined in The Book section 2.3.2 "Importing Project into Eclipse".  It is recommended to also setup a working set during project import for convenience.
+7. Run PopulateDb to create an initial consultancy database:
+a. Switch to the Java perspective in Eclipse.
+b. Press Ctrl-Shift-T to invoke the Open Type dialog.
+c. Type PopulateDb in the filter field at the top of the Open Type dialog.
+
+
+
+ d. Click OK.
+ e. Press Ctrl-F11 (in the Eclipse editor) to run PopulateDb.
+ 8. Create a run configuration for the server.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
+ application.properties
+ and VM arguments should be:
+ ```
+ -XX:-UseSplitVerifier
+ -Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader
+ -XX:+UseConcMarkSweepGC
+ ```
+ 9. Create a run configuration for the client.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
+ application.properties
+ and VM arguments should be:
+ ```
+ -XX:-UseSplitVerifier
+ -splash:target/classes/images/splash.jpg
+ -Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader
+ -Dawt.useSystemAAFontSettings=on
+ ```
+
 
