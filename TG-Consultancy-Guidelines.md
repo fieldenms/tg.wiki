@@ -258,6 +258,7 @@ Ensure that the command has finished successfully.
 a. Switch to the Java perspective in Eclipse.
 b. Press Ctrl-Shift-T to invoke the Open Type dialog.
 c. Type PopulateDb in the filter field at the top of the Open Type dialog.
+[[tg_cons_guide_images/OpenType_PopulateDb.png]]
 d. Click OK.
 e. Press Ctrl-F11 (in the Eclipse editor) to run PopulateDb.
 8. Create a run configuration for the server.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
