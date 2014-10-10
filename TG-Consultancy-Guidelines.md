@@ -242,6 +242,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 5. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
 
 
+
 ## Importing a new project into Eclipse
 
 _Prerequisite: A new app has been created from the archetype._
@@ -252,11 +253,11 @@ _Prerequisite: A new app has been created from the archetype._
 
 3. Issue command: ```mvn eclipse:clean```
 
-Ensure that the command has finished successfully.
+   Ensure that the command has finished successfully.
 
 4. Issue command: ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
-Ensure that the command has finished successfully.
+   Ensure that the command has finished successfully.
 
 5. Start Eclipse pointing to the workspace used for the above actions.
 
@@ -264,17 +265,17 @@ Ensure that the command has finished successfully.
 
 7. Run PopulateDb to create an initial consultancy database:
 
-a. Switch to the Java perspective in Eclipse.
+   a. Switch to the Java perspective in Eclipse.
 
-b. Press Ctrl-Shift-T to invoke the Open Type dialog.
+   b. Press Ctrl-Shift-T to invoke the Open Type dialog.
 
-c. Type PopulateDb in the filter field at the top of the Open Type dialog.
+   c. Type PopulateDb in the filter field at the top of the Open Type dialog.
 
-[[tg_cons_guide_images/OpenType_PopulateDb.png]]
+   [[tg_cons_guide_images/OpenType_PopulateDb.png]]
 
-d. Click OK.
+   d. Click OK.
 
-e. Press Ctrl-F11 (in the Eclipse editor) to run PopulateDb.
+   e. Press Ctrl-F11 (in the Eclipse editor) to run PopulateDb.
 
 8. Create a run configuration for the server.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
 
