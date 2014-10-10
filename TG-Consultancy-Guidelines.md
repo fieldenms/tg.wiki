@@ -17,10 +17,18 @@
 8. [Initially retrieving a project from GitHub not via command line](#initially-retrieving-a-project-from-github-not-via-command-line)
 9. [Updating an existing project from GitHub via command line](#updating-an-existing-project-from-github-via-command-line)
 10. [Updating an existing project from GitHub not via command line](#updating-an-existing-project-from-github-not-via-command-line)
+11. [Committing changes to GitHub via command line](#committing-changes-to-github-via-command-line)
+12. [Committing changes to GitHub not via command line](#committing-changes-to-github-not-via-command-line)
+13. [Eclipse keyboard shortcuts](#eclipse-keyboard-shortcuts)
+14. [Useful TG functions or shortcuts](#useful-tg-functions-or-shortcuts)
+
+
 
 ## Abstract
 
 This document provides guidelines for performing TG-related consultancy activities.
+
+
 
 ## Prerequisites
 
@@ -431,37 +439,94 @@ _Prerequisite: A new app has been created from the archetype._
 
       _If errors persist, they will need to be corrected before proceeding._
 
-   f. If there are compilation errors: 
-
-      i. Navigate to the project directory within the project's git working directory e.g. if the project's git working directory is ~/git/TTGAMS and then the project directory inside that should be something like ~/git/TTGAMS/ttgams
-
-      ii. Issue command:
-
-      ```mvn clean```
-
-      _Ensure that the command has finished successfully._
-
-      iii. Issue command:
-
-      ```mvn eclipse:clean```
-
-      _Ensure that the command has finished successfully._
-
-      iv. Issue command:
-
-      ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
-
-      _Ensure that the command has finished successfully._
-
-      v. Repeat step 3 sub-steps c, d and e.
-
-      _If errors persist, they will need to be corrected before proceeding._
-
 
 
 ## Updating an existing project from GitHub not via command line
 
 1. See Myroslav.
+
+
+
+## Committing changes to GitHub via command line
+
+1. Start a command prompt or shell.
+
+2. Navigate to the project directory inside the git working directory e.g. ~/git/TTGAMS
+
+3. Issue command:
+
+   ```git status -s```
+
+   This should produce output in the general format:
+
+   ```
+    M ttgams/ttgams-dao/src/test/java/fielden/work/validation/WorkActivityStatusAfterChangeTest.java
+    M ttgams/ttgams-pojo-bl/src/main/java/fielden/work/common/WorkActivityStatusRequiredProperty.java
+   ?? ttgams/ttgams-web-client/bin/
+   ?? ttgams/ttgams-web-server/bin/
+   ```
+
+   Lines beginning with M identify modified files, lines beginning with ?? identify new files.
+
+4. If any new files were added that need to be committed, add each one with a command like:
+
+   ```
+   git add <filename>
+   ```
+
+5. Issue command:
+
+   ```
+   mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse
+   ```
+
+   _Ensure that the command has finished successfully._
+
+6. Start Eclipse and import the new project/s into Eclipse.
+
+7. Switch to the Java perspective in Eclipse before performing any planning.
+
+
+
+## Committing changes to GitHub not via command line
+
+1. See Myroslav.
+
+
+
+## Eclipse keyboard shortcuts
+
+Shortcut What Why
+Ctrl-space Content assist. Displays a dropdown list, where possible, of things that can be typed at the current insertion point location.
+Ctrl-1 Quick fix. When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation.
+Ctrl-A Select all. Selects all text in the current editor window (select all in other contexts is nowhere near as useful).
+Ctrl-I Reformat the selected text. Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A.
+Ctrl-M Maximises or restores the selected window. To see more code, or to see all windows/panels.
+Ctrl-O Outline. Displays an outline of the current source file (properties and methods) – useful for quickly finding a method definition within a source file.
+Ctrl-W Close current tabsheet. Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet.
+Ctrl-F11 Run unit tests. Why do you reckon?
+Ctrl-Page Up Move to the previous editor tabsheet. Navigation between open files.
+Ctrl-Page Down Move to the next editor tabsheet. Navigation between open files.
+Shift-Alt-R Refactor Rename a class, method or property and automatically update all references to it.
+Shift-Ctrl-F Format source. Reformats all source lines in accordance with the current source formatting options.
+Shift-Ctrl-O Optimise imports. When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so.
+Shift-Ctrl-T Open type. Invokes the Open Type dialog, from, which a type (class) can be located.
+
+
+
+## Useful TG functions or shortcuts
+
+Shortcut What
+getUser() Returns the currently loginned user (as type User).
+@SessionRequired A decorator that specifies that the method should execute within a database transaction.
+@TransactionDate Defaults to today’s date when a new entity is persisted.
+
+
+
+
+
+
+
 
 
 
