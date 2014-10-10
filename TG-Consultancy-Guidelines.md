@@ -265,16 +265,19 @@ e. Press Ctrl-F11 (in the Eclipse editor) to run PopulateDb.
    application.properties
    ```
    and VM arguments should be:
+
    ```
    -XX:-UseSplitVerifier
    -Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader
    -XX:+UseConcMarkSweepGC
    ```
+
 9. Create a run configuration for the client.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
    ```
    application.properties
    ```
    and VM arguments should be:
+   
    ```
    -XX:-UseSplitVerifier
    -splash:target/classes/images/splash.jpg
