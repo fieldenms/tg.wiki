@@ -407,6 +407,32 @@ _Prerequisite: A new app has been created from the archetype._
 
    f. If there are compilation errors: 
 
+      - Navigate to the project directory within the project's git working directory e.g. if the project's git working directory is ~/git/TTGAMS and then the project directory inside that should be something like ~/git/TTGAMS/ttgams
+
+      - Issue command:
+
+      ```mvn clean```
+
+      _Ensure that the command has finished successfully._
+
+      - Issue command:
+
+      ```mvn eclipse:clean```
+
+      _Ensure that the command has finished successfully._
+
+      - Issue command:
+
+      ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+
+      _Ensure that the command has finished successfully._
+
+      - Repeat step 3 sub-steps c, d and e.
+
+      _If errors persist, they will need to be corrected before proceeding._
+
+   f. If there are compilation errors: 
+
       i. Navigate to the project directory within the project's git working directory e.g. if the project's git working directory is ~/git/TTGAMS and then the project directory inside that should be something like ~/git/TTGAMS/ttgams
 
       ii. Issue command:
