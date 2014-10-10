@@ -153,7 +153,8 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 1. Start a command prompt or shell.
 2. Navigate to the Eclipse workspace directory.
 3. Issue command: mvn archetype:generate -Dfilter=fielden:
-   1.  Archetype
+   1.  Archetype:
+
        ```
        Choose archetype:
        1: local -> fielden:tg-application-archetype (This is a project template for constructing TG-based information systems.
@@ -161,9 +162,10 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
        The development teams should use this template to significantly automate the initial creation of TG-based applications.)
        Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :
        ```
+
       Here there is only one archetype, select it by typing "1".
 
-   2. groupId
+   2. Group id:
 
       ```
       Define value for property 'groupId': :
@@ -171,45 +173,73 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       This should be a short name without any non-alpha characters, e.g. "fielden".
 
-   3. artifactId
+   3. Artifact id:
+
       ```
       Define value for property 'artifactId': :
       ```
+   
       This is basically the (short) name of the project, without special characters e.g. "coolapp".
-   4. version
+   
+   4. Version:
+   
       ```
       Define value for property 'version':  1.0-SNAPSHOT: :
       ```
+   
       Press enter to confirm the default.
-   5.
+   
+   5. Package:
+   
       ```
       Define value for property 'package':  fielden: :
       ```
+   
       The Java package name, often the same as the company name.  Press Enter to accept the default.
-   6.
+   
+   6. Company name:
+   
       ```
       Define value for property 'companyName': :
       ```
+   
       The full name of the company e.g. "Fielden Management Services".
-   7.
+   
+   7. Platform version:
+   
       ```
       Define value for property 'platformVersion': :
       ```
+   
       The version of the TG platform that should be used.  Currently "1.2-SNAPSHOT".
-   8.
+   
+   8. Project name:
+   
       ```
       Define value for property 'projectName': :
       ```
+   
       The full name of the project e.g. "Cool App"
-i. Define value for property 'projectWebSite': :
-The project's web site.  The site does not have to exist, but must be a full and valid URL e.g. http://www.fielden.com.au/coolapp
+   
+   9. Project web site:
 
-j. Define value for property 'supportEmail': :
-The project's support email address.  The address does not have to exist, but must be a full and valid email address e.g. coolapp_support@fielden.com.au
+      ```
+      Define value for property 'projectWebSite': :
+      ```
 
-k. Maven will summarise the parameters, and prompt for final confirmation.  Press Enter to accept the default "Y" to confirm, or type "N" to go through the prompts again.
-l. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
+      The project's web site.  The site does not have to exist, but must be a full and valid URL e.g. http://www.fielden.com.au/coolapp
 
+   10. Support email:
+
+       ```
+       Define value for property 'supportEmail': :
+       ```
+
+       The project's support email address.  The address does not have to exist, but must be a full and valid email address e.g. coolapp_support@fielden.com.au
+
+4. Maven will summarise the parameters, and prompt for final confirmation.  Press Enter to accept the default "Y" to confirm, or type "N" to go through the prompts again.
+
+5. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
 
 
 ## Importing a new project into Eclipse
