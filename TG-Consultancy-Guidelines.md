@@ -474,17 +474,21 @@ _Prerequisite: A new app has been created from the archetype._
    git add <filename>
    ```
 
-5. Issue command:
+5. Issue the following command to commit the changes locally:
 
    ```
-   mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse
+   git commit -m "commit message goes here"
    ```
 
    _Ensure that the command has finished successfully._
 
-6. Start Eclipse and import the new project/s into Eclipse.
+6. Issue the following command to push the recently committed changes to the upstream repository:
 
-7. Switch to the Java perspective in Eclipse before performing any planning.
+   ```
+   git push
+   ```
+
+   _Ensure that the command has finished successfully._
 
 
 
@@ -496,21 +500,22 @@ _Prerequisite: A new app has been created from the archetype._
 
 ## Eclipse keyboard shortcuts
 
-Shortcut What Why
-Ctrl-space Content assist. Displays a dropdown list, where possible, of things that can be typed at the current insertion point location.
-Ctrl-1 Quick fix. When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation.
-Ctrl-A Select all. Selects all text in the current editor window (select all in other contexts is nowhere near as useful).
-Ctrl-I Reformat the selected text. Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A.
-Ctrl-M Maximises or restores the selected window. To see more code, or to see all windows/panels.
-Ctrl-O Outline. Displays an outline of the current source file (properties and methods) – useful for quickly finding a method definition within a source file.
-Ctrl-W Close current tabsheet. Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet.
-Ctrl-F11 Run unit tests. Why do you reckon?
-Ctrl-Page Up Move to the previous editor tabsheet. Navigation between open files.
-Ctrl-Page Down Move to the next editor tabsheet. Navigation between open files.
-Shift-Alt-R Refactor Rename a class, method or property and automatically update all references to it.
-Shift-Ctrl-F Format source. Reformats all source lines in accordance with the current source formatting options.
-Shift-Ctrl-O Optimise imports. When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so.
-Shift-Ctrl-T Open type. Invokes the Open Type dialog, from, which a type (class) can be located.
+| Shortcut     | What                                       | Why |
+| ------------ | ------------------------------------------ | --- |
+| Ctrl-space   | Content assist.                            | Displays a dropdown list, where possible, of things that can be typed at the current insertion point location. |
+| Ctrl-1       | Quick fix.                                 | When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation. |
+| Ctrl-A       | Select all.                                | Selects all text in the current editor window (select all in other contexts is nowhere near as useful). |
+| Ctrl-I       | Reformat the selected text.                | Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A. |
+| Ctrl-M       | Maximises or restores the selected window. | To see more code, or to see all windows/panels. |
+| Ctrl-O       | Outline.                                   | Displays an outline of the current source file (properties and methods) – useful for quickly finding a method definition within a source file. |
+| Ctrl-W       | Close current tabsheet.                    | Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet. |
+| Ctrl-F11     | Run unit tests.                            | Why do you reckon? |
+| Ctrl-Page    | Up Move to the previous editor tabsheet.   | Navigation between open files. |
+| Ctrl-Page    | Down Move to the next editor tabsheet.     | Navigation between open files. |
+| Shift-Alt-R  | Refactor.                                  | Rename a class, method or property and automatically update all references to it. |
+| Shift-Ctrl-F | Format source.                             | Reformats all source lines in accordance with the current source formatting options. |
+| Shift-Ctrl-O | Optimise imports.                          | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
+| Shift-Ctrl-T | Open type.                                 | Invokes the Open Type dialog, from, which a type (class) can be located. |
 
 
 
@@ -520,11 +525,6 @@ Shortcut What
 getUser() Returns the currently loginned user (as type User).
 @SessionRequired A decorator that specifies that the method should execute within a database transaction.
 @TransactionDate Defaults to today’s date when a new entity is persisted.
-
-
-
-
-
 
 
 
