@@ -521,12 +521,11 @@ _Prerequisite: A new app has been created from the archetype._
 
 ## Useful TG functions or shortcuts
 
-Shortcut What
-getUser() Returns the currently loginned user (as type User).
-@SessionRequired A decorator that specifies that the method should execute within a database transaction.
-@TransactionDate Defaults to today’s date when a new entity is persisted.
-
-
+| Shortcut         | What |
+| ---------------- | ---- |
+| getUser()        | Returns the currently loginned user (as type User). |
+| @SessionRequired | A decorator that specifies that the method should execute within a database transaction. |
+| @TransactionDate | Defaults to today’s date when a new entity is persisted. |
 
 
 
