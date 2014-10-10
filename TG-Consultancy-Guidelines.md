@@ -15,6 +15,8 @@
 6. [Importing a new project into Eclipse](#importing-a-new-project-into-eclipse)
 7. [Initially retrieving a project from GitHub via command line](#initially-retrieving-a-project-from-github-via-command-line)
 8. [Initially retrieving a project from GitHub not via command line](#initially-retrieving-a-project-from-github-not-via-command-line)
+9. [Updating an existing project from GitHub via command line](#updating-an-existing-project-from-github-via-command-line)
+10. [Updating an existing project from GitHub not via command line](#updating-an-existing-project-from-github-not-via-command-line)
 
 ## Abstract
 
@@ -357,11 +359,81 @@ _Prerequisite: A new app has been created from the archetype._
 
 6. Start Eclipse and import the new project/s into Eclipse.
 
-7. Switch to the Java perspective in Eclipse before performing any planning.
+7. Switch to the Java perspective in Eclipse before performing any consultancy.
 
 
 
 ## Initially retrieving a project from GitHub not via command line
+
+1. See Myroslav.
+
+
+
+## Updating an existing project from GitHub via command line
+
+1. Start a command prompt or shell.
+
+2. If the TG platform source is present: 
+
+   a. Navigate to the TG platform source directory.
+
+   b. Issue command:
+
+   ```git pull```
+
+   _Ensure that the command has finished successfully._
+
+   c. Ensure the Java perspective is selected in Eclipse.
+
+   d. Select all Eclipse projects corresponding to the TG platform and press F5 to refresh.
+
+   e. Select Project – Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
+
+3. For the project itself (e.g. TTGAMS): 
+
+   a. Navigate to the project’s git working directory e.g. ~/git/TTGAMS
+
+   b. Issue command:
+
+   ```git pull```
+
+   _Ensure that the command has finished successfully._
+
+   c. Ensure the Java perspective is selected in Eclipse.
+
+   d. Select all Eclipse projects corresponding to the Git project and press F5 to refresh.
+
+   e. Select Project - Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
+
+   f. If there are compilation errors: 
+
+      i. Navigate to the project directory within the project's git working directory e.g. if the project's git working directory is ~/git/TTGAMS and then the project directory inside that should be something like ~/git/TTGAMS/ttgams
+
+      ii. Issue command:
+
+      ```mvn clean```
+
+      _Ensure that the command has finished successfully._
+
+      iii. Issue command:
+
+      ```mvn eclipse:clean```
+
+      _Ensure that the command has finished successfully._
+
+      iv. Issue command:
+
+      ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+
+      _Ensure that the command has finished successfully._
+
+      v. Repeat step 3 sub-steps c, d and e.
+
+      _If errors persist, they will need to be corrected before proceeding._
+
+
+
+## Updating an existing project from GitHub not via command line
 
 1. See Myroslav.
 
