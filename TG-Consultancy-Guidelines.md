@@ -126,24 +126,40 @@ Review and accept the terms of the licence agreement.
 
 Eclipse likes to restart in this kind of situation.
 
+
+
 ## Checkout/update tg-app-archetype
 
 This only needs to be done prior to generating a new TG-based application from the archetype, and then only if the archetype is absent or changed since the last update.
 
 1. Start a command prompt or shell.
+
 2. Navigate to the Eclipse workspace directory.
+
 3. If tg-app-archetype is not already checkouted: 
-   1. Issue command: git clone ssh://gitolite@www.fielden.com.ua:10022/tg-app-archetype
-      <br/>
+
+   1. Issue command:
+
+      ```git clone ssh://gitolite@www.fielden.com.ua:10022/tg-app-archetype```
+
       _Ensure that the command has finished successfully._
+
 4. If tg-app-archetype is already checkouted: 
+      
    1. Change to tg-app-archetype directory within the Eclipse workspace.
-   2. Issue command: git pull
-      <br/>
+      
+   2. Issue command:
+
+      ```git pull```
+      
       _Ensure that the command has finished successfully._
-5. Change into the tg-app-archetype directory (if not already) and issue command: mvn install
-   <br/>
+      
+5. Change into the tg-app-archetype directory (if not already) and issue command:
+
+   ```mvn install```
+      
    _Ensure that the command has finished successfully._
+
 
 
 ## Creating a new TG-based application from the archetype
@@ -151,8 +167,13 @@ This only needs to be done prior to generating a new TG-based application from t
 _Prerequisite: Ensure that the tg-app-archetype project is already checkouted and/or updated, and installed._
 
 1. Start a command prompt or shell.
+
 2. Navigate to the Eclipse workspace directory.
-3. Issue command: ```mvn archetype:generate -Dfilter=fielden:```
+
+3. Issue command:
+
+   ```mvn archetype:generate -Dfilter=fielden:```
+
    1.  Archetype:
 
        ```
@@ -251,11 +272,15 @@ _Prerequisite: A new app has been created from the archetype._
 
 2. Navigate to the Eclipse workspace directory, and then the project directory within the Eclipse workspace e.g. /workspace/coolapp
 
-3. Issue command: ```mvn eclipse:clean```
+3. Issue command:
+
+   ```mvn eclipse:clean```
 
    Ensure that the command has finished successfully.
 
-4. Issue command: ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+4. Issue command:
+
+   ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
    Ensure that the command has finished successfully.
 
