@@ -13,6 +13,8 @@
 4. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
 5. [Creating a new TG-based application from the archetype](#creating-a-new-tg-based-application-from-the-archetype)
 6. [Importing a new project into Eclipse](#importing-a-new-project-into-eclipse)
+7. [Initially retrieving a project from GitHub via command line](#initially-retrieving-a-project-from-github-via-command-line)
+8. [Initially retrieving a project from GitHub not via command line](#initially-retrieving-a-project-from-github-not-via-command-line)
 
 ## Abstract
 
@@ -276,13 +278,13 @@ _Prerequisite: A new app has been created from the archetype._
 
    ```mvn eclipse:clean```
 
-   Ensure that the command has finished successfully.
+   _Ensure that the command has finished successfully._
 
 4. Issue command:
 
    ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
-   Ensure that the command has finished successfully.
+   _Ensure that the command has finished successfully._
 
 5. Start Eclipse pointing to the workspace used for the above actions.
 
@@ -328,5 +330,40 @@ _Prerequisite: A new app has been created from the archetype._
    -Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader
    -Dawt.useSystemAAFontSettings=on
    ```
+
+
+
+## Initially retrieving a project from GitHub via command line
+
+1. Start a command prompt or shell.
+
+2. Navigate to the git working directory e.g. ~/git
+
+3. Issue command:
+
+   ```git clone git@github.com:fieldenms/TTGAMS.git```
+
+    Note that the repository name (TTGAMS) may differ, depending on, which project you are cloning.
+
+    _Ensure that the command has finished successfully.  There should be a new subdirectory called TTGAMS._
+
+4. Navigate to the new project directory e.g. ~/git/TTGAMS and then the source directory inside that (e.g. ttgams), in, which directory should be pom.xml
+
+5. Issue command:
+
+   ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+
+   _Ensure that the command has finished successfully._
+
+6. Start Eclipse and import the new project/s into Eclipse.
+
+7. Switch to the Java perspective in Eclipse before performing any planning.
+
+
+
+## Initially retrieving a project from GitHub not via command line
+
+1. See Myroslav.
+
 
 
