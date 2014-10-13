@@ -24,6 +24,7 @@
 15. [Adding a property to a class](#adding-a-property-to-a-class)
 16. [Adding a unit test](#adding-a-unit-test)
 17. [Displaying a newly added property in the UI](#displaying-a-newly-added-property-in-the-ui)
+18. [Adding a new package](#adding-a-new-package)
 
 
 
@@ -612,6 +613,37 @@ _This is covered in more detail in The Book._
 3. Locate in the source where "úrow 1"ù and "úrow 2"ù (and perhaps other rows) are already defined.
 
 4. Insert code to add the new field in an appropriate position.
+
+
+
+## Adding a new package
+
+Typically done when about to create a new class.
+
+1. Switch to the Java perspective in Eclipse.
+
+2. Locate the <project>-pojo-bl branch in the Package Explorer and expand the tree to show the parent package.
+
+   [[tg_cons_guide_images/adding_new_package_01.png]]
+
+3. Right click on the parent package and select New -> Package from the popup menu.
+
+   [[tg_cons_guide_images/adding_new_package_02.png]]
+
+4. Specify the new class name, noting that a full stop can be used to create multiple levels of package hierarchy, and that a convention is sometimes to prefix the package name with "fielden".
+
+   Note that packages names are generally always lower case.
+
+   [[tg_cons_guide_images/adding_new_package_03.png]]
+
+5. Click Finish and the new package should be created and selected.  Note the different icon as the package is initially empty.
+
+   [[tg_cons_guide_images/adding_new_package_04.png]]
+
+
+
+
+
 
 
 
