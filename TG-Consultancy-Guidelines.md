@@ -653,15 +653,15 @@ _This is covered in more detail in The Book._
 
 3. Locate the parent package in the Package Explorer, right-click on it and select TG Model Actions -> Create master Entity/Companion Objects.
 
-Note that this is the simplest case, typically used for a simple entity with a single base-type key (such as String or Integer).
+   Note that this is the simplest case, typically used for a simple entity with a single base-type key (such as String or Integer).
 
    [[tg_cons_guide_images/creating_new_master_entity_01.png]]
 
 4. Specify a name for the new entity, noting that camel case with an initial upper is conventional.
 
-Inspect and adjust, if required, the checkboxes in the lower part of the dialog to specify whether a description is required, whether the entity should be persistent (saved in the database), whether mixin should be used, and whether deletion should be supported.
+   Inspect and adjust, if required, the checkboxes in the lower part of the dialog to specify whether a description is required, whether the entity should be persistent (saved in the database), whether mixin should be used, and whether deletion should be supported.
 
-Note that the Superclass is always ua.com.fielden.platform.entity.AbstractEntity<String> and that this can be changed in the generated source after it is generated, for example if the key is really Integer.
+   Note that the Superclass is always ua.com.fielden.platform.entity.AbstractEntity<String> and that this can be changed in the generated source after it is generated, for example if the key is really Integer.
 
    [[tg_cons_guide_images/creating_new_master_entity_02.png]]
 
@@ -677,7 +677,7 @@ It is recommended to do this action now, to avoid forgetting later on.
 
 7. In the ApplicationDomain.java source, add a line similar to the existing lines, but replace the class name with the name of the class that has just been added.
 
-Note that this will be flagged as an error initially, but if "optimise imports" is enabled then this will be automatically resolved when the file is saved.
+   Note that this will be flagged as an error initially, but if "optimise imports" is enabled then this will be automatically resolved when the file is saved.
 
    [[tg_cons_guide_images/creating_new_master_entity_05.png]]
 
