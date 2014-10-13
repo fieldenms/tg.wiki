@@ -22,6 +22,7 @@
 13. [Eclipse keyboard shortcuts](#eclipse-keyboard-shortcuts)
 14. [Useful TG functions or shortcuts](#useful-tg-functions-or-shortcuts)
 15. [Adding a property to a class](#adding-a-property-to-a-class)
+16. [Adding a unit test](#adding-a-unit-test)
 
 
 
@@ -553,6 +554,47 @@ _This is covered in more detail in The Book._
 7. Run PopulateDb to add the new column to the table in the database.
 
 8. If the property is boolean, then change the getter’s name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
+
+
+
+## Adding a unit test
+
+_This is covered in more detail in The Book._
+
+1. Switch to the Java perspective in Eclipse.
+
+2. With Shift-Ctrl-T locate the respective unit test class for the entity e.g. for Person the unit test class is called (slightly inconsistently) PersonnelTest, so the Open Type filter could be PersonT.  Select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
+
+   Note also that unit tests are in the <project>-dao module.
+
+   [[tg_cons_guide_images/adding_unit_test_01.png]]
+
+3. Perhaps copy/paste an existing test, change the method name to something explicitly relevant to what is being tested.
+
+   Unit tests should be named as explicitly and verbosely specific as possible, all in lower case, and with underscores separating words in the name.  For example:
+
+   Good unit test names:
+   - should_populate_closed_by_and_closed_date_when_closed_is_set_to_true()
+   - actual_duration_for_wa_without_actual_start_should_be_null()
+   - actual_duration_for_wa_with_actual_start_and_no_repair_finish_should_be_null()
+
+   Bad unit test names:
+   - checkBinQuantityOnHandAndUnitPricePopulation()
+   - populate_closed_by()
+   - test_work_order_status()
+
+   Terrible unit test names:
+   - test1()
+   - test_something()
+   - testSomethingElse()
+
+4. Implement the test.
+
+5. Run the test - at this stage (of the test-driven consultancy process) the test is expected to undergo upgrade.
+
+6. Enhance the business rules to implement the necessary conditions.
+
+7. Run the test again - if all goes well the test should pass.
 
 
 
