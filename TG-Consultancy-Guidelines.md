@@ -778,10 +778,6 @@ This is covered in more detail in The Book.
 
    This will insert cod as follows:
 
-   [[tg_cons_guide_images/using_eql_02.png]]
-
-   For copy/paste potential, the following ghoti is automatically inserted (but requires enhancement before it can be used) (beware of wrapping - copy/paste the ghoti elsewhere for use):
-
    ```java
    final EntityResultQueryModel<type> query = select(type.class).model();
    final fetch<type> fetch = fetch(type.class).with("prop1");
@@ -789,7 +785,7 @@ This is covered in more detail in The Book.
    final QueryExecutionModel<type, EntityResultQueryModel<type>> qem = from(query).with(fetch).with(orderBy).model();
    ```
 
-5. Complete the ghoti by specifying the "type", the "prop1" property names.  Here is an example that was prepared earlier (primary changes shown in bold) (beware of wrapping - copy/paste the cod elsewhere for use):
+5. Complete the ghoti by specifying the "type" and "prop1" property names.  Here is an example that was prepared earlier:
 
    ```java
    final EntityResultQueryModel<WorkActivityStatusRequiredProperty> propQuery = select(WorkActivityStatusRequiredProperty.class).where().prop("workActivityStatus").eq().val(workActivityStatus).model();
@@ -803,10 +799,10 @@ This is covered in more detail in The Book.
 
 6. For the sake of completeness, the ghoti parts are as follows:
 
-   - EntityResultQueryModel<type> query - specifies, which entities are to be retrieved, and the selection criteria used to select them
-   - fetch<type> fetch - the fetch model, whether to fetch base types only, whether to include entities, whether to include child entities, whether to include specific properties
-   - OrderingModel orderBy - how to sort the results
-   - QueryExecutionModel<type, EntityResultQueryModel<type>> qem - puts all of the above items together, but note that it still does not actually retrieve anything
+   - `EntityResultQueryModel<type> query` - specifies, which entities are to be retrieved, and the selection criteria used to select them
+   - `fetch<type> fetch` - the fetch model, whether to fetch base types only, whether to include entities, whether to include child entities, whether to include specific properties
+   - `OrderingModel orderBy` - how to sort the results
+   - `QueryExecutionModel<type, EntityResultQueryModel<type>> qem` - puts all of the above items together, but note that it still does not actually retrieve anything
 
 7. In order to actually retrieve the data, you then need to do something like this:
 
@@ -823,6 +819,18 @@ This is covered in more detail in The Book.
    [[tg_cons_guide_images/using_eql_03.png]]
 
    By virtue of having placed the foreach immediately after creating a List, Eclipse is intelligent enough to auto-populate the for loop with the appropriate variables, such as:
+
+   ```java
+   //Load required properties for each of collected statuses.
+   final fetch<WorkActivityStatusRequiredProperty> propFetch = fetchAll(WorkActivityStatusRequiredProperty.class).with("waStatusTypeXrefs");
+   final OrderingModel propOrderBy = orderBy().prop("requiredProperty").asc().model();
+   final QueryExecutionModel<WorkActivityStatusRequiredProperty, EntityResultQueryModel<WorkActivityStatusRequiredProperty>> propQem = from(propQuery).with(propFetch).with(propOrderBy).model();
+   final List<WorkActivityStatusRequiredProperty> propList = coWorkActivityStatusRequiredProperty.getAllEntities(propQem);
+
+   for (final WorkActivityStatusRequiredProperty waProp : propList) {
+
+   }
+   ```
 
 
 
