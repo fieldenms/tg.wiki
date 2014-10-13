@@ -27,6 +27,7 @@
 18. [Adding a new package](#adding-a-new-package)
 19. [Creating a new Master entity (class)](#creating-a-new-master-entity-class)
 20. [Creating a new One-2-Many entity (class)](#creating-a-new-one-2-many-entity-class)
+21. [Adding a validator](#adding-a-validator)
 
 
 
@@ -709,6 +710,54 @@ This is covered in more detail in The Book.
       c. The string "property_name" was replaced with the actual property name corresponding to the second segment of the key.
 
       [[tg_cons_guide_images/add_one_to_many_03.png]]
+
+
+
+## Adding a validator
+
+1. Switch to the Java perspective in Eclipse.
+
+2. Locate the class and property to, which a validator is to be added.
+
+3. Type text like that in bold:
+
+    @IsProperty
+    @MapTo
+    @Title("Parent WA")
+    *@BeforeChange(@Handler(ParentWorkActivityValidator.class))*
+    private WorkActivity parentWorkActivity;
+
+4. ConversionFactorValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
+ 
+   [[tg_cons_guide_images/add_validator_01.png]]
+
+   Note that if this menu option does not appear (sometimes only the "Rename in file" option appears), close the source file and reopen it.  This is believed to be a feature of Eclipse.  If it still does not appear, try inserting a space before the closing parenthesis, save the file and do the Ctrl-1 again.  If it still does not appear, try closing and reopening Eclipse.  If it still does not appear, keep trying the above solution as in most cases at least one of these eventually results in success.
+
+5. The New (class) dialog will appear:
+
+   [[tg_cons_guide_images/add_validator_02.png]]
+
+6. The package into, which the validator is placed should be the same package as the base class with ".validation" appended e.g. fielden.work.validation
+
+7. Click the Add... button next to Interfaces and select IBeforeChangeEventHandler.  Click OK.
+ 
+   [[tg_cons_guide_images/add_validator_03.png]]
+
+8. Back in the New (class) dialog, change the <T> in the class added to the Interfaces section to <xxx>, where xxx is the same class as the base property to, which the validator applies e.g. WorkActivity
+
+   [[tg_cons_guide_images/add_validator_04.png]]
+
+9. Click the Finish button in the New (class) dialog.  The new class source should be displayed in a new editor tab.
+
+   [[tg_cons_guide_images/add_validator_05.png]]
+
+10. Move the insertion point to the class name (e.g. ParentWorkActivityValidator) and press Ctrl-1.  Select "Add unimplemented methods" from the popup menu.
+
+    [[tg_cons_guide_images/add_validator_06.png]]
+
+11. The final validator class should be ready for the actual validation to be implemented.
+
+     [[tg_cons_guide_images/add_validator_07.png]]
 
 
 
