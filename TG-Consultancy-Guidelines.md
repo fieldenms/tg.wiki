@@ -25,6 +25,7 @@
 16. [Adding a unit test](#adding-a-unit-test)
 17. [Displaying a newly added property in the UI](#displaying-a-newly-added-property-in-the-ui)
 18. [Adding a new package](#adding-a-new-package)
+19. [Creating a new Master entity (class)](#creating-a-new-master-entity-class)
 
 
 
@@ -642,7 +643,43 @@ Typically done when about to create a new class.
 
 
 
+## Creating a new Master entity (class)
 
+_This is covered in more detail in The Book._
+
+1. Switch to the Java perspective in Eclipse.
+
+2. Select and expand pojo-bl in the Package Explorer in Eclipse.
+
+3. Locate the parent package in the Package Explorer, right-click on it and select TG Model Actions -> Create master Entity/Companion Objects.
+
+Note that this is the simplest case, typically used for a simple entity with a single base-type key (such as String or Integer).
+
+   [[tg_cons_guide_images/creating_new_master_entity_01.png]]
+
+4. Specify a name for the new entity, noting that camel case with an initial upper is conventional.
+
+Inspect and adjust, if required, the checkboxes in the lower part of the dialog to specify whether a description is required, whether the entity should be persistent (saved in the database), whether mixin should be used, and whether deletion should be supported.
+
+Note that the Superclass is always ua.com.fielden.platform.entity.AbstractEntity<String> and that this can be changed in the generated source after it is generated, for example if the key is really Integer.
+
+   [[tg_cons_guide_images/creating_new_master_entity_02.png]]
+
+5. After clicking the Finish button in the above dialog, the following reminder dialog is displayed.
+
+It is recommended to do this action now, to avoid forgetting later on.
+
+   [[tg_cons_guide_images/creating_new_master_entity_03.png]]
+
+6. Press Shift-Ctrl-T to invoke the Open Type dialog.  Specify "ApplicationD" as the type name prefix.  Select the ApplicationDomain that is relevant to the project you are working on and click OK.
+
+   [[tg_cons_guide_images/creating_new_master_entity_04.png]]
+
+7. In the ApplicationDomain.java source, add a line similar to the existing lines, but replace the class name with the name of the class that has just been added.
+
+Note that this will be flagged as an error initially, but if "optimise imports" is enabled then this will be automatically resolved when the file is saved.
+
+   [[tg_cons_guide_images/creating_new_master_entity_05.png]]
 
 
 
