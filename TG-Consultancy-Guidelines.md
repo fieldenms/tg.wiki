@@ -667,7 +667,7 @@ _This is covered in more detail in The Book._
 
 5. After clicking the Finish button in the above dialog, the following reminder dialog is displayed.
 
-It is recommended to do this action now, to avoid forgetting later on.
+   It is recommended to do this action now, to avoid forgetting later on.
 
    [[tg_cons_guide_images/creating_new_master_entity_03.png]]
 
