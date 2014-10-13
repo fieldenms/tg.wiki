@@ -26,6 +26,7 @@
 17. [Displaying a newly added property in the UI](#displaying-a-newly-added-property-in-the-ui)
 18. [Adding a new package](#adding-a-new-package)
 19. [Creating a new Master entity (class)](#creating-a-new-master-entity-class)
+20. [Creating a new One-2-Many entity (class)](#creating-a-new-one-2-many-entity-class)
 
 
 
@@ -680,6 +681,34 @@ _This is covered in more detail in The Book._
    Note that this will be flagged as an error initially, but if "optimise imports" is enabled then this will be automatically resolved when the file is saved.
 
    [[tg_cons_guide_images/creating_new_master_entity_05.png]]
+
+
+
+## Creating a new One-2-Many entity (class)
+
+This is covered in more detail in The Book.
+
+1. Refer to and follow all of the steps in section "Creating a new Master entity (class)", except you should select "Create One-2-Many Entity/Companion Objects..." from the TG Model Actions sub-menu.
+
+2. "One-2-Many" will create, essentially, a multi-segment key with multiple entity members.  To create one of these, select the class corresponding to the first segment of the key, and TG will automatically use that selected existing entity as the first segment.  Then you only need to add additional entities to the key as required.
+
+3. @KeyTitle in the new entity should be changed, typically to the same as the entity title.  For example:
+
+@KeyTitle("Inventory Supplier")
+
+4. The associated mixin would be generated with a syntax error in findDetails() method - orderBy() will have a reference to undefined "property_name" - this needs to be replaced with actual property name, typically @CompositeKeyMember(2).
+
+a. A new (artificial) One-2-Many entity WorkActivityPerson was created, with the intention of having WorkActivity as the first key member, and Person as the second.
+
+   [[tg_cons_guide_images/add_one_to_many_01.png]]
+
+b. The mixin (in package fielden.work.mixin) contained an error, as Eclipse did not know what the second key member would be when the mixin was created.
+
+   [[tg_cons_guide_images/add_one_to_many_02.png]]
+
+c. The string “property_name” was replaced with the actual property name corresponding to the second segment of the key.
+
+   [[tg_cons_guide_images/add_one_to_many_03.png]]
 
 
 
