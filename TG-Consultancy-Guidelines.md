@@ -23,6 +23,7 @@
 14. [Useful TG functions or shortcuts](#useful-tg-functions-or-shortcuts)
 15. [Adding a property to a class](#adding-a-property-to-a-class)
 16. [Adding a unit test](#adding-a-unit-test)
+17. [Displaying a newly added property in the UI](#displaying-a-newly-added-property-in-the-ui)
 
 
 
@@ -595,6 +596,22 @@ _This is covered in more detail in The Book._
 6. Enhance the business rules to implement the necessary conditions.
 
 7. Run the test again - if all goes well the test should pass.
+
+
+
+## Displaying a newly added property in the UI
+
+_This is covered in more detail in The Book._
+
+1. Switch to the Java perspective in Eclipse.
+
+2. With Shift-Ctrl-T locate the respective main view class e.g. searching for the main view class for person you could type PMV (PersonMainView) in the Open Type filter field.  Then select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
+
+   [[tg_cons_guide_images/display_property_in_ui_01.png]]
+
+3. Locate in the source where "úrow 1"ù and "úrow 2"ù (and perhaps other rows) are already defined.
+
+4. Insert code to add the new field in an appropriate position.
 
 
 
