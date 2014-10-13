@@ -31,6 +31,7 @@
 22. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
 23. [Auto-generating a key](#auto-generating-a-key)
 24. [Injection](#injection)
+25. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
 
 
 
@@ -999,6 +1000,68 @@ Injection is a way of making some application functionality available by magic i
     }
    ```
 
+
+
+## Constructing a meaningful warning message
+
+Warning messages issued to the user should be reasonably verbose, relevant to what the user was trying to do, and contain as much identifying information as possible.  To facilitate the creation of warning messages, there are several facilities available.
+
+Consider this example from ConversionFactorValidator:
+
+```java
+@Override
+public Result handle(final MetaProperty property, final BigDecimal newValue, final BigDecimal oldValue, final Set<Annotation> mutatorAnnotations) {
+    final String cfTitle = StringUtils.capitalize(property.getTitle().toLowerCase());
+
+    if (newValue.compareTo(BigDecimal.ZERO) < 1) {
+        return Result.failure(newValue, cfTitle + " must be geater than 0.");
+    }
+
+    final InventoryPart inventoryPart = (InventoryPart) property.getEntity();
+    if ((inventoryPart.getUnitOfMeasure() != null) && (inventoryPart.getUnitOfPurchase() != null)) {
+        if (inventoryPart.getUnitOfMeasure().equals(inventoryPart.getUnitOfPurchase()) && (!BigDecimal.ONE.equals(newValue))) {
+            final String uomTitle = inventoryPart.getProperty("unitOfMeasure").getTitle().toLowerCase();
+            final String uopTitle = inventoryPart.getProperty("unitOfPurchase").getTitle().toLowerCase();
+            return Result.failure(newValue, cfTitle + " must be 1 if the " + uomTitle + " and " + uopTitle + " are the same.");
+        }
+    }
+
+    return Result.successful(newValue);
+}
+```
+
+cfTitle is set to the @Title value for the specific property.  In this instance the property is declared as:
+
+    ```java
+    @IsProperty
+    @MapTo
+    @Required
+    @Title(value = "Conversion Factor", desc = "Ratio of unit of purchase to unit of measure. Normaly more than 1.")
+    @BeforeChange(@Handler(ConversionFactorValidator.class))
+    private BigDecimal conversionFactor = BigDecimal.ONE;
+    ```
+
+So cfTitle would be set to "Conversion Factor".  This is lowercased and capitalised to make a more syntactically accurate sentence.
+
+Similarly uomTitle is set to inventoryPart.getProperty("unitOfMeasure").getTitle().toLowerCase().  unitOfMeasure is defined as:
+
+    ```java
+    @IsProperty
+    @MapTo
+    @Required
+    @Title("Unit of Measure")
+    @AfterChange(UnitOfMeasureDefiner.class)
+    @Dependent("conversionFactor")
+    private UnitOfMeasure unitOfMeasure;
+    ```
+
+So its title is "Unit of Measure".  As for cfTitle, the unit of measure title is lowercased, but as it is appearing in the middle of a warning message, it is not capitalised.
+
+The actual error message that is returned would look like:
+
+"Conversion factor must be 1 if the unit of measure and unit of purchase are the same."
+
+This is quite meaningful, should exactly correspond to the field labels that the user can see on the form, and explains what should be done to correct the situation.	
 
 
 
