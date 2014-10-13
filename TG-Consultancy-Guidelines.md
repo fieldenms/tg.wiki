@@ -729,6 +729,14 @@ This is covered in more detail in The Book.
    private WorkActivity parentWorkActivity;
    ```
 
+   ```java
+   @IsProperty
+   @MapTo
+   @Title("Parent WA")
+   <b>@BeforeChange(@Handler(ParentWorkActivityValidator.class))</b>
+   private WorkActivity parentWorkActivity;
+   ```
+
 4. ConversionFactorValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
  
    [[tg_cons_guide_images/add_validator_01.png]]
@@ -739,7 +747,7 @@ This is covered in more detail in The Book.
 
    [[tg_cons_guide_images/add_validator_02.png]]
 
-6. The package into, which the validator is placed should be the same package as the base class with ".validation" appended e.g. fielden.work.validation
+6. The package into, which the validator is placed should be the same package as the base class with ".validation" appended e.g. ```fielden.work.validation```
 
 7. Click the Add... button next to Interfaces and select IBeforeChangeEventHandler.  Click OK.
  
