@@ -21,6 +21,7 @@
 12. [Committing changes to GitHub not via command line](#committing-changes-to-github-not-via-command-line)
 13. [Eclipse keyboard shortcuts](#eclipse-keyboard-shortcuts)
 14. [Useful TG functions or shortcuts](#useful-tg-functions-or-shortcuts)
+15. [Adding a property to a class](#adding-a-property-to-a-class)
 
 
 
@@ -500,22 +501,22 @@ _Prerequisite: A new app has been created from the archetype._
 
 ## Eclipse keyboard shortcuts
 
-| Shortcut     | What                                       | Why |
-| ------------ | ------------------------------------------ | --- |
-| Ctrl-space   | Content assist.                            | Displays a dropdown list, where possible, of things that can be typed at the current insertion point location. |
-| Ctrl-1       | Quick fix.                                 | When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation. |
-| Ctrl-A       | Select all.                                | Selects all text in the current editor window (select all in other contexts is nowhere near as useful). |
-| Ctrl-I       | Reformat the selected text.                | Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A. |
-| Ctrl-M       | Maximises or restores the selected window. | To see more code, or to see all windows/panels. |
-| Ctrl-O       | Outline.                                   | Displays an outline of the current source file (properties and methods) – useful for quickly finding a method definition within a source file. |
-| Ctrl-W       | Close current tabsheet.                    | Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet. |
-| Ctrl-F11     | Run unit tests.                            | Why do you reckon? |
-| Ctrl-Page    | Up Move to the previous editor tabsheet.   | Navigation between open files. |
-| Ctrl-Page    | Down Move to the next editor tabsheet.     | Navigation between open files. |
-| Shift-Alt-R  | Refactor.                                  | Rename a class, method or property and automatically update all references to it. |
-| Shift-Ctrl-F | Format source.                             | Reformats all source lines in accordance with the current source formatting options. |
-| Shift-Ctrl-O | Optimise imports.                          | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
-| Shift-Ctrl-T | Open type.                                 | Invokes the Open Type dialog, from, which a type (class) can be located. |
+| Shortcut       | What                                     | Why |
+| -------------- | ---------------------------------------- | --- |
+| Ctrl-space     | Content assist.                          | Displays a dropdown list, where possible, of things that can be typed at the current insertion point location. |
+| Ctrl-1         | Quick fix.                               | When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation. |
+| Ctrl-A         | Select all.                              | Selects all text in the current editor window (select all in other contexts is nowhere near as useful). |
+| Ctrl-I         | Reformat the selected text.              | Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A. |
+| Ctrl-M         | Maximise or restore the selected window. | To see more code, or to see all windows/panels. |
+| Ctrl-O         | Outline.                                 | Displays an outline of the current source file (properties and methods) - useful for quickly finding a method definition within a source file. |
+| Ctrl-W         | Close current tabsheet.                  | Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet. |
+| Ctrl-F11       | Run unit tests.                          | Why do you reckon? |
+| Ctrl-Page Up   | Move to the previous editor tabsheet.    | Navigation between open files. |
+| Ctrl-Page Down | Move to the next editor tabsheet.        | Navigation between open files. |
+| Shift-Alt-R    | Refactor.                                | Rename a class, method or property and automatically update all references to it. |
+| Shift-Ctrl-F   | Format source.                           | Reformats all source lines in accordance with the current source formatting options. |
+| Shift-Ctrl-O   | Optimise imports.                        | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
+| Shift-Ctrl-T   | Open type.                               | Invokes the Open Type dialog, from, which a type (class) can be located. |
 
 
 
@@ -526,6 +527,32 @@ _Prerequisite: A new app has been created from the archetype._
 | getUser()        | Returns the currently loginned user (as type User). |
 | @SessionRequired | A decorator that specifies that the method should execute within a database transaction. |
 | @TransactionDate | Defaults to today’s date when a new entity is persisted. |
+
+
+
+## Adding a property to a class
+
+_This is covered in more detail in The Book._
+
+1. Ensure the Java perspective is selected in Eclipse.
+
+2. Locate the class in application-pojo-bl.
+
+   [[tg_cons_guide_images/add_property_to_class_01.png]]
+
+3. Move the insertion point to just after the last property definition.
+
+4. Type "tgp" (without quotes) and press Ctrl-space.  Something like the following list of options should be shown:
+
+   [[tg_cons_guide_images/add_property_to_class_02.png]]
+
+5. For an ordinary property, select tgprop-ordinary from the list of code completion suggestions (, which are obtained from Java code templates imported previously).  Note that the other property types should be selected where applicable.
+
+6. Complete the required details by typing in the field place-holders and using Tab to move between them.
+
+7. Run PopulateDb to add the new column to the table in the database.
+
+8. If the property is boolean, then change the getter’s name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
 
 
 
