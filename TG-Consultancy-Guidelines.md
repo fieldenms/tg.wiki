@@ -1045,7 +1045,9 @@ So cfTitle would be set to "Conversion Factor".  This is lowercased and capitali
 
 Similarly uomTitle is set to:
 
-`inventoryPart.getProperty("unitOfMeasure").getTitle().toLowerCase()`.
+```java
+inventoryPart.getProperty("unitOfMeasure").getTitle().toLowerCase()
+```
 
 unitOfMeasure is defined as:
 
