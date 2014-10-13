@@ -29,6 +29,7 @@
 20. [Creating a new One-2-Many entity (class)](#creating-a-new-one-2-many-entity-class)
 21. [Adding a validator](#adding-a-validator)
 22. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
+23. [Auto-generating a key](#auto-generating-a-key)
 
 
 
@@ -830,6 +831,41 @@ This is covered in more detail in The Book.
    for (final WorkActivityStatusRequiredProperty waProp : propList) {
 
    }
+   ```
+
+
+
+## Auto-generating a key
+
+1. Switch to the Java perspective in Eclipse.
+
+2. Ensure the project is up to date and built without errors.
+
+3. Decide, which class would benefit from an auto-generated sequential key.  Open the corresponding DAO.  For example the Stocktake class would benefit from an auto-generated batch number, so open the StocktakeDao.java file.
+
+4. Override the save() method (if not already overridden, add to it if it is already overridden), and create something like the following ghoti:
+
+   ```java
+   @Override
+   @SessionRequired
+   public Stocktake save(final Stocktake entity) {
+       if (!entity.isPersisted() && (entity.getKey() == null)) {
+           entity.setKey(keyGen.nextNumber("ST"));
+       }
+       return super.save(entity);
+   }
+   ```
+
+   `@Override` is required to override the method in the base class.
+   `@SessionRequired` is required for database transaction control.
+   `!entity.isPersisted()` is true if the entity has not yet been saved to the database.
+   `entity.getKey()` if null, needs to be generated.
+   `entity.setKey(keyGen.nextNumber("ST"));` generates the next number from the "ST" sequence and assigns it to the entity's key.
+
+5. In PopulateDb add something like the following, to set an initial value for the "generator" (note that the comment serves to remind what that particular "generator" is used for):
+
+   ```java
+   save(new_(KeyNumber.class, "ST").setValue("0")); // used by Stocktake key generator
    ```
 
 
