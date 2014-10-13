@@ -694,21 +694,21 @@ This is covered in more detail in The Book.
 
 3. @KeyTitle in the new entity should be changed, typically to the same as the entity title.  For example:
 
-@KeyTitle("Inventory Supplier")
+   @KeyTitle("Inventory Supplier")
 
 4. The associated mixin would be generated with a syntax error in findDetails() method - orderBy() will have a reference to undefined "property_name" - this needs to be replaced with actual property name, typically @CompositeKeyMember(2).
 
-a. A new (artificial) One-2-Many entity WorkActivityPerson was created, with the intention of having WorkActivity as the first key member, and Person as the second.
+      a. A new (artificial) One-2-Many entity WorkActivityPerson was created, with the intention of having WorkActivity as the first key member, and Person as the second.
 
-   [[tg_cons_guide_images/add_one_to_many_01.png]]
+         [[tg_cons_guide_images/add_one_to_many_01.png]]
 
-b. The mixin (in package fielden.work.mixin) contained an error, as Eclipse did not know what the second key member would be when the mixin was created.
+      b. The mixin (in package fielden.work.mixin) contained an error, as Eclipse did not know what the second key member would be when the mixin was created.
 
-   [[tg_cons_guide_images/add_one_to_many_02.png]]
+         [[tg_cons_guide_images/add_one_to_many_02.png]]
 
-c. The string “property_name” was replaced with the actual property name corresponding to the second segment of the key.
+      c. The string “property_name” was replaced with the actual property name corresponding to the second segment of the key.
 
-   [[tg_cons_guide_images/add_one_to_many_03.png]]
+         [[tg_cons_guide_images/add_one_to_many_03.png]]
 
 
 
