@@ -28,6 +28,7 @@
 19. [Creating a new Master entity (class)](#creating-a-new-master-entity-class)
 20. [Creating a new One-2-Many entity (class)](#creating-a-new-one-2-many-entity-class)
 21. [Adding a validator](#adding-a-validator)
+22. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
 
 
 
@@ -63,7 +64,7 @@ _All packages listed above should be appropriately configured._
 ## Configuration of Eclipse
 
 ### Install code completion template into Eclipse
- 
+
 [[tg_cons_guide_images/JavaEditorTemplates.png]]
 
 - Select: Windows - Preferences
@@ -110,7 +111,7 @@ Note that the latest templates can be found in the TG platform source, in direct
 [[tg_cons_guide_images/02_code_organising.png]]
 
 Remove trailing whitespace on all lines and correct indentation.
- 
+
 [[tg_cons_guide_images/03_code_style.png]]
 
 Use modifier "final" where possible.
@@ -120,7 +121,7 @@ Use modifier "final" where possible.
 [[tg_cons_guide_images/01_01_add_jre.png]]
 
 Select Window - Preferences from the main menu, then select Java - Installed JREs from the preferences treeview.  Click the "Add..." button to register a new JRE and select the JRE path by clicking the "Directory..." button in the above dialog.  The rest of the fields will be filled by default based on the selected JRE.  Click the Finish button to finish.
- 
+
 [[tg_cons_guide_images/01_02_installed_jres.png]]
 
 It is suggested to have one workspace for Java 7 projects, and to have the respective JDK 7 checked in the above form.  It is suggested to have a separate workspace for Java 8 projects, and to have that respective JDK 8 checked.
@@ -132,15 +133,15 @@ It is suggested to have one workspace for Java 7 projects, and to have the respe
 - Select Help - Eclipse Marketplace... from the main menu.
 - Scroll down to locate "Java 8 support for Eclipse Kepler SR2".
 - Click the respective Install button.
- 
+
 [[tg_cons_guide_images/02_02_confirm_features.png]]
 
 Review and confirm the selected features.
- 
+
 [[tg_cons_guide_images/02_03_review_licence.png]]
 
 Review and accept the terms of the licence agreement.
- 
+
 [[tg_cons_guide_images/02_04_restart_eclipse.png]]
 
 Eclipse likes to restart in this kind of situation.
@@ -155,7 +156,7 @@ This only needs to be done prior to generating a new TG-based application from t
 
 2. Navigate to the Eclipse workspace directory.
 
-3. If tg-app-archetype is not already checkouted: 
+3. If tg-app-archetype is not already checkouted:
 
    1. Issue command:
 
@@ -163,20 +164,20 @@ This only needs to be done prior to generating a new TG-based application from t
 
       _Ensure that the command has finished successfully._
 
-4. If tg-app-archetype is already checkouted: 
-      
+4. If tg-app-archetype is already checkouted:
+
    1. Change to tg-app-archetype directory within the Eclipse workspace.
-      
+
    2. Issue command:
 
       ```git pull```
-      
+
       _Ensure that the command has finished successfully._
-      
+
 5. Change into the tg-app-archetype directory (if not already) and issue command:
 
    ```mvn install```
-      
+
    _Ensure that the command has finished successfully._
 
 
@@ -218,49 +219,49 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
       ```
       Define value for property 'artifactId': :
       ```
-   
+
       This is basically the (short) name of the project, without special characters e.g. "coolapp".
-   
+
    4. Version:
-   
+
       ```
       Define value for property 'version':  1.0-SNAPSHOT: :
       ```
-   
+
       Press enter to confirm the default.
-   
+
    5. Package:
-   
+
       ```
       Define value for property 'package':  fielden: :
       ```
-   
+
       The Java package name, often the same as the company name.  Press Enter to accept the default.
-   
+
    6. Company name:
-   
+
       ```
       Define value for property 'companyName': :
       ```
-   
+
       The full name of the company e.g. "Fielden Management Services".
-   
+
    7. Platform version:
-   
+
       ```
       Define value for property 'platformVersion': :
       ```
-   
+
       The version of the TG platform that should be used.  Currently "1.2-SNAPSHOT".
-   
+
    8. Project name:
-   
+
       ```
       Define value for property 'projectName': :
       ```
-   
+
       The full name of the project e.g. "Cool App"
-   
+
    9. Project web site:
 
       ```
@@ -340,7 +341,7 @@ _Prerequisite: A new app has been created from the archetype._
    application.properties
    ```
    and VM arguments should be:
-   
+
    ```
    -XX:-UseSplitVerifier
    -splash:target/classes/images/splash.jpg
@@ -388,7 +389,7 @@ _Prerequisite: A new app has been created from the archetype._
 
 1. Start a command prompt or shell.
 
-2. If the TG platform source is present: 
+2. If the TG platform source is present:
 
    a. Navigate to the TG platform source directory.
 
@@ -404,7 +405,7 @@ _Prerequisite: A new app has been created from the archetype._
 
    e. Select Project – Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
 
-3. For the project itself (e.g. TTGAMS): 
+3. For the project itself (e.g. TTGAMS):
 
    a. Navigate to the project’s git working directory e.g. ~/git/TTGAMS
 
@@ -420,7 +421,7 @@ _Prerequisite: A new app has been created from the archetype._
 
    e. Select Project - Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
 
-   f. If there are compilation errors: 
+   f. If there are compilation errors:
 
       - Navigate to the project directory within the project's git working directory e.g. if the project's git working directory is ~/git/TTGAMS and then the project directory inside that should be something like ~/git/TTGAMS/ttgams
 
@@ -695,7 +696,7 @@ This is covered in more detail in The Book.
 
 3. @KeyTitle in the new entity should be changed, typically to the same as the entity title.  For example:
 
-   @KeyTitle("Inventory Supplier")
+   `@KeyTitle("Inventory Supplier")`
 
 4. The associated mixin would be generated with a syntax error in findDetails() method - orderBy() will have a reference to undefined "property_name" - this needs to be replaced with actual property name, typically @CompositeKeyMember(2).
 
@@ -730,7 +731,7 @@ This is covered in more detail in The Book.
    ```
 
 4. ConversionFactorValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
- 
+
    [[tg_cons_guide_images/add_validator_01.png]]
 
    Note that if this menu option does not appear (sometimes only the "Rename in file" option appears), close the source file and reopen it.  This is believed to be a feature of Eclipse.  If it still does not appear, try inserting a space before the closing parenthesis, save the file and do the Ctrl-1 again.  If it still does not appear, try closing and reopening Eclipse.  If it still does not appear, keep trying the above solution as in most cases at least one of these eventually results in success.
@@ -742,7 +743,7 @@ This is covered in more detail in The Book.
 6. The package into, which the validator is placed should be the same package as the base class with ".validation" appended e.g. ```fielden.work.validation```
 
 7. Click the Add... button next to Interfaces and select IBeforeChangeEventHandler.  Click OK.
- 
+
    [[tg_cons_guide_images/add_validator_03.png]]
 
 8. Back in the New (class) dialog, change the <T> in the class added to the Interfaces section to <xxx>, where xxx is the same class as the base property to, which the validator applies e.g. WorkActivity
@@ -761,6 +762,67 @@ This is covered in more detail in The Book.
 
      [[tg_cons_guide_images/add_validator_07.png]]
 
+
+
+## Using the EQL (Entity Query Language)
+
+1. Switch to the Java perspective in Eclipse.
+
+2. Ensure the project is up to date and built without errors.
+
+3. Select the source file in, which it is desired to utilise EQL.
+
+4. Type "tgq" and press Ctrl-space.  For this example select tgquery-entity from the autocompleter list.
+
+   [[tg_cons_guide_images/using_eql_01.png]]
+
+   This will insert cod as follows:
+
+   [[tg_cons_guide_images/using_eql_02.png]]
+
+   For copy/paste potential, the following ghoti is automatically inserted (but requires enhancement before it can be used) (beware of wrapping - copy/paste the ghoti elsewhere for use):
+
+   ```java
+   final EntityResultQueryModel<type> query = select(type.class).model();
+   final fetch<type> fetch = fetch(type.class).with("prop1");
+   final OrderingModel orderBy = orderBy().prop("prop1").asc().model();
+   final QueryExecutionModel<type, EntityResultQueryModel<type>> qem = from(query).with(fetch).with(orderBy).model();
+   ```
+
+5. Complete the ghoti by specifying the "type", the "prop1" property names.  Here is an example that was prepared earlier (primary changes shown in bold) (beware of wrapping - copy/paste the cod elsewhere for use):
+
+   ```java
+   final EntityResultQueryModel<WorkActivityStatusRequiredProperty> propQuery = select(WorkActivityStatusRequiredProperty.class).where().prop("workActivityStatus").eq().val(workActivityStatus).model();
+   final fetch<WorkActivityStatusRequiredProperty> propFetch = fetch(WorkActivityStatusRequiredProperty.class).with("waTypes");
+   final OrderingModel propOrderBy = orderBy().prop("requiredProperty").asc().model();
+   final QueryExecutionModel<WorkActivityStatusRequiredProperty, EntityResultQueryModel<WorkActivityStatusRequiredProperty>> propQem = from(propQuery).with(propFetch).with(propOrderBy).model();
+   final List<WorkActivityStatusRequiredProperty> propList = coWorkActivityStatusRequiredProperty.getAllEntities(propQem);
+   ```
+
+   Note that this example has been enhanced slightly further, with less generic names applied to the variables, a filter added to the fetch, and the data actually retrieved into a List.
+
+6. For the sake of completeness, the ghoti parts are as follows:
+
+   - EntityResultQueryModel<type> query - specifies, which entities are to be retrieved, and the selection criteria used to select them
+   - fetch<type> fetch - the fetch model, whether to fetch base types only, whether to include entities, whether to include child entities, whether to include specific properties
+   - OrderingModel orderBy - how to sort the results
+   - QueryExecutionModel<type, EntityResultQueryModel<type>> qem - puts all of the above items together, but note that it still does not actually retrieve anything
+
+7. In order to actually retrieve the data, you then need to do something like this:
+
+   ```java
+   final List<WorkActivityStatusRequiredProperty> propList = coWorkActivityStatusRequiredProperty.getAllEntities(propQem);
+   ```
+
+   This will use the QueryExecutionModel that was prepared earlier to actually retrieve data, returning it in a List<of the appropriate type>.  Note that a companion object is required.
+
+8. In order to process the data, you can iterate through the list, with a construct created as follows:
+
+   Just under where the List is created, type "foreach" and press Ctrl-space.  From the auto-completer dropdown select "foreach - iterate over an array or iterable".
+
+   [[tg_cons_guide_images/using_eql_03.png]]
+
+   By virtue of having placed the foreach immediately after creating a List, Eclipse is intelligent enough to auto-populate the for loop with the appropriate variables, such as:
 
 
 
