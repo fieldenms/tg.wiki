@@ -719,21 +719,13 @@ This is covered in more detail in The Book.
 
 2. Locate the class and property to, which a validator is to be added.
 
-3. Type text like that in bold:
+3. Insert a line like the one below starting with `@BeforeChange`:
 
    ```java
    @IsProperty
    @MapTo
    @Title("Parent WA")
-   **@BeforeChange(@Handler(ParentWorkActivityValidator.class))**
-   private WorkActivity parentWorkActivity;
-   ```
-
-   ```java
-   @IsProperty
-   @MapTo
-   @Title("Parent WA")
-   <b>@BeforeChange(@Handler(ParentWorkActivityValidator.class))</b>
+   @BeforeChange(@Handler(ParentWorkActivityValidator.class))
    private WorkActivity parentWorkActivity;
    ```
 
