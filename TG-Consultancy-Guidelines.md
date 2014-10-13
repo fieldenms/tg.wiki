@@ -1032,28 +1032,28 @@ public Result handle(final MetaProperty property, final BigDecimal newValue, fin
 
 cfTitle is set to the @Title value for the specific property.  In this instance the property is declared as:
 
-    ```java
-    @IsProperty
-    @MapTo
-    @Required
-    @Title(value = "Conversion Factor", desc = "Ratio of unit of purchase to unit of measure. Normaly more than 1.")
-    @BeforeChange(@Handler(ConversionFactorValidator.class))
-    private BigDecimal conversionFactor = BigDecimal.ONE;
-    ```
+   ```java
+   @IsProperty
+   @MapTo
+   @Required
+   @Title(value = "Conversion Factor", desc = "Ratio of unit of purchase to unit of measure. Normaly more than 1.")
+   @BeforeChange(@Handler(ConversionFactorValidator.class))
+   private BigDecimal conversionFactor = BigDecimal.ONE;
+   ```
 
 So cfTitle would be set to "Conversion Factor".  This is lowercased and capitalised to make a more syntactically accurate sentence.
 
 Similarly uomTitle is set to inventoryPart.getProperty("unitOfMeasure").getTitle().toLowerCase().  unitOfMeasure is defined as:
 
-    ```java
-    @IsProperty
-    @MapTo
-    @Required
-    @Title("Unit of Measure")
-    @AfterChange(UnitOfMeasureDefiner.class)
-    @Dependent("conversionFactor")
-    private UnitOfMeasure unitOfMeasure;
-    ```
+   ```java
+   @IsProperty
+   @MapTo
+   @Required
+   @Title("Unit of Measure")
+   @AfterChange(UnitOfMeasureDefiner.class)
+   @Dependent("conversionFactor")
+   private UnitOfMeasure unitOfMeasure;
+   ```
 
 So its title is "Unit of Measure".  As for cfTitle, the unit of measure title is lowercased, but as it is appearing in the middle of a warning message, it is not capitalised.
 
