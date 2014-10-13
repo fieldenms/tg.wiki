@@ -1043,7 +1043,7 @@ cfTitle is set to the @Title value for the specific property.  In this instance 
 
 So cfTitle would be set to "Conversion Factor".  This is lowercased and capitalised to make a more syntactically accurate sentence.
 
-Similarly uomTitle is set to inventoryPart.getProperty("unitOfMeasure").getTitle().toLowerCase().  unitOfMeasure is defined as:
+Similarly uomTitle is set to `inventoryPart.getProperty("unitOfMeasure").getTitle().toLowerCase()`.  unitOfMeasure is defined as:
 
    ```java
    @IsProperty
