@@ -30,6 +30,7 @@
 21. [Adding a validator](#adding-a-validator)
 22. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
 23. [Auto-generating a key](#auto-generating-a-key)
+24. [Injection](#injection)
 
 
 
@@ -871,6 +872,133 @@ This is covered in more detail in The Book.
    ```java
    save(new_(KeyNumber.class, "ST").setValue("0")); // used by Stocktake key generator
    ```
+
+
+
+## Injection
+
+Injection is a way of making some application functionality available by magic in seemingly totally unrelated areas of the application.  For example in the Stocktake entity there is a need to manipulate StocktakeDetail entities, but there is no way to do so.  To work around this, the StocktakeDetail interface is injected into the Stocktake class as a companion object, and this companion object can be used to manipulate StocktakeDetail instances.
+
+1. Switch to the Java perspective in Eclipse.
+
+2. Ensure the project is up to date and built without errors.
+
+3. Note that this example includes a number of injected things, and has been consulted over time by a number of dedicated individuals.
+
+   From Stocktake.java, the following variables are declared:
+
+   ```java
+    private final IKeyNumber keyGen;
+    private final IInventoryBin coInventoryBin;
+    private final IStocktakeDetail coStocktakeDetail;
+    private final EntityFactory factory;
+    private final IUniversalConstants constants;
+   ```
+
+4. The following constructor has been created:
+
+   ```java
+    @Inject
+    public StocktakeDao(final IFilter filter, final IKeyNumber keyGen, final IInventoryBin coInventoryBin, final IStocktakeDetail coStocktakeDetail, final EntityFactory factory, final IUniversalConstants constants) {
+        super(filter);
+        this.keyGen = keyGen;
+        this.coInventoryBin = coInventoryBin;
+        this.coStocktakeDetail = coStocktakeDetail;
+        this.factory = factory;
+        this.constants = constants;
+    }
+   ```
+
+   This example includes a number of injected things:
+
+   - A filter
+   - A key generator
+   - Several companion objects
+   - An entity factory
+   - The global constants
+
+5. The filter is called in the constructor, and probably does something very important.
+
+   ```java
+    @Inject
+    public StocktakeDao(final IFilter filter, final IKeyNumber keyGen, final IInventoryBin coInventoryBin, final IStocktakeDetail coStocktakeDetail, final EntityFactory factory, final IUniversalConstants constants) {
+        super(filter);
+        this.keyGen = keyGen;
+        this.coInventoryBin = coInventoryBin;
+        this.coStocktakeDetail = coStocktakeDetail;
+        this.factory = factory;
+        this.constants = constants;
+    }
+   ```
+
+6. The key generator is used in the save() method (as described elsewhere in this document):
+
+   ```java
+    @Override
+    @SessionRequired
+    public Stocktake save(final Stocktake entity) {
+        if (!entity.isPersisted() && (entity.getKey() == null)) {
+            entity.setKey(keyGen.nextNumber("ST"));
+        }
+        return super.save(entity);
+    }
+   ```
+
+7. The companion objects are useful when processing, for example, stocktake batch details:
+
+   ```java
+    @SessionRequired
+    public Stocktake createBatch(final Date stocktakeDate, final Person batchManager, final String partFrom, final String partTo, final String binFrom, final String binTo,
+            final Warehouse warehouse, final Keyword keyword, final StockGroup stockGroup) {
+    <snip>
+
+        final List<InventoryBin> bins = coInventoryBin.getAllEntities(qInventoryBins);
+        for (final InventoryBin inventoryBin : bins) {
+
+            final StocktakeDetail detail = factory.newByKey(StocktakeDetail.class, savedStocktake, inventoryBin);
+            detail.setBookTotal(inventoryBin.getQuantityOnHand());
+            coStocktakeDetail.save(detail);
+        }
+        return savedStocktake;
+    }
+   ```
+
+8. The entity factory is used, for example, when creating a new batch:
+
+   ```java
+    @SessionRequired
+    public Stocktake createBatch(final Date stocktakeDate, final Person batchManager, final String partFrom, final String partTo, final String binFrom, final String binTo,
+            final Warehouse warehouse, final Keyword keyword, final StockGroup stockGroup) {
+
+        //Lets create a new Stocktake
+        final Stocktake stocktake = factory.newEntity(Stocktake.class);
+        stocktake.setSupervisor(batchManager);
+        stocktake.setStocktakeDate(stocktakeDate);
+        final Stocktake savedStocktake = save(stocktake);
+        <...>
+   ```
+
+9. The global constants are used to retrieve global information:
+
+   ```java
+    @SessionRequired
+    public Stocktake authoriseBatch(final Stocktake entity) {
+        <snip>
+        //3. Set the Stocktake Stock Auth By to currently logged in user, Stock Auth Date to system date, set the Stocktake to active = false.
+
+        //Set the Stocktake Stock Auth By to currently logged in user
+        entity.setStockAuthBy(authoriser);
+
+        //Stock Auth Date to system date
+        entity.setStockAuthDate(constants.now().toDate());
+
+        // set the Stocktake to active = false
+        entity.setActive(false);
+
+        return save(entity);
+    }
+   ```
+
 
 
 
