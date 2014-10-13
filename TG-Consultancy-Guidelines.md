@@ -721,11 +721,13 @@ This is covered in more detail in The Book.
 
 3. Type text like that in bold:
 
-    @IsProperty
-    @MapTo
-    @Title("Parent WA")
-    *@BeforeChange(@Handler(ParentWorkActivityValidator.class))*
-    private WorkActivity parentWorkActivity;
+   ```java
+   @IsProperty
+   @MapTo
+   @Title("Parent WA")
+   **@BeforeChange(@Handler(ParentWorkActivityValidator.class))**
+   private WorkActivity parentWorkActivity;
+   ```
 
 4. ConversionFactorValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
  
