@@ -32,6 +32,8 @@
 23. [Auto-generating a key](#auto-generating-a-key)
 24. [Injection](#injection)
 25. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
+26. [Commit message format](#commit-message-format)
+27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
 
 
 
@@ -1068,6 +1070,50 @@ The actual error message that is returned would look like:
 "Conversion factor must be 1 if the unit of measure and unit of purchase are the same."
 
 This is quite meaningful, should exactly correspond to the field labels that the user can see on the form, and explains what should be done to correct the situation.	
+
+
+
+## Commit message format
+
+When committing changes into GitHub (or wherever the ghoti is stored), you are usually required to provide a commit message.  The commit message (for GitHub in particular) should appear as follows:
+
+```
+#issue short_comment
+
+c1/c2 X-YYY nnnnn
+
+Additional comment as required.
+```
+
+#issue should refer to the GitHub issue number that is being addressed by the commit.
+
+short_comment should be a brief description of what was changed.
+
+c1/c2 are the initials or other identifying mark of the consultant/s involved in the changes being committed.
+
+X-YYY is the relevant project code.
+
+Nnnnn is the relevant incident number.
+
+An additional comment can be provided as required.
+
+When an issue is resolved by whatever is being committed, the text “closes” can be added in front of the #issue number (separated from the #issue number by a space).  This will trigger GitHub to automatically close the issue.
+
+
+
+## Naming classes, properties and methods
+
+In general, and apparently in accordance with a Java convention, CamelCase with an initial uppercase character is used to name classes (entities).
+
+Similarly, camelCase with an initial lowercase character is used to name properties and methods.
+
+Unit tests are named with_very_long_meaningful_names_in_lowercase_with_underscores_between_words.
+
+For a name that is a short uppercase abbreviation such as DFA (Department of Foreign Affairs), it is better to convert it to lowercase: dfa, getDfa and setDfa look better than dFA, getDFA and setDFA.
+
+Getters and setters should only differ from the property name by the case of the first letter e.g. property costCentre should have getter getCostCentre() and setter setCostCentre().  Having something subtly different like getCostCenter() and/or setCostCenter() will only lead to confusion, disorientation and all sorts of unexpected errors.
+
+Date properties should be named somethingDate, not dateSomething (e.g. transactionDate, not dateTransaction).
 
 
 
