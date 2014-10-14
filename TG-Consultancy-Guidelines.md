@@ -338,7 +338,6 @@ _Prerequisite: A new app has been created from the archetype._
    and VM arguments should be:
 
    ```
-   -XX:-UseSplitVerifier
    -Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader
    -XX:+UseConcMarkSweepGC
    ```
@@ -351,7 +350,8 @@ _Prerequisite: A new app has been created from the archetype._
    and VM arguments should be:
 
    ```
-   -XX:-UseSplitVerifier
+   -Dswing.defaultlaf=javax.swing.plaf.nimbus.NimbusLookAndFeel
+   -Dswing.systemlaf=javax.swing.plaf.nimbus.NimbusLookAndFeel
    -splash:target/classes/images/splash.jpg
    -Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader
    -Dawt.useSystemAAFontSettings=on
@@ -411,11 +411,11 @@ _Prerequisite: A new app has been created from the archetype._
 
    d. Select all Eclipse projects corresponding to the TG platform and press F5 to refresh.
 
-   e. Select Project – Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
+   e. Select Project â Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
 
 3. For the project itself (e.g. TTGAMS):
 
-   a. Navigate to the project’s git working directory e.g. ~/git/TTGAMS
+   a. Navigate to the projectâs git working directory e.g. ~/git/TTGAMS
 
    b. Issue command:
 
@@ -541,7 +541,7 @@ _Prerequisite: A new app has been created from the archetype._
 | ---------------- | ---- |
 | getUser()        | Returns the currently loginned user (as type User). |
 | @SessionRequired | A decorator that specifies that the method should execute within a database transaction. |
-| @TransactionDate | Defaults to today’s date when a new entity is persisted. |
+| @TransactionDate | Defaults to todayâs date when a new entity is persisted. |
 
 -----------------------------------------------------------------------------
 
@@ -567,7 +567,7 @@ _This is covered in more detail in The Book._
 
 7. Run PopulateDb to add the new column to the table in the database.
 
-8. If the property is boolean, then change the getter’s name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
+8. If the property is boolean, then change the getterâs name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
 
 -----------------------------------------------------------------------------
 
@@ -622,7 +622,7 @@ _This is covered in more detail in The Book._
 
    [[tg_cons_guide_images/display_property_in_ui_01.png]]
 
-3. Locate in the source where "�row 1"� and "�row 2"� (and perhaps other rows) are already defined.
+3. Locate in the source where "row 1" and "row 2" (and perhaps other rows) are already defined.
 
 4. Insert code to add the new field in an appropriate position.
 
@@ -1100,7 +1100,7 @@ Additional comment as required.
 
 An additional comment can be provided as required.
 
-When an issue is resolved by whatever is being committed, the text “closes” can be added in front of the #issue number (separated from the #issue number by a space).  This will trigger GitHub to automatically close the issue.
+When an issue is resolved by whatever is being committed, the text âclosesâ can be added in front of the #issue number (separated from the #issue number by a space).  This will trigger GitHub to automatically close the issue.
 
 -----------------------------------------------------------------------------
 
@@ -1243,5 +1243,4 @@ public class WorkActivityStatusDefiner implements IAfterChangeEventHandler<WorkA
       (, which produces exactly 1.1)
 
       Also encourage the use of BigDecimal.ZERO, BigDecimal.ONE and BigDecimal.TEN
-
 
