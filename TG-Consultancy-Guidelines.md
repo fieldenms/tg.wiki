@@ -66,6 +66,8 @@ _All packages listed above should be on the path._
 
 _All packages listed above should be appropriately configured._
 
+-----------------------------------------------------------------------------
+
 ## Configuration of Eclipse
 
 ### Install code completion template into Eclipse
@@ -1117,7 +1119,7 @@ Date properties should be named somethingDate, not dateSomething (e.g. transacti
 
 -----------------------------------------------------------------------------
 
-[ ] this is a list item
-[x] this is a completed list item
-[ ] this is a not completed list item
+- [ ] this is a list item
+- [x] this is a completed list item
+- [ ] this is a not completed list item
 
