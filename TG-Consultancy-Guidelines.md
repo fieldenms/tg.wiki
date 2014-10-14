@@ -35,6 +35,8 @@
 26. [Commit message format](#commit-message-format)
 27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
 28. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
+29. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
+30. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -1183,5 +1185,60 @@ public class WorkActivityDao extends CommonEntityDao<WorkActivity> implements IW
 
 -----------------------------------------------------------------------------
 
+## Upon the use of AbstractEntity.isInitialising()
+
+AbstractEntity.isInitialising() is useful in definers: while validators are not executed when an entity is instantiated from persistent storage, definers are.  AbstractEntity.isInitialising() is used to apply special logic in such situations.
+
+WorkActivityStatusDefiner is a good example - a different query is constructed if workActivity.isInitialising().
+
+```java
+public class WorkActivityStatusDefiner implements IAfterChangeEventHandler<WorkActivityStatus> {
+    @Override
+    public void handle(final MetaProperty property, final WorkActivityStatus newStatus) {
+        final WorkActivity workActivity = (WorkActivity) property.getEntity();
+
+        // This handler should behave differently during initialisation state and during normal execution
+        final EntityResultQueryModel<WorkActivityStatusRequiredProperty> propQuery;
+        if (workActivity.isInitialising()) {
+            // 1. Ignore the new status, create a select model to obtain all statuses from status change history
+            //    of the specified WA
+            final EntityResultQueryModel<WorkActivityStatus> auditSelect =
+                    select(WorkActivityStatusAudit.class).
+                    where().prop("workActivity").eq().val(workActivity).
+                    yield().prop("newWaStatus").modelAsEntity(WorkActivityStatus.class);
+            // 2. Use the above select to obtain all required properties for all historical statuses
+            propQuery = select(WorkActivityStatusRequiredProperty.class).
+                    where().prop("workActivityStatus").in().model(auditSelect).model();
+        } else {
+            // Create a select model to obtain all required properties for new status
+            propQuery = select(WorkActivityStatusRequiredProperty.class).where().
+                               prop("workActivityStatus").eq().val(newStatus).model();
+        }
+
+        <ghoti snipped>
+    }
+}
+```
+
+-----------------------------------------------------------------------------
+
+## TODO
+
+- [ ] [ML] Please include a section in TG consultancy guidelines documentation to provide instructions on how to use "tgprop-persistently-calculated" code template.  Timesheet.convertedHours would be a good example if implemented by the time you'll have opportunity to update the TG consultancy guidelines documentation. Otherwise please check with me for other example.  [18-Sep-2014 The above is not implemented, and ML has done a poor job of providing an alternative example]
+- [ ] [ML] 2.1 As discussed, please consider copy-pasting code snippets in the way, which preserves syntax highlighting (e.g. from Eclipse for Microsoft).
+- [ ] [ML] 3.1. A section on use of BigDecimal, e.g. instead of
+
+      final BigDecimal one = new BigDecimal(1.1);
+
+      (, which produces 1.100000000000000088817841970012523233890533447265625)
+
+      do
+
+      final BigDecimal one = new BigDecimal("1.1");
+
+      (, which produces exactly 1.1)
+
+      Also encourage the use of BigDecimal.ZERO, BigDecimal.ONE and BigDecimal.TEN
+- [ ] [0H] There is no need to SVN related items in the TG consultancy guidelines.  Basically, everything has been moved to GitHub now.  By everything, I mean all related to TG.
 
 
