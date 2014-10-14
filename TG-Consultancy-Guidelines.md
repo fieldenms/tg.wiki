@@ -9,7 +9,6 @@
   2. [Install code formatting template into Eclipse](#install-code-formatting-template-into-eclipse)
   3. [Configure Eclipse save actions](#configure-eclipse-save-actions)
   4. [Registering a new JRE](#registering-a-new-jre)
-  5. [Adding Java 8 support to Eclipse Kepler (4.3)](#adding-java-8-support-to-eclipse-kepler-43)
 4. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
 5. [Creating a new TG-based application from the archetype](#creating-a-new-tg-based-application-from-the-archetype)
 6. [Importing a new project into Eclipse](#importing-a-new-project-into-eclipse)
@@ -49,13 +48,12 @@ This document provides guidelines for performing TG-related consultancy activiti
 ## Prerequisites
 
 - Java 8 (preferably the latest update)
-- Eclipse 4.3.2 (Kepler) or later
+- Eclipse 4.4.1 (Luna) or later
 - An Eclipse workspace directory that does not have a full stop in it
-- Java 8 plugin for Eclipse
 - Maven 3.2.1 or later
 - FMS.au mvn account on lacy (contact ML to arrange)
 - LaTeX
-- Git client (GitHub client is recommended for Windows and Mac OS)
+- Git client (GitHub client is recommended for Windows and OS X)
 - GitHub.com account (self-signup, contact ML or Rowdy to add you to FMS company account)
 - ssh key registered at FMS.ua (to access FMS.ua Git repositories) (contact 0H to arrange)
 - TG plugin for Eclipse (place into eclipse/dropins directory and restart Eclipse)
@@ -133,26 +131,6 @@ Select Window - Preferences from the main menu, then select Java - Installed JRE
 [[tg_cons_guide_images/01_02_installed_jres.png]]
 
 It is suggested to have one workspace for Java 7 projects, and to have the respective JDK 7 checked in the above form.  It is suggested to have a separate workspace for Java 8 projects, and to have that respective JDK 8 checked.
-
-### Adding Java 8 support to Eclipse Kepler (4.3)
-
-[[tg_cons_guide_images/02_01_eclipse_marketplace.png]]
-
-- Select Help - Eclipse Marketplace... from the main menu.
-- Scroll down to locate "Java 8 support for Eclipse Kepler SR2".
-- Click the respective Install button.
-
-[[tg_cons_guide_images/02_02_confirm_features.png]]
-
-Review and confirm the selected features.
-
-[[tg_cons_guide_images/02_03_review_licence.png]]
-
-Review and accept the terms of the licence agreement.
-
-[[tg_cons_guide_images/02_04_restart_eclipse.png]]
-
-Eclipse likes to restart in this kind of situation.
 
 -----------------------------------------------------------------------------
 
