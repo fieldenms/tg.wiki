@@ -1085,15 +1085,15 @@ c1/c2 X-YYY nnnnn
 Additional comment as required.
 ```
 
-#issue should refer to the GitHub issue number that is being addressed by the commit.
+`#issue` should refer to the GitHub issue number that is being addressed by the commit.
 
-short_comment should be a brief description of what was changed.
+`short_comment` should be a brief description of what was changed.
 
-c1/c2 are the initials or other identifying mark of the consultant/s involved in the changes being committed.
+`c1/c2` are the initials or other identifying mark of the consultant/s involved in the changes being committed.
 
-X-YYY is the relevant project code.
+`X-YYY` is the relevant project code.
 
-Nnnnn is the relevant incident number.
+`Nnnnn` is the relevant incident number.
 
 An additional comment can be provided as required.
 
