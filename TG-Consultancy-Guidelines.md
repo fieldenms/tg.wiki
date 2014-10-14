@@ -54,8 +54,6 @@ This document provides guidelines for performing TG-related consultancy activiti
 - Java 8 plugin for Eclipse
 - Maven 3.2.1 or later
 - FMS.au mvn account on lacy (contact ML to arrange)
-- svn plugin for Eclipse (svn command line tools are also recommended)
-- FMS.ua svn account (contact 0H to arrange)
 - LaTeX
 - Git client (GitHub client is recommended for Windows and Mac OS)
 - GitHub.com account (self-signup, contact ML or Rowdy to add you to FMS company account)
@@ -1245,7 +1243,5 @@ public class WorkActivityStatusDefiner implements IAfterChangeEventHandler<WorkA
       (, which produces exactly 1.1)
 
       Also encourage the use of BigDecimal.ZERO, BigDecimal.ONE and BigDecimal.TEN
-
-- [ ] [0H] There is no need to SVN related items in the TG consultancy guidelines.  Basically, everything has been moved to GitHub now.  By everything, I mean all related to TG.
 
 
