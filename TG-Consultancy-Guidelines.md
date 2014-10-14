@@ -1071,7 +1071,7 @@ The actual error message that is returned would look like:
 
 This is quite meaningful, should exactly correspond to the field labels that the user can see on the form, and explains what should be done to correct the situation.	
 
-
+-----------------------------------------------------------------------------
 
 ## Commit message format
 
@@ -1099,7 +1099,7 @@ An additional comment can be provided as required.
 
 When an issue is resolved by whatever is being committed, the text “closes” can be added in front of the #issue number (separated from the #issue number by a space).  This will trigger GitHub to automatically close the issue.
 
-
+-----------------------------------------------------------------------------
 
 ## Naming classes, properties and methods
 
