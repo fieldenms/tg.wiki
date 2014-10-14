@@ -35,13 +35,13 @@
 26. [Commit message format](#commit-message-format)
 27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
 
-
+-----------------------------------------------------------------------------
 
 ## Abstract
 
 This document provides guidelines for performing TG-related consultancy activities.
 
-
+-----------------------------------------------------------------------------
 
 ## Prerequisites
 
@@ -151,7 +151,7 @@ Review and accept the terms of the licence agreement.
 
 Eclipse likes to restart in this kind of situation.
 
-
+-----------------------------------------------------------------------------
 
 ## Checkout/update tg-app-archetype
 
@@ -185,7 +185,7 @@ This only needs to be done prior to generating a new TG-based application from t
 
    _Ensure that the command has finished successfully._
 
-
+-----------------------------------------------------------------------------
 
 ## Creating a new TG-based application from the archetype
 
@@ -287,7 +287,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
 5. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
 
-
+-----------------------------------------------------------------------------
 
 ## Importing a new project into Eclipse
 
@@ -354,7 +354,7 @@ _Prerequisite: A new app has been created from the archetype._
    -Dawt.useSystemAAFontSettings=on
    ```
 
-
+-----------------------------------------------------------------------------
 
 ## Initially retrieving a project from GitHub via command line
 
@@ -382,13 +382,13 @@ _Prerequisite: A new app has been created from the archetype._
 
 7. Switch to the Java perspective in Eclipse before performing any consultancy.
 
-
+-----------------------------------------------------------------------------
 
 ## Initially retrieving a project from GitHub not via command line
 
 1. See Myroslav.
 
-
+-----------------------------------------------------------------------------
 
 ## Updating an existing project from GitHub via command line
 
@@ -452,13 +452,13 @@ _Prerequisite: A new app has been created from the archetype._
 
       _If errors persist, they will need to be corrected before proceeding._
 
-
+-----------------------------------------------------------------------------
 
 ## Updating an existing project from GitHub not via command line
 
 1. See Myroslav.
 
-
+-----------------------------------------------------------------------------
 
 ## Committing changes to GitHub via command line
 
@@ -503,13 +503,13 @@ _Prerequisite: A new app has been created from the archetype._
 
    _Ensure that the command has finished successfully._
 
-
+-----------------------------------------------------------------------------
 
 ## Committing changes to GitHub not via command line
 
 1. See Myroslav.
 
-
+-----------------------------------------------------------------------------
 
 ## Eclipse keyboard shortcuts
 
@@ -530,7 +530,7 @@ _Prerequisite: A new app has been created from the archetype._
 | Shift-Ctrl-O   | Optimise imports.                        | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
 | Shift-Ctrl-T   | Open type.                               | Invokes the Open Type dialog, from, which a type (class) can be located. |
 
-
+-----------------------------------------------------------------------------
 
 ## Useful TG functions or shortcuts
 
@@ -540,7 +540,7 @@ _Prerequisite: A new app has been created from the archetype._
 | @SessionRequired | A decorator that specifies that the method should execute within a database transaction. |
 | @TransactionDate | Defaults to today’s date when a new entity is persisted. |
 
-
+-----------------------------------------------------------------------------
 
 ## Adding a property to a class
 
@@ -566,7 +566,7 @@ _This is covered in more detail in The Book._
 
 8. If the property is boolean, then change the getter’s name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
 
-
+-----------------------------------------------------------------------------
 
 ## Adding a unit test
 
@@ -607,7 +607,7 @@ _This is covered in more detail in The Book._
 
 7. Run the test again - if all goes well the test should pass.
 
-
+-----------------------------------------------------------------------------
 
 ## Displaying a newly added property in the UI
 
@@ -623,7 +623,7 @@ _This is covered in more detail in The Book._
 
 4. Insert code to add the new field in an appropriate position.
 
-
+-----------------------------------------------------------------------------
 
 ## Adding a new package
 
@@ -649,7 +649,7 @@ Typically done when about to create a new class.
 
    [[tg_cons_guide_images/adding_new_package_04.png]]
 
-
+-----------------------------------------------------------------------------
 
 ## Creating a new Master entity (class)
 
@@ -689,7 +689,7 @@ _This is covered in more detail in The Book._
 
    [[tg_cons_guide_images/creating_new_master_entity_05.png]]
 
-
+-----------------------------------------------------------------------------
 
 ## Creating a new One-2-Many entity (class)
 
@@ -717,7 +717,7 @@ This is covered in more detail in The Book.
 
       [[tg_cons_guide_images/add_one_to_many_03.png]]
 
-
+-----------------------------------------------------------------------------
 
 ## Adding a validator
 
@@ -767,7 +767,7 @@ This is covered in more detail in The Book.
 
      [[tg_cons_guide_images/add_validator_07.png]]
 
-
+-----------------------------------------------------------------------------
 
 ## Using the EQL (Entity Query Language)
 
@@ -837,7 +837,7 @@ This is covered in more detail in The Book.
    }
    ```
 
-
+-----------------------------------------------------------------------------
 
 ## Auto-generating a key
 
@@ -876,7 +876,7 @@ This is covered in more detail in The Book.
    save(new_(KeyNumber.class, "ST").setValue("0")); // used by Stocktake key generator
    ```
 
-
+-----------------------------------------------------------------------------
 
 ## Injection
 
@@ -1002,7 +1002,7 @@ Injection is a way of making some application functionality available by magic i
     }
    ```
 
-
+-----------------------------------------------------------------------------
 
 ## Constructing a meaningful warning message
 
@@ -1115,5 +1115,9 @@ Getters and setters should only differ from the property name by the case of the
 
 Date properties should be named somethingDate, not dateSomething (e.g. transactionDate, not dateTransaction).
 
+-----------------------------------------------------------------------------
 
+[ ] this is a list item
+[x] this is a completed list item
+[ ] this is a not completed list item
 
