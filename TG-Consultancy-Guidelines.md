@@ -1222,7 +1222,9 @@ public class WorkActivityStatusDefiner implements IAfterChangeEventHandler<WorkA
 
 ## TODO
 
-- [ ] [ML] Please include a section in TG consultancy guidelines documentation to provide instructions on how to use "tgprop-persistently-calculated" code template.  Timesheet.convertedHours would be a good example if implemented by the time you'll have opportunity to update the TG consultancy guidelines documentation. Otherwise please check with me for other example.  [18-Sep-2014 The above is not implemented, and ML has done a poor job of providing an alternative example]
+- [ ] [ML] Please include a section in TG consultancy guidelines documentation to provide instructions on how to use "tgprop-persistently-calculated" code template.  Timesheet.convertedHours would be a good example if implemented by the time you'll have opportunity to update the TG consultancy guidelines documentation. Otherwise please check with me for other example.
+
+      [18-Sep-2014 The above is not implemented, and ML has done a poor job of providing an alternative example]
 
 - [ ] [ML] 2.1 As discussed, please consider copy-pasting code snippets in the way, which preserves syntax highlighting (e.g. from Eclipse for Microsoft).
 
