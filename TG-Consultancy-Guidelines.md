@@ -34,6 +34,7 @@
 25. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
 26. [Commit message format](#commit-message-format)
 27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
+28. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
 
 -----------------------------------------------------------------------------
 
@@ -1119,7 +1120,68 @@ Date properties should be named somethingDate, not dateSomething (e.g. transacti
 
 -----------------------------------------------------------------------------
 
-- [ ] this is a list item
-- [x] this is a completed list item
-- [ ] this is a not completed list item
+## Upon the use of AbstractEntity.isPersisted()
+
+AbstractEntity.isPersisted() is useful in validators (i.e. @BeforeChange handlers) and definers (i.e. @AfterChange handlers) to determine if an entity has been saved (persisted) already, and thus apply different logic depending on whether it has or has not been persisted.  This bears some similarity to testing whether DataSet.State = dsInsert in Delphi.
+
+InventoryBinValidator is a good example of validator - any value is accepted for an Inventory, which was not yet persisted, but only declared bins are accepted for persisted Inventory.
+
+```java
+public class InventoryBinValidator implements IBeforeChangeEventHandler<InventoryBin> {
+
+    @Override
+    public Result handle(final MetaProperty property, final InventoryBin newValue, final InventoryBin oldValue, final Set<Annotation> mutatorAnnotations) {
+        final Inventory inventory = (Inventory) property.getEntity();
+        final String binTitle = property.getTitle().toLowerCase();
+        final String inventoryTitle = TitlesDescsGetter.getEntityTitleAndDesc(Inventory.class).getKey().toLowerCase();
+        if (inventory.isPersisted()) {
+            if (newValue.isPersisted() && inventory.equals(newValue.getInventory())) {
+                return Result.successful(newValue);
+            } else {
+                return Result.failure(newValue, "The new " + binTitle + " '" + newValue.getBin() + "' should be declared against this " + inventoryTitle + " first.");
+            }
+        } else {
+            return Result.successful(newValue);
+        }
+    }
+}
+```
+
+WorkActivityTypeDefiner is a good example of definer - default values are populated for WA fields depending on WA Type only for a work activity, which was not yet persisted.
+
+```java
+public class WorkActivityTypeDefiner implements IAfterChangeEventHandler<WorkActivityType> {
+    @Override
+    public void handle(final MetaProperty property, final WorkActivityType waType) {
+        final WorkActivity wa = (WorkActivity) property.getEntity();
+        if (!wa.isPersisted() && (wa.getStatus() == null)) {
+            wa.setStatus(waType.getDefaultWaStatus());
+        }
+
+        //lets populate default values for WA fields depending on WA Type and WaTypeDefault
+        if (!wa.isPersisted()) { //is in insert mode
+            <snip ghoti>
+        }
+    }
+}
+```
+
+AbstractEntity.isPersisted() is also useful in companion Dao objects - refer WorkActivityDao, InventorySupplierDao etc.
+
+```java
+public class WorkActivityDao extends CommonEntityDao<WorkActivity> implements IWorkActivity {
+    @Override
+    @SessionRequired
+    public WorkActivity save(final WorkActivity entity) {
+        if (!entity.isPersisted() && (entity.getKey() == null)) {
+            entity.setKey(keyGen.nextNumber("WA"));
+        }
+        <snip ghoti>
+    }
+}
+```
+
+-----------------------------------------------------------------------------
+
+
 
