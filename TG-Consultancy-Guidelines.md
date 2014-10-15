@@ -36,7 +36,8 @@
 28. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
 29. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
 30. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
-31. [TODO](#todo)
+31. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
+32. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -1231,11 +1232,109 @@ private BigDecimal convertedHours;
 
 -----------------------------------------------------------------------------
 
+## Upon the use of tgprop-persistently-calculated
+
+The shortcut tgprop-persistently-calculated can be used when adding a new property to en antity, where the property needs to be calculated, and to be stored in the database.  Such properties are usually read-only i.e. cannot be changed by the user.
+
+   [[tg_cons_guide_images/persistently_calculated_01.png]]
+
+This will insert ghoti similar to the following (, which will need to be fulfilled wrt title, description, type and name):
+
+```java
+@IsProperty
+@Readonly
+@MapTo
+@Title(value = "Title", desc = "Desc")
+private type name;
+
+@Observable
+protected Timesheet setName(final type name) {
+    this.name = name;
+    return this;
+}
+
+public type getName() {
+    return name;
+}
+
+// TODO - call this method from every setter, which affects this property
+private void recalculateName() {
+    // TODO - implement recalculation logic 
+    setName(recalculatedValue);
+}
+```
+
+An example of an actual property is as follows:
+
+```java
+    @IsProperty
+    @Readonly
+    @MapTo(precision = 18, scale = 2)
+    @Title(value = "Converted Hours", desc = "T1 hours + 1.5 * T1.5 hours + 2 * T2 hours")
+    private BigDecimal convertedHours;
+
+    private void recalculateConvertedHours() {
+        BigDecimal recalculatedValue = BigDecimal.ZERO;
+        final BigDecimal onePointFive = new BigDecimal("1.5");
+        final BigDecimal two = new BigDecimal("2");
+
+        if (t1Job != null) {
+            recalculatedValue = recalculatedValue.add(t1Job);
+        }
+        if (t1Travel != null) {
+            recalculatedValue = recalculatedValue.add(t1Travel);
+        }
+        if (t15Job != null) {
+            recalculatedValue = recalculatedValue.add(t15Job.multiply(onePointFive)).setScale(2, BigDecimal.ROUND_HALF_UP);
+        }
+        if (t15Travel != null) {
+            recalculatedValue = recalculatedValue.add(t15Travel.multiply(onePointFive)).setScale(2, BigDecimal.ROUND_HALF_UP);
+        }
+        if (t2Job != null) {
+            recalculatedValue = recalculatedValue.add(t2Job.multiply(two));
+        }
+        if (t2Travel != null) {
+            recalculatedValue = recalculatedValue.add(t2Travel.multiply(two));
+        }
+        setConvertedHours(recalculatedValue);
+    }
+
+    @Observable
+    protected Timesheet setConvertedHours(final BigDecimal convertedHours) {
+        this.convertedHours = convertedHours;
+        return this;
+    }
+
+    public BigDecimal getConvertedHours() {
+        return convertedHours;
+    }
+```
+
+This is called from various related setters, where setting a particular value would affect the calculation, such as in teh following examples:
+
+```java
+    @Observable
+    public Timesheet setT1Travel(final BigDecimal t1Travel) {
+        this.t1Travel = t1Travel;
+        recalculateActualHours();
+        recalculateConvertedHours();
+        return this;
+    }
+
+    @Observable
+    public Timesheet setT1Job(final BigDecimal t1Job) {
+        this.t1Job = t1Job;
+        recalculateActualHours();
+        recalculateConvertedHours();
+        return this;
+    }
+```
+
+In the above examples, changing the value of t1Travel or t1Job would affect the calculated value of convertedHours, thus the recalculateConvertedHours() method is called.  Note in that example that method recalculateActualHours() is also called, suggesting the altering the value of t1Travel or t1Job affects more than one calculated property.
+
+-----------------------------------------------------------------------------
+
 ## TODO
 
-- [ ] [ML] Please include a section in TG consultancy guidelines documentation to provide instructions on how to use "tgprop-persistently-calculated" code template.  Timesheet.convertedHours would be a good example if implemented by the time you'll have opportunity to update the TG consultancy guidelines documentation. Otherwise please check with me for other example.
-
-      [18-Sep-2014 Timesheet.convertedHours is not implemented, and ML has done a poor job of providing an alternative example]
-
-- [ ] [ML] 2.1 As discussed, please consider copy-pasting code snippets in the way, which preserves syntax highlighting (e.g. from Eclipse for Microsoft).
+- [x] Nothing.
 
