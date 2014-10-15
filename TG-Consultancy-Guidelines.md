@@ -1219,6 +1219,16 @@ final BigDecimal one = new BigDecimal("1.1");
 
 Also note the constants BigDecimal.ZERO, BigDecimal.ONE and BigDecimal.TEN, which may further alleviate any potential rounding issues.
 
+It is also recommended to explicitly specify the precision and scale for BigDecmial properties, for example:
+
+```java
+@IsProperty
+@Readonly
+@MapTo(precision = 18, scale = 2)
+@Title(value = "Converted Hours", desc = "T1 hours + 1.5 * T1.5 hours + 2 * T2 hours")
+private BigDecimal convertedHours;
+```
+
 -----------------------------------------------------------------------------
 
 ## TODO
