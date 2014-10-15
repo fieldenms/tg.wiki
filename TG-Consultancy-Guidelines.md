@@ -35,7 +35,8 @@
 27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
 28. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
 29. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
-30. [TODO](#todo)
+30. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
+31. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -1198,29 +1199,33 @@ public class WorkActivityStatusDefiner implements IAfterChangeEventHandler<WorkA
 
 -----------------------------------------------------------------------------
 
+## Upon the use of BigDecimal
+
+For floating point numbers, the use of the BigDecimal type is recommended.  However when initialising a BigDecimal, do not use a floating point argument, as this could experience ruonding artifacts, resulting in a BigDecimal with a less than optimal level of precision.
+
+For example, instead of:
+
+```java
+final BigDecimal one = new BigDecimal(1.1);
+```
+
+, which produces 1.100000000000000088817841970012523233890533447265625, you should use a string argument like this:
+
+```java
+final BigDecimal one = new BigDecimal("1.1");
+```
+
+, which produces exactly 1.1.
+
+Also note the constants BigDecimal.ZERO, BigDecimal.ONE and BigDecimal.TEN, which may further alleviate any potential rounding issues.
+
+-----------------------------------------------------------------------------
+
 ## TODO
 
 - [ ] [ML] Please include a section in TG consultancy guidelines documentation to provide instructions on how to use "tgprop-persistently-calculated" code template.  Timesheet.convertedHours would be a good example if implemented by the time you'll have opportunity to update the TG consultancy guidelines documentation. Otherwise please check with me for other example.
 
-      [18-Sep-2014 The above is not implemented, and ML has done a poor job of providing an alternative example]
+      [18-Sep-2014 Timesheet.convertedHours is not implemented, and ML has done a poor job of providing an alternative example]
 
 - [ ] [ML] 2.1 As discussed, please consider copy-pasting code snippets in the way, which preserves syntax highlighting (e.g. from Eclipse for Microsoft).
-
-- [ ] [ML] 3.1. A section on use of BigDecimal, e.g. instead of
-
-      ```java
-      final BigDecimal one = new BigDecimal(1.1);
-      ```
-
-      (, which produces 1.100000000000000088817841970012523233890533447265625)
-
-      do
-
-      ```java
-      final BigDecimal one = new BigDecimal("1.1");
-      ```
-
-      (, which produces exactly 1.1)
-
-      Also encourage the use of BigDecimal.ZERO, BigDecimal.ONE and BigDecimal.TEN
 
