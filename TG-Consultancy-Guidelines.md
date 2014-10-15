@@ -296,7 +296,7 @@ _Prerequisite: A new app has been created from the archetype._
 
 6. Import the project using the steps outlined in The Book section 2.3.2 "Importing Project into Eclipse".  It is recommended to also setup a working set during project import for convenience.
 
-7. Run PopulateDb to create an initial consultancy database:
+7. Run `PopulateDb` to create an initial consultancy database:
 
    a. Switch to the Java perspective in Eclipse.
 
@@ -361,9 +361,9 @@ _Prerequisite: A new app has been created from the archetype._
 
    _Ensure that the command has finished successfully._
 
-6. Start Eclipse and import the new project/s into Eclipse.
+6. Start Eclipse and [import the new project/s into Eclipse](#importing-a-new-project-into-eclipse).
 
-7. Switch to the Java perspective in Eclipse before performing any consultancy.
+7. Switch to the Java perspective in Eclipse before performing any further consultancy.
 
 -----------------------------------------------------------------------------
 
