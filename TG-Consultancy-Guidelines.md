@@ -390,11 +390,11 @@ _Prerequisite: A new app has been created from the archetype._
 
    d. Select all Eclipse projects corresponding to the TG platform and press F5 to refresh.
 
-   e. Select Project â Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
+   e. Select Project - Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
 
 3. For the project itself (e.g. TTGAMS):
 
-   a. Navigate to the projectâs git working directory e.g. ~/git/TTGAMS
+   a. Navigate to the project's git working directory e.g. ~/git/TTGAMS
 
    b. Issue command:
 
