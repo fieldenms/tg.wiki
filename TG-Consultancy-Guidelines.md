@@ -1310,7 +1310,7 @@ An example of an actual property is as follows:
     }
 ```
 
-This is called from various related setters, where setting a particular value would affect the calculation, such as in teh following examples:
+This is called from various related setters, where setting a particular value would affect the calculation, such as in the following examples:
 
 ```java
     @Observable
