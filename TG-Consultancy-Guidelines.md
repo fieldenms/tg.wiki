@@ -545,7 +545,7 @@ _This is covered in more detail in The Book._
 
 6. Complete the required details by typing in the field place-holders and using Tab to move between them.
 
-7. Run PopulateDb to add the new column to the table in the database.
+7. Run `PopulateDb` to add the new column to the table in the database.
 
 8. If the property is boolean, then change the getter's name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
 
@@ -557,7 +557,7 @@ _This is covered in more detail in The Book._
 
 1. Switch to the Java perspective in Eclipse.
 
-2. With Shift-Ctrl-T locate the respective unit test class for the entity e.g. for Person the unit test class is called (slightly inconsistently) PersonnelTest, so the Open Type filter could be PersonT.  Select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
+2. With Shift-Ctrl-T locate the respective unit test class for the entity e.g. for Person the unit test class is called (slightly inconsistently) `PersonnelTest`, so the Open Type filter could be PersonT.  Select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
 
    Note also that unit tests are in the <project>-dao module.
 
@@ -682,11 +682,11 @@ This is covered in more detail in The Book.
 
 2. "One-2-Many" will create, essentially, a multi-segment key with multiple entity members.  To create one of these, select the class corresponding to the first segment of the key, and TG will automatically use that selected existing entity as the first segment.  Then you only need to add additional entities to the key as required.
 
-3. @KeyTitle in the new entity should be changed, typically to the same as the entity title.  For example:
+3. `@KeyTitle` in the new entity should be changed, typically to the same as the entity title.  For example:
 
    `@KeyTitle("Inventory Supplier")`
 
-4. The associated mixin would be generated with a syntax error in findDetails() method - orderBy() will have a reference to undefined "property_name" - this needs to be replaced with actual property name, typically @CompositeKeyMember(2).
+4. The associated mixin would be generated with a syntax error in `findDetails()` method - `orderBy()` will have a reference to undefined "property_name" - this needs to be replaced with actual property name, typically `@CompositeKeyMember(2)`.
 
       a. A new (artificial) One-2-Many entity WorkActivityPerson was created, with the intention of having WorkActivity as the first key member, and Person as the second.
 
@@ -730,7 +730,7 @@ This is covered in more detail in The Book.
 
 6. The package into, which the validator is placed should be the same package as the base class with ".validation" appended e.g. ```fielden.work.validation```
 
-7. Click the Add... button next to Interfaces and select IBeforeChangeEventHandler.  Click OK.
+7. Click the Add... button next to Interfaces and select `IBeforeChangeEventHandler`.  Click OK.
 
    [[tg_cons_guide_images/add_validator_03.png]]
 
@@ -798,7 +798,7 @@ This is covered in more detail in The Book.
    final List<WorkActivityStatusRequiredProperty> propList = coWorkActivityStatusRequiredProperty.getAllEntities(propQem);
    ```
 
-   This will use the QueryExecutionModel that was prepared earlier to actually retrieve data, returning it in a List<of the appropriate type>.  Note that a companion object is required.
+   This will use the `QueryExecutionModel` that was prepared earlier to actually retrieve data, returning it in a List<of the appropriate type>.  Note that a companion object is required.
 
 8. In order to process the data, you can iterate through the list, with a construct created as follows:
 
@@ -830,7 +830,7 @@ This is covered in more detail in The Book.
 
 3. Decide, which class would benefit from an auto-generated sequential key.  Open the corresponding DAO.  For example the Stocktake class would benefit from an auto-generated batch number, so open the StocktakeDao.java file.
 
-4. Override the save() method (if not already overridden, add to it if it is already overridden), and create something like the following ghoti:
+4. Override the `save()` method (if not already overridden, add to it if it is already overridden), and create something like the following ghoti:
 
    ```java
    @Override
@@ -917,7 +917,7 @@ Injection is a way of making some application functionality available by magic i
     }
    ```
 
-6. The key generator is used in the save() method (as described elsewhere in this document):
+6. The key generator is used in the `save()` method (as described elsewhere in this document):
 
    ```java
     @Override
@@ -1104,7 +1104,7 @@ Date properties should be named somethingDate, not dateSomething (e.g. transacti
 
 AbstractEntity.isPersisted() is useful in validators (i.e. @BeforeChange handlers) and definers (i.e. @AfterChange handlers) to determine if an entity has been saved (persisted) already, and thus apply different logic depending on whether it has or has not been persisted.  This bears some similarity to testing whether DataSet.State = dsInsert in Delphi.
 
-InventoryBinValidator is a good example of validator - any value is accepted for an Inventory, which was not yet persisted, but only declared bins are accepted for persisted Inventory.
+`InventoryBinValidator` is a good example of validator - any value is accepted for an Inventory, which was not yet persisted, but only declared bins are accepted for persisted Inventory.
 
 ```java
 public class InventoryBinValidator implements IBeforeChangeEventHandler<InventoryBin> {
@@ -1127,7 +1127,7 @@ public class InventoryBinValidator implements IBeforeChangeEventHandler<Inventor
 }
 ```
 
-WorkActivityTypeDefiner is a good example of definer - default values are populated for WA fields depending on WA Type only for a work activity, which was not yet persisted.
+`WorkActivityTypeDefiner` is a good example of definer - default values are populated for WA fields depending on WA Type only for a work activity, which was not yet persisted.
 
 ```java
 public class WorkActivityTypeDefiner implements IAfterChangeEventHandler<WorkActivityType> {
@@ -1146,7 +1146,7 @@ public class WorkActivityTypeDefiner implements IAfterChangeEventHandler<WorkAct
 }
 ```
 
-AbstractEntity.isPersisted() is also useful in companion Dao objects - refer WorkActivityDao, InventorySupplierDao etc.
+`AbstractEntity.isPersisted()` is also useful in companion Dao objects - refer WorkActivityDao, InventorySupplierDao etc.
 
 ```java
 public class WorkActivityDao extends CommonEntityDao<WorkActivity> implements IWorkActivity {
@@ -1165,9 +1165,9 @@ public class WorkActivityDao extends CommonEntityDao<WorkActivity> implements IW
 
 ## Upon the use of AbstractEntity.isInitialising()
 
-AbstractEntity.isInitialising() is useful in definers: while validators are not executed when an entity is instantiated from persistent storage, definers are.  AbstractEntity.isInitialising() is used to apply special logic in such situations.
+`AbstractEntity.isInitialising()` is useful in definers: while validators are not executed when an entity is instantiated from persistent storage, definers are.  `AbstractEntity.isInitialising()` is used to apply special logic in such situations.
 
-WorkActivityStatusDefiner is a good example - a different query is constructed if workActivity.isInitialising().
+`WorkActivityStatusDefiner` is a good example - a different query is constructed if `workActivity.isInitialising()`.
 
 ```java
 public class WorkActivityStatusDefiner implements IAfterChangeEventHandler<WorkActivityStatus> {
@@ -1330,7 +1330,7 @@ This is called from various related setters, where setting a particular value wo
     }
 ```
 
-In the above examples, changing the value of t1Travel or t1Job would affect the calculated value of convertedHours, thus the recalculateConvertedHours() method is called.  Note in that example that method recalculateActualHours() is also called, suggesting the altering the value of t1Travel or t1Job affects more than one calculated property.
+In the above examples, changing the value of t1Travel or t1Job would affect the calculated value of convertedHours, thus the `recalculateConvertedHours()` method is called.  Note in that example that method `recalculateActualHours()` is also called, suggesting the altering the value of t1Travel or t1Job affects more than one calculated property.
 
 -----------------------------------------------------------------------------
 
