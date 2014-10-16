@@ -568,19 +568,19 @@ _This is covered in more detail in The Book._
    Unit tests should be named as explicitly and verbosely specific as possible, all in lower case, and with underscores separating words in the name.  For example:
 
    Good unit test names:
-   - should_populate_closed_by_and_closed_date_when_closed_is_set_to_true()
-   - actual_duration_for_wa_without_actual_start_should_be_null()
-   - actual_duration_for_wa_with_actual_start_and_no_repair_finish_should_be_null()
+   - `should_populate_closed_by_and_closed_date_when_closed_is_set_to_true()`
+   - `actual_duration_for_wa_without_actual_start_should_be_null()`
+   - `actual_duration_for_wa_with_actual_start_and_no_repair_finish_should_be_null()`
 
    Bad unit test names:
-   - checkBinQuantityOnHandAndUnitPricePopulation()
-   - populate_closed_by()
-   - test_work_order_status()
+   - `checkBinQuantityOnHandAndUnitPricePopulation()`
+   - `populate_closed_by()`
+   - `test_work_order_status()`
 
    Terrible unit test names:
-   - test1()
-   - test_something()
-   - testSomethingElse()
+   - `test1()`
+   - `test_something()`
+   - `testSomethingElse()`
 
 4. Implement the test.
 
@@ -652,7 +652,7 @@ _This is covered in more detail in The Book._
 
    Inspect and adjust, if required, the checkboxes in the lower part of the dialog to specify whether a description is required, whether the entity should be persistent (saved in the database), whether mixin should be used, and whether deletion should be supported.
 
-   Note that the Superclass is always ua.com.fielden.platform.entity.AbstractEntity<String> and that this can be changed in the generated source after it is generated, for example if the key is really Integer.
+   Note that the Superclass is always `ua.com.fielden.platform.entity.AbstractEntity<String>` and that this can be changed in the generated source after it is generated, for example if the key is really Integer.
 
    [[tg_cons_guide_images/creating_new_master_entity_02.png]]
 
@@ -718,7 +718,7 @@ This is covered in more detail in The Book.
    private WorkActivity parentWorkActivity;
    ```
 
-4. ConversionFactorValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
+4. ParentWorkActivityValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
 
    [[tg_cons_guide_images/add_validator_01.png]]
 
@@ -853,7 +853,7 @@ This is covered in more detail in The Book.
    
    `entity.setKey(keyGen.nextNumber("ST"));` generates the next number from the "ST" sequence and assigns it to the entity's key.
 
-5. In PopulateDb add something like the following, to set an initial value for the "generator" (note that the comment serves to remind what that particular "generator" is used for):
+5. In `PopulateDb` add something like the following, to set an initial value for the "generator" (note that the comment serves to remind what that particular "generator" is used for):
 
    ```java
    save(new_(KeyNumber.class, "ST").setValue("0")); // used by Stocktake key generator
@@ -1102,7 +1102,7 @@ Date properties should be named somethingDate, not dateSomething (e.g. transacti
 
 ## Upon the use of AbstractEntity.isPersisted()
 
-AbstractEntity.isPersisted() is useful in validators (i.e. @BeforeChange handlers) and definers (i.e. @AfterChange handlers) to determine if an entity has been saved (persisted) already, and thus apply different logic depending on whether it has or has not been persisted.  This bears some similarity to testing whether DataSet.State = dsInsert in Delphi.
+`AbstractEntity.isPersisted()` is useful in validators (i.e. @BeforeChange handlers) and definers (i.e. @AfterChange handlers) to determine if an entity has been saved (persisted) already, and thus apply different logic depending on whether it has or has not been persisted.  This bears some similarity to testing whether `DataSet.State = dsInsert` in Delphi.
 
 `InventoryBinValidator` is a good example of validator - any value is accepted for an Inventory, which was not yet persisted, but only declared bins are accepted for persisted Inventory.
 
