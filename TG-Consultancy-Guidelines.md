@@ -1336,5 +1336,4 @@ In the above examples, changing the value of t1Travel or t1Job would affect the 
 
 ## TODO
 
-- [x] Nothing.
-
+- [ ] (On behalf of ML who is exercising his l33t and newly acquired delegation skillz) Once this issue (#74 in tg) has been completed, could you please update the TG consultancy guidelines wiki page to provide clear use cases, patterns and guidelines on where and how to apply annotations @Required, @NotNull and @Final
