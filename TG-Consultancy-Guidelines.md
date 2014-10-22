@@ -1340,7 +1340,8 @@ In the above examples, changing the value of t1Travel or t1Job would affect the 
 
 - [ ] [On behalf of Myroslav who is continuing to practice his delegation skillz] At your convenience, but ideally before or soon after this issue (TTGAMS issue #100) has been implemented, please add a section to TG consultancy guidelines wiki page, which would describe where and how to use @Dependent annotation.  The hint below is a good "rule of thumb" for determining whether the @Dependent annotation needs to be applied.
 
-```Incident: 15098
+```
+Incident: 15098
 
 Many property validators depend on other properties. This means that when the other property changes, this property needs to be re-validated.
 
