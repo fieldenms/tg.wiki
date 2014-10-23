@@ -1353,3 +1353,5 @@ In the above examples, changing the value of t1Travel or t1Job would affect the 
 
       Hint: search for property.getEntity() and then check the entity is used to get other properties - most likely these other properties need to have @Dependent added with the reference to the property being validated.
       ```
+
+- [ ] Describe TG Platform built-in StringValidator - refer EntityWithStringProperties and StringValidatorTestCase for an example where it is used to validate email address.  Note that TG source will probably be needed to find EntityWithStringProperties and StringValidatorTestCase.
