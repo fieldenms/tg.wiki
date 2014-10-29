@@ -59,6 +59,7 @@ This document provides guidelines for performing TG-related consultancy activiti
 - GitHub.com account (self-signup, contact ML or Rowdy to add you to FMS company account)
 - ssh key registered at FMS.ua (to access FMS.ua Git repositories) (contact 0H to arrange)
 - TG plugin for Eclipse (place into eclipse/dropins directory and restart Eclipse)
+  Note that TG Eclipse plugin is generated from ssh://gitolite@www.fielden.com.ua:10022/tg-eclipse-plugin (although 0H usually makes a binary copy available)
 - A copy of the latest edition of The Book i.e. "TG or !TG - The Developer's Guide"
 
 _Eclipse plugins are installed via Help - Install New Software..._
@@ -1355,3 +1356,5 @@ In the above examples, changing the value of t1Travel or t1Job would affect the 
       ```
 
 - [ ] [On behalf of Myroslav who is getting quite good at exercising his delegation skillz] Describe TG Platform built-in StringValidator - refer EntityWithStringProperties and StringValidatorTestCase for an example where it is used to validate email address.  Note that TG source will probably be needed to find EntityWithStringProperties and StringValidatorTestCase.
+
+- [ ] Enhance the section about constructing a meaningful message to suggest using format() function.
