@@ -1055,7 +1055,13 @@ The actual error message that is returned would look like:
 
 This is quite meaningful, should exactly correspond to the field labels that the user can see on the form, and explains what should be done to correct the situation.	
 
-Furthermore it has been suggested to use String.format to construct messages in TTGAMS.  This might involve the addition of ```import static java.lang.String.format;``` if imports are not automatically optimised.  And then do something like:
+### Java.lang.String.format
+
+Furthermore it has been suggested to use String.format to construct messages in TTGAMS.  If imports are not automatically organised, it may be necessary to:
+
+```import static java.lang.String.format;```
+
+Messages can then be constructed like:
 
 ```final String message = format("bla-bla %s bla-bla %s", value1, value2);```
 
@@ -1361,4 +1367,3 @@ In the above examples, changing the value of t1Travel or t1Job would affect the 
 
 - [ ] [On behalf of Myroslav who is getting quite good at exercising his delegation skillz] Describe TG Platform built-in StringValidator - refer EntityWithStringProperties and StringValidatorTestCase for an example where it is used to validate email address.  Note that TG source will probably be needed to find EntityWithStringProperties and StringValidatorTestCase.
 
-- [ ] Enhance the section about constructing a meaningful message to suggest using format() function.
