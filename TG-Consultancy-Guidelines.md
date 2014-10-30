@@ -1358,7 +1358,7 @@ To determine if @Dependent is applicable, search for property.getEntity() and th
 
 For example, from class Timesheet:
 
-```
+```java
     @IsProperty
     @Title("Craft/Employee")
     @MapTo
