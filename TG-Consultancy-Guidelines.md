@@ -37,7 +37,8 @@
 29. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
 30. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
 31. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
-32. [TODO](#todo)
+32. [Upon the use of @Dependent](#upon-the-use-of-dependent)
+33. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -1345,25 +1346,35 @@ In the above examples, changing the value of t1Travel or t1Job would affect the 
 
 -----------------------------------------------------------------------------
 
+## Upon the use of @Dependent
+
+Many property validators depend on other properties.  This means that when the other property changes, this property needs to be re-validated.
+
+In TG this is supported through @Dependent annotation.
+
+It is suspected that due to the learning nature of TTGAMS development, @Dependent annotation may not have been applied everywhere where it is appropriate.
+
+To determine if @Dependent is applicable, search for property.getEntity() and then check if the entity is used to get other properties - most likely these other properties need to have @Dependent added with the reference to the property being validated.
+
+For example, from class Timesheet:
+
+```
+    @IsProperty
+    @Title("Craft/Employee")
+    @MapTo
+    @BeforeChange({ @Handler(ActivatablePropertyValidator.class), @Handler(TimesheetPersonValidator.class) })
+    @CompositeKeyMember(1)
+    @Dependent(value = { "nightrateHours", "standbyHours", "phoneFix", "shiftLeave" })
+    private Person person;
+```
+
+This indicates that the properties `nightrateHours`, `standbyHours`, `phoneFix` and `shiftLeave` are dependent on `person`.  If property `person` changes, then the validation methods for the four specified fields are automatically triggered.
+
+-----------------------------------------------------------------------------
+
 ## TODO
 
 - [ ] [On behalf of ML who is exercising his l33t and newly acquired delegation skillz] Once this issue (#73 in tg) has been completed, could you please update the TG consultancy guidelines wiki page to provide clear use cases, patterns and guidelines on where and how to apply annotations @Required, @NotNull and @Final
-
-- [ ] [On behalf of Myroslav who is continuing to practice his delegation skillz] At your convenience, but ideally before or soon after this issue (TTGAMS issue #100) has been implemented, please add a section to TG consultancy guidelines wiki page, which would describe where and how to use @Dependent annotation.  The hint below is a good "rule of thumb" for determining whether the @Dependent annotation needs to be applied.
-
-      ```
-      Incident: 15098
-
-      Many property validators depend on other properties. This means that when the other property changes, this property needs to be re-validated.
-
-      In TG this is supported through @Dependent annotation.
-
-      It is suspected that due to the learning nature of TTGAMS development, @Dependent annotation may not have been applied everywhere where it is appropriate.
-
-      This issue is therefore created to review existing validators and apply @Dependent where required.
-
-      Hint: search for property.getEntity() and then check the entity is used to get other properties - most likely these other properties need to have @Dependent added with the reference to the property being validated.
-      ```
 
 - [ ] [On behalf of Myroslav who is getting quite good at exercising his delegation skillz] Describe TG Platform built-in StringValidator - refer EntityWithStringProperties and StringValidatorTestCase for an example where it is used to validate email address.  Note that TG source will probably be needed to find EntityWithStringProperties and StringValidatorTestCase.
 
