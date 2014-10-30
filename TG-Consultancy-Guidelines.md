@@ -38,7 +38,8 @@
 30. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
 31. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
 32. [Upon the use of @Dependent](#upon-the-use-of-dependent)
-33. [TODO](#todo)
+33. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
+34. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -1372,9 +1373,23 @@ This indicates that the properties `nightrateHours`, `standbyHours`, `phoneFix` 
 
 -----------------------------------------------------------------------------
 
+## Upon the use of StringValidator
+
+StringValidator is a validator for strings.  Using it, strings can be validated to ensure that they are valid strings.
+
+For example, to validate a string with a regular expression to ensure that the contents of the string represent a valid email address:
+
+```java
+    @IsProperty
+    @MapTo
+    @Title(value = "Email", desc = "Desc")
+    @BeforeChange(@Handler(value = StringValidator.class, str = {@StrParam(name = "regex", value = ".+\\@.+\\..+")}))
+    private String email;
+```
+
+-----------------------------------------------------------------------------
+
 ## TODO
 
 - [ ] [On behalf of ML who is exercising his l33t and newly acquired delegation skillz] Once this issue (#73 in tg) has been completed, could you please update the TG consultancy guidelines wiki page to provide clear use cases, patterns and guidelines on where and how to apply annotations @Required, @NotNull and @Final
-
-- [ ] [On behalf of Myroslav who is getting quite good at exercising his delegation skillz] Describe TG Platform built-in StringValidator - refer EntityWithStringProperties and StringValidatorTestCase for an example where it is used to validate email address.  Note that TG source will probably be needed to find EntityWithStringProperties and StringValidatorTestCase.
 
