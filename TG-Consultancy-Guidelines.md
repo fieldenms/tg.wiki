@@ -1055,6 +1055,10 @@ The actual error message that is returned would look like:
 
 This is quite meaningful, should exactly correspond to the field labels that the user can see on the form, and explains what should be done to correct the situation.	
 
+Furthermore it has been suggested to use String.format to construct messages in TTGAMS.  This might involve the addition of ```import static java.lang.String.format;``` if imports are not automatically optimised.  And then do something like:
+
+```final String message = format("bla-bla %s bla-bla %s", value1, value2);```
+
 -----------------------------------------------------------------------------
 
 ## Commit message format
