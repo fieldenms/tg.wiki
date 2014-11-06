@@ -2,8 +2,7 @@
 
 1. [Application profiling purposes](#app-profiling-purposes)
 2. [YourKit setup](#yourkit-setup)
-  1. [Installation and license](#installation-and-license)
-  2. [Involving profiling agent](#involving-profiling-agent)
+3. [Basic profiling](#basic-profiling)
 
 ## Application profiling purposes
 
@@ -26,3 +25,5 @@ To profile the remote / local application by YourKit the best way is to include 
  1. install YourKit to the profiling host;
  2. start YourKit GUI and provide a lisence key (required);
  3. connect to the profiled application (either choose from the list of local applications of select `Connect to remote application...` and enter _host_).
+
+## Basic profiling
