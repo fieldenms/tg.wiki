@@ -20,7 +20,7 @@ To profile the remote / local application by YourKit the best way is to include 
 
 1. To add profiler agent to the application:
  1. install YourKit to the application host;
- 2. include JVM parameter `-agentpath:_YOURKIT_HOME_DIR_/bin/linux-x86-64/libyjpagent.so` or `-agentpath:_YOURKIT_HOME_DIR_/bin/win32/yjpagent.dll` to app startup script (based on the app host's OS and CPU architecture).
+ 2. include JVM parameter `-agentpath:YOURKIT_HOME_DIR/bin/linux-x86-64/libyjpagent.so` or `-agentpath:YOURKIT_HOME_DIR/bin/win32/yjpagent.dll` to app startup script (based on the app host's OS and CPU architecture).
 
 2. To start application profiling GUI:
  1. install YourKit to the profiling host;
