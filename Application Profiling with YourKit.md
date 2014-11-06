@@ -27,3 +27,8 @@ To profile the remote / local application by YourKit the best way is to include 
  3. connect to the profiled application (either choose from the list of local applications of select `Connect to remote application...` and enter _host_).
 
 ## Basic profiling
+
+The basic profiling is intended to identify major application problems such as high CPU / memory utilisation, garbage collection problems, sockets, database connections and queries overflows etc. In most cases basic profiling is sufficient to investigate that problems and make appropriate decisions about the application logic, which cause that problems.
+
+### CPU usage
+Select some CPU intensive range to identify which java methods cause excessive utilisation.
