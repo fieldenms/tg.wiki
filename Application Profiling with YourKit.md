@@ -32,3 +32,4 @@ The basic profiling is intended to identify major application problems such as h
 
 ### CPU usage
 Select some CPU intensive range to identify which java methods cause excessive utilisation.
+[[yourkit_profiling_images/CPU-basic.png]]
