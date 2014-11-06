@@ -47,3 +47,9 @@ Memory tab shows a basic view of utilised memory with a separation to Old Genera
 Intensive garbage collection or its high frequency shows that there is no enough memory to efficiently process the data, which is created during application lifecycle.
 
 [[yourkit_profiling_images/garbage-collection-basic.png]]
+
+### Performance charts
+
+Performance charts include sockets, database connections / statements / preparedStatements, input / output streams, servlet requests and others. It is very useful when some of that resources are leaking or badly responsive.
+
+[[yourkit_profiling_images/perf-charts-sockets.png]]
