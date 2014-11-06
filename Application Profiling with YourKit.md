@@ -15,7 +15,7 @@ This is `application profiling` all about. And [YourKit](http://www.yourkit.com/
 ## YourKit setup
 To profile the remote / local application by YourKit the best way is to include YourKit agent in the application during its startup and then connect to the instrumented application using YourKit GUI.
 
-> Also there are capabilities to instrument the application during its normal lifecycle, but it has some limitations, especially when profiling is performed remotely.
+> Also there are capabilities to instrument the application during its normal lifecycle, but it has some limitations, especially when profiling is performed remotely (see [Attaching profiler agent to a running JVM](http://www.yourkit.com/docs/java/help/attach_agent.jsp)).
 
 1. To add profiler agent to the application:
  1. install YourKit to the application host;
