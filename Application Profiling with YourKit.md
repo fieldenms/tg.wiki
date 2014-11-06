@@ -62,3 +62,7 @@ To capture more details of CPU or memory usage there is a comprehensive tools: C
 > There are capabilities to calculate some CPU / memory details during application normal lifecycle, but it has some limitations, especially when profiling is performed remotely (see _Start CPU profiling_ and _Start Object Allocation Recording_ buttons).
 
 The snapshots can be huge -- their sizes are approximate to the sizes of the application memory, that is why we should be comfortable with the bandwidth (to transfer the snapshot from the remote host) and the disk / memory space (at the remote / local host).
+
+[[yourkit_profiling_images/memory-snapshot.png]]
+
+[[yourkit_profiling_images/cpu-snapshot.png]]
