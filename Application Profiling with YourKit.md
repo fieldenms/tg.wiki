@@ -35,3 +35,9 @@ The basic profiling is intended to identify major application problems such as h
 Select some CPU intensive range to identify which java methods cause excessive utilisation.
 
 [[yourkit_profiling_images/CPU-basic.png]]
+
+### Memory usage
+
+Memory tab shows a basic view of utilised memory with a separation to Old Generation and Eden Space, which are covered by All Allocated Pools. The Old Generation shows the objects that have survived after the garbage collection. Eden Space shows the objects that have been created recently and should be collected soon. All Allocated Pools show how much additional memory space JVM uses to be comfortable with garbage collcetion.
+
+[[yourkit_profiling_images/memory-basic.png]]
