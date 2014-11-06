@@ -12,3 +12,12 @@ It is very important to see _the big picture_ of how your application works, how
 But there is a good reason to see _the big picture_ during the application development stage to take a better control of, for example, leaking memory resources or CPU usage. This is not a subject of _premature optimisation_ but the subject to identify hardly visible programming insufficiencies and weaknesses. There is also a good time to monitor application health before releasing new major version to identify which parts of the application can be optimised.
 
 This is `application profiling` all about. And [YourKit](http://www.yourkit.com/) is one of the most comprehensive and stable profilers at Java profiling market.
+
+## YourKit setup
+To profile the remote / local application by YourKit the best way is to include YourKit agent in the application during its startup and then connect to the instrumented application using YourKit GUI.
+
+> Also there are capabilities to instrument the application during its normal lifecycle, but it has some limitations, especially when profiling is performed remotely.
+
+* To add profiler agent to the application:
+ 1. install YourKit to the application host
+ 2. include JVM parameter `-agentpath:_YOURKIT_HOME_DIR_/bin/linux-x86-64/libyjpagent.so` or `-agentpath:_YOURKIT_HOME_DIR_/bin/linux-x86-64/libyjpagent.so` to app startup script
