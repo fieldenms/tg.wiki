@@ -38,6 +38,12 @@ Select some CPU intensive range to identify which java methods cause excessive u
 
 ### Memory usage
 
-Memory tab shows a basic view of utilised memory with a separation to Old Generation and Eden Space, which are covered by All Allocated Pools. The Old Generation shows the objects that have survived after the garbage collection. Eden Space shows the objects that have been created recently and should be collected soon. All Allocated Pools show how much additional memory space JVM uses to be comfortable with garbage collcetion.
+Memory tab shows a basic view of utilised memory with a separation to Old Generation and Eden Space, which are covered by All Allocated Pools. The Old Generation shows the objects that have survived after the garbage collection. Eden Space shows the objects that have been created recently and should be collected soon. All Allocated Pools show how much additional memory space JVM uses to be comfortable with garbage collection.
 
 [[yourkit_profiling_images/memory-basic.png]]
+
+### Garbage collection
+
+Intensive garbage collection or its high frequency shows that there is no enough memory to efficiently process the data, which is created during application lifecycle.
+
+[[yourkit_profiling_images/garbage-collection-basic.png]]
