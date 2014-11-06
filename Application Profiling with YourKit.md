@@ -3,6 +3,7 @@
 1. [Application profiling purposes](#app-profiling-purposes)
 2. [YourKit setup](#yourkit-setup)
 3. [Basic profiling](#basic-profiling)
+4. [Detailed profiling](#detailed-profiling)
 
 ## Application profiling purposes
 
@@ -53,3 +54,9 @@ Intensive garbage collection or its high frequency shows that there is no enough
 Performance charts include sockets, database connections / statements / preparedStatements, input / output streams, servlet requests and others. It is very useful when some of that resources are leaking or badly responsive.
 
 [[yourkit_profiling_images/perf-charts-sockets.png]]
+
+## Detailed profiling
+
+To capture more details of CPU or memory usage there is a comprehensive tools: CPU and memory snapshots. They can be analysed from different perspectives and give us more accurate calculations.
+
+> There are capabilities to calculate some CPU / memory details during application normal lifecycle, but it has some limitations, especially when profiling is performed remotely (see _Start CPU profiling_ and _Start Object Allocation Recording_ buttons).
