@@ -36,7 +36,7 @@ More details on cards can be found [here](http://www.google.com/design/spec/comp
 
 #### Tables
 
-Tables as we know them from T32 or TG Swing UI are not well suitable from the perspective of responsive UI. Thus, an alternative approach would need to be developed. It is important to preserve the key benefits of tables, while ensuring usability on devices with different form factors -- desktop, tablet and mobile.
+Tables as we know them from T32 or TG Swing UI are not suitable from the perspective of responsive UI. Thus, an alternative approach would need to be developed. It is important to preserve the key benefits of tables, while ensuring usability on devices with different form factors -- desktop, tablet and mobile.
 
 *More details on the proposed design solution is coming into this session later.*
 
