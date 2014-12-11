@@ -87,7 +87,7 @@ develop ---------->
            \
         Issue-#30 --*---*-*->
 ```
-Commit all changes, push to the central repository and make a **pull request**. The **pull request** is a feature of github where the author basically request others to review and comment on the implemented changes. At this stage it's a good time for other developers to review changes, and even checkout the relevant feature branch to test the feature (refer the section below).
+Commit all changes, push to the central repository, make the final `maven` build to be sure that the feature does not break other functionality and make a **pull request**. The **pull request** is a feature of github where the author basically request others to review and comment on the implemented changes. At this stage it's a good time for other developers to review changes, and even checkout the relevant feature branch to test the feature (refer the section below).
 
 There would be a need to specify the ```base``` and ```compare``` branches upon creation of the **pull request**. In order correctly create a pull request for merging of a new feature, the value for ```base``` should be the ```develop``` branch, and the value for ```compare``` should be the name of the relevant feature branch (```Issue-#30``` in case of our example).
 
@@ -123,6 +123,12 @@ The deletion of the merged feature branch leads to a cleaner code tree and preve
 master ----------->
        \
 develop ------------*---*-*->
+```
+
+Please note also that additional git command can be used to clean up the references to the deleted origin branches (`gitg -all` or `git branch -r` will show correct branches):
+
+```
+git remote prune origin
 ```
 
 ### But what if there is a conflict?
