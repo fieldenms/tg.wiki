@@ -125,7 +125,7 @@ master ----------->
 develop ------------*---*-*->
 ```
 
-Please note also that additional git command can be used to clean up the references to the deleted origin branches (`gitg -all` or `git branch -r` will show correct branches):
+Please note also that additional git command can be used to clean up the references to the deleted origin branches (`gitg --all` or `git branch -r` will show correct branches):
 
 ```
 git remote prune origin
