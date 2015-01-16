@@ -17,6 +17,17 @@ There four main groups within Web API (this may change in the future by introduc
    Provides a way to specify the main application menu that is accessible via FAB (Floating Action Button). Main menu items can be provided with a title, an image and a corresponding view that gets activated upon item selection. Some of the menu items are provided out-of-the-box, such as `Logout`.
 
  * **View API**
+   
+   A set of APIs targeted at constructing views that may or may not contain a menu, and could either be associated with a main menu item, a menu item of another view with menu, or be a "floating" view in a dialog or not-dialog mode.
+An example of a "floating" view could be an entity master such as Work Activity Master that got open by tapping some work activity in Work Activity Centre.
+
+   View API consists of several more specialised APIs:
+   * **Entity Centre API** -- for construction of context-free entity centres.
+   * **Context Entity Centre API**  -- for construction of in-context entity centres such as "active work activities" as part of Vehicle Master.
+   * **Entity Master API** -- for construction of entity masters, which includes support for composite masters with a menu; it is important to understand that any entity could be used as the basis for an Entity Master, be that a persistent, functional or synthesised entity; this provides an extremely flexible approach where this API can be used for... 
+   * **Menu Holder API*
+   * **Menu API** -- to construct menu for an Entity Master or a Container View.
+   
  * **Layout API**
  * **Action API**
 
