@@ -44,6 +44,10 @@ A more detailed description for each of the above API is provided below.
 
 ## Actions API
 
-Actions are probably one of the most complex Web UI building blocks as they have to explicitly combine client and server-side interaction, and always have an execution context.
+Actions are probably one of the most complex Web UI building blocks as they have to explicitly combine client and server-side interaction, and always have an execution context. Therefore, an notion of an execution context and the ways to identify it is critical for this API. Also, there is a need to support at least limited, but custom client-side logic that could be specified by the application developer using Actions API in Java.
+
+### Action Context
+
+ 
 
 
