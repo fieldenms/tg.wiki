@@ -48,6 +48,23 @@ Actions are probably one of the most complex Web UI building blocks as they have
 
 ### Action Context
 
+An action context is automatically determined based on the type of view it is associated with. At this stage there are only three types of views that are relevant for a context discussion:
+
+ * **Entity Master Context** -- a context associated with an Entity Master.
+   
+   There are two cases here. One is related to actions effecting a master entity. Another is related to a actions effecting a dependent entity, which means that such action can be invoked on some subview of the Entity Master that is dedicated to editing or somehow actioning a dependent to the master entity.
+  
+   For the former case the context is represented by a master entity instance itself. For the latter case, the context is represented by both the master entity and the dependent entity instances.
+
+ * **Entity Centre** -- a context associated with an Entity Centre that in itself is context-free (i.e. does not form part of any other view that imposes some logic onto it).
+
+   The context for an action in this case is defined by the selection criteria (property/value pairs) and one or more entity instances that are represented in EGI.
+
+ * **Context Entity Centre**  -- a context associated with a Context Entity Centre, that is an Entity Centre that forms part of some Entity Master.
+
+   The context for an action in this case if defined by the master entity instance, the selection criteria (property/value pairs) and one or more entity instances that are represented in EGI.
+  
+
 ### Action's Client-Side Pre- and Post- Action 
  
 
