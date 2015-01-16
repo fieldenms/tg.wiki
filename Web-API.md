@@ -23,11 +23,14 @@ An example of a "floating" view could be an entity master such as Work Activity 
 
    View API consists of several more specialised APIs:
    * **Entity Centre API** -- for construction of context-free entity centres.
+
    * **Context Entity Centre API**  -- for construction of in-context entity centres such as "active work activities" as part of Vehicle Master.
-   * **Entity Master API** -- for construction of entity masters, which includes support for composite masters with a menu; it is important to understand that any entity could be used as the basis for an Entity Master, be that a persistent, functional or synthesised entity; this provides an extremely flexible approach where this API can be used for... 
-   * **Menu Holder API*
-   * **Menu API** -- to construct menu for an Entity Master or a Container View.
+
+   * **Entity Master API** -- for construction of entity masters, which includes support for composite masters with a menu; it is important to understand that any entity could be used as the basis for an Entity Master, be that a persistent, functional or synthesised entity.
+
+   * **Menu API** -- for menu construction that could be used either as part of Entity Masters (in this case navigation between items is governed by entity master states) or for composing seemingly independent views on a single view (no restriction for navigation between menu items, useful for making hight level views that are accessed directly from the main menu and many combine various Entity Centres and Masters).
    
- * **Layout API**
+ * **Layout API** -- for layouting UI widgets as part of any view such as Entity Masters or Entity Centres (e.g. selection criteria panel); it provides a way to specify different layout configurations for desktop, tablet and mobile phone devices.   
+
  * **Action API**
 
