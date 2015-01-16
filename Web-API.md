@@ -40,3 +40,10 @@ There four main groups within Web API (this may change in the future by introduc
    An API for constructing actions that can be invoked either by users via a direct interaction with UI widgets such as buttons, or programmatically via an appropriate client-side API support. There should be a number of out-of-the-box actions (e.g. `SaveAction`, `RefreshAction` for Entity Masters), but also the ability to construct custom actions that are associated with functional entities that provides a flexible and consistent way of executing server-side logic.
 
 
+A more detailed description for each of the above API is provided below. 
+
+## Actions API
+
+Actions are probably one of the most complex Web UI building blocks as they have to explicitly combine client and server-side interaction, and always have an execution context.
+
+
