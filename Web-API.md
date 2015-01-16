@@ -18,8 +18,9 @@ There four main groups within Web API (this may change in the future by introduc
 
  * **View API**
    
-   A set of APIs targeted at constructing views that may or may not contain a menu, and could either be associated with a main menu item, a menu item of another view with menu, or be a "floating" view in a dialog or not-dialog mode.
-An example of a "floating" view could be an entity master such as Work Activity Master that got open by tapping some work activity in Work Activity Centre.
+   A set of APIs targeted at constructing views that may or may not contain a menu, and could either be associated with a main menu item, a menu item of another view with menu, or be a "floating" view in a dialog or not-dialog mode. 
+   
+   An example of a "floating" view could be an entity master such as Work Activity Master that got open by tapping some work activity in Work Activity Centre.
 
    View API consists of several more specialised APIs:
    * **Entity Centre API** -- for construction of context-free entity centres.
@@ -30,7 +31,12 @@ An example of a "floating" view could be an entity master such as Work Activity 
 
    * **Menu API** -- for menu construction that could be used either as part of Entity Masters (in this case navigation between items is governed by entity master states) or for composing seemingly independent views on a single view (no restriction for navigation between menu items, useful for making hight level views that are accessed directly from the main menu and many combine various Entity Centres and Masters).
    
- * **Layout API** -- for layouting UI widgets as part of any view such as Entity Masters or Entity Centres (e.g. selection criteria panel); it provides a way to specify different layout configurations for desktop, tablet and mobile phone devices.   
+ * **Layout API**
+
+   An API for layouting UI widgets as part of any view such as Entity Masters or Entity Centres (e.g. selection criteria panel); it provides a way to specify different layout configurations for desktop, tablet and mobile phone devices.   
 
  * **Action API**
+   
+   An API for constructing actions that can be invoked either by users via a direct interaction with UI widgets such as buttons, or programmatically via an appropriate client-side API support. There should be a number of out-of-the-box actions (e.g. `SaveAction`, `RefreshAction` for Entity Masters), but also the ability to construct custom actions that are associated with functional entities that provides a flexible and consistent way of executing server-side logic.
+
 
