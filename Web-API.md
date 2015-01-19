@@ -46,13 +46,15 @@ A more detailed description for each of the above API is provided below.
 
 Actions are probably one of the most complex Web UI building blocks as they have to explicitly combine client and server-side interaction, and always have an execution context. Therefore, an notion of an execution context and the ways to identify it is critical for this API. Also, there is a need to support at least limited, but custom client-side logic that could be specified by the application developer using Actions API in Java.
 
+All custom actions (those constructed from scratch and not represented by some default action), are always associated with some functional entity. Such actions consist of JavaScript driven pre- and post-action and a Java action that corresponds to a method `save` call on the associated with action's functional entity companion object.
+
 ### Action Context
 
-An action context is automatically determined based on the type of view it is associated with. At this stage there are only three types of views that are relevant for a context discussion:
+An execution context for an action is critical for executing the server-side logic that is represented as method `save` of the functional entity (its companion object to be exact).  It can be automatically determined based on the type of view the action is associated with. At this stage there are only three types of views that are relevant for a context discussion:
 
  * **Entity Master Context** -- a context associated with an Entity Master.
    
-   There are two cases here. One is related to actions effecting a master entity. Another is related to a actions effecting a dependent entity, which means that such action can be invoked on some subview of the Entity Master that is dedicated to editing or somehow actioning a dependent to the master entity.
+   There are two cases here. One is related to actions effecting a master entity. Another is related to a actions effecting a dependent entity such as one-to-many and one-to-one representation (usually this means that such action can be invoked on some subview of the Entity Master that is dedicated to editing or somehow actioning a dependent to the master entity).
   
    For the former case the context is represented by a master entity instance itself. For the latter case, the context is represented by both the master entity and the dependent entity instances.
 
@@ -62,10 +64,15 @@ An action context is automatically determined based on the type of view it is as
 
  * **Context Entity Centre**  -- a context associated with a Context Entity Centre, that is an Entity Centre that forms part of some Entity Master.
 
-   The context for an action in this case is defined by the master entity instance, the selection criteria (property/value pairs) and one or more entity instances that are represented in EGI.
+   The context for an action in this case is defined by the master entity instance, the selection criteria (property/value pairs) and one or more entity instances that are represented in EGI. If the one-to-many association is represented using context entity centre then the same execution context is applicable.  
   
 
-### Action's Client-Side Pre- and Post- Action 
- 
+### Action's Client-Side Pre- and Post- Action
 
+At this stage client-side pre- and post-actions should be limited to "well known" interactions such as:
+
+ * Starting/finishing blocking layer.
+ * Displaying a simple prompt with "yes/no/cancel" options, but a custom message.
+ * Displaying informational dialog (INFO, WARNING or ERROR) with a custom message. 
+ 
 
