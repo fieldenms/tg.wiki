@@ -25,7 +25,7 @@ There four main groups within Web API (this may change in the future by introduc
    View API consists of several more specialised APIs:
    * **Entity Centre API** -- for construction of context-free entity centres.
 
-   * **Context Entity Centre API**  -- for construction of in-context entity centres such as "active work activities" as part of Vehicle Master.
+   * **Context Entity Centre API**  -- for construction of in-context entity centres such as "active work activities" as part of Vehicle Master; it is also envisaged that potentially one-to-many and even one-to-one associations could be represented using the same context entity centre approach. 
 
    * **Entity Master API** -- for construction of entity masters, which includes support for composite masters with a menu; it is important to understand that any entity could be used as the basis for an Entity Master, be that a persistent, functional or synthesised entity.
 
@@ -62,7 +62,7 @@ An action context is automatically determined based on the type of view it is as
 
  * **Context Entity Centre**  -- a context associated with a Context Entity Centre, that is an Entity Centre that forms part of some Entity Master.
 
-   The context for an action in this case if defined by the master entity instance, the selection criteria (property/value pairs) and one or more entity instances that are represented in EGI.
+   The context for an action in this case is defined by the master entity instance, the selection criteria (property/value pairs) and one or more entity instances that are represented in EGI.
   
 
 ### Action's Client-Side Pre- and Post- Action 
