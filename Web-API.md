@@ -69,10 +69,14 @@ An execution context for an action is critical for executing the server-side log
 
 ### Action's Client-Side Pre- and Post- Action
 
-At this stage client-side pre- and post-actions should be limited to "well known" interactions such as:
+At this stage client-side pre- and post-actions should be limited to "well known" visual interactions such as:
 
  * Starting/finishing blocking layer.
  * Displaying a simple prompt with "yes/no/cancel" options, but a custom message.
  * Displaying informational dialog (INFO, WARNING or ERROR) with a custom message. 
  
+And very specific, but also generic non-visual interactions:
+
+ * Assign a well known callback function to an action object that should be invoked at the specified time (e.g. action shows some entity master and the callback should be invoked at the time of that master switching into state POST_SAVE_SUCCESS). 
+
 
