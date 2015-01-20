@@ -39,8 +39,37 @@ There four main groups within Web API (this may change in the future by introduc
    
    An API for constructing actions that can be invoked either by users via a direct interaction with UI widgets such as buttons, or programmatically via an appropriate client-side API support. There should be a number of out-of-the-box actions (e.g. `SaveAction`, `RefreshAction` for Entity Masters), but also the ability to construct custom actions that are associated with functional entities that provides a flexible and consistent way of executing server-side logic.
 
-
 A more detailed description for each of the above API is provided below. 
+
+## View API
+
+### Entity Master API
+
+There are four standard actions that can be performed on any entity master:
+ * **New** -- corresponds to a POST request to the specified web resource.
+   
+   An action to create a new entity instance using the server-side `EntityProducer` logic.
+   Produces two client-side events:
+   
+   * `NEW_PRE_ACTION`
+   * `NEW_POST_ACTION` 
+
+ * **Refresh** -- corresponds to a GET request to the specified web resource.
+
+   An action to retrieve an existing entity instance by its ID using the server-side defined fetch strategy. Non-persistent entities should never be obtained using this action or the GET method for this matter.
+   Produces two client-side events:
+   
+   * `REFRESH_PRE_ACTION`
+   * `REFRESH_POST_ACTION` 
+
+ * Edit
+ * Save
+ * Delete
+
+The following standard entity master states are proposed:
+ * INIT -- entity master view is being initialised.
+ * VIEW -- entity master view is ready for 
+ * 
 
 ## Actions API
 
