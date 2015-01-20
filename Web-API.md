@@ -45,7 +45,7 @@ A more detailed description for each of the above API is provided below.
 
 ### Entity Master API
 
-There are four standard actions that can be performed on any entity master:
+There are five standard actions that can be performed on any entity master:
 
  * **New** -- corresponds to a PUT request to EntityResource.
    
