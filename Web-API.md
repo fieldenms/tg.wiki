@@ -46,6 +46,7 @@ A more detailed description for each of the above API is provided below.
 ### Entity Master API
 
 There are four standard actions that can be performed on any entity master:
+
  * **New** -- corresponds to a PUT request to EntityResource.
    
    An action to create a new entity instance using the server-side `EntityProducer` logic.
@@ -68,7 +69,7 @@ There are four standard actions that can be performed on any entity master:
 
    Produces two client-side events:
    
-   * `EDIT_PRE_ACTION`
+   * `EDIT_PRE_ACTION` -- puts UI editors into the editing mode.
    * `EDIT_POST_ACTION` -- should support passing of a server error.
  
  * **Save** -- corresponds to a POST request to EntityResource.
@@ -78,14 +79,18 @@ There are four standard actions that can be performed on any entity master:
    Produces two client-side events:
    
    * `SAVE_PRE_ACTION`
-   * `SAVE_POST_ACTION` -- should support passing of a server error.
+   * `SAVE_POST_ACTION` -- should support passing of a server error; puts UI editors into the readonly mode in case of no error. 
 
- * Delete
+ * **Cancel** -- rebinds Entity Master to the original entity, which was bound before actions New or Edit that preceded cancellation; there does not seem to be a need for any requests to EntityResource.
 
-The following standard entity master states are proposed:
- * INIT -- entity master view is being initialised.
- * VIEW -- entity master view is ready for 
- * 
+   An action to cancel client-side changes to an associated entity.
+
+   Produces two client-side events:
+   
+   * `CANCLE_PRE_ACTION`
+   * `CANCLE_POST_ACTION`
+
+
 
 ## Actions API
 
@@ -123,4 +128,3 @@ At this stage client-side pre- and post-actions should be limited to "well known
 And very specific, but also generic non-visual interactions:
 
  * Assign a well known callback function to an action object that should be invoked at the specified time (e.g. action shows some entity master and the callback should be invoked at the time of that master switching into state POST_SAVE_SUCCESS). 
-
