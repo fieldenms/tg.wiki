@@ -47,7 +47,7 @@ A more detailed description for each of the above API is provided below.
 
 #### Security
 
-Domain security should be incorporated into the Entity Master composition logic. For example if user has no access to entity method `save` then editing should not be enabled. The Entity Master should include a cue to the user that this capability is not provided. For example, the could be a different title background for readonly and editable entity masters.  
+Domain security should be incorporated into the Entity Master composition logic. For example if user has no access to entity method `save` then editing should not be enabled. The Entity Master should include a cue to the user that this capability is not provided. For example, there could be a different title or even page background for readonly and editable entity masters.  
 
 #### Standard Actions and Events
 
