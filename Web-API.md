@@ -46,24 +46,40 @@ A more detailed description for each of the above API is provided below.
 ### Entity Master API
 
 There are four standard actions that can be performed on any entity master:
- * **New** -- corresponds to a POST request to the specified web resource.
+ * **New** -- corresponds to a PUT request to EntityResource.
    
    An action to create a new entity instance using the server-side `EntityProducer` logic.
    Produces two client-side events:
    
    * `NEW_PRE_ACTION`
-   * `NEW_POST_ACTION` 
+   * `NEW_POST_ACTION` -- should support passing of a server error.
 
- * **Refresh** -- corresponds to a GET request to the specified web resource.
+ * **Refresh** -- corresponds to a GET request to EntityResource.
 
    An action to retrieve an existing entity instance by its ID using the server-side defined fetch strategy. Non-persistent entities should never be obtained using this action or the GET method for this matter.
    Produces two client-side events:
    
    * `REFRESH_PRE_ACTION`
-   * `REFRESH_POST_ACTION` 
+   * `REFRESH_POST_ACTION` -- should support passing of a server error. 
 
- * Edit
- * Save
+ * **Edit** -- corresponds to a HEAD request to EntityResource to check whether entity is stale (very lightweight), and a subsequent GET request in case entity is stale to the same web resource.
+
+   An action to check an existing entity staleness and retrieve it if necessary by its ID using the server-side defined fetch strategy. Entity Masters for non-persistent entities should not support this actions.
+
+   Produces two client-side events:
+   
+   * `EDIT_PRE_ACTION`
+   * `EDIT_POST_ACTION` -- should support passing of a server error.
+ 
+ * **Save** -- corresponds to a POST request to EntityResource.
+
+   An action to save associated entity changes, which results in the invocation of the entity's companion method `save`. 
+
+   Produces two client-side events:
+   
+   * `SAVE_PRE_ACTION`
+   * `SAVE_POST_ACTION` -- should support passing of a server error.
+
  * Delete
 
 The following standard entity master states are proposed:
@@ -107,5 +123,4 @@ At this stage client-side pre- and post-actions should be limited to "well known
 And very specific, but also generic non-visual interactions:
 
  * Assign a well known callback function to an action object that should be invoked at the specified time (e.g. action shows some entity master and the callback should be invoked at the time of that master switching into state POST_SAVE_SUCCESS). 
-
 
