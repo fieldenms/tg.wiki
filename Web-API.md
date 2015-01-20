@@ -88,7 +88,7 @@ There are five standard actions that can be performed on any entity master:
    Produces two client-side events:
    
    * `CANCLE_PRE_ACTION`
-   * `CANCLE_POST_ACTION`
+   * `CANCLE_POST_ACTION` -- puts UI editors into the readonly mode. 
 
 
 
