@@ -134,3 +134,5 @@ At this stage client-side pre- and post-actions should be limited to "well known
 And very specific, but also generic non-visual interactions:
 
  * Assign a well known callback function to an action object that should be invoked at the specified time (e.g. action shows some entity master and the callback should be invoked at the time of that master switching into state POST_SAVE_SUCCESS). 
+   
+   For example, there could be a need to enter a property value of some entity on its master, but the appropriate value does not exist yet (e.g. it is some other entity). So, instead of navigating away form that master to create a missing value and then come back and select just created entity, it would be best to support an ad-hoc entity creation via its own muster with an automatic assignment of the property in question immediate after the new entity has been created. At the same time, the master for that new entity could also be closed automatically. 
