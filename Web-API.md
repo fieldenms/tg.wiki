@@ -49,9 +49,9 @@ A more detailed description for each of the above API is provided below.
 
 Domain security should be incorporated into the Entity Master composition logic. For example if user has no access to entity method `save` then editing should not be enabled. The Entity Master should include a cue to the user that this capability is not provided. For example, there could be a different title or even page background for readonly and editable entity masters.  
 
-#### Standard Actions and Events
+#### Standard Actions and Their Events
 
-There are five standard actions that can be performed on any entity master:
+There are five standard actions that can be performed on any entity master. Each action fires a pre- and post-event at the client side, which can be used to provide a custom UI behaviour just before the action request gets dispatched to the server and immediately after a matching action response returns from the server.    
 
  * **New** -- corresponds to a PUT request to EntityResource.
    
@@ -96,7 +96,9 @@ There are five standard actions that can be performed on any entity master:
    * `CANCLE_PRE_ACTION`
    * `CANCLE_POST_ACTION` -- puts UI editors into the readonly mode. 
 
+#### Entity Master States
 
+Actions may 
 
 ## Actions API
 
