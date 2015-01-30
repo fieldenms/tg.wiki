@@ -98,7 +98,7 @@ There are five standard actions that can be performed on any entity master. Each
 
 #### Entity Master States
 
-Actions may 
+Entity Master have well defined states, which should be used to guide what actions can be used (enabled) and whether property editors can be used for entity mutation. Only actions (either standard or custom) can change the state of entity masters.
 
 ## Actions API
 
