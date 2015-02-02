@@ -21,3 +21,5 @@ Compound Entity Master should be used to represent complex entities -- those tha
 The way to represent one-2-one association should be as per Swing UI, where a separate menu entry is associated with panel with located on it editors for properties of the dependent entity. It can be thought of as an embedded simple master, provisioning for standard and custom actions. 
 
 The one-2-many association should be represented by a Custom Entity Centre with ability to edit and add new dependent entity instances by invoking a corresponding Simple Entity Master in a dialog mode. 
+
+[[web_api/compound-master-one-2-many.png]]
