@@ -98,7 +98,19 @@ There are five standard actions that can be performed on any entity master. Each
 
 #### Entity Master States
 
-Entity Master have well defined states, which should be used to guide what actions can be used (enabled) and whether property editors can be used for entity mutation. Only actions (either standard or custom) can change the state of entity masters.
+Entity Master have well defined states, which should be used to guide what actions that are associated with a master, are enabled/disabled and whether property editors can be used for entity mutation. Only actions (either standard or custom) can change the state of entity masters.
+
+ * `EDIT` -- a state that puts all property editors on Entity Master into an editable state; of course, some editors may not become editable due to entity semantics such as read-only properties; also, turns off/on relevant Entity Master actions.
+
+ * `VIEW` -- a state that puts all property editors on Entity Master into a read-only state, which prohibits direct modification of the values; also, turns off/on relevant Entity Master actions.
+
+#### Entity Master Actions
+
+All actions on Entity Masters belong to two categories:
+
+ * **Entity related** -- the semantics of such actions pertains to an entity as a whole; for example, action **Authorise** semantically is related to an entity, even though the underlying change really just updates its single property `status`; actions in this category should only be enabled when Entity Master is in state `VIEW`. This is required to make sure that all entity changes are persisted. Often, the post-action of such actions should lead to invocation of a standard action `Refresh` to make sure that the latest data is displayed to the user.
+
+ * **Property related** -- the semantics of such actions pertains to a single property modification; such actions should only be enabled when Entity Master is in EDIT state; as good example of such action is ad-hoc creation of new value to be assigned to a specific property; there should always be a visual cue that associates action with a specific property such as a button that is located next to a property editor.
 
 ## Actions API
 
