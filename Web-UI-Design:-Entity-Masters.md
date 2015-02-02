@@ -15,3 +15,6 @@ At the same time simple dependent entities can also be represented using Simple 
 Simple Entity Masters could be displayed either in a modal or normal way. The modal way usually has a very specific purpose of either providing a quick preview of some entity or create a simple entity ad-hoc, or provide data for some action (and thus execute that action). A Simple Entity Master in a dialog form should only have two buttons -- `CANCEL` and `OK` -- and should always be displayed in the `EDIT` state. The `OK` button should correspond to action `Save` with appropriately defined `POST-SAVE` action. The `CANCEL` button, should simply close the dialog and fire the `POST-CANCEL` event. 
 
 ### Compound Entity Master 
+
+Compound Entity Master should be used to represent complex entities -- those that have a master role in one-2-one and one-2-many associations. Such masters are equipped with a menu that provides a way to navigate between their compound parts. The depth of the menu should be limited to one, consisting of the top level and the level below at the maximum. This constraint will ensure simplicity of the navigation system from the user perspective under assumption that it should always be possible to arrange Entity Master menu in this way.
+
