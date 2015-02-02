@@ -8,7 +8,7 @@ There are two kinds of Entity Master, each operating in their well defined and v
 
 ### Simple Entity Master
 
-An entity master that represents an entity without dependent entities or a dependent entity itself. For example, a majority of table code entities have no dependent entities and can be conveniently represented using a Simple Entity Master (e.g. entity `Address` or `Rego`). 
+Simple Entity Masters should be used to represent an entity without dependent entities or a dependent entity itself. For example, a majority of table code entities have no dependent entities and can be conveniently represented using a Simple Entity Master (e.g. entity `Address` or `Rego`). 
 
 At the same time simple dependent entities can also be represented using Simple Entity Masters. For example, `WaDirectCharge` is an entity that attains its meaning strictly in the context of some `WorkActivity`, has no dependent entities and can be conveniently represented on a Simple Entity Master. However, in this case the master should carry the information about the master entity. In case of this example, a specific work activity. This information is critical for both validation and persistence of dependent entities.
 
