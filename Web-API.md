@@ -104,14 +104,6 @@ Entity Master have well defined states, which should be used to guide what actio
 
  * `VIEW` -- a state that puts all property editors on Entity Master into a read-only state, which prohibits direct modification of the values; also, turns off/on relevant Entity Master actions.
 
-#### Entity Master Actions
-
-All actions on Entity Masters belong to two categories:
-
- * **Entity related** -- the semantics of such actions pertains to an entity as a whole; for example, action **Authorise** semantically is related to an entity, even though the underlying change really just updates its single property `status`; actions in this category should only be enabled when Entity Master is in state `VIEW`. This is required to make sure that all entity changes are persisted. Often, the post-action of such actions should lead to invocation of a standard action `Refresh` to make sure that the latest data is displayed to the user.
-
- * **Property related** -- the semantics of such actions pertains to a single property modification; such actions should only be enabled when Entity Master is in EDIT state; as good example of such action is ad-hoc creation of new value to be assigned to a specific property; there should always be a visual cue that associates action with a specific property such as a button that is located next to a property editor.
-
 ## Actions API
 
 Actions are probably one of the most complex Web UI building blocks as they have to explicitly combine client and server-side interaction, and always have an execution context. Therefore, an notion of an execution context and the ways to identify it is critical for this API. Also, there is a need to support at least limited, but custom client-side logic that could be specified by the application developer using Actions API in Java.
