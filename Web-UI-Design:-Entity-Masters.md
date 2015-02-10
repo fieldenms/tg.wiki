@@ -38,9 +38,16 @@ It is proposed that a single *property related* action should be represented by 
 
 There could be a situation where more than one *property action* is required. In such cases [a paper-menu-button](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-menu-button) should be used, which basically looks like a `paper-icon-button`, but invokes a dropdown menu with a selection of actions to perform. 
 
+While designing the user interaction, the use of a single action should be preferred over the use of menu-button. This ensures simpler and more functional (usable) UX.
+
 Action API should provide a way to specify upon what Entity Master state a property action becomes enabled. From the layout perspective, the action icon button should considered as an extension of the widget (e.g. an input) that represents a corresponding property. This basically means that when calculating the width for placing a property editor, the icon button width should also be taken into account as depicted on the image below. 
 
 [[web_api/property-action-inlined.png | height = 250px]]
 
 Icon buttons are a good approach as they are based on SVG with transparent background. This makes them very light weight, almost translucent, and thus not "jumping into the face".
 
+### Entity action affordance
+
+Entity actions should be located at the bottom of the page, beneath all property editors and other property related widgets. It is proposed that entity actions be represented by a raised button such as [a paper-button](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-button). Although, the use of icons on raised button is permitted, a simple text with a nice ink effect should be preferred.
+
+If at all possible the buttons should be aligned vertically on a single line. The width of all buttons should be the same. If not all buttons can be fit to a single horizontal line, for example, due to a narrow window or screen, then those action buttons that do not fit of the right should wrap to a new line.
