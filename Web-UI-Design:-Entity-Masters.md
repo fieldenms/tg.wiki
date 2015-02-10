@@ -52,4 +52,6 @@ Entity actions should be located at the bottom of the page, beneath all property
 
 If at all possible the buttons should be aligned vertically on a single line. The width of all buttons should be the same. If not all buttons can be fit to a single horizontal line, for example, due to a narrow window or screen, then those action buttons that do not fit on the right should wrap to a new line.
 
+[[web_api/entity-actions-layout.png]]
+
 Similar as for *property actions*, Action API should provide a way to specify upon what Entity Master state an *entity action* should become enabled. The default actions such as `Save` and `Edit` have this information embedded and there should be no way to change it.
