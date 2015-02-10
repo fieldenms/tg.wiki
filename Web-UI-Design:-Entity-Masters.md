@@ -40,4 +40,5 @@ There could be a situation where more than one *property action* is required. In
 
 Action API should provide a way to specify upon what Entity Master state a property action becomes enabled. From the layout perspective, the action icon button should considered as an extension of the widget (e.g. an input) that represents a corresponding property. This basically means that when calculating the width for placing a property editor, the icon button width should also be taken into account as depicted on the image below. 
 
-[[web_api/property-action-inlined.png]]
+[[web_api/property-action-inlined.png | height = 250px]]
+
