@@ -50,4 +50,4 @@ Icon buttons are a good approach as they are based on SVG with transparent backg
 
 Entity actions should be located at the bottom of the page, beneath all property editors and other property related widgets. It is proposed that entity actions be represented by a raised button such as [a paper-button](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-button). Although, the use of icons on raised button is permitted, a simple text with a nice ink effect should be preferred.
 
-If at all possible the buttons should be aligned vertically on a single line. The width of all buttons should be the same. If not all buttons can be fit to a single horizontal line, for example, due to a narrow window or screen, then those action buttons that do not fit of the right should wrap to a new line.
+If at all possible the buttons should be aligned vertically on a single line. The width of all buttons should be the same. If not all buttons can be fit to a single horizontal line, for example, due to a narrow window or screen, then those action buttons that do not fit on the right should wrap to a new line.
