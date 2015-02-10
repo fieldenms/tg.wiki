@@ -38,4 +38,4 @@ It is proposed that a single *property related* action should be represented by 
 
 There could be a situation where more than one *property action* is required. In such cases [a paper-menu-button](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-menu-button) should be used, which basically looks like a `paper-icon-button`, but invokes a dropdown menu with a selection of actions to perform. 
 
-Action API should provide a way to specify upon what Entity Master state a property action becomes enabled.
+Action API should provide a way to specify upon what Entity Master state a property action becomes enabled. From the layout perspective, the action icon button should considered as an extension of the widget (e.g. an input) that represents a corresponding property. This basically means that when calculating the width for placing a property editor, the icon button width should also be taken into account as depicted on the image below. 
