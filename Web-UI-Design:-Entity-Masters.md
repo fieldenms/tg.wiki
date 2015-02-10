@@ -42,3 +42,5 @@ Action API should provide a way to specify upon what Entity Master state a prope
 
 [[web_api/property-action-inlined.png | height = 250px]]
 
+Icon buttons are a good approach as they are based on SVG with transparent background. This makes them very light weight, almost translucent, and thus not "jumping into the face".
+
