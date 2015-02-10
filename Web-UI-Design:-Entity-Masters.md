@@ -31,3 +31,11 @@ All actions on Entity Masters regardless of whether this is a Simple or a Compou
  * **Entity related** -- the semantics of such actions pertains to an entity as a whole; for example, action **Authorise** semantically is related to an entity, even though the underlying change really just updates its single property `status`; actions in this category should only be enabled when Entity Master is in state `VIEW`. This is required to make sure that all entity changes are persisted. Often, the post-action of such actions should lead to invocation of a standard action `Refresh` to make sure that the latest data is displayed to the user.
 
  * **Property related** -- the semantics of such actions pertains to a single property modification; such actions should only be enabled when Entity Master is in EDIT state; as good example of such action is ad-hoc creation of new value to be assigned to a specific property; there should always be a visual cue that associates action with a specific property such as a button that is located next to a property editor.
+
+### Property action affordance
+
+It is proposed that a single *property related* action should be represented by using icon buttons, located immediately to the right of a property editor. In case of Polymer this should be [a paper-icon-button](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-icon-button). 
+
+There could be a situation where more than one *property action* is required. In such cases [a paper-menu-button](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-menu-button) should be used, which basically looks like a `paper-icon-button`, but invokes a dropdown menu with a selection of actions to perform. 
+
+Action API should provide a way to specify upon what Entity Master state a property action becomes enabled.
