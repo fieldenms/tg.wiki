@@ -23,3 +23,11 @@ The way to represent one-2-one association should be as per Swing UI, where a se
 The one-2-many association should be represented by a Custom Entity Centre with ability to edit and add new dependent entity instances by invoking a corresponding Simple Entity Master in a dialog mode. 
 
 [[web_api/compound-master-one-2-many.png]]
+
+## Entity Master Actions
+
+All actions on Entity Masters regardless of whether this is a Simple or a Compound Master belong to two categories:
+
+ * **Entity related** -- the semantics of such actions pertains to an entity as a whole; for example, action **Authorise** semantically is related to an entity, even though the underlying change really just updates its single property `status`; actions in this category should only be enabled when Entity Master is in state `VIEW`. This is required to make sure that all entity changes are persisted. Often, the post-action of such actions should lead to invocation of a standard action `Refresh` to make sure that the latest data is displayed to the user.
+
+ * **Property related** -- the semantics of such actions pertains to a single property modification; such actions should only be enabled when Entity Master is in EDIT state; as good example of such action is ad-hoc creation of new value to be assigned to a specific property; there should always be a visual cue that associates action with a specific property such as a button that is located next to a property editor.
