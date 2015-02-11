@@ -55,3 +55,11 @@ If at all possible the buttons should be aligned vertically on a single line. Th
 [[web_api/entity-actions-layout.png]]
 
 Similar as for *property actions*, Action API should provide a way to specify upon what Entity Master state an *entity action* should become enabled. The default actions such as `Save` and `Edit` have this information embedded and there should be no way to change it.
+
+### When actions should not be executed?
+
+Under normal circumstances an Entity Master should be in one of two states -- `EDIT` or `VIEW`. Actions become enabled or disabled according to their definition based on these states.
+
+However, there could be a situation where transition from one state to another might take longer than few milliseconds, and during this period the buttons that would become disabled in the destination state could still be pressed by the user.
+
+Therefore, it is important to prevent action execution until the state is undetermined. The client side implementation of actions should take this into account and provide a generic behviour whereby their execution is prevented for an undetermined master state.
