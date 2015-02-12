@@ -12,3 +12,12 @@ Next paragraph explains what all this brackets and attributes means.
 
 ## Layout Specification
 
+Let's take a closer look at the previously mentioned layout specification: 
+
+`"['center', 'start-justified', ['margin-left:20px'],[]]"`.
+
+This specification consists of square brackets: `[.., [], []]` and attributes like: `center, start-justified, margin-left:20px`. Square brackets determine the containers or components and attributes define styles for container or component or some layout behaviour.
+
+### Container and components
+
+As mentioned above square brackets in the layout specification determine the containers or components. Square brackets those have inner opening and closing brackets determine the container. The empty square brackets or square brackets with attributes determine the placeholder for component. 
