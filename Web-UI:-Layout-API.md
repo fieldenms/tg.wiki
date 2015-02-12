@@ -20,4 +20,4 @@ This specification consists of square brackets: `[.., [], []]` and attributes li
 
 ### Container and components
 
-As mentioned above square brackets in the layout specification determine the containers or components. Square brackets those have inner opening and closing brackets determine the container. The empty square brackets or square brackets with attributes determine the placeholder for component. 
+As mentioned above square brackets in the layout specification determine the containers or components. Square brackets those have inner opening and closing brackets determine the container. The empty square brackets or square brackets with attributes determine the placeholder for component. Each container by default layouts it's inner container or component vertically or horizontally interchangeably. The outermost container layouts it's children vertically and it's inner container layouts it's children horizontally and so on. This default behavior of the container can be changed by explicitly specifying `vertical` or `horizontal` layout attribute. 
