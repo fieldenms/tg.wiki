@@ -5,6 +5,7 @@ Everything in TG is modelled by means of fractal objects -- an entity and its co
 1. [Kinds of Entity Masters](#kinds-of-entity-masters)
   1. [Simple Entity Master](#simple-entity-master)
   2. [Compound Entity Master](#compound-entity-master)
+  3. [Multistep Entity Master](#multistep-entity-master)
 2. [Entity Master Actions](#entity-master-actions)
   1. [Property action affordance](#property-action-affordance)
   2. [Entity action affordance](#entity-action-affordance)
@@ -32,6 +33,15 @@ The way to represent one-2-one association should be as per Swing UI, where a se
 The one-2-many association should be represented by a Custom Entity Centre with ability to edit and add new dependent entity instances by invoking a corresponding Simple Entity Master in a dialog mode. 
 
 [[web_api/compound-master-one-2-many.png]]
+
+
+### Multistep Entity Master
+
+The Multistep Entity Masters should represent a *wizard like* approach to data entry, where information gets entered page by page (step by step). There are two possible ways to implement Multistep Entity Masters:
+
+1. Multi entity approach where each page has a separate entity behind (persistent or most likely functional) with its own web-resource and a companion object. Pressing button `Next` should result in a POST request to a corresponding web-resource to "execute" (save) a presented entity instance. If such execution is successful, the client navigates to the next page, which gets associated with a returned entity instance of a different type. Otherwise an error is presented to the user and the current page does not change. The process continues until the last page results in a successful POST request.
+
+2. Single entity approach where a single entity instance get its properties populated at different steps of the Multistep Entity Master (i.e. on different pages). Actuation of the `Next` button on every page should result in a POST request to the same entity specific web-resource. But, each time the entity instance would have more of its properties populated. Basically, is page in the Multistep Entity Master represents a set of logically grouped properties of the same entity instance that should be entered at the same time. 
 
 ## Entity Master Actions
 
