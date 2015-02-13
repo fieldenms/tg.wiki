@@ -24,4 +24,4 @@ As mentioned above square brackets in the layout specification determine the con
 
 **Layout specification:** `"[[[],[]],[[],[]]]"`
 
-**Result:** [[layout_api/simple_example.png]]
+**Result:** 
