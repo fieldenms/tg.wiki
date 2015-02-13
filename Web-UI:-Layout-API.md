@@ -36,6 +36,6 @@ Let's change it's default layout behaviour.
 
 [[layout_api/layout_changed.png]]
 
-Below is a screenshot that explains the whole idea of brackets in TG Flex Layout:
+Below is an image that explains the whole idea of brackets in TG Flex Layout:
 
 [[layout_api/explained_specification.png]]
