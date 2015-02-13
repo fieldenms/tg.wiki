@@ -24,4 +24,18 @@ As mentioned above square brackets in the layout specification determine the con
 
 **Layout specification:** `"[[[],[]],[[],[]]]"`
 
-**Result:** 
+**Result:**
+
+[[layout_api/simple_example.png]]
+
+Let's change it's default layout behaviour.
+
+**Layout specification:** `"['horizontal',['vertical',[],[]],['vertical',[],[]]]"`
+
+**Result:**
+
+[[layout_api/layout_changed.png]]
+
+Below is a screenshot that explains the whole idea of brackets in TG Flex Layout:
+
+[[layout_api/explained_specification.png]]
