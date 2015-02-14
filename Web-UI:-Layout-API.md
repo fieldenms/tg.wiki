@@ -20,7 +20,7 @@ This specification consists of square brackets: `[.., [], []]` and attributes li
 
 ### Container and components
 
-As mentioned above square brackets in the layout specification determine the containers or components. Square brackets those have inner opening and closing brackets determine the container. The empty square brackets or square brackets with attributes determine the placeholder for component. Each container by default layouts it's inner container or component vertically or horizontally interchangeably starting from `vertical` layout for the outermost container. This default behavior of the container can be changed by explicitly specifying `vertical` or `horizontal` layout attribute. For example:
+As mentioned above square brackets in the layout specification determine the containers or components. Square brackets those have inner opening and closing brackets determine the container. The empty square brackets or square brackets with attributes determine the placeholder for a component. Each container by default layouts its inner container or a component either vertically or horizontally, which corresponds to a column or a row respectively. This layout orientation alternates, starting with `vertical` orientation (a column) for the outermost container. This default behaviour of the container can be changed by explicitly specifying `vertical` or `horizontal` layout attribute. For example, the following layout declares that the outermost container is a column, which consists of two rows that in turn consist of two columns.
 
 **Layout specification:** `"[[[],[]],[[],[]]]"`
 
