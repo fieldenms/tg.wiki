@@ -21,3 +21,5 @@ Tab view is a component designed to hold two or more container view, where each 
 In general, the `EDIT` and `VIEW` state should have a compositional or hierarchical nature. This way any component may always obtain its state by querying subcomponents.
 
 The tab view should not be overused. At this stage its main application is to provide a convenient representation for entity centres, where selection parameters and the actual search result should be placed on different tabs.
+
+Like actions and menu items, tabs should have scoped names and API to programatically active a tab by its name.
