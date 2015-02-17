@@ -12,4 +12,4 @@ Some most essential characteristics of container views are:
 
 The last item about suggests that like simple entity masters, container view should also have explicit support for `EDIT` and `VIEW` states. However, in case of container views the state should be calculated by interrogating its embedded components. If at least one component is in state `EDIT` then the container should also report state `EDIT`. Otherwise, state `VIEW`.
 
-Container's support for state makes it well suited for integration with a menu where navigation between menu items should be governed by the state of the current view. If it is `EDIT` then no other item should be selected. 
+Container's support for state makes it well suited for integration with a menu where navigation between menu items should be governed by the state of the current view. If it is `EDIT` then switching to any other menu item should be prohibited. The user should be informed of the reason for not being able to switch by a [toast](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-toast) with a relevant message. 
