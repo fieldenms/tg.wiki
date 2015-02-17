@@ -12,4 +12,12 @@ Some most essential characteristics of container views are:
 
 The last item about suggests that like simple entity masters, container view should also have explicit support for `EDIT` and `VIEW` states. However, in case of container views the state should be calculated by interrogating its embedded components. If at least one component is in state `EDIT` then the container should also report state `EDIT`. Otherwise, state `VIEW`.
 
-Container's support for state makes it well suited for integration with a menu where navigation between menu items should be governed by the state of the current view. If it is `EDIT` then switching to any other menu item should be prohibited. The user should be informed of the reason for not being able to switch by a [toast](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-toast) with a relevant message. 
+Container's support for state makes it well suited for integration with a menu where navigation between menu items should be governed by the state of the current view. If it is `EDIT` then switching to any other menu item should be prohibited. The user should be informed of the reason for not being able to switch by a [toast](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-toast) with a relevant message.
+
+## Tab View
+
+Tab view is a component designed to hold two or more container view, where each tab corresponds to a separate container. The tabs should be thought of as "horizontal menu", where switching between tabs is governed by exact same rules -- the state of the current view. A tab view component should be implemented using [polymer tabs](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-tabs), and should also support the notion of `EDIT` and `VIEW` state.
+
+In general, the `EDIT` and `VIEW` state should have a compositional or hierarchical nature. This way any component may always obtain its state by querying subcomponents.
+
+The tab view should not be overused. At this stage its main application is to provide a convenient representation for entity centres, where selection parameters and the actual search result should be placed on different tabs.
