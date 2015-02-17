@@ -41,3 +41,7 @@ Switching between menu items is governed by two factors:
    Access to menu items should be controlled by a `base-user` of the currently logged in user. As part of Swing UI, inaccessible menu items would not even be presented to the user (i.e. they where invisible). 
 
    Such approach was deemed to be very convenient as it provided a way to customise application menu for different groups of users that share the same `base-user`.
+
+## Scope and naming
+
+Each menu has its scope. All items of the same menu should be provided with unique names by using Java API. These name then would be used to access menu items programmatically at the client side using JavaScript API.
