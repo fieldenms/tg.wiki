@@ -23,3 +23,21 @@ In general, the `EDIT` and `VIEW` state should have a compositional or hierarchi
 The tab view should not be overused. At this stage its main application is to provide a convenient representation for entity centres, where selection parameters and the actual search result should be placed on different tabs.
 
 Like actions and menu items, tabs should have scoped names and API to programatically active a tab by its name.
+
+# Menu and Menu Items
+
+A menu consists of "actionable" and "group" items. Group items have no separate views. Therefore, tapping them only leads to expanding/collapsing of the underlying menu items.
+
+An actionable item is always associated with some view, which could be a container view, a tab view or a simple master. Therefore, tapping an actionable item would always result in a component loading (either from a remote resource or stored locally).
+
+Switching between menu items is governed by two factors:
+
+1. The sate of the current view.
+
+   If the sate of the current view, and there always is a current view due to the fact that the top most menu item gets activated automatically if no other item was activated programmatically, is in sate `EDIT` then switching to any other menu item is prohibited.
+
+2. Security settings for current user.
+
+   Access to menu items should be controlled by a `base-user` of the currently logged in user. As part of Swing UI, inaccessible menu items would not even be presented to the user (i.e. they where invisible). 
+
+   Such approach was deemed to be very convenient as it provided a way to customise application menu for different groups of users that share the same `base-user`.
