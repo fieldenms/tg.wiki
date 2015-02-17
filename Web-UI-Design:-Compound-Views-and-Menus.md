@@ -44,4 +44,10 @@ Switching between menu items is governed by two factors:
 
 ## Scope and naming
 
-Each menu has its scope. All items of the same menu should be provided with unique names by using Java API. These name then would be used to access menu items programmatically at the client side using JavaScript API.
+Each menu has its scope. All items of the same menu should be provided with unique names by using Java API. These names then would be used to access menu items programmatically at the client side using JavaScript API.
+
+## Menu item state
+
+The notion of state for a menu item is really applicable only for "actionable" items, but should also be supported for "group" items. 
+
+For group items the state should always read `VIEW`. For an actionable item the state is driven by the associated with it view. 
