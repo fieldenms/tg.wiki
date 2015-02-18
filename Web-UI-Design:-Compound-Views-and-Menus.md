@@ -8,7 +8,7 @@ Some most essential characteristics of container views are:
 
  * May contain other container views and simple masters (even several if needed).
 
- * There should be an API for programatic interaction with embedded components. For example, there should be a way to list the embedded simple master view and query check their state.
+ * There should be an API for programatic interaction with embedded components. For example, there should be a way to list the embedded simple master views and check their state.
 
 The last item about suggests that like simple entity masters, container view should also have explicit support for `EDIT` and `VIEW` states. However, in case of container views the state should be calculated by interrogating its embedded components. If at least one component is in state `EDIT` then the container should also report state `EDIT`. Otherwise, state `VIEW`.
 
