@@ -26,7 +26,7 @@ Lists and grids are used to represent homogenous information such as entities of
 
 Grids should not be mixed up with tables, which generally allow for less uniform layout structure (e.g. horizontally or vertically spanned cells).
 
-More details can be found [her for lists](http://www.google.com/design/spec/components/lists.html#) and [here for grids](http://www.google.com/design/spec/components/grids.html#).
+More details can be found [here for lists](http://www.google.com/design/spec/components/lists.html#) and [here for grids](http://www.google.com/design/spec/components/grids.html#).
 
 #### Cards
 
