@@ -16,7 +16,7 @@ Container's support for state makes it well suited for integration with a menu w
 
 ## Tab View
 
-Tab view is a component designed to hold two or more container view, where each tab corresponds to a separate container. The tabs should be thought of as "horizontal menu", where switching between tabs is governed by exact same rules -- the state of the current view. A tab view component should be implemented using [polymer tabs](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-tabs), and should also support the notion of `EDIT` and `VIEW` state.
+Tab view is a component designed to hold two or more container views, where each tab corresponds to a separate container. The tabs should be thought of as a "horizontal menu", where switching between tabs is governed by exact same rules -- the state of the current view. A tab view component should be implemented using [polymer tabs](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-tabs), and should also support the notion of `EDIT` and `VIEW` state.
 
 In general, the `EDIT` and `VIEW` state should have a compositional or hierarchical nature. This way any component may always obtain its state by querying subcomponents.
 
