@@ -10,7 +10,7 @@ Some most essential characteristics of container views are:
 
  * There should be an API for programatic interaction with embedded components. For example, there should be a way to list the embedded simple master views and check their state.
 
-The last item above suggests that like simple entity masters, container view should also have explicit support for `EDIT` and `VIEW` states. However, in case of container views the state should be calculated by interrogating its embedded components. If at least one component is in state `EDIT` then the container should also report state `EDIT`. Otherwise, state `VIEW`.
+The last item above suggests that like simple entity masters, a container view should also have explicit support for `EDIT` and `VIEW` states. However, in case of a container view the state should be calculated by interrogating its embedded components. If at least one component is in state `EDIT` then the container should also report state `EDIT`. Otherwise, state `VIEW`.
 
 Container's support for state makes it well suited for integration with a menu where navigation between menu items should be governed by the state of the current view. If it is `EDIT` then switching to any other menu item should be prohibited. The user should be informed of the reason for not being able to switch by a [toast](https://www.polymer-project.org/docs/elements/paper-elements.html#paper-toast) with a relevant message.
 
