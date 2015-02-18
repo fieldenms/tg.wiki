@@ -1,1 +1,0 @@
-This page is to provide a quick reference about the current fetch models.
