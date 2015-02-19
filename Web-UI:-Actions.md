@@ -17,6 +17,8 @@ Next up is the step where two things should happen asynchronously:
 
    It is important to understand that the process of getting an instance of a functional entity does not have to be server driven. Where applicable it could be created and initialised purely at the client side. This, however, would require some support at the Java API level to clearly specify the rules for such JavaScrip driven entity creation.
 
- 
+   Once an entity is obtained, it needs to be initialised with an execution context. The execution context is known only at the client side. Therefore, any initialisation after obtaining an entity instance can only be done at the client side. There are many possible ways to interpret the process of initialisation. However, a uniform and action type driven approach is required. It is proposed to reduce the initialisation step to the assignment of the execution context. The detailed discussion of context is done further below. For now, we can consider that an execution context is a master entity from whose Entity Master the action was triggered. This means that the functional entity should have property `context` of the type matching the type of master entity.
+  
+    In some cases, there would no need to initialise the returned functional entity.
 
 [[web_api/high-level-action-execution.png]]
