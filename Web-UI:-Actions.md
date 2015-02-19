@@ -13,9 +13,9 @@ Next up is the step where two things should happen asynchronously:
     
     This would initially result in a `GET` request to a corresponding UI resource (e.g. `EntityMasterResource`). However, subsequently an already loaded web-component that represents that UI would be used instead of making a server request.
 
- * In parallel to obtaining a view, a separate `GET` request goes to a corresponding functional entity web-resources, which return a new functional entity. An appropriate `EntityProducer` could be associated with a functional entity to provide server-side initialisation.
+ * In parallel to obtaining a view, a separate `GET` request goes to a corresponding functional entity web-resources, which returns a new functional entity. An appropriate `EntityProducer` could be associated with a functional entity to provide server-side initialisation.
 
-   It is important to understand that the process of getting an instance of a functional entity does not have to be server driven. Where applicable it could be created and initialised purely at the client side. This, however, would require some support at the Java side.
+   It is important to understand that the process of getting an instance of a functional entity does not have to be server driven. Where applicable it could be created and initialised purely at the client side. This, however, would require some support at the Java API level to clearly specify the rules for such JavaScrip driven entity creation.
 
  
 
