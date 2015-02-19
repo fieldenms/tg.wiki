@@ -81,4 +81,4 @@ Under normal circumstances an Entity Master should be in one of two states -- `E
 
 However, there could be a situation where transition from one state to another might take longer than few milliseconds, and during this period the buttons that would become disabled in the destination state could still be pressed by the user.
 
-Therefore, it is important to prevent action execution until the state is undetermined. The client side implementation of actions should take this into account and provide a generic behviour whereby their execution is prevented for an undetermined master state.
+Therefore, it is important to prevent action execution until the state is undetermined. The client side implementation of actions should take this into account and provide a generic behaviour whereby their execution is prevented for an undetermined master state.
