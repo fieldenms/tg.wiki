@@ -9,6 +9,29 @@ This page delves more into the Action API and the interaction of actions with va
 
 # Action types
 
+The following list of different types of actions were introduced in the Swing UI and need to have Web UI correspondence. Any new types of actions that might appear during the development of various applications should be added to this list.
+
+1. Entity actions on Entity Masters
+
+   1.1. Simple Master or Main on Compound Master (always in relation to **master entity**).
+
+      * Standard actions New, Edit, Save, Cancel, Refresh.
+       
+      * Custom actions (e.g. Authorise)
+
+   1.2. One-2-one view on Compound Master (always in relation to a **dependant entity**).
+
+      * Standard actions Edit, Save, Cancel, Refresh.
+       
+      * Custom actions (e.g. Authorise)
+
+   1.2. One-2-many view on Compound Master (always in relation to one or multiple selected **dependent entities**.
+
+      * Standard action Edit, Save, Cancel, Refresh.
+       
+      * Custom actions (e.g. Authorise)
+      
+
 
 
 # Actions with View
