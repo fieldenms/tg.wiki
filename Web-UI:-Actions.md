@@ -24,3 +24,11 @@ Next up is the step where two things should happen asynchronously:
 [[web_api/high-level-action-execution.png]]
 
 Once the functional entity is initialised and its view loaded, the entity can be associated with the view by means of binding. This is where we can consider the action completed and ready to show the constructed view. However, just before doing so there is a need to perform a post-action if it was specified. The main role of the post-action in this case is to register callback functions with the constructed view. Callbacks are covered in further sections, but completeness of this discussion, we should think of callbacks as a way to do something on the to the view where the action was triggered as a result of some events happening on the action view. This means that callbacks can only be registered to events that can be produced by the action view.
+
+# Actions w/out View
+
+# Action Context
+
+# Action Events
+
+# Callbacks
