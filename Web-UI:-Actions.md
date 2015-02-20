@@ -32,6 +32,8 @@ Once the functional entity is initialised and its view loaded, the entity can be
 
 # Actions without View
 
+A large number of actions neither require a user input nor do they need to present the result of their execution on a separate view. This is the simplest for the UI interaction standpoint type of actions. This means that such actions can be executed purely on the context sate, and most likely result in some server side computation (including persistent state update). At the most it is envisaged that such actions would only require an update to the current view where the action was triggered from, such as refreshing of the master entity on an Entity Master as a post-action activity.
+
 # Action Context
 
 # Action Events
