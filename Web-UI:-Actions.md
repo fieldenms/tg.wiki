@@ -1,10 +1,15 @@
 This page delves more into the Action API and the interaction of actions with various views such as Entity Masters and Centres. A central subject of this discussion is the execution context for actions: how does it get determined and provided for the actions to run. Another very important part of the discussion pertains to a mechanism that is responsible for interaction between the callee of an action and the results of action execution.
 
-1. [Actions with View](#actions-with-view)
-2. [Actions without View](#actions-without-view)
-3. [Action Context](#action-context)
-4. [Action Events](#action-events)
-5. [Callbacks](#callbacks)
+1. [Action types](#action-types)
+2. [Actions with View](#actions-with-view)
+3. [Actions without View](#actions-without-view)
+4. [Action Context](#action-context)
+5. [Action Events](#action-events)
+6. [Callbacks](#callbacks)
+
+# Action types
+
+
 
 # Actions with View
 
