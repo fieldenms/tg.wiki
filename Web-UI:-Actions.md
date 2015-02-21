@@ -11,7 +11,7 @@ This page delves more into the Action API and the interaction of actions with va
 
 The following list of different types of actions were introduced in the Swing UI and need to have Web UI correspondence. Any new types of actions that might appear during the development of various applications should be added to this list.
 
-1. Entity actions on Entity Masters
+1. Entity actions on Entity Masters.
 
    1.1. Simple Master or Main on Compound Master (always in relation to **master entity**).
 
@@ -25,13 +25,35 @@ The following list of different types of actions were introduced in the Swing UI
        
       * Custom actions (e.g. Authorise)
 
-   1.2. One-2-many view on Compound Master (always in relation to one or multiple selected **dependent entities**.
+   1.2. One-2-many view as a custom Entity Centre on Compound Master.
 
-      * Standard action Edit, Save, Cancel, Refresh.
+      * Standard actions Refresh and Pagination.
        
-      * Custom actions (e.g. Authorise)
-      
+      * Custom actions (always in relation to one or multiple selected **dependent entities**)
 
+2. Property actions on Entity Masters.
+
+   2.1. Ad-hoc creation of an entity with automatic assignment of the created value back to the master entity property upon successful saving the that new entity value (enabled state `EDIT`).
+      
+   2.2. Show details of a calculated property.
+
+        In most cases this would result in a custom Entity Centre being presented on as separate view with Pagination and Refresh actions. Enabled state is `VIEW`.
+
+3. Entity Actions on Entity Centres.
+
+   3.1. Standard actions Refresh and Pagination.
+   
+   3.2. Custom actions for one or more selected entities in EGI.
+
+   3.3. Standard actions embedded into an entity representation on EGI such as Edit and Delete.
+  
+   3.4. Custom actions embedded into an entity representation on EGI such as Authorise, Receive etc.
+   
+4. Property actions on Entity Centre.
+
+   4.1. The Tap action on ordinary property should open up a corresponding Entity Master as per current Swing UI rules.
+
+   4.2. The Tap action on a calculated property that represents aggregation should open a details view, which would be a custom Entity Centre in most cases.
 
 
 # Actions with View
