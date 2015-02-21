@@ -35,9 +35,7 @@ The following list of different types of actions were introduced in the Swing UI
 
    2.1. Ad-hoc creation of an entity with automatic assignment of the created value back to the master entity property upon successful saving the that new entity value (enabled state `EDIT`).
       
-   2.2. Show details of a calculated property.
-
-        In most cases this would result in a custom Entity Centre being presented on as separate view with Pagination and Refresh actions. Enabled state is `VIEW`.
+   2.2. Show details of a calculated property. In most cases this would result in a custom Entity Centre being presented on as separate view with Pagination and Refresh actions. Enabled state is `VIEW`.
 
 3. Entity Actions on Entity Centres.
 
