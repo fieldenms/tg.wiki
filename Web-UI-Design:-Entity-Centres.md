@@ -1,6 +1,6 @@
 ## General outlook
 
-The below sketches represent a general outlook of the Web UI based Entity Centres. The main difference to the Swing UI based counterpart is in placing selection criteria and result on different tabs.
+The sketches below represent a general outlook of the Web UI based Entity Centres. The main difference to the Swing UI based counterpart is in placing selection criteria and result on different tabs.
 
 [[web_api/entity-centre-selection-crit.png]]
 
