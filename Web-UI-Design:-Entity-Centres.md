@@ -28,6 +28,10 @@ The Google Material Design offers three possible alternatives -- lists, grids an
 
 A reasonable example of the table design with transformation into cards is provided [here](http://codepen.io/zavoloklom/details/IGkDz). Unfortunately, it is not what's needed for EGI, but could be used for an inspiration.
 
+### Cards for narrow representation
+
+In case of narrow windows and devices such as tablets and mobiles, the table representation should be transformed into cards-based representation.
+
 The following sketches represent a cards-based approach to EGI design.
 
 [[web_api/egi-cards.png]]
