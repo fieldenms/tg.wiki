@@ -28,4 +28,4 @@ The Google Material Design offers three possible alternatives -- lists, grids an
 
 A reasonable example of the table design with transformation into cards is provided [here](http://codepen.io/zavoloklom/details/IGkDz). Unfortunately, it is not what's needed for EGI, but could be used for an inspiration.
 
-The following sketches represent the proposed EGI design, which is based on the grid approach by Google Material Design.
+The following sketches represent a cards-based approach to EGI design.
