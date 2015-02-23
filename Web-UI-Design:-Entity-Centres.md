@@ -30,4 +30,4 @@ A reasonable example of the table design with transformation into cards is provi
 
 The following sketches represent a cards-based approach to EGI design.
 
-> SKETCHES TO COME
+[[web_api/egi-cards.png]]
