@@ -33,5 +33,11 @@ A reasonable example of the table design with transformation into cards is provi
 In case of narrow windows and devices such as tablets and mobiles, the table representation should be transformed into cards-based representation.
 
 The following sketches represent a cards-based approach to EGI design.
+It has several noticeable features:
+
+* Entity actions at the top get grouped as drop down in case there were more than one action.
+* Summary action appears in front of the export action, which when clicked brings up a summary dialog containing Entity Master totals.
+* Instance specific actions get expended if they can all fit onto a horizontal toolbar at the bottom of every card. Otherwise, they should stay grouped as triple dot button.
+* Each cards should have a header, where entity key and description are displayed. This mens that these properties should not be included into the body of the card. In case of composite entities it is best to include the composite members into the body of the cards.
 
 [[web_api/egi-cards.png]]
