@@ -16,7 +16,6 @@ In addition to the values that can be entered into a corresponding editor, singl
 
 Range selection criteria are related to numeric properties, which includes date properties. These criteria consist of left and right bounds that are also ofter referred to as "from" and "to" bounds. Similar as for single criteria, they may have meta-values that allow providing additional constraint information for the search.
 
-
 [[web_api/range-selection-criterion.png]]
 
 ## Responsive design
@@ -26,3 +25,5 @@ Several discussion took place with regard to responsive design of Entity Grid In
 However, when the screen or window size is not wide enough to accommodate the tabular representation then EGI needs to transform its representation into a [grid](http://www.google.com/design/spec/components/grids.html), and a [list](http://www.google.com/design/spec/components/lists.html) for even narrower views.
 
 An reasonable example is provided [here](http://codepen.io/zavoloklom/details/IGkDz) that could be used for an inspiration of the Material Design infused responsive table.
+
+The following sketches represent the proposed EGI design, which is based on the grid approach by Google Material Design.
