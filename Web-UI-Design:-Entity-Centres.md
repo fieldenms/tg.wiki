@@ -39,5 +39,7 @@ It has several noticeable features:
 * Summary action appears in front of the export action, which when clicked brings up a summary dialog containing Entity Master totals.
 * Instance specific actions get expended if they can all fit onto a horizontal toolbar at the bottom of every card. Otherwise, they should stay grouped as triple dot button.
 * Each cards should have a header, where entity key and description are displayed. This mens that these properties should not be included into the body of the card. In case of composite entities it is best to include the composite members into the body of the cards.
+* Each card should display only a limited number of properties (e.g. two rows with two properties per row). In case more properties are present, tapping on the card's header should expend the card vertically to reveal all specified properties.
+* Only vertical scrolling should be supported, which means that information should nicely fit horizontally avoiding the need to to scroll horizontally.
 
 [[web_api/egi-cards.png]]
