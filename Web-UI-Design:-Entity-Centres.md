@@ -26,6 +26,6 @@ However, when the screen or window size is not wide enough to accommodate the ta
 
 The Google Material Design offers three possible alternatives -- lists, grids and cards. Out of these three, [cards](http://www.google.com/design/spec/components/cards.html) provide the most adequate approach as they are specifically designed to represent uniquely related data (such as properties of the same entity), and are typically an entry point to more complex and detailed information (such as Entity Master). Also, due to the fact that entities represent mainly textual information, lists and grids are not really applicable, while cards are optimised for displaying text and facilitating reading comprehension.
 
-An reasonable example of a table design with transformation into cards is provided [here](http://codepen.io/zavoloklom/details/IGkDz). Unfortunately, it is not what's needed for EGI, but could be used as an inspiration.
+A reasonable example of the table design with transformation into cards is provided [here](http://codepen.io/zavoloklom/details/IGkDz). Unfortunately, it is not what's needed for EGI, but could be used for an inspiration.
 
 The following sketches represent the proposed EGI design, which is based on the grid approach by Google Material Design.
