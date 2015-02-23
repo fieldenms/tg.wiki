@@ -18,3 +18,11 @@ Range selection criteria are related to numeric properties, which includes date 
 
 
 [[web_api/range-selection-criterion.png]]
+
+## Responsive design
+
+Several discussion took place with regard to responsive design of Entity Grid Inspector (EGI), which in the Swing UI was represented as a table. The general consensus is that the table representation (not covered in the Google Material Design) is still preferred for Desktop representation due to convenient inclusion of aggregated values such as totals and averages. The table design should be as close as possible to the general concepts of the Google Material Design (e.g. avoid vertical and horizontal lines to separate rows that leads to information overload; instead, row background alternation with sufficient space between columns would provide a much nicer flat-like design).
+
+However, when the screen or window size is not wide enough to accommodate the tabular representation then EGI needs to transform its representation into a [grid](http://www.google.com/design/spec/components/grids.html), and a [list](http://www.google.com/design/spec/components/lists.html) for even narrower views.
+
+An reasonable example is provided [here](http://codepen.io/zavoloklom/details/IGkDz) that could be used for an inspiration of the Material Design infused responsive table.
