@@ -43,3 +43,7 @@ It has several noticeable features:
 * Only vertical scrolling should be supported, which means that information should nicely fit horizontally avoiding the need to to scroll horizontally.
 
 [[web_api/egi-cards.png]]
+
+## EGI Actions
+
+[[web_api/egi-desktop-actions.png]]
