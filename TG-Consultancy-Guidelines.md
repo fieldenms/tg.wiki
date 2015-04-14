@@ -60,6 +60,7 @@ This document provides guidelines for performing TG-related consultancy activiti
 - Git client (GitHub client is recommended for Windows and OS X)
 - GitHub.com account (self-signup, contact ML or Rowdy to add you to FMS company account)
 - ssh key registered at FMS.ua (to access FMS.ua Git repositories) (contact 0H to arrange)
+- ssh key registered with GitHub (see https://help.github.com/articles/generating-ssh-keys/ for details)
 - TG plugin for Eclipse (place into eclipse/dropins directory and restart Eclipse)
   Note that TG Eclipse plugin is generated from ssh://gitolite@www.fielden.com.ua:10022/tg-eclipse-plugin (although 0H usually makes a binary copy available)
 - A copy of the latest edition of The Book i.e. "TG or !TG - The Developer's Guide"
@@ -1393,4 +1394,3 @@ For example, to validate a string with a regular expression to ensure that the c
 
 - [ ] [On behalf of ML who is exercising his l33t and newly acquired delegation skillz] Once this issue (#73 in tg) has been completed, could you please update the TG consultancy guidelines wiki page to provide clear use cases, patterns and guidelines on where and how to apply annotations @Required, @NotNull and @Final
 - [ ] Date-only: In setters use something like `this.date = DateTimeUtil.dateOnly(date);` e.g. `Timesheet.setDate()`.  Probably expand this into a section on the use of dates.
-
