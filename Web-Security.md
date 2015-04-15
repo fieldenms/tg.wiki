@@ -2,4 +2,6 @@ Web facing applications are exposed to a lot more risk than Intranet application
 
 ##Server Authentication for User Protection
 
+Application users should be certain that they are accessing the right application on the correct server, and that their communication with the server is secure. This basically means that the server is **authentic**, **data integrity** of the communicated information is ensured and the communication channel is **encrypted**.
+
 ##Client Authentication for Server Protection
