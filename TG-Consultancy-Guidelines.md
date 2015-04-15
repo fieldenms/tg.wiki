@@ -9,6 +9,7 @@
   2. [Install code formatting template into Eclipse](#install-code-formatting-template-into-eclipse)
   3. [Configure Eclipse save actions](#configure-eclipse-save-actions)
   4. [Registering a new JRE](#registering-a-new-jre)
+  5. [Setupping Maven](#setupping-maven)
 4. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
 5. [Creating a new TG-based application from the archetype](#creating-a-new-tg-based-application-from-the-archetype)
 6. [Importing a new project into Eclipse](#importing-a-new-project-into-eclipse)
@@ -137,6 +138,10 @@ Select Window - Preferences from the main menu, then select Java - Installed JRE
 [[tg_cons_guide_images/01_02_installed_jres.png]]
 
 It is suggested to have one workspace for Java 7 projects, and to have the respective JDK 7 checked in the above form.  It is suggested to have a separate workspace for Java 8 projects, and to have that respective JDK 8 checked.
+
+### Settupping Maven
+
+Obtain settings.xml (and maybe settings.xml.au and settings.xml.ua) from somewhere e.g. an existing installation, and copy them into the .m2 directory in your home directory.
 
 -----------------------------------------------------------------------------
 
