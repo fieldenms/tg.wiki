@@ -24,6 +24,8 @@ This is where the symmetric cryptography comes to place. Symmetric cryptography 
 
 #### Server Certification
 
+Another part of the TLS clockwork has to do with server identification, and this is where certification plays its role. As part of the HTTPS handshake between the client and server, the server presents a certificate of authenticity. This certificate has to be signed by a Certificate Authority or it could be self signed. 
+
 ### How TG Application Server uses HTTPS
 
 Jetty, which is a Servlet Engine and a HTTP Server used as the basis for TG Application Server, together with Restlet (a framework used for implementing Resource Oriented architecture of TG Application Server) support TLS infrastructure, and can be configured to enable communication of HTTPS. 
