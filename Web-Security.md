@@ -32,7 +32,7 @@ If the certificate is rejected then all communication with the server is stopped
 
 An interesting thing about CAs is that any organisation (or person for that matter) could become a CA and start signing, for example, its server certificates. Customers may choose to trust a particular not well known CA (e.g. FMS) by adding a corresponding CA certificate to their OS or browser. So, this all boils down to trust, and has nothing to do with the actual encryption of the communication channel.
 
-Please note that each server certificate is issued for a single fully qualified domain name (FQDN). This information is used by browser the check that the FQDN part of the URI they're accessing matches the Common Name of the presented certificate. Certificates for different servers should always be issued by signing Public/Private Keys that are unique to those servers (i.e. no server certificate should reuse the same key pair).
+Please note that each server certificate is issued for a single fully qualified domain name (FQDN). This information is used by browser to check that the FQDN part of the URI they're accessing matches the `Common Name` property of the presented certificate. Certificates for different servers should always be issued by signing Public/Private Keys that are unique to those servers (i.e. no server certificate should reuse the same key pair).
 
 ### TG Application Server over HTTPS
 
