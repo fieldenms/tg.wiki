@@ -74,7 +74,11 @@ SSO implies a mutual trust between multiple software systems that are potentiall
 
 A widely adopted alternative to this quite vulnerable approach is Reduced Sign-On. The main idea behind it is to reduce the number of times users need to enter their name and password, but require the users to login into independent software systems. This approach is especially suitable for Web facing software systems.
 
-The TG security subsystem follows the RSO principle, and employs the concept of Trusted Devices similar to the way Google does with their services. Upon user login, s/he indicates whether the devices (PC, tablet etc.) that is being currently used, can be trusted for future sessions. If so, the session authenticator for this devices would be remembered as *trusted* by the system and all future attempt to access the system from that devices would not require the user to login explicitly. Security sensitive parts of the application such as user password change or email change are exempt from this rule, and require an explicit login to further protect the user and the systems from hacking.
+The TG security subsystem follows the RSO principle, and employs the concept of Trusted Devices similar to the way Google does with their services. Upon user login, s/he indicates whether the devices (PC, tablet etc.) that is being currently used, can be trusted for future sessions. If so, the session authenticator for this devices would be remembered as *trusted* by the system and all future attempts to access the system from trusted devices would not require the user to login explicitly again. 
+
+Security sensitive parts of the application such as user password change or email change are exempt from this rule, and require an explicit login. This provides an additional security layer to protect user privacy and the system integrity.
+
+The *untrusted* devices would also not require an explicit login for an uninterrupted/continuous user session. Each request to the system after user login is recognised as uninterrupted session if the time between sequential requests is sufficiently short (e.g. 5 minutes).
 
 ### Restoring or changing password
 
