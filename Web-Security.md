@@ -24,7 +24,13 @@ This is where the symmetric cryptography comes to place. Symmetric cryptography 
 
 #### Server Certification
 
-Another part of the TLS clockwork has to do with server identification, and this is where certification plays its role. As part of the HTTPS handshake between the client and server, the server presents a certificate of authenticity. This certificate has to be signed by a Certificate Authority or it could be self signed. 
+Another part of the TLS clockwork has to do with server identification, and this is where certification plays its role. As part of the HTTPS handshake between the client and server, the server presents a certificate of authenticity. This certificate has to be signed by a Certificate Authority (CA) or it could be self signed. 
+
+The client such as a Web Browser has means for checking whether it can trust the presented certificate. If the certificate is signed by some CA, the client checks agains its reference of trusted CAs and if make a decision to trust or not to trust the presented certificate. If the certificate is self signed, all Web Browsers reject such certificate unless it was added to a list of exceptions (i.e. the user explicitly informed the browser to trust this certificate).
+
+If the certificate is rejected then all communication with the server is stopped, as it could be an imposter trying to emulate the actual server that the client intends to connect to. However, if the certificate is accepted, the client carries out with a HTTPS handshake (exchanges the keys etc).
+
+An interesting thing about CAs is that any organisation (or person for that matter) could become a CA and start signing, for example, its server certificates. Customers may choose to trust a particular not well known CA (e.g. FMS) by adding a corresponding CA certificate to their OS or browser. So, this all boils down to trust, and has nothing to do with the actual encryption of the communication channel.
 
 ### How TG Application Server uses HTTPS
 
