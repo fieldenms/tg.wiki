@@ -10,6 +10,10 @@ Application users should be certain that they are accessing the right applicatio
 
 The HTTP protocol over TLS (Transport Layer Security, aka SSL, Secure Sockets Layer) provides a complete solution to the above requirements. Thus, the HTTPS protocol support by the TG Application Server is the most rigorous solution to the problem of Server Authentication.
 
+### How HTTPS works
+
+### How TG Application Server uses HTTPS
+
 Jetty, which is a Servlet Engine and a HTTP Server used as the basis for TG Application Server, together with Restlet (a framework used for implementing Resource Oriented architecture of TG Application Server) support TLS infrastructure, and can be configured to enable communication of HTTPS. 
 
 A Java KeyStore (JKS) infrastructure is used for that (as in case of any Java application to establish TLS infrastructure). The Public/Private Keys and Certificates, which are used to establish a HTTPS communication, are stored in a keystore file. A keystore file should be protected by a password. Access to Private Keys, which are stored there, are protected by yet another password.
@@ -17,5 +21,11 @@ A Java KeyStore (JKS) infrastructure is used for that (as in case of any Java ap
 The keystore file password is mainly used to check file integrity when accessing it in order to make sure that it was not tempered with. Also, it provides an additional layer of protection is case the keystore file gets leaked. The Private Key password is there to protect the Private Keys that are stored in a keystore file. This introduces yet another security layer to protect the most essential information, which is used for establishing secure communication between client and server software. It a keystore gets stolen and cracked then eavesdropping adversaries in possession of this information would easily ready all communications, and could even set up a fake server to obtain user names and passwords by redirecting users to thus set up service.
 
 In most cases, the keystore file is located on the same physical server as the application server, and is protected by the underlying OS. Thus, if the server security is sound there would be no way to steal the keystore file.
+
+Another important concern is how to handle passwords to a keystore file and Private Keys. One common anti-pattern is to store those passwords in a class file as part of the source. This has two possible implications. Firstly, the application source might get stolen (e.g. a GitHub repo gets hacked) in which case an adversary would obtain the passwords. Secondly, packed jar files of the application server might get leaked as a result of some (even accidental) security breach (e.g. jar files got uploaded to an insecure FTP server). By decompiling classes from jars, an adversary would obtain the passwords.
+
+Thus, the most reasonable option is to provide those password as an application server argument as part of its start up. Even in case of keeping them in a start up script on the deployment server would be much safer than keeping them in a class file (source or compiled).
+
+In addition, different TLS certificates should be used for development and deployment purposes, kept in different keystore files. In fact, the deployment keystore file should only be kept at the deployment server, and it would be best if the only person who knows the password to that keystore and Public Keys and the administrator of the deployment server. This way any accidental information leaking would be significantly reduced. 
 
 ##Client Authentication for Server Protection
