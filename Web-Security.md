@@ -58,7 +58,7 @@ If a server needs to be protected from anonymous access, a client authentication
 
 The rest of the discussion is presented in several subsections, each addressing specific concerns of the developed methodology for client authentication.
 
-### Login and 2-factor authentication.
+### Login and 2-factor authentication
 
 ### Password strength
 
@@ -69,3 +69,7 @@ The rest of the discussion is presented in several subsections, each addressing 
 ### Restoring or changing password
 
 ### Authenticators
+
+#### What happens if an authenticator gets stolen?
+
+### Suspending user sessions
