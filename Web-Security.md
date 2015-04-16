@@ -70,7 +70,11 @@ A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) st
 
 > Single sign-on (SSO) is a property of access control of multiple related, but independent software systems. With this property a user logs in once and gains access to all systems without being prompted to log in again at each of them. 
 
+SSO implies a mutual trust between multiple software systems that are potentially developed by different vendors. If one of such trusted systems gets hacked, the adversary automatically gains access to all other systems in the same SSO circle of trust.
 
+A widely adopted alternative to this quite vulnerable approach is Reduced Sign-On. The main idea behind it is to reduce the number of times users need to enter their name and password, but require the users to login into independent software systems. This approach is especially suitable for Web facing software systems.
+
+The TG security subsystem follows the RSO principle, and employs the concept of Trusted Devices similar to the way Google does with their services. Upon user login, s/he indicates whether the devices (PC, tablet etc.) that is being currently used, can be trusted for future sessions. If so, the session authenticator for this devices would be remembered as *trusted* by the system and all future attempt to access the system from that devices would not require the user to login explicitly. Security sensitive parts of the application such as user password change or email change are exempt from this rule, and require an explicit login to further protect the user and the systems from hacking.
 
 ### Restoring or changing password
 
