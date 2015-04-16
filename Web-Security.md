@@ -56,3 +56,16 @@ The previous section describes a way to protect the user from connecting to an u
 
 If a server needs to be protected from anonymous access, a client authentication mechanism would need to be put in place. Unfortunately, unlike in case of HTTPS, there are no standard reliable HTTP mechanisms for user authentication. However, there are very reasonable approaches on top of HTTP that proved to be highly reliable. Article [Dos and Don’ts of Client Authentication on the Web](http://cookies.lcs.mit.edu/pubs/webauth:tr.pdf) by *MIT Laboratory for Computer Science* provides a really good insight into the problem with client authentication and offers one possible solution that was well analysed from different penetration perspectives. TG employs the systems based on the proposed approach, but with its own modification that further hardens the proposed schema.
 
+The rest of the discussion is presented in several subsections, each addressing specific concerns of the developed methodology for client authentication.
+
+### Login and 2-factor authentication.
+
+### Password strength
+
+### Preventing rapid-fire login attempts
+
+### From Single Sign On (SSO) to Trusted Devices
+
+### Restoring or changing password
+
+### Authenticators
