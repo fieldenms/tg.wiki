@@ -32,11 +32,13 @@ If the certificate is rejected then all communication with the server is stopped
 
 An interesting thing about CAs is that any organisation (or person for that matter) could become a CA and start signing, for example, its server certificates. Customers may choose to trust a particular not well known CA (e.g. FMS) by adding a corresponding CA certificate to their OS or browser. So, this all boils down to trust, and has nothing to do with the actual encryption of the communication channel.
 
-### How TG Application Server uses HTTPS
+Please note that each server certificate is issued for a single fully qualified domain name (FQDN). This information is used by browser the check that the FQDN part of the URI they're accessing matches the Common Name of the presented certificate. Certificates for different servers should always be issued by signing Public/Private Keys that are unique to those servers (i.e. no server certificate should reuse the same key pair).
+
+### TG Application Server over HTTPS
 
 Jetty, which is a Servlet Engine and a HTTP Server used as the basis for TG Application Server, together with Restlet (a framework used for implementing Resource Oriented architecture of TG Application Server) support TLS infrastructure, and can be configured to enable communication over HTTPS. 
 
-A Java KeyStore (JKS) infrastructure is used for that (as in case of any Java application) to establish a TLS infrastructure. The Public/Private Keys and Certificates, which are used to establish a HTTPS communication, are stored in a keystore file. A keystore file should be protected by a password. Access to Private Keys, which are stored there, are also protected by yet another password.
+A Java KeyStore (JKS) infrastructure is used for that (as in case of any Java application) to establish a TLS infrastructure. The server Public/Private Keys and its Certificate, which are used to establish a HTTPS communication, are stored in a keystore file. A keystore file should be protected by a password. Access to Private Keys, which are stored there, are also protected by yet another password.
 
 The keystore file password is mainly used to check file integrity when accessing it in order to make sure that it was not tempered with. Also, it provides an additional layer of protection is case the keystore file gets leaked/stolen. The Private Key password is there to protect the Private Keys that are stored in a keystore file. This introduces yet another security layer to protect the most essential information, which is used for establishing secure communication between the client and server software. It a keystore gets stolen and cracked then eavesdropping adversaries in possession of this information would easily read all communication, and could even set up a fake server to obtain user names and passwords by redirecting users to thus set up service.
 
