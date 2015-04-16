@@ -64,7 +64,7 @@ The rest of the discussion is presented in several subsections, each addressing 
 
 ### Preventing rapid-fire login attempts
 
-### From Single Sign On (SSO) to Trusted Devices
+### From Single Sign-On (SSO) to Reduced Sign-On (RSO)
 
 ### Restoring or changing password
 
