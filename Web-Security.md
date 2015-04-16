@@ -66,9 +66,9 @@ When users access the system, they are presented with a login prompt where they 
 
 In order to validate that the person who is signing up is in fact a valid user and not an imposter, 2-factor authentication is employed. Upon signing up, the user is prompted to enter a pin code that get send to the user's cell phone by SMS. The user cell phone number is expected to be entered into the system by a system administrator who registers users in the first place.
 
-**In case SMS sending capability is not provided, we could always use a much weaker 1.5-factor authentication, where pin codes are provided to users via their email. In case of 2-factor authenticaton, the 2 part refers to something a user owns, such as a cell phone. The sent via SMS pin would then only be accessible to a person who is in a possession of that phone. The 1.5-factor authentication is better than just 1-factor authentication, but is weaker than a 2-factor approach as the email could be received and opened on the device from which the users is attempting to sing up or sign in.**
+*In case SMS sending capability is not provided, we could always use a much weaker 1.5-factor authentication, where pin codes are provided to users via their email. In case of 2-factor authenticaton, the 2 part refers to something a user owns, such as a cell phone. The sent via SMS pin would then only be accessible to a person who is in a possession of that phone. The 1.5-factor authentication is better than just 1-factor authentication, but is weaker than a 2-factor approach as the email could be received and opened on the device from which the users is attempting to sing up or sign in.*
 
-**Also, a ping code for user sign up (on off operation) could be provided to the user by a system administrator by voice in person or by a phone call. This would count as a proper 2-factor authentication.**
+*Also, a ping code for user sign up (on off operation) could be provided to the user by a system administrator by voice in person or by a phone call. This would count as a proper 2-factor authentication.*
 
 ### Password strength
 
