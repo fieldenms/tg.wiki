@@ -12,6 +12,10 @@ The HTTP protocol over TLS (Transport Layer Security, aka SSL, Secure Sockets La
 
 ### How HTTPS works
 
+Without going to much into the details, it is beneficial to have a general understanding of the HTTPS security and how it actually makes communication safe.
+
+The TLS clockwork employs the use of [Asymmetric](http://en.wikipedia.org/wiki/Public-key_cryptography) and [Symmetric](http://en.wikipedia.org/wiki/Symmetric-key_algorithm) Cryptography. 
+
 ### How TG Application Server uses HTTPS
 
 Jetty, which is a Servlet Engine and a HTTP Server used as the basis for TG Application Server, together with Restlet (a framework used for implementing Resource Oriented architecture of TG Application Server) support TLS infrastructure, and can be configured to enable communication of HTTPS. 
