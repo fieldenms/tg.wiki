@@ -12,9 +12,11 @@ The HTTP protocol over TLS (Transport Layer Security, aka SSL, Secure Sockets La
 
 ### How HTTPS works
 
-Without going to much into the details, it is beneficial to have a general understanding of the HTTPS security and how it actually makes communication safe.
+Without going to much into the details, it is beneficial to have a general understanding of the HTTPS security and how it actually makes communication safe. There are two parts to the TLS mechanism. One has todo with encrypting the communication channel, another has to do with certification, which identifies the server as the entity it claims to be. Let's start with channel encryption.
 
-The TLS clockwork employs the use of [Asymmetric](http://en.wikipedia.org/wiki/Public-key_cryptography) and [Symmetric](http://en.wikipedia.org/wiki/Symmetric-key_algorithm) Cryptography. 
+The TLS clockwork employs the use of [Asymmetric](http://en.wikipedia.org/wiki/Public-key_cryptography) and [Symmetric](http://en.wikipedia.org/wiki/Symmetric-key_algorithm) Cryptography. The asymmetric cryptography uses two keys -- public and private -- for encryption/decryption of messages. If a messages gets encrypted with a private key it can only be decrypted with corresponding public key and wise versa. The public key, as the name suggests, gets send to the client application (e.g. a Web Browser) via an open channel. Any eavesdropping adversary would be able to see it, and that is completely fine. The private key remains private to the server. So, unless the server is hacked, only the server should be in a possession of the private key.
+
+Once the client obtained
 
 ### How TG Application Server uses HTTPS
 
