@@ -66,6 +66,12 @@ The rest of the discussion is presented in several subsections, each addressing 
 
 ### From Single Sign-On (SSO) to Reduced Sign-On (RSO)
 
+A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) states for following about the very nature of SSO:
+
+> Single sign-on (SSO) is a property of access control of multiple related, but independent software systems. With this property a user logs in once and gains access to all systems without being prompted to log in again at each of them. 
+
+
+
 ### Restoring or changing password
 
 ### Authenticators
