@@ -14,13 +14,15 @@ The HTTP protocol over TLS (Transport Layer Security, aka SSL, Secure Sockets La
 
 Without going to much into the details, it is beneficial to have a general understanding of the HTTPS security and how it actually makes communication safe. There are two parts to the TLS mechanism. One has todo with encrypting the communication channel, another has to do with certification, which identifies the server as the entity it claims to be. Let's start with channel encryption.
 
+#### Channel encryption
+
 The TLS clockwork employs the use of [Asymmetric](http://en.wikipedia.org/wiki/Public-key_cryptography) and [Symmetric](http://en.wikipedia.org/wiki/Symmetric-key_algorithm) Cryptography. The asymmetric cryptography uses two keys -- public and private -- for encryption/decryption of messages. If a messages gets encrypted with a private key it can only be decrypted with corresponding public key and wise versa. The public key, as the name suggests, gets send to the client application (e.g. a Web Browser) via an open channel. Any eavesdropping adversary would be able to see it, and that is completely fine. The private key remains private to the server. So, unless the server is hacked, only the server should be in a possession of the private key.
 
 Thus, once the client received a public key, all the information encrypted by the client and send back to the server can only be decrypted at by the server. However, any information encrypted and send by the server can be decrypted not only by the client, but also by the eavesdropping adversary, who might have captured the public key during its initial transmission to the client.
 
-This is where the symmetric cryptography comes to place. Symmetric cryptography uses a single key for encoding/decoding, and is much faster than asymmetric cryptography at that. Therefore, upon receiving a public key, the client generates a key for symmetric cryptography,  
+This is where the symmetric cryptography comes to place. Symmetric cryptography uses a single key for encoding/decoding, and is much faster than asymmetric cryptography at that. Therefore, upon receiving a public key, the client generates a key for symmetric cryptography, encodes it with its public key and sends back to the server. Thus provided key for symmetric cryptography would only be decrypted at the server end. At this stage both client and server have a shared key and start using it to encode/decode all further communication. No eavesdropping adversary would not be able to understand any of the information being communicated this way.
 
-It should also be noted that asymmetric cryptography is much slower than symmetric. So, it is much better  to use symmetric cryptography from the performance perspective.
+#### Server Certification
 
 ### How TG Application Server uses HTTPS
 
