@@ -8,6 +8,6 @@ Application users should be certain that they are accessing the right applicatio
 * The **data integrity** of the communicated information is ensured
 * The communication channel is **encrypted**
 
-The HTTP protocol over TSL (Transport Layer Security, aka SSL, Secure Sockets Layer) provides a complete solution to the above requirements.
+The HTTP protocol over TLS (Transport Layer Security, aka SSL, Secure Sockets Layer) provides a complete solution to the above requirements.
 
 ##Client Authentication for Server Protection
