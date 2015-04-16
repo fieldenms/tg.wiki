@@ -60,6 +60,14 @@ The rest of the discussion is presented in several subsections, each addressing 
 
 ### Login and 2-factor authentication
 
+It is assumed that before the first time any user attempts to login to the system, they've been registered by a system administrator and have been provided with their `username`. No passwords are specified for such first time users.
+
+When users access the system, they are presented with a login prompt where they can either *sing in* by entering their credentials or, as it would be in case of first timer users, choose to *sign up*. The sign up functionality provides users with a prompt to enter their username (provided to them by a system administrator) and the password of their choosing (see more regarding this in the next subsection).
+
+In order to validate that the person who is signing up is in fact a valid user and not an imposter, 2-factor authentication is employed. Upon signing up, the user is prompted to enter a pin code that get send to the user's cell phone by SMS. The user cell phone number is expected to be entered into the system by a system administrator who registers users in the first place.
+
+**In case SMS sending capability is not provided, we could always use a much weaker 1.5-factor authentication, where pin codes are provided to users via their email.**
+
 ### Password strength
 
 ### Preventing rapid-fire login attempts
