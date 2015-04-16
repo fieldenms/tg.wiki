@@ -78,7 +78,9 @@ The TG security subsystem follows the RSO principle, and employs the concept of 
 
 Security sensitive parts of the application such as user password change or email change are exempt from this rule, and require an explicit login. This provides an additional security layer to protect user privacy and the system integrity.
 
-The *untrusted* devices would also not require an explicit login for an uninterrupted/continuous user session. Each request to the system after user login is recognised as uninterrupted session if the time between sequential requests is sufficiently short (e.g. 5 minutes).
+The *untrusted* devices would also not require an explicit login for an uninterrupted/continuous user session. Each request to the system after user login is recognised as part of uninterrupted session if the time between sequential requests is sufficiently short (e.g. 5 minutes). If a session from an *untrusted* device expires (e.g. the 5 minute timeframe has lapsed between sequential requests), the users is presented with a login prompt.
+
+The approach with trusted and untrusted devices provides a way to accommodate the requirement for RSO (or even single login requirement) for trusted devices, but also provides a convenient and quite secure way for users to access the system from devices that cannot be trusted (e.g. a computer that does not belong to the user at times where there is other alternative).
 
 ### Restoring or changing password
 
