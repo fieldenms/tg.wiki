@@ -16,7 +16,9 @@ Without going to much into the details, it is beneficial to have a general under
 
 The TLS clockwork employs the use of [Asymmetric](http://en.wikipedia.org/wiki/Public-key_cryptography) and [Symmetric](http://en.wikipedia.org/wiki/Symmetric-key_algorithm) Cryptography. The asymmetric cryptography uses two keys -- public and private -- for encryption/decryption of messages. If a messages gets encrypted with a private key it can only be decrypted with corresponding public key and wise versa. The public key, as the name suggests, gets send to the client application (e.g. a Web Browser) via an open channel. Any eavesdropping adversary would be able to see it, and that is completely fine. The private key remains private to the server. So, unless the server is hacked, only the server should be in a possession of the private key.
 
-Once the client obtained
+Thus, once the client received a public key, all the information encrypted by the client and send back to the server can only be decrypted at by the server. However, any information encrypted and send by the server can be decrypted by the client, but also the eavesdropping adversary who might have stolen the public key during its initial transmission to the client.
+
+Asymmetric cryptography is much slower than
 
 ### How TG Application Server uses HTTPS
 
