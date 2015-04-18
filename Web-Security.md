@@ -9,7 +9,7 @@ Web facing applications are exposed to a lot more risk than Intranet application
   2. [Password strength](#password-strength)
   3. [Preventing rapid-fire login attempts](#preventing-rapid-fire-login-attempts)
   4. [Reduced Sign-On instead of Single Sign-On](#reduced-sign-on-instead-of-single-sign-on)
-  5. [Restoring or changing password](#restoring-or-changing-password)
+  5. [Restoring a password](#restoring-a-password)
   6. [Authenticators](#authenticators)
   7. [Suspending user sessions](#suspending-user-sessions)
 
@@ -121,7 +121,15 @@ The *untrusted* devices would also not require an explicit login for an uninterr
 
 The approach with trusted and untrusted devices provides a way to accommodate the requirement for RSO. For trusted devices this provides users with convenience almost identical to SSO. And at the same time, it provides convenient and secure way for users to access the system from devices that cannot be trusted (e.g. a computer that does not belong to the user) at times where there is no other alternative.
 
-### Restoring or changing password
+### Restoring a password
+
+Similarly as for the initial user set up where there should be no initial passwords generated, the password reset procedure should let user pick their own password. This avoids the need to provide users with generated passwords over insecure channels like email.
+
+The process of password restoring should be very similar to the process of the initial set up. By expressing the need to restore their password (i.e. via a specially designated part of the application), the user gets send an email containing a cryptographically random token. The hash code of this token is persisted at the server side agains the user to be used in the password restoration process for validation, and has an expiration time. All previously stored user sessions are removed.
+
+Then, the user present their username and the obtained reset token together with the proposed new password. If the presented reset token is still valid and matches the username (and the new password is strong) then the provided password becomes the current one. As with the sign up procedure, the user needs to login explicitly after successfully reseting their password. At his stage a 2-factor authentication should require to enter a valid pin code that would be send to the user via SMS at the time of login.
+
+
 
 ### Authenticators
 
