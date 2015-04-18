@@ -92,7 +92,10 @@ Upon login the user may choose to mark the device that is used for accessing the
 
 The resilience of user passwords to guessing is one of the essential security aspects. If user passwords can be easily guessed then no matter how clever and bullet proof is the rest of the application security subsystem, an adversary would have one less barrier to break before gaining access to the application. This would be almost like having no user passwords at all. The 2-factor authentication makes this a bit harder for an adversary to use the password without the access to user's phone, but through social engineering this kind of information can also be obtained. Therefore, it is best to all parts of the security puzzle to be really hard to break or guess.
 
+There are information entropy based approaches to measuring the strength of passwords (e.g. [NIST Special Publication 800-63](http://en.wikipedia.org/wiki/Password_strength#NIST_Special_Publication_800-63), [dropbox approach](https://blogs.dropbox.com/tech/2012/04/zxcvbn-realistic-password-strength-estimation/)). And there are implementations for password strength validation from Dropbox in [JavaScript](https://github.com/dropbox/zxcvbn) and from [
+Virginia Tech Middleware](http://www.passay.org/) in Java.
 
+The strength of user passwords is only checked when users sing up or change their passwords. It is important to check password strength at both client and server sides. At the client side users should be provided with an instantaneous strength estimation feedback upon entering their password. This ways they know that their password is reliable and would not be rejected by the systems.
 
 ### Preventing rapid-fire login attempts
 
