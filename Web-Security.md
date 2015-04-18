@@ -90,6 +90,10 @@ Upon login the user may choose to mark the device that is used for accessing the
 
 ### Password strength
 
+The resilience of user passwords to guessing is one of the essential security aspects. If user passwords can be easily guessed then no matter how clever and bullet proof is the rest of the application security subsystem, an adversary would have one less barrier to break before gaining access to the application. This would be almost like having no user passwords at all. The 2-factor authentication makes this a bit harder for an adversary to use the password without the access to user's phone, but through social engineering this kind of information can also be obtained. Therefore, it is best to all parts of the security puzzle to be really hard to break or guess.
+
+
+
 ### Preventing rapid-fire login attempts
 
 ### Reduced Sign-On instead of Single Sign-On
