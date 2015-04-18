@@ -130,6 +130,10 @@ Then, the user presents their username and the obtained reset token together wit
 
 ### Authenticators
 
+Upon successful explicit login, the server provides a corresponding client with a specially designed token, which is used to automatically authenticate the user for subsequent after the explicit login requests. Such tokens are often referred to as `security tokens` or simply `authenticators`. Their main purpose is to protect the user password by removing the need to transmit it over the communication channels as part of each request. This significantly reduces chances for user password to be stolen.
+
+In addition, authenticators are used to designated user sessions with the application, and provide a way to differentiate between trusted and untrusted devices used by users to access it.
+
 #### What happens if an authenticator gets stolen?
 
 ### Suspending user sessions
