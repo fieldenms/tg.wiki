@@ -99,9 +99,9 @@ The strength of user passwords is only checked when users sing up or change thei
 
 ### Preventing rapid-fire login attempts
 
-Success of brut force methods for guessing passwords is largely based on the number of passwords that can be fed into the systems in a given time frame. If the target application does not restrict the number of passwords that can be presented for a given user then the password will be picked up [very quickly](http://www.lockdown.co.uk/?pg=combi&s=articles) on the modern hardware.
+Success of brute force methods for guessing passwords is largely based on the number of passwords that can be fed into the systems in a given timeframe. If the target application does not restrict the number of passwords that can be presented for a given user then the password will be picked up [very quickly](http://www.lockdown.co.uk/?pg=combi&s=articles) on the modern hardware.
 
-The 2-factor or even 1.5-factor authentication helps a great deal to slow down the rate at which passwords can be presented to the system. However, if for some reason 2-factor authentication is not employed then the system should use a schema that would slow down the rate of password entry. For example, three unsuccessful sequential entries for the same user could result in 1 minute delay before another password could be presented for the same user. The delay time may increase exponentially with the number of unsuccessful sequential tries for the same username. Such approach makes brut force attacks impractical. 
+The 2-factor or even 1.5-factor authentication helps a great deal to slow down the rate at which passwords can be presented to the system. However, if for some reason 2-factor authentication is not employed then the system should use a schema that would slow down the rate of password entry. For example, three unsuccessful sequential entries for the same user could result in 1 minute delay before another password could be presented for the same user. The delay time may increase exponentially with the increase of the number of unsuccessful sequential tries for the same username. Such approach makes brute force attacks impractical. 
 
 ### Reduced Sign-On instead of Single Sign-On
 
