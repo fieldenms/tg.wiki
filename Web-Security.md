@@ -8,7 +8,7 @@ Web facing applications are exposed to a lot more risk than Intranet application
   1. [Login and 2-factor authentication](#login-and-2-factor-authentication)
   2. [Password strength](#password-strength)
   3. [Preventing rapid-fire login attempts](#preventing-rapid-fire-login-attempts)
-  4. [From Single Sign-On to Reduced Sign-On](#from-single-sign-on-to-reduced-sign-on)
+  4. [Reduced Sign-On instead of Single Sign-On](#reduced-sign-on-instead-of-single-sign-on)
   5. [Restoring or changing password](#restoring-or-changing-password)
   6. [Authenticators](#authenticators)
   7. [Suspending user sessions](#suspending-user-sessions)
@@ -92,7 +92,7 @@ Upon login the user may choose to mark the device that is used for accessing the
 
 ### Preventing rapid-fire login attempts
 
-### From Single Sign-On to Reduced Sign-On
+### Reduced Sign-On instead of Single Sign-On
 
 A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) states for following about the very nature of single sign-on (SSO):
 
