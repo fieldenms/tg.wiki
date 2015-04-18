@@ -92,7 +92,7 @@ Upon login the user may choose to mark the device that is used for accessing the
 
 ### Preventing rapid-fire login attempts
 
-### From Single Sign-On (SSO) to Reduced Sign-On (RSO)
+### From Single Sign-On to Reduced Sign-On
 
 A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) states for following about the very nature of SSO:
 
