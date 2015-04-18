@@ -94,13 +94,13 @@ Upon login the user may choose to mark the device that is used for accessing the
 
 ### From Single Sign-On to Reduced Sign-On
 
-A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) states for following about the very nature of SSO:
+A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) states for following about the very nature of single sign-on (SSO):
 
 > Single sign-on (SSO) is a property of access control of multiple related, but independent software systems. With this property a user logs in once and gains access to all systems without being prompted to log in again at each of them. 
 
 SSO implies a mutual trust between multiple software systems that are potentially developed by different vendors. If one of such trusted systems gets hacked, the adversary automatically gains access to all other systems in the same SSO circle of trust.
 
-A widely adopted alternative to this quite vulnerable approach is Reduced Sign-On. The main idea behind it is to reduce the number of times users need to enter their name and password, but require the users to login into independent software systems. This approach is especially suitable for Web facing software systems.
+A widely adopted alternative to this quite vulnerable approach is Reduced Sign-On (RSO). The main idea behind it is to reduce the number of times users need to enter their name and password, but require the users to login into independent software systems. This approach is especially suitable for Web facing software systems.
 
 The TG security subsystem follows the RSO principle, and employs the concept of Trusted Devices similar to the way Google does with their services. Upon user login, s/he indicates whether the devices (PC, tablet etc.) that is being currently used, can be trusted for future sessions. If so, the session authenticator for this devices would be remembered as *trusted* by the system and all future attempts to access the system from trusted devices would not require the user to login explicitly again. 
 
