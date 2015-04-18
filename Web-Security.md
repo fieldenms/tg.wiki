@@ -76,15 +76,16 @@ The rest of the discussion is presented in several subsections, each addressing 
 
 It is assumed that before the first time any user attempts to login to the system, they've been registered by a system administrator and have been provided with their `username`. No passwords are specified for such first time users.
 
-When users access the system, they are presented with a login prompt where they can either *sing in* by entering their credentials or, as it would be in case of first time users, choose to *sign up*. The sign up functionality provides users with a prompt to enter their username (provided to them by a system administrator) and the password of their choosing (see more regarding this in the next subsection).
+When users access the system, they are presented with a login prompt where they can *sing in* by entering their credentials or, as it would be in case of first time users, choose to *sign up*. The sign up functionality provides users with a prompt to enter their username (provided to them by a system administrator) and the password of their choosing (see more regarding this in the next subsection).
 
-In order to validate that the person who is signing up is in fact a valid user and not an imposter, 2-factor authentication is employed. Upon signing up, the user is prompted to enter a pin code that would be send to the user's cell phone by SMS during the sing up procedure. The user's cell phone number is expected to be entered into the system by a system administrator who registers users in a first place.
+In order to validate that the person who is signing up is in fact a valid user and not an imposter, a cryptographically random token gets send to user's email and should be presented by the user to complete the sigh up process. As the result of successful sign up, user's system record gets updated with a HMAC-SHA1 hash code of the password.
+
+Once user is signed up, s/he is required to login explicitly. Each explicit login is done in conjunction with 2-factor authentication, where the user should enter a pin code that gets send via SMS as part of the login procedure. User's cell phone number is expected to be entered into the system by a system administrator who registered users in the first place.
 
 *In case an SMS sending capability is not provided, we could always use a weaker 1.5-factor authentication, where pin codes are provided to users via their email. In case of 2-factor authenticaton, the first factor refers to something that users know (password), and second factor refers to something users own (e.g. a cell phone). The sent via SMS pin would then only be accessible to a person who is in a possession of their cell phone. The 1.5-factor authentication is better than just 1-factor authentication (password only), but is weaker than a 2-factor approach as it would usually be easier for an adversary to gain access to user's email account rather then their physical cell phone.*
 
 *Specifically for user's sign up (one off operation), a pin code could be provided to a user by a system administrator verbally in person or over a phone call. This would count as a proper 2-factor authentication.*
 
-Once user is signed up, s/he is required to login explicitly. Each explicit login is also done in conjunction with 2-factor authentication, where the user should enter a new pin code that gets send via SMS as part of the login procedure.
 
 Upon login the user may choose to mark the device that is used for accessing the application as *trusted*. This would tell the system not to require explicit login on this device in the future. More about this capability is discussed in later sections.
 
