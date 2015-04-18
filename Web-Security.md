@@ -68,7 +68,7 @@ In order to validate that the person who is signing up is in fact a valid user a
 
 *In case SMS sending capability is not provided, we could always use a weaker 1.5-factor authentication, where pin codes are provided to users via their email. In case of 2-factor authenticaton, the first factor refers to something that users know (password), and second factor refers to something users own (e.g. a cell phone). The sent via SMS pin would then only be accessible to a person who is in a possession of their cell phone. The 1.5-factor authentication is better than just 1-factor authentication (password only), but is weaker than a 2-factor approach as it would usually be easier for an adversary to gain access to user's email account rather then their physical cell phone.*
 
-*A ping code specifically for user's sign up (one off operation) could be provided to a user by a system administrator verbally in person or over a phone call. This would count as a proper 2-factor authentication.*
+*Specifically for user's sign up (one off operation), a pin code could be provided to a user by a system administrator verbally in person or over a phone call. This would count as a proper 2-factor authentication.*
 
 ### Password strength
 
