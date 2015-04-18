@@ -1,5 +1,20 @@
 Web facing applications are exposed to a lot more risk than Intranet applications, and thus require a lot more resilient to hacking security system that could withstand both eavesdropping and interrogative adversaries. This document provides a detailed overview of the security system for TG-based applications that is provided as part of the platform.
 
+
+1. [Server Authentication for User Protection](#server-authentication-for-user-protection)
+1.1 [How HTTPS works](#how-https-works)
+1.2 [TG Application Server over HTTPS](#tg-application-server-over-https)
+2. [Client Authentication for Server Protection](#client-authentication-for-server-protection)
+2.1 [Login and 2-factor authentication](#login-and-2-factor-authentication)
+2.2 [Password strength](#password-strength)
+2.3 [Preventing rapid-fire login attempts](#preventing-rapid-fire-login-attempts)
+2.4 [From Single Sign-On to Reduced Sign-On](#from-single-sign-on-to-reduced-sign-on)
+2.5 [Restoring or changing password](#restoring-or-changing-password)
+2.6 [Authenticators](#authenticators)
+2.7 [What happens if an authenticator gets stolen?](#what-happens-if-an-authenticator-gets-stolen)
+2.8 [Suspending user sessions](#suspending-user-sessions)
+
+
 ##Server Authentication for User Protection
 
 Application users should be certain that they are accessing the right application on the correct server, and that their communication with the server is secure. This basically means three things:
