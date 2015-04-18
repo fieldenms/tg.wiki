@@ -133,3 +133,7 @@ Then, the user presents their username and the obtained reset token together wit
 #### What happens if an authenticator gets stolen?
 
 ### Suspending user sessions
+
+Users should be able to suspend their authenticators and resume them. Explicit login required in both cases, involving 2-factor authentication. This would enable users to suspend their known sessions with the systems when going to holidays, indicating to the system that no one should be authenticated by using the currently associated with user authenticators. Authenticators do not get removed, just marked as suspended.
+
+The next time the user accesses the system by presenting one of the suspended authenticators, a login prompt would appear requiring the user to login explicitly. If correct credentials (including a pin code) are presented, the system resumes the current authenticator. After this, the user may use the system as usual, but all other authenticators remain suspended. The user may choose to resume the remaining authenticators by visiting a specially designed for this purpose area of the application. Otherwise, the user would need to be logged in explicitly from every device associated with the remaining suspended sessions.
