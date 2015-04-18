@@ -70,7 +70,7 @@ In order to validate that the person who is signing up is in fact a valid user a
 
 *Specifically for user's sign up (one off operation), a pin code could be provided to a user by a system administrator verbally in person or over a phone call. This would count as a proper 2-factor authentication.*
 
-Once user is signed up, s/he is required to login explicitly. Each explicit login is also done in conjunction with 2-factor authentication, where the user should enter a new pin code that get send via SMS as part of the login procedure.
+Once user is signed up, s/he is required to login explicitly. Each explicit login is also done in conjunction with 2-factor authentication, where the user should enter a new pin code that gets send via SMS as part of the login procedure.
 
 Upon login the user may choose to mark the device that is used for accessing the application as *trusted*. This would tell the system not to require explicit login on this device in the future. More about this capability is discussed in later sections.
 
