@@ -100,15 +100,15 @@ A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) st
 
 SSO implies a mutual trust between multiple software systems that are potentially developed by different vendors. If one of such trusted systems gets hacked, the adversary automatically gains access to all other systems in the same SSO circle of trust.
 
-A widely adopted alternative to this quite vulnerable approach is Reduced Sign-On (RSO). The main idea behind it is to reduce the number of times users need to enter their name and password, but require the users to login into independent software systems. This approach is especially suitable for Web facing software systems.
+A widely adopted alternative to this quite vulnerable approach is Reduced Sign-On (RSO). The main idea behind it is to reduce the number of times users need to enter their name and password, but require the users to login explicitly (at least once) to the independent software systems separately. This approach is especially applicable for Web facing software systems, where weakness in one trusted application would give an adversary an unrestricted access to the rest of applications on the same server.
 
 The TG security subsystem follows the RSO principle, and employs the concept of Trusted Devices similar to the way Google does with their services. Upon user login, s/he indicates whether the devices (PC, tablet etc.) that is being currently used, can be trusted for future sessions. If so, the session authenticator for this devices would be remembered as *trusted* by the system and all future attempts to access the system from trusted devices would not require the user to login explicitly again. 
 
-Security sensitive parts of the application such as user password change or email change are exempt from this rule, and require an explicit login. This provides an additional security layer to protect user privacy and the system integrity.
+Security sensitive parts of the application such as user password change or email change are exempt from this rule, and require an explicit login. This provides an additional security layer to protect the user privacy and system integrity.
 
-The *untrusted* devices would also not require an explicit login for an uninterrupted/continuous user session. Each request to the system after user login is recognised as part of uninterrupted session if the time between sequential requests is sufficiently short (e.g. 5 minutes). If a session from an *untrusted* device expires (e.g. the 5 minute timeframe has lapsed between sequential requests), the users is presented with a login prompt.
+The *untrusted* devices would also not require an explicit login for an uninterrupted/continuous user session. Each request to the system after user explicitly logs in is recognised as part of uninterrupted session if the time between sequential requests is sufficiently short (e.g. 5 minutes). If a session from an *untrusted* device expires (e.g. the 5 minute timeframe has lapsed between sequential requests), the users is required to login explicitly again.
 
-The approach with trusted and untrusted devices provides a way to accommodate the requirement for RSO (or even single login requirement) for trusted devices, but also provides a convenient and quite secure way for users to access the system from devices that cannot be trusted (e.g. a computer that does not belong to the user) at times where there is other alternative.
+The approach with trusted and untrusted devices provides a way to accommodate the requirement for RSO. For trusted devices this provides users with convenience almost identical to SSO. And at the same time, it provides convenient and secure way for users to access the system from devices that cannot be trusted (e.g. a computer that does not belong to the user) at times where there is no other alternative.
 
 ### Restoring or changing password
 
