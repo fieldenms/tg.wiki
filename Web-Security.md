@@ -124,13 +124,9 @@ The approach with trusted and untrusted devices provides a way to accommodate th
 
 ### Restoring a password
 
-Similarly as for the initial user set up where there should be no initial passwords generated, the password reset procedure should let user pick their own password. This avoids the need to provide users with generated passwords over insecure channels like email.
+The process of password restoring is almost identical to the *sign up* procedure. By expressing the need to restore their password (i.e. via a specially designated part of the application), the user gets sent an email containing a cryptographically random token. The hash code of this token is persisted at the server side agains the user to be used in the password restoration process for validation, and has an expiration time. All previously stored user sessions are removed.
 
-The process of password restoring should be very similar to the process of the initial set up. By expressing the need to restore their password (i.e. via a specially designated part of the application), the user gets send an email containing a cryptographically random token. The hash code of this token is persisted at the server side agains the user to be used in the password restoration process for validation, and has an expiration time. All previously stored user sessions are removed.
-
-Then, the user present their username and the obtained reset token together with the proposed new password. If the presented reset token is still valid and matches the username (and the new password is strong) then the provided password becomes the current one. As with the sign up procedure, the user needs to login explicitly after successfully reseting their password. At his stage a 2-factor authentication should require to enter a valid pin code that would be send to the user via SMS at the time of login.
-
-
+Then, the user presents their username and the obtained reset token together with the proposed new password. If the presented reset token is still valid and matches the username (and the new password is strong) then the provided password becomes the current one. As with the sign up procedure, the user needs to login explicitly after successfully reseting their password. At his stage a 2-factor authentication should require to enter a valid pin code that would be send to the user via SMS at the time of login.
 
 ### Authenticators
 
