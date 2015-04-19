@@ -134,7 +134,15 @@ Then, the user presents their username and the obtained reset token together wit
 
 Upon successful explicit login, the server provides a corresponding client with a specially designed token, which is used to automatically authenticate the user for subsequent after the explicit login requests. Such tokens are often referred to as `security tokens` or simply `authenticators`. Their main purpose is to protect the user password by removing the need to transmit it over the communication channels as part of each request. This significantly reduces chances for user password to be stolen.
 
-In addition, authenticators are used to designated user sessions with the application, and provide a way to differentiate between trusted and untrusted devices used by users to access it. The main difference between authenticators for trusted and untrusted devices is the duration of their validity. For untrusted devices it is very short (e.g. 5 minutes), and for trusted much longer (24 hours or more).
+In addition, authenticators are used to designate and track user sessions with the application, and provide a way to differentiate between *trusted and untrusted devices* used by users to access it. The main difference between authenticators for trusted and untrusted devices is the duration of their validity. For untrusted devices it is very short (e.g. 2-5 minutes), and for trusted much longer (24 hours or more). This ensures quick expiration of user sessions for untrusted devices, requiring an explicit login after a short period of inactivity. While, the sessions from trusted devices can be used for days without requiring an explicit login.
+
+#### Authenticator structure and lifecycle
+
+First of all, it is critical to understand that authenticators have a persistent nature -- both server and client sides. And at both sides authenticators require strong protection, because they're the user's identity for the lifetime of a session!
+
+An authenticator is transmitted between the server and the client as part of each request/response. If a client request does not have an authenticator, the user is presented with a login prompt. This means that once issued, the authenticator has to be persisted at the client side and automatically attached to the request the next time a user attempts to access the server. This is achieved by means of persistent cookies.
+  
+HttpOnly cookies.
 
 #### What happens if an authenticator gets stolen?
 
