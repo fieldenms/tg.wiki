@@ -142,7 +142,9 @@ First of all, it is critical to understand that authenticators have a persistent
 
 An authenticator is transmitted between the server and the client as part of each request/response. If a client request does not have an authenticator, the user is presented with a login prompt. This means that once issued, the authenticator has to be persisted at the client side and automatically attached to the request the next time a user attempts to access the server. This is achieved by means of persistent cookies.
 
-In order to protect the cookies from being used in cross-site scripting attacks (XXS) they should always be marked at `HttpOnly` cookies. This tells the browser that such cookie should only be accessed by the server, and any attempt to access them from client-side scripts is strictly forbidden. More about this can be read [here](http://blog.codinghorror.com/protecting-your-cookies-httponly/) and [here](https://www.owasp.org/index.php/HttpOnly).
+In order to protect the cookies from being used in cross-site scripting (XXS) attacks, they should always be marked at `HttpOnly` cookies. This tells the browser that such cookie should only be accessed by the originating server, and any attempt to access them from client-side scripts is strictly forbidden. More about this can be read [here](http://blog.codinghorror.com/protecting-your-cookies-httponly/) and [here](https://www.owasp.org/index.php/HttpOnly).
+
+
 
 
 #### What happens if an authenticator gets stolen?
