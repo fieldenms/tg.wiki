@@ -170,6 +170,14 @@ In order to protect the cookies at the client side, mainly from being used in [c
 
 #### What happens if an authenticator gets stolen?
 
+Although, extremely unlikely, it is still possible to envisage a situation where users may have their authenticator stolen. In this subsection we'd like to discuss what is the worst case scenario under this condition and what can be done to mitigate such risk.
+
+There are two possible case: an authenticator is stolen from an untrusted devices, and from a trusted device.
+
+#####Trusted Device
+
+#####Untrusted Device
+
 ### Suspending user sessions
 
 Users should be able to suspend their authenticators and resume them. Explicit login required in both cases, involving 2-factor authentication. This would enable users to suspend their known sessions with the systems when going to holidays, indicating to the system that no one should be authenticated by using the currently associated with user authenticators. This is relevant strictly for sessions on trusted devices where sessions may not expire for days.
