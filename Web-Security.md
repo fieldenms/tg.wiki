@@ -166,7 +166,7 @@ In case of the server side, persisting of authenticators is required for validat
 
 For the client request to be authenticated it needs to include a valid authenticator. If a client request does not have an authenticator it results in a HTTP error 401 (unauthorised), and user is presented with a login prompt. This means that once issued by the server, the authenticator has to be persisted also at the client side and be automatically attached to the request the next time a user attempts to access the server. This is achieved by means of persistent cookies.
 
-In order to protect the cookies at the client side, mainly from being used in cross-site scripting (XXS) attacks, they should always be marked at `HttpOnly` cookies. This tells the browser that such cookie should only be accessed by the originating server, and any attempt to access them from client-side scripts is strictly forbidden. More about this can be read [here](http://blog.codinghorror.com/protecting-your-cookies-httponly/) and [here](https://www.owasp.org/index.php/HttpOnly).
+In order to protect the cookies at the client side, mainly from being used in [cross-site scripting (XSS)](http://en.wikipedia.org/wiki/Cross-site_scripting) attacks, they should always be marked at `HttpOnly` cookies. This tells the browser that such cookie should only be accessed by the originating server, and any attempt to access them from client-side scripts is strictly forbidden. More about this can be read [here](http://blog.codinghorror.com/protecting-your-cookies-httponly/) and [here](https://www.owasp.org/index.php/HttpOnly).
 
 #### What happens if an authenticator gets stolen?
 
