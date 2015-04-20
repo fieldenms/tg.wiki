@@ -143,7 +143,7 @@ Authenticators in TG consist of the username, series identifier, expiration time
 
 The `username` part should correspond to the name provided by the user upon an explicit login. It is considered to be easily guessable. That is any of usernames for registered in the system users can be easily obtained by an adversary by means of algorithmic generation.
 
-The `series identifier` is a cryptographically strong random string, which uniquely identifies a user session in a way that is extremely difficult to guess. They are used in addition to usernames in order to make authenticators more difficult to forge in a way explained further in the text.
+The `series identifier` part is a cryptographically strong random string, which uniquely identifies a user session in a way that is extremely difficult to guess. It is used in addition to a username in order to make authenticators more difficult to forge in a way explained further in the text. New series identifiers are generated for each request, replacing the previously associated with a corresponding user identifier. Series identifiers are persisted into the session table. However, to prevent massive identifier leaking in case of a stolen database, instead of the actual series identifiers, their HMAC codes are stored. The same username can be associated with several series identifiers in case of several devices being used by a corresponding user for working with the system (e.g. user's table and a workstation).
 
 The `expiration time` holds the unix timestamp (number of milliseconds since 1970-01-01) when the session becomes stale (i.e. expires). It allows for a quick check to be performed in order to identify requests against expired sessions without doing any database lookups. This is especially convenient due to the stateless nature of the TG application server.
 
@@ -157,14 +157,16 @@ As can be deduced from the above, authenticators have several mutually checked l
 
 #### Safekeeping of authenticators
 
-First of all, it is critical to understand that authenticators have a persistent nature -- both server and client sides. And at both sides authenticators require strong protection, because they're the user's identity for the lifetime of a session!
+First of all, it is critical to understand that authenticators identify users in exactly the same way as if they would be providing their username and password for each request. This means that authenticators should be protected from being stolen or leaked. 
 
-An authenticator is transmitted between the server and the client as part of each request/response. If a client request does not have an authenticator, the user is presented with a login prompt (HTTP error 401). This means that once issued, the authenticator has to be persisted at the client side and automatically attached to the request the next time a user attempts to access the server. This is achieved by means of persistent cookies.
+The most obvious way to steal authenticators would be eavesdropping on the communication channel. However, this is easily avoided by using HTTPS, which should be taken for granted in case of TG-based applications.
+Another less obvious way is obtaining authenticators from either a server or a client side, where authenticators have to be persisted in order to be reused. 
+
+In case of the server side, persisting of authenticators is required for validation. This is especially essential to identify stolen authenticators as explained further in the text. Safekeeping authenticators at the server side is achieved by hashing their series identifier part before persisting. This ways there is not way to reconstruct the original value by the very nature of cryptographic hashing (has codes cannot be decoded, they are one way encoding only). One needs to have the original value in order to obtain a corresponding hash code. So, when a client request presents a series identifier as part of its authenticator, its hash code gets computed and then the hash code is compared agains the persisted value. It is important to note that such approach also protects the system from [Remote Timing Attacks](http://en.wikipedia.org/wiki/Timing_attack).
+
+For the client request to be authenticated it needs to include a valid authenticator. If a client request does not have an authenticator it results in a HTTP error 401 (unauthorised), and user is presented with a login prompt. This means that once issued by the server, the authenticator has to be persisted also at the client side and be automatically attached to the request the next time a user attempts to access the server. This is achieved by means of persistent cookies.
 
 In order to protect the cookies at the client side, mainly from being used in cross-site scripting (XXS) attacks, they should always be marked at `HttpOnly` cookies. This tells the browser that such cookie should only be accessed by the originating server, and any attempt to access them from client-side scripts is strictly forbidden. More about this can be read [here](http://blog.codinghorror.com/protecting-your-cookies-httponly/) and [here](https://www.owasp.org/index.php/HttpOnly).
-
-
-
 
 #### What happens if an authenticator gets stolen?
 
