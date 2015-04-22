@@ -1,6 +1,4 @@
-# Abbreviated git Workflow
-
-## A quick reference for several commands
+### A quick reference for several commands
 
 ## Contents
 
