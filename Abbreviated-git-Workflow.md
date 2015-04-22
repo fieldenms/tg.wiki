@@ -29,11 +29,11 @@ To create a new local repository for local commits only:
 
 To create a new repository on a server, for others to clone and/or push to.
 
-> **mkdir my-project**
+> $ **mkdir my-project**
 
-> **cd my-project**
+> $ **cd my-project**
 
-> **git init --bare**
+> $ **git init --bare**
 
 -----------------------------------------------------------------------------
 
