@@ -21,9 +21,11 @@ This document provides a quick reference guide for several potentially useful gi
 
 To create a new local repository for local commits only:
 
-```$ *mkdir my-project*
+```
+$ *mkdir my-project*
 $ *cd my-project*
-$ *git init*```
+$ *git init*
+```
 
 To create a new repository on a server, for others to clone and/or push to.
 
