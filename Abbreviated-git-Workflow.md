@@ -19,7 +19,17 @@ This document provides a quick reference guide for several potentially useful gi
 
 ## Creating a new project
 
-Text goes here.
+To create a new local repository for local commits only:
+
+`mkdir my-project`
+`cd my-project`
+`git init`
+
+To create a new repository on a server, for others to clone and/or push to.
+
+`mkdir my-project`
+`cd my-project`
+`git init --bare`
 
 -----------------------------------------------------------------------------
 
