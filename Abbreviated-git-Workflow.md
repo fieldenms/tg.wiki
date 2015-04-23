@@ -37,17 +37,16 @@ This document provides a quick reference guide for several potentially useful gi
 ### Things done for each major enhancement
 
 * [create and switch to a new branch for the incident](#creating-a-new-branch)
-* create issues in GitHub for each area of functionality
+* (via GitHub) create issues for each area of functionality
 * [update local repository/s](#pulling-changes-from-a-remote-repository)
 * perform consultancy
 * [commit the changes](#committing-changes)
 * close the issue/s (can be done via the commit/s)
 * [push to the remote branch](#pushing-to-the-remote-repository)
-* issue a pull request via GitHub
-* merge the branch into the develop branch via GitHub
-* switch [back to the develop branch](#switching-to-an-existing-branch)
-* locally delete the branch
-* remotely delete the branch
+* (via GitHub) issue a pull request
+* (via GitHub) merge the branch into the develop branch
+* [switch back to the develop branch](#switching-to-an-existing-branch)
+* [delete the branch locally and remotely](#deleting-a-branch)
 * transfer the incident
 
 -----------------------------------------------------------------------------
