@@ -36,6 +36,8 @@ This document provides a quick reference guide for several potentially useful gi
 
 ### Things done for each major enhancement
 
+For example, the following vague workflow would apply to each separate incident that is to be addressed.
+
 * [create and switch to a new branch for the incident](#creating-a-new-branch)
 * (via GitHub) create issues for each area of functionality
 * [update local repository/s](#pulling-changes-from-a-remote-repository)
@@ -216,9 +218,33 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 1. [Check for changes to commit.](#checking-for-uncommitted-changes)
 
-2. Conceptually collect files into logical groups for separate commits (e.g. SQL scripts in one commit, work order forms in a second commit, reports in a third commit).
+2. If desired, check for details of what has changed in those files:
 
-3. Select files from one logical group for comitting (repeat for each file to commit):
+   ```
+   C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git diff
+   ```
+
+   For example:
+
+   ```
+   C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git diff
+   diff --git a/readme.txt b/readme.txt
+   index a7bc8c0..c648340 100644
+   --- a/readme.txt
+   +++ b/readme.txt
+   @@ -1,6 +1,6 @@
+    MapBar
+
+   -When        Bld Who Mle    Who4  Mod   What
+   +When        Bld Who Mle    Proj  Inc  What
+    ------------------------------------------------------------------------------------------------------------------------
+    28-Nov-2003 MapBar 4.0 Build 58 Production (based on 4.0 Build 57 Production) tagged as AIRWAYS_4_0_BUILD_58
+    ------------------------------------------------------------------------------------------------------------------------
+   ```
+
+3. Conceptually collect files into logical groups for separate commits (e.g. SQL scripts in one commit, work order forms in a second commit, reports in a third commit).
+
+4. Select files from one logical group for comitting (repeat for each file to commit):
 
    ```
    $ git add <file>
@@ -230,7 +256,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
    $ git add readme.txt
    ```
 
-4. Commit the file/s:
+5. Commit the file/s:
 
    ```
    $ git commit -m "<commit message>"
@@ -242,9 +268,9 @@ no changes added to commit (use "git add" and/or "git commit -a")
    $ git commit -m "#17 Enhanced the line-up to consist simply of six hydrocoptic marzel vanes so fitted to the ambifacient lunar wane shaft that side-fumbling was effectively prevented."
    ```
 
-5. Repeat steps 3 and 4 for each of the remaining logical groups.
+6. Repeat steps 3 and 4 for each of the remaining logical groups.
 
-6. Alternatively, commit all changes as one big commit (less recommended):
+7. Alternatively, commit all changes as one big commit (less recommended):
 
    ```
    $ git add .
@@ -362,6 +388,8 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 11. [Deleting a branch](#deleting-a-branch)
 
 _**A branch should only be deleted after any associated changes have been merged back into a more permanent branch.**_
+
+_If it becomes known that additional changes are required, and the branch has already been deleted, then create a new branch with a .m suffix, for example `Incident-16168.1`._
 
 1. Switch to the develop branch (or another branch that is not about to be deleted):
 
