@@ -278,7 +278,7 @@ _Branch names should be `Incident-nnnnn` (where nnnnn is the incident number) or
 1. Create a new git branch based on the incident number (the base branch is usually develop):
 
 ```
-$ git checkout -b <branchname> <base-branch>
+$ git checkout -b <branch> <base-branch>
 ```
 
 For example:
@@ -290,7 +290,7 @@ $ git checkout -b Incident-16168 develop
 2. Push the new feature branch to the origin (the parent repository):
 
 ```
-$ git push -u origin <branchname>
+$ git push -u origin <branch>
 ```
 
 For example:
@@ -313,7 +313,7 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 $ git checkout <branch>
 ```
 
-For example:
+   For example:
 
 ```
 $ git checkout Incident-16168
