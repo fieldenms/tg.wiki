@@ -7,7 +7,9 @@
 3. [Creating a new project](#creating-a-new-project)
 4. [Initially obtaining an existing project](#initially-obtaining-an-existing-project)
 5. [Checking the status of your files](#checking-the-status-of-your-files)
-   a. [Checking the selected branch](#checking-the-selected-branch)
+   1. [Checking the selected branch](#checking-the-selected-branch)
+   2. [Checking for uncommitted changes](#checking-for-uncommitted-changes)
+6. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -180,4 +182,8 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 -----------------------------------------------------------------------------
+
+## TODO
+
+- [ ] Nothing.
 
