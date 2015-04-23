@@ -291,6 +291,8 @@ _Note that at this stage changes have been committed locally only, and for full 
    $ git push
    ```
 
+_Changes that are not pushed to the remote repository cannot be checkouted by other consultants._
+
 -----------------------------------------------------------------------------
 
 ## Creating a new branch
@@ -347,7 +349,7 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 
 ## Pulling changes from a remote repository
 
-1. Ensure you are in the appropriate branch.
+1. [Ensure you are in the appropriate branch.](#checking-the-selected-branch)
 
 2. Issue command:
 
@@ -385,7 +387,7 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 
 -----------------------------------------------------------------------------
 
-11. [Deleting a branch](#deleting-a-branch)
+## Deleting a branch
 
 _**A branch should only be deleted after any associated changes have been merged back into a more permanent branch.**_
 
