@@ -4,10 +4,8 @@
 
 1. [Abstract](#abstract)
 2. [Creating a new project](#creating-a-new-project)
-3. [Obtaining an existing project](#obtaining-an-existing-project)
-  1. [Step 1](#step-1)
-  2. [Step 2](#step-2)
-4. [Something else](#something-else)
+3. [Initially obtaining an existing project](#initially-obtaining-an-existing-project)
+4. [Checking the status of your files](#checking-the-status-of-your-files)
 
 -----------------------------------------------------------------------------
 
@@ -37,22 +35,37 @@ To create a new repository on a server, for others to clone and/or push to.
 
 -----------------------------------------------------------------------------
 
-## Obtaining an existing project
+## Initially obtaining an existing project
 
-More text goes here.
+1. Identify the project URL, on GitHub visit the main project page and find the "SSH clone URL" to the right of the page.
 
-### Step 1
+2. Change to the parent directory e.g. C:\eclipse_workspace or ~/git
 
-Step 1 goes here.
+3. Issue command:
 
-### Step 2
+> $ **git clone <url>**
 
-S̹̬͍͈̱̭ͤͪ͆̅͂ͩͬ͊t̢̞̥͔̙̖ͩ̄ͭ̓̾̆͑e̴̩͆͑͡ͅp̸͙̞͉̣̲̼̖͚̠͛̒̾͝ ̤̮̲͈̪̥͔ͨ̾̉͞͡ͅ2̨̫̻͈̟̌́͑͗́̇͝ ̨̹̙͚͔̪͎̦ͪ͑ͫ͗ͨ̊͠ͅg̡̗͍̱̬̐ͨ̏̍̌͗͒̔̾͞o̴͙̩̳͔ͥ̈ẹ̴̰͉̦̤̦͇̉͌͐͒ͬͦͥͤͅs̵͍̆ͦ͊͛́̚ ̌ͧ̽ͦ̿͗̚͜҉̹͝h̻͓̀̊͒̈́̓̇͞ͅẻ̗̦̜̖̥͇͓̻ͬ̑̔̊͟r̷̡̳̜͐̕e̴͇ͮ̎̔͜.̧̡̫̦̍ͨͮ̇̓ͨ̃̚̕ͅ
+for example:
+
+> $ **$ git clone git@github.com:fieldenms/t64airways.git**
+
+-----------------------------------------------------------------------------
+
+## Checking the status of your files
+
+To check, which branch you are on, and, which branches are available:
+
+> $ **git branch**
+
+Shows a list of branches available on your local workstation.
+
+> $ **git branch -r**
+
+Shows a list of branches available on the remote server.
+
+> $ **git branch -a**
+
+Shows a list of all branches, local and remote.
 
 -----------------------------------------------------------------------------
 
-## Something else
-
-A description of something else goes here.
-
------------------------------------------------------------------------------
