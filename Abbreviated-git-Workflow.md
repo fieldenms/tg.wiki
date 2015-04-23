@@ -47,20 +47,24 @@ To create a new repository on a server, for others to clone and/or push to (note
 
 for example:
 
-> $ **$ git clone git@github.com:fieldenms/t64airways.git**
+> $ **git clone git@github.com:fieldenms/t64airways.git**
 
 -----------------------------------------------------------------------------
 
-## Checking the status of your files
+## Checking the status of your local files
 
-To check, which branch you are on, and, which branches are available:
+### Checking the selected branch
+
+To check, which branch you are on, and, which branches are available locally:
 
 > $ **git branch**
 
 For example (noting that the branch with the asterisk is the currently selected branch):
 
+```
 > C:\eclipse_workspace\t64airways [develop]> **git branch**
 > * develop
+```
 
 To check, which branches are available on the remote server:
 
