@@ -3,6 +3,9 @@
 ## Contents
 
 1. [Abstract](#abstract)
+   1. [Things done only once](#things-done-only-once)
+   2. [Things done once per repository](#things-done-once-per-repository)
+   3. [Things done for each major enhancement](#things-done-for-each-major-enhancement)
 2. [Initially configuring a git workstation](#initially-configuring-a-git-workstation)
 3. [Creating a new project](#creating-a-new-project)
 4. [Initially obtaining an existing project](#initially-obtaining-an-existing-project)
@@ -10,13 +13,39 @@
    1. [Checking the selected branch](#checking-the-selected-branch)
    2. [Checking for uncommitted changes](#checking-for-uncommitted-changes)
 6. [Committing changes](#committing-changes)
-7. [TODO](#todo)
+7. [Pushing to the remote repository](#pushing-to-the-remote-repository)
+8. [Creating a new branch](#creating-a-new-branch)
+9. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
 ## Abstract
 
 This document provides a quick reference guide for several potentially useful git commands.
+
+### Things done only once
+
+* initially configure a git workstation
+
+### Things done once per repository
+
+* initially obtain an existing project
+
+### Things done for each major enhancement
+
+* create and switch to a new branch for the incident
+* create issues in GitHub for each area of functionality
+* update local repository/s
+* perform consultancy
+* commit the changes
+* close the issue/s (can be done via the commit/s)
+* push to the remote branch
+* issue a pull request via GitHub
+* merge the branch into the develop branch
+* switch back to the develop branch
+* locally delete the branch
+* remotely delete the branch
+* transfer the incident
 
 -----------------------------------------------------------------------------
 
@@ -188,7 +217,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 1. Check for changes to commit (see above).
 
-2. Group files into logical groups for separate commit (e.g. SQL scripts in one commit, work order forms in another commit).
+2. Conceptually collect files into logical groups for separate commits (e.g. SQL scripts in one commit, work order forms in a second commit, reports in a third commit).
 
 3. Select files from one logical group for comitting (repeat for each file to commit):
 
@@ -222,6 +251,50 @@ $ git commit -m "Enhanced the line-up to consist simply of six hydrocoptic marze
 $ git add .
 $ git commit -m "<commit message>"
 ```
+
+_Commit messages should be of a technical nature.  Release notes are to be constructed from issue descriptions._
+
+_Note that at this stage changes have been committed locally only, and for full transparency should be pushed to the remote repository._
+
+-----------------------------------------------------------------------------
+
+## Pushing to the remote repository
+
+1. After changes have been committed locally, push them to the remote repository:
+
+```
+$ git push
+```
+
+-----------------------------------------------------------------------------
+
+## Creating a new branch
+
+1. Create a new git branch based on the incident number (the base branch is usually develop):
+
+```
+$ git checkout -b <branchname> <base-branch>
+```
+
+For example:
+
+```
+$ git checkout -b Incident-16168 develop
+```
+
+2. Push the new feature branch to the origin (the parent repository):
+
+```
+$ git push -u origin <branchname>
+```
+
+For example:
+
+```
+$ git push -u origin Incident-16168
+```
+
+_Pushing the new branch to the origin will allow other consultants to checkout it._
 
 -----------------------------------------------------------------------------
 
