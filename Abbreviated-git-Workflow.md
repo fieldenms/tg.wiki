@@ -9,7 +9,8 @@
 5. [Checking the status of your files](#checking-the-status-of-your-files)
    1. [Checking the selected branch](#checking-the-selected-branch)
    2. [Checking for uncommitted changes](#checking-for-uncommitted-changes)
-6. [TODO](#todo)
+6. [Committing changes](#committing-changes)
+7. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -179,6 +180,47 @@ Untracked files:
         new_file.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+-----------------------------------------------------------------------------
+
+## Committing changes
+
+1. Check for changes to commit (see above).
+
+2. Group files into logical groups for separate commit (e.g. SQL scripts in one commit, work order forms in another commit).
+
+3. Select files from one logical group for comitting (repeat for each file to commit):
+
+```
+$ git add <file>
+```
+
+For example:
+
+```
+$ git add readme.txt
+```
+
+4. Commit the file/s:
+
+```
+$ git commit -m "<commit message>"
+```
+
+For example:
+
+```
+$ git commit -m "Enhanced the line-up to consist simply of six hydrocoptic marzel vanes so fitted to the ambifacient lunar wane shaft that side-fumbling was effectively prevented."
+```
+
+5. Repeat steps 3 and 4 for each of the remaining logical groups.
+
+6. Alternatively, commit all changes as one big commit (less recommended):
+
+```
+$ git add .
+$ git commit -m "<commit message>"
 ```
 
 -----------------------------------------------------------------------------
