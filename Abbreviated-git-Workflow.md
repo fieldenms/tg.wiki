@@ -214,7 +214,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 ## Committing changes
 
-1. Check for changes to commit (see above).
+1. [Check for changes to commit.](#checking-for-uncommitted-changes)
 
 2. Conceptually collect files into logical groups for separate commits (e.g. SQL scripts in one commit, work order forms in a second commit, reports in a third commit).
 
@@ -239,7 +239,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
    For example:
 
    ```
-   $ git commit -m "Enhanced the line-up to consist simply of six hydrocoptic marzel vanes so fitted to the ambifacient lunar wane shaft that side-fumbling was effectively prevented."
+   $ git commit -m "#17 Enhanced the line-up to consist simply of six hydrocoptic marzel vanes so fitted to the ambifacient lunar wane shaft that side-fumbling was effectively prevented."
    ```
 
 5. Repeat steps 3 and 4 for each of the remaining logical groups.
@@ -301,7 +301,7 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 
 ## Switching to an existing branch
 
-1. Identify the branch to, which you want/need to switch.
+1. [Identify the branch to, which you want/need to switch.](#checking-the-selected-branch)
 
 2. Issue command:
 
@@ -315,7 +315,7 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
    $ git checkout Incident-16168
    ```
 
-3. Update your local repository.
+3. [Update your local repository.](#pulling-changes-from-a-remote-repository)
 
 -----------------------------------------------------------------------------
 
