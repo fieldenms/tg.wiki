@@ -25,11 +25,11 @@ To create a new local repository for local commits only:
 
 > $ **git init**
 
-To create a new repository on a server, for others to clone and/or push to.
+To create a new repository on a server, for others to clone and/or push to (note the .git extension to the directory name, used as a convention):
 
-> $ **mkdir my-project**
+> $ **mkdir my-project.git**
 
-> $ **cd my-project**
+> $ **cd my-project.git**
 
 > $ **git init --bare**
 
@@ -57,15 +57,37 @@ To check, which branch you are on, and, which branches are available:
 
 > $ **git branch**
 
-Shows a list of branches available on your local workstation.
+For example (noting that the branch with the asterisk is the currently selected branch):
+
+> C:\eclipse_workspace\t64airways [develop]> **git branch**
+> * develop
+
+To check, which branches are available on the remote server:
 
 > $ **git branch -r**
 
-Shows a list of branches available on the remote server.
+For example (no branch has an asterisk because this is only a list of remote branches):
+
+> C:\eclipse_workspace\t64airways [develop]> **git branch -r**
+>   origin/HEAD -> origin/develop
+>   origin/Incident-16060
+>   origin/PoLineAuthorisation
+>   origin/develop
+>   origin/master
+
+To show a list of all branches, local and remote:
 
 > $ **git branch -a**
 
-Shows a list of all branches, local and remote.
+For example (noting that the branch with the asterisk is the currently selected branch):
+
+> C:\eclipse_workspace\t64airways [develop]> git branch -a
+> * develop
+>   remotes/origin/HEAD -> origin/develop
+>   remotes/origin/Incident-16060
+>   remotes/origin/PoLineAuthorisation
+>   remotes/origin/develop
+>   remotes/origin/master
 
 -----------------------------------------------------------------------------
 
