@@ -56,28 +56,27 @@ This document provides a quick reference guide for several potentially useful gi
 
 1. Define the name you want attached to your commit transactions:
 
-```
-$ git config --global user.name "<name>"
-```
+   ```
+   $ git config --global user.name "<name>"
+   ```
 
 2. Define the email you want attached to your commit transactions:
 
-```
-$ git config --global user.email "<email address>"
-```
+   ```
+   $ git config --global user.email "<email address>"
+   ```
 
 3. Enables helpful colorization of command line output:
 
-```
-$ git config --global color.ui auto
-```
+   ```
+   $ git config --global color.ui auto
+   ```
 
 4. Define the conflict resolution utility (kdiff3 has been recommended, and should be installed first):
 
-```
-$ git config --global merge.tool kdiff3
-
-```
+   ```
+   $ git config --global merge.tool kdiff3
+   ```
 
 _Note that the points in this section are actually numbered 1, 2, 3, 4, but GitHub insists on rendering them as 1, 1, 1, 1._
 
