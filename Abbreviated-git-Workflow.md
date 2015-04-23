@@ -43,6 +43,8 @@ $ git config --global merge.tool kdiff3
 
 ```
 
+_Note that the points in this section are actually numbered 1, 2, 3, 4, but GitHub insists on rendering them as 1, 1, 1, 1._
+
 -----------------------------------------------------------------------------
 
 ## Creating a new project
