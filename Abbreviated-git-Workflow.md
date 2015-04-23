@@ -309,15 +309,15 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 
 2. Issue command:
 
-```
-$ git checkout <branch>
-```
+   ```
+   $ git checkout <branch>
+   ```
 
    For example:
 
-```
-$ git checkout Incident-16168
-```
+   ```
+   $ git checkout Incident-16168
+   ```
 
 3. Update your local repository.
 
