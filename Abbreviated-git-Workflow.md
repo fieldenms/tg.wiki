@@ -3,15 +3,45 @@
 ## Contents
 
 1. [Abstract](#abstract)
-2. [Creating a new project](#creating-a-new-project)
-3. [Initially obtaining an existing project](#initially-obtaining-an-existing-project)
-4. [Checking the status of your files](#checking-the-status-of-your-files)
+2. [Initially configuring a git workstation](#initially-configuring-a-git-workstation)
+3. [Creating a new project](#creating-a-new-project)
+4. [Initially obtaining an existing project](#initially-obtaining-an-existing-project)
+5. [Checking the status of your files](#checking-the-status-of-your-files)
 
 -----------------------------------------------------------------------------
 
 ## Abstract
 
 This document provides a quick reference guide for several potentially useful git commands.
+
+-----------------------------------------------------------------------------
+
+## Initially configuring a git workstation
+
+1. Define the name you want attached to your commit transactions:
+
+```
+$ git config --global user.name "<name>"
+```
+
+2. Define the email you want attached to your commit transactions:
+
+```
+$ git config --global user.email "<email address>"
+```
+
+3. Enables helpful colorization of command line output:
+
+```
+$ git config --global color.ui auto
+```
+
+4. Define the conflict resolution utility (kdiff3 has been recommended, and should be installed first):
+
+```
+$ git config --global merge.tool kdiff3
+
+```
 
 -----------------------------------------------------------------------------
 
@@ -37,7 +67,7 @@ $ git init --bare
 
 ## Initially obtaining an existing project
 
-1. Identify the project URL, on GitHub visit the main project page and find the "SSH clone URL" to the right of the page.
+1. Identify the project URL, for example on GitHub visit the main project page and find the "SSH clone URL" to the right of the page.
 
 2. Change to the parent directory e.g. C:\eclipse_workspace or ~/git
 
@@ -62,7 +92,7 @@ $ git clone git@github.com:fieldenms/t64airways.git
 To check, which branch you are on, and, which branches are available locally:
 
 ```
-$ git branch
+C:\eclipse_workspace\t64airways [develop]> git branch
 ```
 
 For example (noting that the branch with the asterisk is the currently selected branch):
@@ -75,7 +105,7 @@ C:\eclipse_workspace\t64airways [develop]> git branch
 To check, which branches are available on the remote server:
 
 ```
-$ git branch -r
+C:\eclipse_workspace\t64airways [develop]> git branch -r
 ```
 
 For example (no branch has an asterisk because this is only a list of remote branches):
@@ -92,7 +122,7 @@ C:\eclipse_workspace\t64airways [develop]> git branch -r
 To show a list of all branches, local and remote:
 
 ```
-$ git branch -a
+C:\eclipse_workspace\t64airways [develop]> git branch -a
 ```
 
 For example (noting that the branch with the asterisk is the currently selected branch):
