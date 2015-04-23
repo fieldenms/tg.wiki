@@ -29,7 +29,7 @@ This document provides a quick reference guide for several potentially useful gi
 
 ### Things done once per repository
 
-* initially obtain an existing project
+* [initially obtain an existing project](#initially-obtaining-an-existing-project)
 
 ### Things done for each major enhancement
 
@@ -293,6 +293,8 @@ For example:
 ```
 $ git push -u origin Incident-16168
 ```
+
+_Branch names should be `Incident-nnnnn` (where nnnnn is the incident number) or `Issue-#nnn` (where nnn is the GitHub issue number)._
 
 _Pushing the new branch to the origin will allow other consultants to checkout it._
 
