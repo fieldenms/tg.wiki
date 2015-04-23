@@ -33,13 +33,13 @@ This document provides a quick reference guide for several potentially useful gi
 
 ### Things done for each major enhancement
 
-* create and switch to a new branch for the incident
+* [create and switch to a new branch for the incident](#creating-a-new-branch)
 * create issues in GitHub for each area of functionality
 * update local repository/s
 * perform consultancy
-* commit the changes
+* [commit the changes](#committing-changes)
 * close the issue/s (can be done via the commit/s)
-* push to the remote branch
+* [push to the remote branch](#pushing-to-the-remote-repository)
 * issue a pull request via GitHub
 * merge the branch into the develop branch
 * switch back to the develop branch
