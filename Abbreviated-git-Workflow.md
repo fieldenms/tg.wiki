@@ -7,6 +7,7 @@
 3. [Creating a new project](#creating-a-new-project)
 4. [Initially obtaining an existing project](#initially-obtaining-an-existing-project)
 5. [Checking the status of your files](#checking-the-status-of-your-files)
+   a. [Checking the selected branch](#checking-the-selected-branch)
 
 -----------------------------------------------------------------------------
 
@@ -137,6 +138,45 @@ C:\eclipse_workspace\t64airways [develop]> git branch -a
   remotes/origin/PoLineAuthorisation
   remotes/origin/develop
   remotes/origin/master
+```
+
+### Checking for uncommitted changes:
+
+To check for uncommitted changes:
+
+```
+C:\eclipse_workspace\t64airways [develop]> git status
+```
+
+For example (showing that there are no uncommitted changes):
+
+```
+C:\eclipse_workspace\t64airways [develop]> git status
+On branch develop
+Your branch is up-to-date with 'origin/develop'.
+
+nothing to commit, working directory clean
+```
+
+For example (showing that there are some uncommitted changes (new and edited files)):
+
+```
+C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git status
+On branch develop
+Your branch is up-to-date with 'origin/develop'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+        modified:   readme.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+        new_file.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 -----------------------------------------------------------------------------
