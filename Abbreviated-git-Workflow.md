@@ -25,7 +25,7 @@ This document provides a quick reference guide for several potentially useful gi
 
 ### Things done only once
 
-* initially configure a git workstation
+* [initially configure a git workstation](#initially-configuring-a-git-workstation)
 
 ### Things done once per repository
 
