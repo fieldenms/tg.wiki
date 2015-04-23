@@ -78,8 +78,6 @@ This document provides a quick reference guide for several potentially useful gi
    $ git config --global merge.tool kdiff3
    ```
 
-_Note that the points in this section are actually numbered 1, 2, 3, 4, but GitHub insists on rendering them as 1, 1, 1, 1._
-
 -----------------------------------------------------------------------------
 
 ## Creating a new project
@@ -110,15 +108,15 @@ $ git init --bare
 
 3. Issue command:
 
-```
-$ git clone <url>
-```
+   ```
+   $ git clone <url>
+   ```
 
-for example:
+   For example:
 
-```
-$ git clone git@github.com:fieldenms/t64airways.git
-```
+   ```
+   $ git clone git@github.com:fieldenms/t64airways.git
+   ```
 
 -----------------------------------------------------------------------------
 
@@ -223,36 +221,36 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 3. Select files from one logical group for comitting (repeat for each file to commit):
 
-```
-$ git add <file>
-```
+   ```
+   $ git add <file>
+   ```
 
-For example:
+   For example:
 
-```
-$ git add readme.txt
-```
+   ```
+   $ git add readme.txt
+   ```
 
 4. Commit the file/s:
 
-```
-$ git commit -m "<commit message>"
-```
+   ```
+   $ git commit -m "<commit message>"
+   ```
 
-For example:
+   For example:
 
-```
-$ git commit -m "Enhanced the line-up to consist simply of six hydrocoptic marzel vanes so fitted to the ambifacient lunar wane shaft that side-fumbling was effectively prevented."
-```
+   ```
+   $ git commit -m "Enhanced the line-up to consist simply of six hydrocoptic marzel vanes so fitted to the ambifacient lunar wane shaft that side-fumbling was effectively prevented."
+   ```
 
 5. Repeat steps 3 and 4 for each of the remaining logical groups.
 
 6. Alternatively, commit all changes as one big commit (less recommended):
 
-```
-$ git add .
-$ git commit -m "<commit message>"
-```
+   ```
+   $ git add .
+   $ git commit -m "<commit message>"
+   ```
 
 _Commit messages should be of a technical nature and do not need to include project code or incident number.  They should always reference the respective GitHub issue.  Release notes are to be constructed from issue descriptions, not commit messages._
 
@@ -264,9 +262,9 @@ _Note that at this stage changes have been committed locally only, and for full 
 
 1. After changes have been committed locally, push them to the remote repository:
 
-```
-$ git push
-```
+   ```
+   $ git push
+   ```
 
 -----------------------------------------------------------------------------
 
@@ -276,27 +274,27 @@ _Branch names should be `Incident-nnnnn` (where nnnnn is the incident number) or
 
 1. Create a new git branch based on the incident number (the base branch is usually develop):
 
-```
-$ git checkout -b <branch> <base-branch>
-```
+   ```
+   $ git checkout -b <branch> <base-branch>
+   ```
 
-For example:
+   For example:
 
-```
-$ git checkout -b Incident-16168 develop
-```
+   ```
+   $ git checkout -b Incident-16168 develop
+   ```
 
 2. Push the new feature branch to the origin (the parent repository):
 
-```
-$ git push -u origin <branch>
-```
+   ```
+   $ git push -u origin <branch>
+   ```
 
-For example:
+   For example:
 
-```
-$ git push -u origin Incident-16168
-```
+   ```
+   $ git push -u origin Incident-16168
+   ```
 
 _Pushing the new branch to the origin will allow other consultants to checkout it._
 
@@ -328,37 +326,37 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 
 2. Issue command:
 
-```
-$ git pull
-```
+   ```
+   $ git pull
+   ```
 
-For example:
+   For example:
 
-```
-C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git pull
-Warning: Permanently added 'github.com,192.30.252.128' (RSA) to the list of known hosts.
-remote: Counting objects: 35, done.
-remote: Compressing objects: 100% (35/35), done.
-remote: Total 35 (delta 12), reused 0 (delta 0), pack-reused 0
-Unpacking objects: 100% (35/35), done.
-From github.com:fieldenms/t64airways
-   4f521e5..245bfb8  develop    -> origin/develop
-   90747a0..1304cef  PoLineAuthorisation -> origin/PoLineAuthorisation
-Updating 4f521e5..245bfb8
-Fast-forward
- MapBar/MapBar.dof   |  4 ++--
- common/t32lib.pas   |  2 +-
- por/Pordmun.dfm     |  1 +
- por/Pordmun.dti     |  4 ++--
- por/Pordmun.pas     | 68 ++++++++++++++++++++++++++++++++++++++++++-----------
- por/por010un.dfm    |  1 -
- por/por010un.pas    | 13 ++++++----
- tab/Tab011un.dfm    |  4 ++--
- tab/Tab011un.pas    |  4 ++--
- wor/wohistoryun.dfm | 19 +++++++++++----
- wor/wohistoryun.pas | 59 ++++++++++++++++++++++++++++++++++------------
- 11 files changed, 131 insertions(+), 48 deletions(-)
-```
+   ```
+   C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git pull
+   Warning: Permanently added 'github.com,192.30.252.128' (RSA) to the list of known hosts.
+   remote: Counting objects: 35, done.
+   remote: Compressing objects: 100% (35/35), done.
+   remote: Total 35 (delta 12), reused 0 (delta 0), pack-reused 0
+   Unpacking objects: 100% (35/35), done.
+   From github.com:fieldenms/t64airways
+      4f521e5..245bfb8  develop    -> origin/develop
+      90747a0..1304cef  PoLineAuthorisation -> origin/PoLineAuthorisation
+   Updating 4f521e5..245bfb8
+   Fast-forward
+    MapBar/MapBar.dof   |  4 ++--
+    common/t32lib.pas   |  2 +-
+    por/Pordmun.dfm     |  1 +
+    por/Pordmun.dti     |  4 ++--
+    por/Pordmun.pas     | 68 ++++++++++++++++++++++++++++++++++++++++++-----------
+    por/por010un.dfm    |  1 -
+    por/por010un.pas    | 13 ++++++----
+    tab/Tab011un.dfm    |  4 ++--
+    tab/Tab011un.pas    |  4 ++--
+    wor/wohistoryun.dfm | 19 +++++++++++----
+    wor/wohistoryun.pas | 59 ++++++++++++++++++++++++++++++++++------------
+    11 files changed, 131 insertions(+), 48 deletions(-)
+   ```
 
 -----------------------------------------------------------------------------
 
@@ -368,39 +366,39 @@ _**A branch should only be deleted after any associated changes have been merged
 
 1. Switch to the develop branch (or another branch that is not about to be deleted):
 
-```
-$ git checkout develop
-```
+   ```
+   $ git checkout develop
+   ```
 
 2. Delete the local branch:
 
-```
-$ git branch --delete <branch>
-```
+   ```
+   $ git branch --delete <branch>
+   ```
 
-For example:
+   For example:
 
-```
-$ git branch --delete Incident-16168
-```
+   ```
+   $ git branch --delete Incident-16168
+   ```
 
 3. Delete the remote branch:
 
-```
-$ git push origin --delete <branch>
-```
+   ```
+   $ git push origin --delete <branch>
+   ```
 
-For eaxmple:
+   For eaxmple:
 
-```
-$ git push origin --delete Incident-16168
-```
+   ```
+   $ git push origin --delete Incident-16168
+   ```
 
 4. Anyone who has the branch checkouted should also:
 
-```
-$ git remote prune origin
-```
+   ```
+   $ git remote prune origin
+   ```
 
 -----------------------------------------------------------------------------
 
