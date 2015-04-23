@@ -15,7 +15,10 @@
 6. [Committing changes](#committing-changes)
 7. [Pushing to the remote repository](#pushing-to-the-remote-repository)
 8. [Creating a new branch](#creating-a-new-branch)
-9. [TODO](#todo)
+9. [Switching to an existing branch](#switching-to-an-existing-branch)
+10. [Pulling changes from a remote repository](#pulling-changes-from-a-remote-repository)
+11. [Deleting a branch](#deleting-a-branch)
+12. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -35,14 +38,14 @@ This document provides a quick reference guide for several potentially useful gi
 
 * [create and switch to a new branch for the incident](#creating-a-new-branch)
 * create issues in GitHub for each area of functionality
-* update local repository/s
+* [update local repository/s](#pulling-changes-from-a-remote-repository)
 * perform consultancy
 * [commit the changes](#committing-changes)
 * close the issue/s (can be done via the commit/s)
 * [push to the remote branch](#pushing-to-the-remote-repository)
 * issue a pull request via GitHub
-* merge the branch into the develop branch
-* switch back to the develop branch
+* merge the branch into the develop branch via GitHub
+* switch [back to the develop branch](#switching-to-an-existing-branch)
 * locally delete the branch
 * remotely delete the branch
 * transfer the incident
@@ -252,7 +255,7 @@ $ git add .
 $ git commit -m "<commit message>"
 ```
 
-_Commit messages should be of a technical nature.  Release notes are to be constructed from issue descriptions._
+_Commit messages should be of a technical nature and do not need to include project code or incident number.  They should always reference the respective GitHub issue.  Release notes are to be constructed from issue descriptions, not commit messages._
 
 _Note that at this stage changes have been committed locally only, and for full transparency should be pushed to the remote repository._
 
@@ -269,6 +272,8 @@ $ git push
 -----------------------------------------------------------------------------
 
 ## Creating a new branch
+
+_Branch names should be `Incident-nnnnn` (where nnnnn is the incident number) or `Issue-#nnn` (where nnn is the GitHub issue number)._
 
 1. Create a new git branch based on the incident number (the base branch is usually develop):
 
@@ -294,9 +299,109 @@ For example:
 $ git push -u origin Incident-16168
 ```
 
-_Branch names should be `Incident-nnnnn` (where nnnnn is the incident number) or `Issue-#nnn` (where nnn is the GitHub issue number)._
-
 _Pushing the new branch to the origin will allow other consultants to checkout it._
+
+-----------------------------------------------------------------------------
+
+## Switching to an existing branch
+
+1. Identify the branch to, which you want/need to switch.
+
+2. Issue command:
+
+```
+$ git checkout <branch>
+```
+
+For example:
+
+```
+$ git checkout Incident-16168
+```
+
+3. Update your local repository.
+
+-----------------------------------------------------------------------------
+
+## Pulling changes from a remote repository
+
+1. Ensure you are in the appropriate branch.
+
+2. Issue command:
+
+```
+$ git pull
+```
+
+For example:
+
+```
+C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git pull
+Warning: Permanently added 'github.com,192.30.252.128' (RSA) to the list of known hosts.
+remote: Counting objects: 35, done.
+remote: Compressing objects: 100% (35/35), done.
+remote: Total 35 (delta 12), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (35/35), done.
+From github.com:fieldenms/t64airways
+   4f521e5..245bfb8  develop    -> origin/develop
+   90747a0..1304cef  PoLineAuthorisation -> origin/PoLineAuthorisation
+Updating 4f521e5..245bfb8
+Fast-forward
+ MapBar/MapBar.dof   |  4 ++--
+ common/t32lib.pas   |  2 +-
+ por/Pordmun.dfm     |  1 +
+ por/Pordmun.dti     |  4 ++--
+ por/Pordmun.pas     | 68 ++++++++++++++++++++++++++++++++++++++++++-----------
+ por/por010un.dfm    |  1 -
+ por/por010un.pas    | 13 ++++++----
+ tab/Tab011un.dfm    |  4 ++--
+ tab/Tab011un.pas    |  4 ++--
+ wor/wohistoryun.dfm | 19 +++++++++++----
+ wor/wohistoryun.pas | 59 ++++++++++++++++++++++++++++++++++------------
+ 11 files changed, 131 insertions(+), 48 deletions(-)
+```
+
+-----------------------------------------------------------------------------
+
+11. [Deleting a branch](#deleting-a-branch)
+
+_**A branch should only be deleted after any associated changes have been merged back into a more permanent branch.**_
+
+1. Switch to the develop branch (or another branch that is not about to be deleted):
+
+```
+$ git checkout develop
+```
+
+2. Delete the local branch:
+
+```
+$ git branch --delete <branch>
+```
+
+For example:
+
+```
+$ git branch --delete Incident-16168
+```
+
+3. Delete the remote branch:
+
+```
+$ git push origin --delete <branch>
+```
+
+For eaxmple:
+
+```
+$ git push origin --delete Incident-16168
+```
+
+4. Anyone who has the branch checkouted should also:
+
+```
+$ git remote prune origin
+```
 
 -----------------------------------------------------------------------------
 
