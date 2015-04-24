@@ -159,79 +159,79 @@ For example, the following vague workflow would apply to each separate incident 
 
 * To show a list of all branches, local and remote:
 
-```
-C:\eclipse_workspace\t64airways [develop]> git branch -a
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git branch -a
+  ```
 
-For example (noting that the branch with the asterisk is the currently selected branch):
+  For example (noting that the branch with the asterisk is the currently selected branch):
 
-```
-C:\eclipse_workspace\t64airways [develop]> git branch -a
-* develop
-  remotes/origin/HEAD -> origin/develop
-  remotes/origin/Incident-16060
-  remotes/origin/PoLineAuthorisation
-  remotes/origin/develop
-  remotes/origin/master
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git branch -a
+  * develop
+    remotes/origin/HEAD -> origin/develop
+    remotes/origin/Incident-16060
+    remotes/origin/PoLineAuthorisation
+    remotes/origin/develop
+    remotes/origin/master
+  ```
 
 * To show the last commit on the current branch:
 
-```
-C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git branch -v
-* develop 4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git branch -v
+  * develop 4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
+  ```
 
 * To show the last commit on all branches:
 
-```
-C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git branch -v -a
-* develop                            4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
-  remotes/origin/HEAD                -> origin/develop
-  remotes/origin/Incident-16060      73b8c06 #7 - Continue to implement  Labour Performance Analysis.
-  remotes/origin/PoLineAuthorisation 96734a7 #1 Merge changes from Develop
-  remotes/origin/develop             4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
-  remotes/origin/master              2ce9f65 ml 1-401 16168 - t64airways migration from CVS to GitHub
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git branch -v -a
+  * develop                            4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
+    remotes/origin/HEAD                -> origin/develop
+    remotes/origin/Incident-16060      73b8c06 #7 - Continue to implement  Labour Performance Analysis.
+    remotes/origin/PoLineAuthorisation 96734a7 #1 Merge changes from Develop
+    remotes/origin/develop             4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
+    remotes/origin/master              2ce9f65 ml 1-401 16168 - t64airways migration from CVS to GitHub
+  ```
 
 ### Checking for uncommitted changes:
 
-To check for uncommitted changes:
+* To check for uncommitted changes:
 
-```
-C:\eclipse_workspace\t64airways [develop]> git status
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git status
+  ```
 
-For example (showing that there are no uncommitted changes):
+  For example (showing that there are no uncommitted changes):
 
-```
-C:\eclipse_workspace\t64airways [develop]> git status
-On branch develop
-Your branch is up-to-date with 'origin/develop'.
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git status
+  On branch develop
+  Your branch is up-to-date with 'origin/develop'.
 
-nothing to commit, working directory clean
-```
+  nothing to commit, working directory clean
+  ```
 
-For example (showing that there are some uncommitted changes (new and edited files)):
+  For example (showing that there are some uncommitted changes (new and edited files)):
 
-```
-C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git status
-On branch develop
-Your branch is up-to-date with 'origin/develop'.
+  ```
+  C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git status
+  On branch develop
+  Your branch is up-to-date with 'origin/develop'.
 
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git checkout -- <file>..." to discard changes in working directory)
+  Changes not staged for commit:
+    (use "git add <file>..." to update what will be committed)
+    (use "git checkout -- <file>..." to discard changes in working directory)
 
-        modified:   readme.txt
+          modified:   readme.txt
 
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
+  Untracked files:
+    (use "git add <file>..." to include in what will be committed)
 
-        new_file.txt
+          new_file.txt
 
-no changes added to commit (use "git add" and/or "git commit -a")
-```
+  no changes added to commit (use "git add" and/or "git commit -a")
+  ```
 
 -----------------------------------------------------------------------------
 
