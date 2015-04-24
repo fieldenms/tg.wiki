@@ -44,14 +44,14 @@ For example, the following vague workflow would apply to each separate incident 
 * When starting consultancy:
   * [switch to the develop branch (or the appropriate parent branch)](#switching-to-an-existing-branch)
   * [update local repository/s (develop branch)](#pulling-changes-from-a-remote-repository)
-  * [create and switch to a new branch for the incident](#creating-a-new-branch)
-  * [(via GitHub) create issues for each area of functionality](#creating-an-issue)
+  * [create and switch to a new feature branch for the incident](#creating-a-new-branch)
+  * [(via GitHub) create issues for each area of functionality to be enhanced](#creating-an-issue)
 
 * During consultancy:
   * [update local repository/s (feature branch)](#pulling-changes-from-a-remote-repository)
   * perform consultancy
-  * [commit the changes](#committing-changes)
-  * [push to the remote branch (for other consultants to review/assist)](#pushing-to-the-remote-repository)
+  * [commit the changes (locally)](#committing-changes)
+  * [push to the remote branch (for other consultants to checkout/review/assist)](#pushing-to-the-remote-repository)
 
 * When finishing consultancy:
   * close the issue/s (can be done via the commit message or via GitHub)
@@ -61,6 +61,8 @@ For example, the following vague workflow would apply to each separate incident 
   * [switch back to the develop branch](#switching-to-an-existing-branch)
   * [delete the feature branch locally and remotely](#deleting-a-branch)
   * (via WeBaCC2) transfer the incident
+  * (if applicable) perform an intrgration/SIT release
+  * (via WeBaCC2 if applicable) send invoice to client
 
 -----------------------------------------------------------------------------
 
