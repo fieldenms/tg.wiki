@@ -42,20 +42,20 @@ This document provides a quick reference guide for several potentially useful gi
 For example, the following vague workflow would apply to each separate incident that is to be addressed.
 
 * When starting consultancy:
-** [create and switch to a new branch for the incident](#creating-a-new-branch)
-** [(via GitHub) create issues for each area of functionality](#creating-an-issue)
+..* [create and switch to a new branch for the incident](#creating-a-new-branch)
+..* [(via GitHub) create issues for each area of functionality](#creating-an-issue)
 * During consultancy:
-** [update local repository/s](#pulling-changes-from-a-remote-repository)
-** perform consultancy
-** [commit the changes](#committing-changes)
+..* [update local repository/s](#pulling-changes-from-a-remote-repository)
+..* perform consultancy
+..* [commit the changes](#committing-changes)
 * When finishing consultancy:
-** close the issue/s (can be done via the commit message or via GitHub)
-** [push to the remote branch](#pushing-to-the-remote-repository)
-** (via GitHub) issue a pull request
-** (via GitHub) merge the branch into the develop branch
-** [switch back to the develop branch](#switching-to-an-existing-branch)
-** [delete the branch locally and remotely](#deleting-a-branch)
-** (via WeBaCC2) transfer the incident
+..* close the issue/s (can be done via the commit message or via GitHub)
+..* [push to the remote branch](#pushing-to-the-remote-repository)
+..* (via GitHub) issue a pull request
+..* (via GitHub) merge the branch into the develop branch
+..* [switch back to the develop branch](#switching-to-an-existing-branch)
+..* [delete the branch locally and remotely](#deleting-a-branch)
+..* (via WeBaCC2) transfer the incident
 
 -----------------------------------------------------------------------------
 
