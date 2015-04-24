@@ -42,13 +42,16 @@ This document provides a quick reference guide for several potentially useful gi
 For example, the following vague workflow would apply to each separate incident that is to be addressed.
 
 * When starting consultancy:
+  * [switch to the develop branch (or the appropriate parent branch)](#switching-to-an-existing-branch)
+  * [update local repository/s (develop branch)](#pulling-changes-from-a-remote-repository)
   * [create and switch to a new branch for the incident](#creating-a-new-branch)
   * [(via GitHub) create issues for each area of functionality](#creating-an-issue)
 
 * During consultancy:
-  * [update local repository/s](#pulling-changes-from-a-remote-repository)
+  * [update local repository/s (feature branch)](#pulling-changes-from-a-remote-repository)
   * perform consultancy
   * [commit the changes](#committing-changes)
+  * [push to the remote branch (for other consultants to review/assist)](#pushing-to-the-remote-repository)
 
 * When finishing consultancy:
   * close the issue/s (can be done via the commit message or via GitHub)
@@ -56,7 +59,7 @@ For example, the following vague workflow would apply to each separate incident 
   * (via GitHub) issue a pull request
   * (via GitHub) merge the branch into the develop branch
   * [switch back to the develop branch](#switching-to-an-existing-branch)
-  * [delete the branch locally and remotely](#deleting-a-branch)
+  * [delete the feature branch locally and remotely](#deleting-a-branch)
   * (via WeBaCC2) transfer the incident
 
 -----------------------------------------------------------------------------
