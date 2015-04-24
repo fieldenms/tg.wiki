@@ -85,21 +85,21 @@ For example, the following vague workflow would apply to each separate incident 
 
 ## Creating a new project
 
-To create a new local repository for local commits only:
+* To create a new local repository for local commits only:
 
-```
-$ mkdir my-project
-$ cd my-project
-$ git init
-```
+  ```
+  $ mkdir my-project
+  $ cd my-project
+  $ git init
+  ```
 
-To create a new repository on a server, for others to clone and/or push to (note the .git extension to the directory name, used as a convention):
+* To create a new repository on a server, for others to clone and/or push to (note the .git extension to the directory name, used as a convention):
 
-```
-$ mkdir my-project.git
-$ cd my-project.git
-$ git init --bare
-```
+  ```
+  $ mkdir my-project.git
+  $ cd my-project.git
+  $ git init --bare
+  ```
 
 -----------------------------------------------------------------------------
 
@@ -129,33 +129,33 @@ $ git init --bare
 
 * To check, which branch you are on, and, which branches are available locally:
 
-```
-C:\eclipse_workspace\t64airways [develop]> git branch
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git branch
+  ```
 
-For example (noting that the branch with the asterisk is the currently selected branch):
+  For example (noting that the branch with the asterisk is the currently selected branch):
 
-```
-C:\eclipse_workspace\t64airways [develop]> git branch
-* develop
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git branch
+  * develop
+  ```
 
 * To check, which branches are available on the remote server:
 
-```
-C:\eclipse_workspace\t64airways [develop]> git branch -r
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git branch -r
+  ```
 
-For example (no branch has an asterisk because this is only a list of remote branches):
+  For example (no branch has an asterisk because this is only a list of remote branches):
 
-```
-C:\eclipse_workspace\t64airways [develop]> git branch -r
-  origin/HEAD -> origin/develop
-  origin/Incident-16060
-  origin/PoLineAuthorisation
-  origin/develop
-  origin/master
-```
+  ```
+  C:\eclipse_workspace\t64airways [develop]> git branch -r
+    origin/HEAD -> origin/develop
+    origin/Incident-16060
+    origin/PoLineAuthorisation
+    origin/develop
+    origin/master
+  ```
 
 * To show a list of all branches, local and remote:
 
