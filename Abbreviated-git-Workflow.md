@@ -18,7 +18,8 @@
 9. [Switching to an existing branch](#switching-to-an-existing-branch)
 10. [Pulling changes from a remote repository](#pulling-changes-from-a-remote-repository)
 11. [Deleting a branch](#deleting-a-branch)
-12. [TODO](#todo)
+12. [Creating an issue](#creating-an-issue)
+13. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -39,7 +40,7 @@ This document provides a quick reference guide for several potentially useful gi
 For example, the following vague workflow would apply to each separate incident that is to be addressed.
 
 * [create and switch to a new branch for the incident](#creating-a-new-branch)
-* (via GitHub) create issues for each area of functionality
+* [(via GitHub) create issues for each area of functionality](#creating-an-issue)
 * [update local repository/s](#pulling-changes-from-a-remote-repository)
 * perform consultancy
 * [commit the changes](#committing-changes)
@@ -279,6 +280,8 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 _Commit messages should be of a technical nature and do not need to include project code or incident number.  They should always reference the respective GitHub issue.  Release notes are to be constructed from issue descriptions, not commit messages._
 
+_A commit can close the respective issue by includig text like "closes #n" in the commit description._
+
 _Note that at this stage changes have been committed locally only, and for full transparency should be pushed to the remote repository._
 
 -----------------------------------------------------------------------------
@@ -428,6 +431,26 @@ _If it becomes known that additional changes are required, and the branch has al
    ```
    $ git remote prune origin
    ```
+
+-----------------------------------------------------------------------------
+
+## Creating an issue
+
+Issues are created using the GitHub issue facility.
+
+Issue short description should contain project code, incident number, a brief description of the change.
+
+For example: `1-401 16168 Creation of GitHub wiki page for git`
+
+Issue long description should contain an incident tag, and a user-friendly description of the change.  This description (excluding the incident tag) will be used to form the release notes.
+
+For example:
+
+```
+incident: 16168
+
+Create a GitHub wiki page providing a quick reference to commonly used and useful git commands.
+```
 
 -----------------------------------------------------------------------------
 
