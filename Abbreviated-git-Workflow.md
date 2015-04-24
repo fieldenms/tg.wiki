@@ -325,7 +325,7 @@ _Note that changes should always be done in a feature branch for the specific in
 
 _Branch names should be `Incident-nnnnn` (where nnnnn is the incident number) or `Issue-#nnn` (where nnn is the GitHub issue number)._
 
-1. Create a new git branch based on the incident number (the base branch is usually develop):
+1. Create a new git branch based on the incident number (the base branch is usually develop).  **Ensure that the base branch is up to date before creating the new branch**:
 
    ```
    $ git checkout -b <branch> <base-branch>
@@ -459,7 +459,7 @@ _If it becomes known that additional changes are required, and the branch has al
 
 ## Creating an issue
 
-Issues are created using the GitHub issue facility.
+Issues are created using the GitHub issue facility.  There is generally at least one issue for each incident, but could be many more.
 
 Issue short description should contain project code, incident number, a brief description of the change.
 
