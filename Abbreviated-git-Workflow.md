@@ -289,7 +289,7 @@ For example, the following vague workflow would apply to each separate incident 
    $ git commit -m "#17 Enhanced the line-up to consist simply of six hydrocoptic marzel vanes so fitted to the ambifacient lunar wane shaft that side-fumbling was effectively prevented."
    ```
 
-6. Repeat steps 3 and 4 for each of the remaining logical groups.
+6. Repeat steps 4 and 5 for each of the remaining logical groups of files.
 
 7. Alternatively, commit all changes as one big commit (less recommended):
 
@@ -300,7 +300,7 @@ For example, the following vague workflow would apply to each separate incident 
 
 _Commit messages should be of a technical nature and do not need to include project code or incident number.  They should always reference the respective GitHub issue.  Release notes are to be constructed from issue descriptions, not commit messages._
 
-_A commit can close the respective issue by includig text like "closes #n" in the commit description._
+_A commit can close the respective GitHub issue by includig text like "closes #n" in the commit description._
 
 _Note that at this stage changes have been committed locally only, and for full transparency should be pushed to the remote repository._
 
@@ -315,6 +315,8 @@ _Note that at this stage changes have been committed locally only, and for full 
    ```
 
 _Changes that are not pushed to the remote repository cannot be checkouted by other consultants._
+
+_Note that changes should always be done in a feature branch for the specific incident or issue, and should always be pushed to the remote repository within that feature branch.  Only later on weill they be merged into the develop branch._
 
 -----------------------------------------------------------------------------
 
@@ -440,7 +442,7 @@ _If it becomes known that additional changes are required, and the branch has al
    $ git push origin --delete <branch>
    ```
 
-   For eaxmple:
+   For example:
 
    ```
    $ git push origin --delete Incident-16168
@@ -476,7 +478,7 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 
 ## Resolving a conflict
 
-1. Switch to the develop branch. This is where the feature branch needs to be merged into:
+1. Switch to the develop branch (or whichever branch the change is to be merged into, usually develop). This is where the feature branch needs to be merged into:
 
    ```
    $ git checkout develop
