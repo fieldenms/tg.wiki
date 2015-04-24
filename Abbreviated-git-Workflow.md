@@ -20,7 +20,8 @@
 11. [Deleting a branch](#deleting-a-branch)
 12. [Creating an issue](#creating-an-issue)
 13. [Resolving a conflict](#resolving-a-conflict)
-14. [TODO](#todo)
+14. [Viewing a commit log](#viewing-a-commit-log)
+15. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -316,7 +317,7 @@ _Note that at this stage changes have been committed locally only, and for full 
 
 _Changes that are not pushed to the remote repository cannot be checkouted by other consultants._
 
-_Note that changes should always be done in a feature branch for the specific incident or issue, and should always be pushed to the remote repository within that feature branch.  Only later on weill they be merged into the develop branch._
+_Note that changes should always be done in a feature branch for the specific incident or issue, and should always be pushed to the remote repository within that feature branch.  Only later on will they be merged into the develop branch._
 
 -----------------------------------------------------------------------------
 
@@ -507,6 +508,32 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
    ```
    $ git mergetool
    ```
+
+-----------------------------------------------------------------------------
+
+## Viewing a commit log
+
+* To review all commits since "last month" with a format similar to CSV (output is piped to a file):
+
+  ```
+  $ git log --since='last month' --pretty=format:'%h,%an,%ar,%s' > log.csv
+  ```
+
+* To review all commits since a particular tag:
+
+  Identify the tag:
+
+  ```
+  $ git tag -l -n
+  ```
+
+  List all commits since a particular tag (e.g. 1.2):
+
+  ```
+  $ git log --pretty=format:%s 1.2..HEAD
+  ```
+
+* For more information on git logs see: http://git-scm.com/docs/git-log
 
 -----------------------------------------------------------------------------
 
