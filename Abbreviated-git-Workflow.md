@@ -85,9 +85,9 @@ For example, the following vague workflow would apply to each separate incident 
     > $ git checkout develop
   * [delete the feature branch locally and remotely](#deleting-a-branch)
 
-    > $ git branch --delete Incident-16168
+    > $ git branch --delete Incident-nnnnn
 
-    > $ git push origin --delete Incident-16168
+    > $ git push origin --delete Incident-nnnnn
   * (via WeBaCC2) transfer the incident
   * (if applicable) perform an integration/SIT release
   * (via WeBaCC2 if applicable) send invoice to client
