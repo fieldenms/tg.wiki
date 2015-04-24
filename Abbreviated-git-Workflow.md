@@ -60,7 +60,7 @@ For example, the following vague workflow would apply to each separate incident 
   * perform consultancy (in the feature branch)
   * [commit the changes (locally)](#committing-changes)
   
-    > git add <file> ...
+    > git add &lt;file&gt; ...
 
     > git commit -m "#nnn technical commit message"
 
