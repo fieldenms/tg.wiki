@@ -43,15 +43,22 @@ For example, the following vague workflow would apply to each separate incident 
 
 * When starting consultancy:
   * [switch to the develop branch (or the appropriate parent branch)](#switching-to-an-existing-branch)
+    `$ git checkout develop`
   * [update local repository/s (develop branch)](#pulling-changes-from-a-remote-repository)
+    `$ git pull`
   * [create and switch to a new feature branch for the incident](#creating-a-new-branch)
+    `$ git checkout -b Incident-nnnnn develop`
   * [(via GitHub) create issues for each area of functionality to be enhanced](#creating-an-issue)
 
 * During consultancy:
   * [update local repository/s (feature branch)](#pulling-changes-from-a-remote-repository)
+    `$ git pull`
   * perform consultancy (in the feature branch)
   * [commit the changes (locally)](#committing-changes)
+    `$ git add <file> ...` or `$ git add .`
+    `$ git commit -m "#nnn technical commit message"
   * [push to the remote repository (for other consultants to checkout/review/assist)](#pushing-to-the-remote-repository)
+    `$ git push`
 
 * When finishing consultancy:
   * close the issue/s (can be done via the commit message or via GitHub)
