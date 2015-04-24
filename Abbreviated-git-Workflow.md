@@ -19,7 +19,8 @@
 10. [Pulling changes from a remote repository](#pulling-changes-from-a-remote-repository)
 11. [Deleting a branch](#deleting-a-branch)
 12. [Creating an issue](#creating-an-issue)
-13. [TODO](#todo)
+13. [Resolving a conflict](#resolving-a-conflict)
+14. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -44,13 +45,13 @@ For example, the following vague workflow would apply to each separate incident 
 * [update local repository/s](#pulling-changes-from-a-remote-repository)
 * perform consultancy
 * [commit the changes](#committing-changes)
-* close the issue/s (can be done via the commit/s)
+* close the issue/s (can be done via the commit message or via GitHub)
 * [push to the remote branch](#pushing-to-the-remote-repository)
 * (via GitHub) issue a pull request
 * (via GitHub) merge the branch into the develop branch
 * [switch back to the develop branch](#switching-to-an-existing-branch)
 * [delete the branch locally and remotely](#deleting-a-branch)
-* transfer the incident
+* (via WeBaCC2) transfer the incident
 
 -----------------------------------------------------------------------------
 
@@ -126,7 +127,7 @@ $ git init --bare
 
 ### Checking the selected branch
 
-To check, which branch you are on, and, which branches are available locally:
+* To check, which branch you are on, and, which branches are available locally:
 
 ```
 C:\eclipse_workspace\t64airways [develop]> git branch
@@ -139,7 +140,7 @@ C:\eclipse_workspace\t64airways [develop]> git branch
 * develop
 ```
 
-To check, which branches are available on the remote server:
+* To check, which branches are available on the remote server:
 
 ```
 C:\eclipse_workspace\t64airways [develop]> git branch -r
@@ -156,7 +157,7 @@ C:\eclipse_workspace\t64airways [develop]> git branch -r
   origin/master
 ```
 
-To show a list of all branches, local and remote:
+* To show a list of all branches, local and remote:
 
 ```
 C:\eclipse_workspace\t64airways [develop]> git branch -a
@@ -172,6 +173,25 @@ C:\eclipse_workspace\t64airways [develop]> git branch -a
   remotes/origin/PoLineAuthorisation
   remotes/origin/develop
   remotes/origin/master
+```
+
+* To show the last commit on the current branch:
+
+```
+C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git branch -v
+* develop 4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
+```
+
+* To show the last commit on all branches:
+
+```
+C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git branch -v -a
+* develop                            4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
+  remotes/origin/HEAD                -> origin/develop
+  remotes/origin/Incident-16060      73b8c06 #7 - Continue to implement  Labour Performance Analysis.
+  remotes/origin/PoLineAuthorisation 96734a7 #1 Merge changes from Develop
+  remotes/origin/develop             4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
+  remotes/origin/master              2ce9f65 ml 1-401 16168 - t64airways migration from CVS to GitHub
 ```
 
 ### Checking for uncommitted changes:
@@ -451,6 +471,40 @@ incident: 16168
 
 Create a GitHub wiki page providing a quick reference to commonly used and useful git commands.
 ```
+
+-----------------------------------------------------------------------------
+
+## Resolving a conflict
+
+1. Switch to the develop branch. This is where the feature branch needs to be merged into:
+
+   ```
+   $ git checkout develop
+   ```
+
+2. Ensure you have the latest changes:
+
+   ```
+   $ git pull
+   ```
+
+3. Attempt to merge the feature branch.  --no-ff causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward.  This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature.
+
+   ```
+   $ git merge --no-ff <branch>
+   ```
+
+   For example:
+
+   ```
+   $ git merge --no-ff Incident-16168
+   ```
+
+4. Invoke the merge tool to assist with resolving the conflicts:
+
+   ```
+   $ git mergetool
+   ```
 
 -----------------------------------------------------------------------------
 
