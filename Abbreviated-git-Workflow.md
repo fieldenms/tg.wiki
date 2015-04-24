@@ -61,11 +61,13 @@ For example, the following vague workflow would apply to each separate incident 
   * [commit the changes (locally)](#committing-changes)
   
     > $ git add <file> ...
+
     > $ git commit -m "#nnn technical commit message"
 
     or
 
     > $ git add .
+    
     > $ git commit -m "#nnn technical commit message"
   * [push to the remote repository (for other consultants to checkout/review/assist)](#pushing-to-the-remote-repository)
   
@@ -74,10 +76,18 @@ For example, the following vague workflow would apply to each separate incident 
 * When finishing consultancy:
   * close the issue/s (can be done via the commit message or via GitHub)
   * [push to the remote repository](#pushing-to-the-remote-repository)
+  
+    > $ git push
   * (via GitHub) issue a pull request
   * (via GitHub) merge the feature branch into the develop branch (or the appropriate parent branch)
   * [switch back to the develop branch](#switching-to-an-existing-branch)
+
+    > $ git checkout develop
   * [delete the feature branch locally and remotely](#deleting-a-branch)
+
+    > $ git branch --delete Incident-16168
+
+    > $ git push origin --delete Incident-16168
   * (via WeBaCC2) transfer the incident
   * (if applicable) perform an integration/SIT release
   * (via WeBaCC2 if applicable) send invoice to client
