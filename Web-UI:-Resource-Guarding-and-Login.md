@@ -10,7 +10,7 @@ The new request, issued by the client to the redirected URI, may have different 
 
 #Is HTTP redirection to a Login page a good idea?
 
-At first it seems to be a very logical thing to do -- implement HTTP redirection to a login page as part of a server side resource authentication mechanism (aka a web resource guard). Many web sites take this approach. Indeed, such a guard could verify authenticity of a HTTP request and, in case of a negative result, would simply redirect the original request to a login page. The user would immediately understand that a login is required, log in, and could even be automatically take to the originally requested resource (is such functionality is provisioned for).
+At first it seems to be a very logical thing to do -- implement HTTP redirection to a login page as part of a server side resource authentication mechanism (aka a web resource guard). Many web sites take this approach. Indeed, such a guard could verify authenticity of a HTTP request and, in case of a negative result, would simply redirect the original request to a login page. The user would immediately understand that a login is required, log in, and could even be automatically taken to the originally requested resource (if such functionality is provisioned for).
 
 However, after thinking how such guard would be implemented and tested, it was realised that some SOLID principles would get violated is automatic redirection to a login page is to be supported. For example, a single responsibility principle would get violated because the guard would need to be responsible for both HTTP request authentication as well as for HTTP request redirection. This also brings up some security concerns as discussed further.
 
