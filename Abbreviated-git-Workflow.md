@@ -326,7 +326,7 @@ For example, the following vague workflow would apply to each separate incident 
    $ git add readme.txt
    ```
 
-5. Commit the file/s:
+5. Commit the file/s (noting that the commit message should always reference the respective issue):
 
    ```
    $ git commit -m "<commit message>"
@@ -377,6 +377,7 @@ Branch names should be as follows:
   * `release-x.y` - A branch representing a formal release to a client.
   * `hotfix-x.y.z` - A hotfix branch representing an incremental upgrade to a previous formal release to a client.
   * `incident-nnnnn` - A feature branch relating to an incident.
+  * `incident-nnnnn.m` - A subsequent feature branch based on an earlier feature branch, which has already been deleted, when additional changes are suddenly required.
   * `issue-#nnn` - A feature branch relating to an issue.
 
 1. Create a new git branch based on the incident number (the base branch is usually develop).  **Ensure that the base branch is up to date before creating the new branch**:
@@ -435,11 +436,11 @@ _For example in the situation where you are performing consultancy for one incid
 
 2. [Switch to the other branch](#switching-to-an-existing-branch), noting that the other consultant needs to have created and pushed the branch, committed their changes locally (local to them), and pushed the changes to the central repository.
 
-3. Perform consultansy in the other feature branch, commit and push changes as required.
+3. Perform consultancy in the other feature branch, commit and push changes as required.
 
 4. [Switch back to the original feature branch](#switching-to-an-existing-branch).
 
-_An alternative approach to avoid disrupting a carefully constructed consultancy environment is to simply clone the repository into a new directory, switch to the second feature branch there, and perform consultancy completely isolated from the original consultancy environment._
+_An alternative approach to avoid disrupting a carefully constructed consultancy environment is to simply clone the repository into a new directory, switch to the second feature branch there, and perform consultancy completely isolated from the original consultancy environment and feature branch._
 
 -----------------------------------------------------------------------------
 
@@ -519,7 +520,7 @@ _If it becomes known that additional changes are required, and the branch has al
    $ git push origin --delete incident-16168
    ```
 
-4. Anyone who has the branch checkouted should also:
+4. Anyone who has the branch checkouted should also remove references to branches deleted on the server:
 
    ```
    $ git remote prune origin
@@ -617,19 +618,19 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 
 ## Performing a snapshot release
 
-This procedure is yet to be formalised.
+TODO: This procedure is yet to be formalised.
 
 -----------------------------------------------------------------------------
 
 ## Performing a production release
 
-This procedure is yet to be formalised.
+TODO: This procedure is yet to be formalised.
 
 -----------------------------------------------------------------------------
 
 ## Performing a hotfix release
 
-This procedure is yet to be formalised.
+TODO: This procedure is yet to be formalised.
 
 -----------------------------------------------------------------------------
 
