@@ -619,13 +619,13 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 
 ## Performing a snapshot release
 
-TODO: This procedure is yet to be formalised.
+TODO: This procedure is yet to be formalised (VJW to advise).
 
 -----------------------------------------------------------------------------
 
 ## Performing a production release
 
-TODO: This procedure is yet to be formalised.
+TODO: This procedure is yet to be formalised (ML to advise).
 
 -----------------------------------------------------------------------------
 
