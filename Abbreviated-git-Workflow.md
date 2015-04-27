@@ -16,12 +16,16 @@
 7. [Pushing to the remote repository](#pushing-to-the-remote-repository)
 8. [Creating a new branch](#creating-a-new-branch)
 9. [Switching to an existing branch](#switching-to-an-existing-branch)
-10. [Pulling changes from a remote repository](#pulling-changes-from-a-remote-repository)
-11. [Deleting a branch](#deleting-a-branch)
-12. [Creating an issue](#creating-an-issue)
-13. [Resolving a conflict](#resolving-a-conflict)
-14. [Viewing a commit log](#viewing-a-commit-log)
-15. [TODO](#todo)
+10. [Switching between existing branches](#switching-between-existing-branches)
+11. [Pulling changes from a remote repository](#pulling-changes-from-a-remote-repository)
+12. [Deleting a branch](#deleting-a-branch)
+13. [Creating an issue](#creating-an-issue)
+14. [Resolving a conflict](#resolving-a-conflict)
+15. [Viewing a commit log](#viewing-a-commit-log)
+16. [Performing a snapshot release](#performing-a-snapshot-release)
+17. [Performing a production release](#performing-a-production-release)
+18. [Performing a hotfix release](#performing-a-hotfix-release)
+19. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -50,7 +54,7 @@ For example, the following vague workflow would apply to each separate incident 
     > git pull
   * [create and switch to a new feature branch for the incident](#creating-a-new-branch)
   
-    > git checkout -b Incident-nnnnn develop
+    > git checkout -b incident-nnnnn develop
   * [(via GitHub) create issues for each area of functionality to be enhanced](#creating-an-issue)
 
 * During consultancy:
@@ -85,9 +89,9 @@ For example, the following vague workflow would apply to each separate incident 
     > git checkout develop
   * [delete the feature branch locally and remotely](#deleting-a-branch)
 
-    > git branch --delete Incident-nnnnn
+    > git branch --delete incident-nnnnn
 
-    > git push origin --delete Incident-nnnnn
+    > git push origin --delete incident-nnnnn
   * (via WeBaCC2) transfer the incident
   * (if applicable) perform an integration/SIT release
   * (via WeBaCC2 if applicable) send invoice to client
@@ -160,6 +164,12 @@ For example, the following vague workflow would apply to each separate incident 
    $ git clone git@github.com:fieldenms/t64airways.git
    ```
 
+4. Alternatively find/select the "HTTPS clone URL" on the project's GitHub page, and issue a similar command, for example:
+
+   ```
+   $ git clone https://github.com/fieldenms/t64airways.git
+   ```
+
 -----------------------------------------------------------------------------
 
 ## Checking the status of your local files
@@ -190,7 +200,7 @@ For example, the following vague workflow would apply to each separate incident 
   ```
   C:\eclipse_workspace\t64airways [develop]> git branch -r
     origin/HEAD -> origin/develop
-    origin/Incident-16060
+    origin/incident-16060
     origin/PoLineAuthorisation
     origin/develop
     origin/master
@@ -208,7 +218,7 @@ For example, the following vague workflow would apply to each separate incident 
   C:\eclipse_workspace\t64airways [develop]> git branch -a
   * develop
     remotes/origin/HEAD -> origin/develop
-    remotes/origin/Incident-16060
+    remotes/origin/incident-16060
     remotes/origin/PoLineAuthorisation
     remotes/origin/develop
     remotes/origin/master
@@ -227,7 +237,7 @@ For example, the following vague workflow would apply to each separate incident 
   C:\eclipse_workspace\t64airways [develop +1 ~1 -0 !]> git branch -v -a
   * develop                            4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
     remotes/origin/HEAD                -> origin/develop
-    remotes/origin/Incident-16060      73b8c06 #7 - Continue to implement  Labour Performance Analysis.
+    remotes/origin/incident-16060      73b8c06 #7 - Continue to implement  Labour Performance Analysis.
     remotes/origin/PoLineAuthorisation 96734a7 #1 Merge changes from Develop
     remotes/origin/develop             4b1e1a4 Closes #4 - Implemented further tweaks to changing PO from Local to International and back
     remotes/origin/master              2ce9f65 ml 1-401 16168 - t64airways migration from CVS to GitHub
@@ -366,8 +376,8 @@ Branch names should be as follows:
   * `develop` - A generic consultancy branch into, which completed feature branches should be merged.
   * `release-x.y` - A branch representing a formal release to a client.
   * `hotfix-x.y.z` - A hotfix branch representing an incremental upgrade to a previous formal release to a client.
-  * `Incident-nnnnn` - A feature branch relating to an incident.
-  * `Issue-#nnn` - A feature branch relating to an issue.
+  * `incident-nnnnn` - A feature branch relating to an incident.
+  * `issue-#nnn` - A feature branch relating to an issue.
 
 1. Create a new git branch based on the incident number (the base branch is usually develop).  **Ensure that the base branch is up to date before creating the new branch**:
 
@@ -378,7 +388,7 @@ Branch names should be as follows:
    For example:
 
    ```
-   $ git checkout -b Incident-16168 develop
+   $ git checkout -b incident-16168 develop
    ```
 
 2. Push the new feature branch to the origin (the parent repository):
@@ -390,7 +400,7 @@ Branch names should be as follows:
    For example:
 
    ```
-   $ git push -u origin Incident-16168
+   $ git push -u origin incident-16168
    ```
 
 _Pushing the new branch to the origin will allow other consultants to checkout it._
@@ -410,10 +420,26 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
    For example:
 
    ```
-   $ git checkout Incident-16168
+   $ git checkout incident-16168
    ```
 
 3. [Update your local repository.](#pulling-changes-from-a-remote-repository)
+
+-----------------------------------------------------------------------------
+
+## Switching between existing branches
+
+_For example in the situation where you are performing consultancy for one incident (in one feature branch), and are required to take a break and perform consultancy on a different incident (in a different feature branch)._
+
+1. [Commit](#committing-changes) and [push](#pushing-to-the-remote-repository) the changes in the original feature branch.  Committing locally is essential.  Pushing is optional, but recommended.
+
+2. [Switch to the other branch](#switching-to-an-existing-branch), noting that the other consultant needs to have created and pushed the branch, committed their changes locally (local to them), and pushed the changes to the central repository.
+
+3. Perform consultansy in the other feature branch, commit and push changes as required.
+
+4. [Switch back to the original feature branch](#switching-to-an-existing-branch).
+
+_An alternative approach to avoid disrupting a carefully constructed consultancy environment is to simply clone the repository into a new directory, switch to the second feature branch there, and perform consultancy completely isolated from the original consultancy environment._
 
 -----------------------------------------------------------------------------
 
@@ -461,7 +487,7 @@ _Pushing the new branch to the origin will allow other consultants to checkout i
 
 _**A branch should only be deleted after any associated changes have been merged back into a more permanent branch.**_
 
-_If it becomes known that additional changes are required, and the branch has already been deleted, then create a new branch with a .m suffix, for example `Incident-16168.1`._
+_If it becomes known that additional changes are required, and the branch has already been deleted, then create a new branch with a .m suffix, for example `incident-16168.1`._
 
 1. Switch to the develop branch (or another branch that is not about to be deleted):
 
@@ -478,7 +504,7 @@ _If it becomes known that additional changes are required, and the branch has al
    For example:
 
    ```
-   $ git branch --delete Incident-16168
+   $ git branch --delete incident-16168
    ```
 
 3. Delete the remote branch:
@@ -490,7 +516,7 @@ _If it becomes known that additional changes are required, and the branch has al
    For example:
 
    ```
-   $ git push origin --delete Incident-16168
+   $ git push origin --delete incident-16168
    ```
 
 4. Anyone who has the branch checkouted should also:
@@ -544,7 +570,7 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
    For example:
 
    ```
-   $ git merge --no-ff Incident-16168
+   $ git merge --no-ff incident-16168
    ```
 
    In the event that the merge undergoes upgrade, a warning message similar to the following will be displayed:
@@ -589,7 +615,29 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 
 -----------------------------------------------------------------------------
 
+## Performing a snapshot release
+
+This procedure is yet to be formalised.
+
+-----------------------------------------------------------------------------
+
+## Performing a production release
+
+This procedure is yet to be formalised.
+
+-----------------------------------------------------------------------------
+
+## Performing a hotfix release
+
+This procedure is yet to be formalised.
+
+-----------------------------------------------------------------------------
+
 ## TODO
 
-- [ ] Nothing.
+- [ ] Create the [Performing a snapshot release](#performing-a-snapshot-release) section.
+
+- [ ] Create the [Performing a production release](#performing-a-production-release) section.
+
+- [ ] Create the [Performing a hotfix release](#performing-a-hotfix-release) section.
 
