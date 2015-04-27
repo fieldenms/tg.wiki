@@ -1,6 +1,6 @@
 #HTTP Redirects
 
-In order to share some insights with others, I would like to comment on the subject of HTTP redirection in web applications to handling unauthenticated requests by redirecting users to a login page.
+In order to share some insights with others, I would like to comment on the subject of HTTP redirection in web applications for handling unauthenticated requests by redirecting users to a login page.
 
 First of all, a quick introduction to HTTP redirection is in order. On the surface, HTTP redirection is a very simple mechanism for rerouting the original client request to a different web resource than that, which was requested. The term rerouting here is a tricky one. It might be thought of as if the server simply passes on the original request to a different web resource. However, the mechanism is a lot more intricate -- it involves both the server and the client, and in most cases the original request is not simply forwarded to a different URI, but a completely new request gets constructed for this.
 
