@@ -361,7 +361,13 @@ _Note that changes should always be done in a feature branch for the specific in
 
 ## Creating a new branch
 
-_Branch names should be `Incident-nnnnn` (where nnnnn is the incident number) or `Issue-#nnn` (where nnn is the GitHub issue number)._
+Branch names should be as follows:
+  * `master` - The main branch, used for releases to clients.  No-one should be committing into this branch.
+  * `develop` - A generic consultancy branch into, which completed feature branches should be merged.
+  * `release-x.y` - A branch representing a formal release to a client.
+  * `hotfix-x.y.z` - A hotfix branch representing an incremental upgrade to a previous formal release to a client.
+  * `Incident-nnnnn` - A feature branch relating to an incident.
+  * `Issue-#nnn` - A feature branch relating to an issue.
 
 1. Create a new git branch based on the incident number (the base branch is usually develop).  **Ensure that the base branch is up to date before creating the new branch**:
 
@@ -539,6 +545,14 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 
    ```
    $ git merge --no-ff Incident-16168
+   ```
+
+   In the event that the merge undergoes upgrade, a warning message similar to the following will be displayed:
+
+   ```
+   Auto-merging directory/file.ext
+   CONFLICT (content): Merge conflict in directory/file.ext
+   Automatic merge underwent upgrade; fix conflicts and then commit the result.
    ```
 
 4. Invoke the merge tool to assist with resolving the conflicts:
