@@ -637,8 +637,6 @@ TODO: This procedure is yet to be formalised.
 ## TODO
 
 - [ ] Create the [Performing a snapshot release](#performing-a-snapshot-release) section.
-
 - [ ] Create the [Performing a production release](#performing-a-production-release) section.
-
 - [ ] Create the [Performing a hotfix release](#performing-a-hotfix-release) section.
 
