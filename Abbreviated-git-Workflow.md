@@ -25,7 +25,8 @@
 16. [Performing a snapshot release](#performing-a-snapshot-release)
 17. [Performing a production release](#performing-a-production-release)
 18. [Performing a hotfix release](#performing-a-hotfix-release)
-19. [TODO](#todo)
+19. [References](#references)
+20. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -631,6 +632,14 @@ TODO: This procedure is yet to be formalised.
 ## Performing a hotfix release
 
 TODO: This procedure is yet to be formalised.
+
+-----------------------------------------------------------------------------
+
+## References
+
+* [Gitflow Workhub definition](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+* [FMS.eu coding workflow](https://github.com/fieldenms/tg/wiki/Coding-workflow)
+* [Git home page](http://www.git-scm.com/)
 
 -----------------------------------------------------------------------------
 
