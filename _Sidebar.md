@@ -11,6 +11,7 @@
 * [Gitworkflow](https://github.com/fieldenms/tg/wiki/Coding-workflow)
   * [Gitworkflow Distilled](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow)
 * [JavaScript: Testing with Maven](https://github.com/fieldenms/tg/wiki/JavaScript--testing-with-Maven)
-* [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
+* [Java Application Profiling](https://github.com/fieldenms/tg/wiki/Application-Profiling-with-YourKit)
 * [TG Consultancy Guidelines](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Guidelines)
   * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-development-insights)
+* [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
