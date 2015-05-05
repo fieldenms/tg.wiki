@@ -22,11 +22,9 @@
 13. [Creating an issue](#creating-an-issue)
 14. [Resolving a conflict](#resolving-a-conflict)
 15. [Viewing a commit log](#viewing-a-commit-log)
-16. [Performing a snapshot release](#performing-a-snapshot-release)
-17. [Performing a production release](#performing-a-production-release)
-18. [Performing a hotfix release](#performing-a-hotfix-release)
-19. [References](#references)
-20. [TODO](#todo)
+16. [Performing releases](#performing-releases)
+17. [References](#references)
+18. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -617,21 +615,9 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 
 -----------------------------------------------------------------------------
 
-## Performing a snapshot release
+## Performing releases
 
-TODO: This procedure is yet to be formalised (VJW to advise).
-
------------------------------------------------------------------------------
-
-## Performing a production release
-
-TODO: This procedure is yet to be formalised (ML to advise).
-
------------------------------------------------------------------------------
-
-## Performing a hotfix release
-
-TODO: This procedure is yet to be formalised.
+Please make reference to the respective build and release checklist where the necessary commands and workflow processes are explained.
 
 -----------------------------------------------------------------------------
 
@@ -645,7 +631,5 @@ TODO: This procedure is yet to be formalised.
 
 ## TODO
 
-- [ ] Create the [Performing a snapshot release](#performing-a-snapshot-release) section.
-- [ ] Create the [Performing a production release](#performing-a-production-release) section.
-- [ ] Create the [Performing a hotfix release](#performing-a-hotfix-release) section.
+- [x] Nothing.
 
