@@ -123,6 +123,12 @@ For example, the following vague workflow would apply to each separate incident 
    $ git config --global merge.tool kdiff3
    ```
 
+5. Define the default push behaviour:
+
+   ```
+   $ git config --global push.default simple
+   ```
+
 _Note that git configuration is stored in ~/.gitconfig (Linux) or C:\Users\<username>\.gitconfig (Microsoft)._
 
 -----------------------------------------------------------------------------
