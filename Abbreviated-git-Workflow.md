@@ -123,6 +123,8 @@ For example, the following vague workflow would apply to each separate incident 
    $ git config --global merge.tool kdiff3
    ```
 
+_Note that git configuration is stored in ~/.gitconfig (Linux) or C:\Users\<username>\.gitconfig (Microsoft)._
+
 -----------------------------------------------------------------------------
 
 ## Creating a new project
@@ -350,7 +352,7 @@ _Commit messages should be of a technical nature and do not need to include proj
 
 _A commit can close the respective GitHub issue by includig text like "closes #n" in the commit description._
 
-_Note that at this stage changes have been committed locally only, and for full transparency should be pushed to the remote repository._
+_Note that at this stage changes have been committed locally only, and for full transparency should be [pushed to the remote repository](#pushing-to-the-remote-repository)._
 
 -----------------------------------------------------------------------------
 
@@ -611,13 +613,13 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
   $ git log --pretty=format:%s 1.2..HEAD
   ```
 
-* For more information on git logs see: http://git-scm.com/docs/git-log
+* For more information on git logs and the available output formats see: http://git-scm.com/docs/git-log
 
 -----------------------------------------------------------------------------
 
 ## Performing releases
 
-Please make reference to the respective build and release checklist where the necessary commands and workflow processes are explained.
+Please make reference to the respective build and release checklist where the necessary commands and workflow processes are described.
 
 -----------------------------------------------------------------------------
 
