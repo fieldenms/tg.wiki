@@ -447,7 +447,7 @@ _For example in the situation where you are performing consultancy for one incid
 
 4. [Switch back to the original feature branch](#switching-to-an-existing-branch).
 
-_An alternative approach to avoid disrupting a carefully constructed consultancy environment is to simply clone the repository into a new directory, switch to the second feature branch there, and perform consultancy completely isolated from the original consultancy environment and feature branch._
+_To avoid disrupting a carefully constructed consultancy environment an alternative approach is to simply clone the repository into a new directory, switch to the second feature branch there, and perform consultancy completely isolated from the original consultancy environment and feature branch._
 
 -----------------------------------------------------------------------------
 
