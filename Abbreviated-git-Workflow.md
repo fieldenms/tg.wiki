@@ -23,8 +23,9 @@
 14. [Resolving a conflict](#resolving-a-conflict)
 15. [Viewing a commit log](#viewing-a-commit-log)
 16. [Performing releases](#performing-releases)
-17. [References](#references)
-18. [TODO](#todo)
+17. [Reverting to an original file](#reverting-to-an-original-file)
+18. [References](#references)
+19. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -626,6 +627,22 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 ## Performing releases
 
 Please make reference to the respective build and release checklist where the necessary commands and workflow processes are described.
+
+-----------------------------------------------------------------------------
+
+## Reverting to an original file
+
+To revert to an original (repository) copy of a file and discard the changes recently consulted to that file:
+
+```
+$ git checkout <file>
+```
+
+However this will conflict if there is a branch with the same name as the file (unlikely, but just in case), in, which case the branch will be reverted, not just the file.  In that situation the following syntax should be used:
+
+```
+git checkout -- <file>
+```
 
 -----------------------------------------------------------------------------
 
