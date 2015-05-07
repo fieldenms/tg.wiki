@@ -40,7 +40,8 @@
 31. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
 32. [Upon the use of @Dependent](#upon-the-use-of-dependent)
 33. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
-34. [TODO](#todo)
+33. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
+35. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -1395,7 +1396,22 @@ For example, to validate a string with a regular expression to ensure that the c
 
 -----------------------------------------------------------------------------
 
+## Solving a stack overflow from Maven]
+
+It has been observed that Maven might cause a stack overflow when performing `mvn clean install`.
+
+A work-around is to set an environment variable as follows:
+
+```
+$ export MAVEN_OPTS="-Xms256m -Xmx1024m -Xss1024k"
+```
+
+The values can be tweaked to suit the consultancy environment, then the `mvn clean install` command repeated.
+
+-----------------------------------------------------------------------------
+
 ## TODO
 
-- [ ] [On behalf of ML who is exercising his l33t and newly acquired delegation skillz] Once this issue (#73 in tg) has been completed, could you please update the TG consultancy guidelines wiki page to provide clear use cases, patterns and guidelines on where and how to apply annotations @Required, @NotNull and @Final
+- [ ] [On behalf of ML who is doing a poor job of updating the wiki page himself] Once this issue (#73 in tg) has been completed, could you please update the TG consultancy guidelines wiki page to provide clear use cases, patterns and guidelines on where and how to apply annotations @Required, @NotNull and @Final
 - [ ] Date-only: In setters use something like `this.date = DateTimeUtil.dateOnly(date);` e.g. `Timesheet.setDate()`.  Probably expand this into a section on the use of dates.
+
