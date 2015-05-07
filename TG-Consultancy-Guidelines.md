@@ -140,7 +140,7 @@ Select Window - Preferences from the main menu, then select Java - Installed JRE
 
 It is suggested to have one workspace for Java 7 projects, and to have the respective JDK 7 checked in the above form.  It is suggested to have a separate workspace for Java 8 projects, and to have that respective JDK 8 checked.
 
-### Settupping Maven
+### Setupping Maven
 
 Obtain settings.xml (and maybe settings.xml.au and settings.xml.ua) from somewhere e.g. an existing installation, and copy them into the .m2 directory in your home directory.
 
