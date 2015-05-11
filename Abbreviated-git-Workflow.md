@@ -650,6 +650,7 @@ git checkout -- <file>
 ## Merging changes from another branch into your feature branch
 
 _For example if you are consulting on a feature branch and another consultant commits/pushes/merges changes into branch `develop` that you need, you can merge branch `develop` into your feature branch._
+
 _For another example if you are consulting on a feature branch and another consultant commits/pushes changes into a different feature branch, you can merge the other feature branch into your feature branch._
 
 1. [Ensure you are on your feature branch.](#checking-the-selected-branch)
