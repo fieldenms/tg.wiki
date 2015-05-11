@@ -666,8 +666,10 @@ _For another example if you are consulting on a feature branch and another consu
    For example:
 
    ```
-   $ git merge --no-ff develop
+   $ git merge --no-ff origin/develop
    ```
+
+   _Note that it seems to be necessary (at least it is suggested by the git command) to add the `origina/` prefix to the branch name, presumably to indicate that the changes being merged should be obtained from the origin (upstream server) rather than locally._
 
 -----------------------------------------------------------------------------
 
