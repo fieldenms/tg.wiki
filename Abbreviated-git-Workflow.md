@@ -24,8 +24,9 @@
 15. [Viewing a commit log](#viewing-a-commit-log)
 16. [Performing releases](#performing-releases)
 17. [Reverting to an original file](#reverting-to-an-original-file)
-18. [References](#references)
-19. [TODO](#todo)
+18. [Merging changes from another branch into your feature branch](#merging-changes-from-another-branch-into-your-feature-branch)
+19. [References](#references)
+20. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -643,6 +644,29 @@ However this will conflict if there is a branch with the same name as the file (
 ```
 git checkout -- <file>
 ```
+
+-----------------------------------------------------------------------------
+
+## Merging changes from another branch into your feature branch
+
+_For example if you are consulting on a feature branch and another consultant commits/pushes/merges changes into branch `develop` that you need, you can merge branch `develop` into your feature branch._
+_For another example if you are consulting on a feature branch and another consultant commits/pushes changes into a different feature branch, you can merge the other feature branch into your feature branch._
+
+1. [Ensure you are on your feature branch.](#checking-the-selected-branch)
+
+2. [Ensure that your feature branch is up to date](#pulling-changes-from-a-remote-repository) (in case another consultant has committed/pushed changes.)
+
+3. Merge changes from the other feature branch (or branch `develop`):
+
+   ```
+   $ git merge --no-ff <branch>
+   ```
+
+   For example:
+
+   ```
+   $ git merge --no-ff develop
+   ```
 
 -----------------------------------------------------------------------------
 
