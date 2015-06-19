@@ -34,3 +34,10 @@ Below is a sketch of an Entity Master in the embedded mode for a desktop device 
 
 ![screen shot 2015-06-18 at 18 12 58](https://cloud.githubusercontent.com/assets/5511940/8226860/c3a32e06-15e5-11e5-9e20-3fc9cb9bc6fd.png)
 
+###Editing of individual properties
+
+Often there is a need to edit individual entity properties as opposed an entity as a whole. In such cases bringing up or even embedding a fully fledged Entity Maser might be inconvenient from the user perspective. The user just want to tap the value and start changing it.
+
+For this, an in-place editing should be enabled per individual property. We already use a similar approach for status change on DDS in Trident Fleet where a dialog comes up with an editor for a single property "note". Similar, but more elegant approach needs to be developed as a generic facility (functional entity with view). [X-editable](http://vitalets.github.io/x-editable/index.html) offers a very reasonable approach, which could be used for an inspiration.
+
+A very cool thing is that a proper entity editing model can be used in this case too. So, there is nothing special in editing an individual entity as compared to editing an entity from a fully fledged Entity Master.
