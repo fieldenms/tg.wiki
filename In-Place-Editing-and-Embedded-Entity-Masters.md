@@ -40,6 +40,10 @@ Entity Masters for entities that have one-2-one and one-2-many associations are 
 
 This "Main" menu item is effectively opens up is a Simple Entity Master that is designed specifically for editing of properties of the master entity. This Simple Entity Master main view should be used for embedding if a quick edit action is invoked for an entity that has a Compound Entity Master.
 
+#### Layout for embedded Entity Masters
+
+A question may arise as to whether the layout for an Entity Master in full and embedded mode should differ. The answer is no. The same layout for the same device should be used in both modes. This will contribute to better user's association between two different representation of the same entity.
+
 ###Editing of individual properties
 
 Often there is a need to edit individual entity properties as opposed an entity as a whole. In such cases bringing up or even embedding a fully fledged Entity Maser might be inconvenient from the user perspective. The user just want to tap the value and start changing it.
