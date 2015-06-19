@@ -5,6 +5,7 @@
   * [Entity Masters](https://github.com/fieldenms/tg/wiki/Web-UI-Design:-Entity-Masters)
   * [Actions](https://github.com/fieldenms/tg/wiki/Web-UI:-Actions)
   * [Layouting](https://github.com/fieldenms/tg/wiki/Web-UI:-Layout-API)
+  * [In Place Editing and Embedded Masters](https://github.com/fieldenms/tg/wiki/In-Place-Editing-and-Embedded-Entity-Masters)
   * [Unit Testing](https://github.com/fieldenms/tg/wiki/Web-UI-Unit-Testing)
 * [Safe Communication and Authentication](https://github.com/fieldenms/tg/wiki/Web-Security:-safe-communication-and-authentication)
   * [Resource Guarding and Login](https://github.com/fieldenms/tg/wiki/Web-UI:-Resource-Guarding-and-Login)
