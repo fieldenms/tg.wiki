@@ -34,6 +34,12 @@ Below is a sketch of an Entity Master in the embedded mode for a desktop device 
 
 ![screen shot 2015-06-18 at 18 12 58](https://cloud.githubusercontent.com/assets/5511940/8226860/c3a32e06-15e5-11e5-9e20-3fc9cb9bc6fd.png)
 
+#### Quick editing of entities with Compound Entity Master
+
+Entity Masters for entities that have one-2-one and one-2-many associations are usually represented by Compound Entity Masters, which have their own menu structures providing access to reviewing and editing facilities of those dependent entities. The master entity, which governs all the dependent, is accessed and edited from what is generally referred to as the "Main" menu item of such master.
+
+This "Main" menu item is effectively opens up is a Simple Entity Master that is designed specifically for editing of properties of the master entity. This Simple Entity Master main view should be used for embedding if a quick edit action is invoked for an entity that has a Compound Entity Master.
+
 ###Editing of individual properties
 
 Often there is a need to edit individual entity properties as opposed an entity as a whole. In such cases bringing up or even embedding a fully fledged Entity Maser might be inconvenient from the user perspective. The user just want to tap the value and start changing it.
