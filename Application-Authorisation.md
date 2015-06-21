@@ -1,26 +1,23 @@
-> THIS IS A DRAFT -- the very original authorisation document is used as a basis, and requires major review and adjustment.
+> THIS IS A DRAFT
 
-##Application Authorisation
+##User Authorisation
 
-This page describes an application security model, which is available as part of the TG core functionality. There are three principle view points on security:
- * What functionality is available to the user from the client application perspective (this is what we call ''application security'' such as Security Matrix in T32 terms).
- * What data is available to the user fore review and editing (user specific data filtering such as RMS 12/13 spec).
- * Transmission security (data and requests are traveling over the network should be secured, HTML standard security in combination with some custom solutions is employed)
+An application user -- a entity that could represent a human or some other information system, which has been identified an authentic, and all associated with such user requests are considered to be authenticated. All requests to the systems (with rare exception) are required to be authenticated. Most authenticated requests require to be authorised.
 
-This page is concerned strictly with the first item.
+Due to the fact that any authenticated request is always associated with a user, any request authorisation boils down to ensuring that the associated with that request user is authorised to perform the requested function of the system.
 
 ###General Principles
-In explaining the general principles for TG application security a T32 security model (Security Matrix) should be used for comparison. In T32 there is a notion of ''security string'' -- a specific string value, which is associated with some UI control such as button, tab or potentially some event handler such as mouse double click. Since all UI controls are layered in a hierarchical structure (a button is on a panel, panel is on a tab, tab is no a form etc.) T32 builds a hierarchical representation of security strings called ''a security matrix''.
+In explaining the general principles for TG authorisation model, a T32 security model (Security Matrix) should be used for comparison. In T32 there is a notion of `security string` -- a specific string value, which is associated with some UI control such as button, tab or potentially some event handler such as mouse double click. Since all UI controls are layered in a hierarchical structure (a button is on a panel, panel is on a tab, tab is no a form etc.) T32 builds a hierarchical representation of security strings called "Security Matrix".
 
-There are several disadvantages with an approach used in T32, most significant of which are outlined below:
+There are several disadvantages with the approach used in T32, most significant of which are outlined below:
  * Glued to UI -- a change in a UI design requires modification security related changes; for example, a button was removed then security matrix needs to be adjusted by removing a relevant security string.
- * Glued to UI -- invocation of the same functionality from different places requires different security strings to be associated with different UI controls to be correctly represented in the security matrix, which could be confusing to the end user setting up access permissions.
- * Glued to UI -- business functionality, which is usually represented as methods/functions is not covered by T32 security model; the same business logic may be invoked directly by interacting with an UI control (this way it is under security) or as part of some other logic in which case it is not covered by security check (authorization process).
+ * Glued to UI -- invocation of the same functionality from different places requires different security strings to be associated with different UI controls to be correctly represented in the security matrix, which could be confusing to the user setting up access permissions (and even error prone, by forgetting to restrict access to the same function in all places it gets invoked from).
+ * Glued to UI -- business functionality, which is usually represented as methods/functions is not covered by T32 security model; the same business logic may be invoked directly by interacting with an UI control (this way it is under security) or as part of some other logic in which case it is not covered by the security check (authorisation process).
  * Glued to UI -- having a rich UI leads to a complex security matrix, with duplicate functionality under different UI controls and thus security strings potentially complicating the set up of user permissions.
  * Security string -- security string is just a string, which can have a typo and since it is glued to UI there is no easy way to automatically (unit test) ensure that it is used correctly in the application.
- * Complex to use -- first of all from the development perspective, a developer should manually program a check for security string using a special library function and an if statement (e.g. if not(Allowed('Timesheet Review') in ['R','W']) then ...); a more preferable way would be to have a declarative security where developer would simple state an intention for a security check (authorization).
+ * Complex to use -- the current T32 model is imperative, the developer should manually program a check for security string using a special library function and an if statement (e.g. if not(Allowed('Timesheet Review') in ['R','W']) then ...); a declarative approach is preferred.
 
-A proposed model revolves around the idea of an authorization applied to methods implementing business logic rather then UI controls/actions, declarative rather than imperative, and independent of the authorization mechanism (e.i. the way permissions are checked should be easily customizable -- DB, LDAP, file, web service other).
+The developed in TG authorisation model revolves around the idea of an authorisation applied to methods of classes implementing entities and their companion objects, instead of UI controls. The developed model is declarative rather than imperative, and full customisation of the application specific authorisation mechanism (e.g. some customers may require LDAP driven user permission logic and some would be fine with the default DB driven approach).
 
 TG security model consists of the  following elements and principles:
  * Security token -- this is analogous to security string, but instead of string, TG utilises types (classes) implementing interface ISecurityToken; this way there can be no mistake as to what security token should be used -- compiler would complain if token does not exist.
