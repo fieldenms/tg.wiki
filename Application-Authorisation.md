@@ -26,16 +26,32 @@ TG security model consists of the  following elements and principles:
  * Authorisation result caching -- if user authorisation of any particular security token was evaluated at least once, the authorisation result can be cached for making all subsequent authorisations of the same token a very fast process; such caching should have an eviction strategy in order not to prevent dynamic modification of permissions (e.g. a time based eviction strategy could be a good default option). 
 
 ###Security Token
-Unlike security strings, ''security tokens'' are fully fledged classes. The obvious advantage of this is that compiler ensures existence of security tokens used in an application as well as ability to provide security tokens with additional useful information (more on that will be discussed late in this section). A less obvious advantage relates to the fact that security tokens provide a ''rigid security framework''. Specifically, all security tokens used in the application should first be defined, and once defined application has the information about all security tokens and their relationships at all times (i.e. it is not just a set of strings laying in database table, which can be arbitrarily modified with an SQL statement).
+Unlike security strings, security tokens are fully fledged classes. One of the advantages of this is that compiler ensures the existence of security tokens used in the application. Another, is the ability to naturally form hierarchies. Being classes, security tokens can extend other tokens, thus composing a hierarchical structure of security tokens if necessary.
 
-It is envisaged that security tokens can form parent/child relationships. This way it is possible to define a hierarchical structure of security tokens if required. It is important to restate that security tokens are not UI dependent, and thus a set of security tokens defined for an application can reflect the logical business or domain driven structure.
-
-Interface ISecurityToken defines a contract for implementing authorisation tokens. There can only be one instance of a specific security token per user role and thus per application instance effectively making it a singleton. Existence of two instances of the same security token simply does not have any sense.
-
-All security token information related to its relation to the parent token is static in the way that it should be defined at the token class level rather than instance. Thus, token's class hierarchy represents it's hierarchical relation to a parent token.
-
-Since no token instance should exist with out a user role, in order to be able to provide an administrative facility for managing user permissions, it is essential to be able to deduce all information about security tokens established for an application by operating reflectively just on token classes.
+In order for a class to become a security token it needs to implement contract `ISecurityToken`. Security token classes never get instantiated as all the required information they carry is provided as part of their definition.
 
 The following simple rules should be followed when implementing a new security token class:
- * All token classes should either implement ISecurityToken interface or be derived from a class implementing this interface. This information is used for establishing grouping (parent/child) relationships between security tokens. Naturally, tokens directly implementing ISecurityToken are considered to be the top of a corresponding group of security tokens derived from them.
- * Annotation KeyTitle should be used to annotate each token class to provide some description information about it such as short and long description.
+ * All token classes should either implement `ISecurityToken` or be derived from a class implementing this interface. This information is used for establishing hierarchical relationships between security tokens for grouping purposes. Naturally, tokens directly implementing `ISecurityToken` are considered to be at the top of a hierarchical group of security tokens derived from them.
+ * Annotation `KeyTitle` should be used to annotate each token class to provide meaningful descriptive information about the token.
+
+Below is an example of the top level security token definition. The class name and the descriptive information speaks of the intent for this token to be used for authorising the deletion of entities if type `FuelType`. However, it still needs to be declared on a corresponding method that it should protect.
+
+```Java
+@KeyTitle(value = "Delete Fuel Type", desc = "Controls deletion of fuel types.")
+public class DeleteFuelTypeToken implements ISecurityToken {
+}
+```
+
+Here is a snippet of the `FuelType` companion object, which defines the authorisation scope of the above token:
+
+```Java
+...
+@Authorise(DeleteFuelTypeToken.class)
+public void delete(final TgFuelType entity) {
+   defaultDelete(entity);
+}
+..
+```
+
+
+
