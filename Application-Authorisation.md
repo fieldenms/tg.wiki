@@ -53,7 +53,7 @@ public void delete(final TgFuelType entity) {
 ###Dynamic Authorisation Scopes
 A very important question is in relation to nested invocation of methods that have different authorisation tokens allocated to them with different permission level for the user making the invocation. In order to illustrate the practicality of this problem as well as to make it more obvious, let's review the following use case.
 
-An application domain has four business entities -- `WorkOrder`, `WorkOrderType`, `Vehicle` and `VehicleStatus`. The application has authorisation rules that workshop personnel who create work orders should not be able to change information pertaining directly to vehicles. This is, for example, could be required to prevent workshop personnel from directly changing vehicle statuses, but they still might be able to view vehicle information, including vehicle status change history. In order to achieve this, there are two security tokes -- `WorkOrderSave`, to authorise saving of work orders, and `VehicleSave` to authorise saving of vehicles. Under the above requirement, it seems only natural to deny workshop personnel from invoking methods that are annotated with `@Authorise(VehicleSave.class)`, such as method `VehicleDao.save(Vehicle)`:
+An application domain has four business entities -- `WorkOrder`, `WorkOrderType`, `Vehicle` and `VehicleStatus`. The application has authorisation rules that workshop personnel who create work orders should not be able to change information pertaining directly to vehicles. This is, for example, could be required to prevent workshop personnel from directly changing vehicle statuses, but they still might be able to view vehicle information, including vehicle status change history. In order to achieve this, there would need to be two security tokes -- `WorkOrderSave`, to authorise saving of work orders, and `VehicleSave` to authorise saving of vehicles. Under the above requirement, it seems only natural to deny workshop personnel from invoking methods that are annotated with `@Authorise(VehicleSave.class)`, such as method `VehicleDao.save(Vehicle)`:
 
 ```Java
 ...
@@ -62,5 +62,32 @@ public Vehicle save(final Vehicle veh) {...}
 ...
 ```
 
-If a vehicle break down happens a `BR` work order needs to be created (in pseudocode it can be expressed as `WorkOrder.type: WorkOrderType = BR`). Upon saving of such work order, the status of the associated vehicle should change to `IR`, indicating that vehicle is in repair.
+and allow those annotated with `@Authorise(WorkOrderSave.class)`:
 
+```Java
+...
+@Authorise(WorkOrderSave.class)
+public WorkOrder save(final WorkOrder wo) {...}
+...
+```
+
+Whenever workshop users tries to save vehicles their request get rejected due to authorisation restrictions, and work order saving should result in successful invocations. However, what happens when an allowed for invocation by a user method tries to invoke some other method that is not authorised for invocation by the same user?
+
+To stay practical, let's consider the following use case. If a vehicle breakdown happens then a `BR` work order needs to be created. Upon saving of such a work order, the status of the associated vehicle should change to `IR`, indicating that the vehicle is in repair. This means that somewhere in method `WorkOrderCo.save` there would be a branching logic that would lead to the invocation of `VehicleCo.save`:
+
+```Java
+...
+@Authorise(WorkOrderSave.class)
+public WorkOrder save(final WorkOrder wo) {
+    ...
+    if (BR.equals(wo.getStatus()) {
+       coVehicle.save(wo.getVehicle().setStatus(IR));
+    }
+    ...
+}
+...
+```
+
+So, what should happen? Should the restricted invocation to `VehicleCo.save` fail or succeed? 
+
+This is where dynamic authorisation scoping comes to play. The platform follows a very simple, yet very logical rule -- the top most authorisation scope wins. In the above case, there to scopes. The top most is demarcated by `@Authorise(WorkOrderSave.class)`, and the nested scope demarcated by `@Authorise(VehicleSave.class)`. Due to the fact that workshop users are authorised to enter the top most scope they're automatically allowed to enter any nested scope without any restrictions. This ensures correct execution of the method in question.
