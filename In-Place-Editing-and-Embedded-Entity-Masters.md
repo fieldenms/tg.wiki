@@ -48,7 +48,7 @@ A question may arise as to whether the layout for an Entity Master in full and e
 
 Often there is a need to edit individual entity properties as opposed an entity as a whole. In such cases bringing up or even embedding a fully fledged Entity Maser might be inconvenient from the user perspective. The user just want to tap the value and start changing it.
 
-For this, an in-place editing should be enabled per individual property. We already use a similar approach for status change on DDS in Trident Fleet where a dialog comes up with an editor for a single property "note". Similar, but more elegant approach needs to be developed as a generic facility (functional entity with view). [X-editable](http://vitalets.github.io/x-editable/index.html) offers a very reasonable approach, which could be used for an inspiration.
+For this, an in-place (aka inline) editing should be enabled per individual property. We already use a similar approach for status change on DDS in Trident Fleet where a dialog comes up with an editor for a single property "note". Similar, but more elegant approach needs to be developed as a generic facility (functional entity with view). [X-editable](http://vitalets.github.io/x-editable/index.html) offers a very reasonable approach, which could be used for an inspiration. [Google Material Design](http://www.google.com/design/spec/components/data-tables.html#data-tables-structure) offers guidelines regarding the table design in general and in-place editing in particular.
 
 A very cool thing is that a proper entity editing model can be used in this case too. So, there is nothing special in editing an individual entity as compared to editing an entity from a fully fledged Entity Master.
 
