@@ -51,6 +51,16 @@ public void delete(final TgFuelType entity) {
 ```
 
 ###Dynamic Authorisation Scopes
-A very important question is in relation to nested invocations of methods that have different authorisation tokens allocated to them.
+A very important question is in relation to nested invocation of methods that have different authorisation tokens allocated to them with different permission level for the user making the invocation. In order to illustrate the practicality of this problem as well as to make it more obvious, let's review the following use case.
 
+An application domain has four business entities -- `WorkOrder`, `WorkOrderType`, `Vehicle` and `VehicleStatus`. The application has authorisation rules that workshop personnel who create work orders should not be able to change information pertaining directly to vehicles. This is, for example, could be required to prevent workshop personnel from directly changing vehicle statuses, but they still might be able to view vehicle information, including vehicle status change history. In order to achieve this, there are two security tokes -- `WorkOrderSave`, to authorise saving of work orders, and `VehicleSave` to authorise saving of vehicles. Under the above requirement, it seems only natural to deny workshop personnel from invoking methods that are annotated with `@Authorise(VehicleSave.class)`, such as method `VehicleDao.save(Vehicle)`:
+
+```Java
+...
+@Authorise(VehicleSave.class)
+public Vehicle save(final Vehicle veh) {...}
+...
+```
+
+If a vehicle break down happens a `BR` work order needs to be created (in pseudocode it can be expressed as `WorkOrder.type: WorkOrderType = BR`). Upon saving of such work order, the status of the associated vehicle should change to `IR`, indicating that vehicle is in repair.
 
