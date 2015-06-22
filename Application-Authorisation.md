@@ -25,7 +25,7 @@ TG security model consists of the  following elements and principles:
  * Declarative security -- the developer declares a need for a method call to be authorised by annotating that method with annotation `Authorise`, which takes a security token class as its default parameter; the system automatically takes care of performing the actual authorisation upon method invocation based on the specified security token and the application specific authorisation model; the same security token can be used for annotating multiple methods effectively putting them into the same security zone.
  * Authorisation result caching -- if user authorisation of any particular security token was evaluated at least once, the authorisation result can be cached for making all subsequent authorisations of the same token a very fast process; such caching should have an eviction strategy in order not to prevent dynamic modification of permissions (e.g. a time based eviction strategy could be a good default option). 
 
-###Security Token
+###Security Tokens
 Unlike security strings, security tokens are fully fledged classes. One of the advantages of this is that compiler ensures the existence of security tokens used in the application. Another, is the ability to naturally form hierarchies. Being classes, security tokens can extend other tokens, thus composing a hierarchical structure of security tokens if necessary.
 
 In order for a class to become a security token it needs to implement contract `ISecurityToken`. Security token classes never get instantiated as all the required information they carry is provided as part of their definition.
@@ -50,8 +50,10 @@ Here is a snippet of the `FuelType` companion object, which defines the authoris
 public void delete(final TgFuelType entity) {
    defaultDelete(entity);
 }
-..
+...
 ```
 
+###Dynamic Authorisation Scopes
+A very important question is in relation to nested invocations of methods that have different authorisation tokens allocated to them.
 
 
