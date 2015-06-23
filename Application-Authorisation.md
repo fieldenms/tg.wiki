@@ -101,7 +101,7 @@ Although, the developed authorisation mechanism can declaratively define authori
 
 For the purpose of this discussion, a UI entry point is a UI element such as a menu item, link or a button that can be actioned by users, resulting in showing a new view. This is an important distinction -- "showing a new view". For example, there could be other buttons, but only those that lead to showing new views are considered to be "UI entry points".
 
-From the authorisation perspective, UI entry points do not represent demarcations for authorisation scopes. Instead, the views such as Entity Centres and Entity Masters that they lead to represent represent the resources, access to which should potentially require authorisation. Thus, the views can directly server as authorisation scope demarcators by associating security tokens with them.
+From the authorisation perspective, UI entry points do not represent demarcations for authorisation scopes. Instead, the views such as Entity Centres and Entity Masters that those UI entry points lead to, represent the resources, access to which should potentially require authorisation. Thus, the views can directly server as authorisation scope demarcators by associating security tokens with them.
 
 There are two implementation aspects pertaining to UI authorisation scoping. One aspect has to do with the API for defining Web UI views, which now requires to support assignment of a security token.
 
