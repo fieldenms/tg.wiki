@@ -6,6 +6,11 @@ An application user -- a entity that could represent a human or some other infor
 
 Due to the fact that any authenticated request is always associated with a user, any request authorisation boils down to ensuring that the associated with that request user is authorised to perform the requested function of the system.
 
+1. [General Principles](#general-principles)
+2. [Security Tokens](#security-tokens)
+3. [Dynamic Authorisation Scopes](#dynamic-authorisation-scopes)
+3. [UI Authorisation Scopes](#ui-authorisation-scopes)
+
 ###General Principles
 In explaining the general principles for TG authorisation model, a T32 security model (Security Matrix) should be used for comparison. In T32 there is a notion of `security string` -- a specific string value, which is associated with some UI control such as button, tab or potentially some event handler such as mouse double click. Since all UI controls are layered in a hierarchical structure (a button is on a panel, panel is on a tab, tab is no a form etc.) T32 builds a hierarchical representation of security strings called "Security Matrix".
 
@@ -91,3 +96,7 @@ public WorkOrder save(final WorkOrder wo) {
 So, what should happen? Should the restricted invocation to `VehicleCo.save` fail or succeed? 
 
 This is where dynamic authorisation scoping comes to play. The platform follows a very simple, yet very logical rule -- the top most authorisation scope wins. In the above case, there to scopes. The top most is demarcated by `@Authorise(WorkOrderSave.class)`, and the nested scope demarcated by `@Authorise(VehicleSave.class)`. Due to the fact that workshop users are authorised to enter the top most scope they're automatically allowed to enter any nested scope without any restrictions. This ensures correct execution of the method in question.
+
+###UI Authorisation Scopes
+
+Although, the developed authorisation mechanism can declaratively define authorisation scopes on the business model, it is often desired to have the user authorisation be associated with UI entry points. This subsection describes how an existing authorisation approach should be used cover also the UI part of the application.
