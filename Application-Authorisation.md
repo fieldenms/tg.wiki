@@ -1,5 +1,3 @@
-> THIS IS A DRAFT
-
 ##User Authorisation
 
 An application user -- a entity that could represent a human or some other information system, which has been identified an authentic, and all associated with such user requests are considered to be authenticated. All requests to the systems (with rare exception) are required to be authenticated. Most authenticated requests require to be authorised.
