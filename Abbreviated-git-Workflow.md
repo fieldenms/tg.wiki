@@ -21,7 +21,7 @@
 12. [Deleting a branch](#deleting-a-branch)
 13. [Creating an issue](#creating-an-issue)
 14. [Resolving a conflict (into develop)](#resolving-a-conflict)
-15. [Resolving a conflict (into same branch)](#resolving-a-conflict-same-branch)
+15. [Resolving a conflict (into same branch)](#resolving-a-conflict---same-branch)
 16. [Viewing a commit log](#viewing-a-commit-log)
 17. [Performing releases](#performing-releases)
 18. [Reverting to an original file](#reverting-to-an-original-file)
