@@ -652,6 +652,8 @@ _If two consultants are performing consultancy in the same branch, and have modi
 
    In the case of kdiff3, it is probably the case that the common base file appears in the left pane, the local changes appear in the middle pane, and the remote changes appear in the right pane.  The lower pane shows the results of the merge.  Pressing ^2 will copy the changes from the local file, pressing ^3 will copy the changes from the remote file, and both can be pressed if both changes are required.
 
+4. [Commit the merged file/s](#committing-changes) and [push them to the remote repository](#pushing-to-the-remote-repository)
+
 -----------------------------------------------------------------------------
 
 ## Viewing a commit log
