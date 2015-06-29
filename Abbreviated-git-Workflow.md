@@ -20,13 +20,14 @@
 11. [Pulling changes from a remote repository](#pulling-changes-from-a-remote-repository)
 12. [Deleting a branch](#deleting-a-branch)
 13. [Creating an issue](#creating-an-issue)
-14. [Resolving a conflict](#resolving-a-conflict)
-15. [Viewing a commit log](#viewing-a-commit-log)
-16. [Performing releases](#performing-releases)
-17. [Reverting to an original file](#reverting-to-an-original-file)
-18. [Merging changes from another branch into your feature branch](#merging-changes-from-another-branch-into-your-feature-branch)
-19. [References](#references)
-20. [TODO](#todo)
+14. [Resolving a conflict (into develop)](#resolving-a-conflict)
+15. [Resolving a conflict (into same branch)](#resolving-a-conflict-same-branch)
+16. [Viewing a commit log](#viewing-a-commit-log)
+17. [Performing releases](#performing-releases)
+18. [Reverting to an original file](#reverting-to-an-original-file)
+19. [Merging changes from another branch into your feature branch](#merging-changes-from-another-branch-into-your-feature-branch)
+20. [References](#references)
+21. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -596,6 +597,60 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
    ```
    $ git mergetool
    ```
+
+-----------------------------------------------------------------------------
+
+## Resolving a conflict - same branch
+
+_If two consultants are performing consultancy in the same branch, and have modified the same file independantly, the changes will need to be merged.  git will advise if it is unable to merge automatically._
+
+1. [Attempt to commit your local changes.](#committing-changes)
+
+2. Attempt to bring in the changes performed by the other consultant, which will probably report that changes need to be manually merged:
+
+   ```
+   $ git pull
+   ```
+
+3. Check the status of the local repository:
+
+   ```
+   $ git status
+   ```
+
+   , which might respond with something similar to this example:
+
+   ```
+   C:\eclipse_workspace\t64airways [incident-16129 +0 ~2 -0 !2 | +0 ~0 -0 !2]> git status
+   On branch incident-16129
+   Your branch and 'origin/incident-16129' have diverged,
+   and have 1 and 5 different commits each, respectively.
+     (use "git pull" to merge the remote branch into yours)
+
+   You have unmerged paths.
+     (fix conflicts and run "git commit")
+
+   Changes to be committed:
+
+           modified:   wor/formBRDLeaveRequestWizard.dfm
+           modified:   wor/formBRDLeaveRequestWizard.pas
+
+   Unmerged paths:
+     (use "git add <file>..." to mark resolution)
+
+           both modified:   wor/formTimesheet.dfm
+           both modified:   wor/formTimesheet.pas
+   ```
+
+3. Invoke the previously configured merge tool to facilitate the manual merging:
+
+   ```
+   $ git mergetool
+   ```
+
+   This should invoke the previously configured merge tool (e.g. kdiff3) for each file that needs to be manually merged.  As each file is merged and saved, and the merge tool closed, the git command will automatically proceed to the next file that needs manual merging, until all conflicts have been resolved.
+
+   In the case of kdiff3, it is probably the case that the common base file appears in the left pane, the local changes appear in the middle pane, and the remote changes appear in the right pane.  The lower pane shows the results of the merge.  Pressing ^2 will copy the changes from the local file, pressing ^3 will copy the changes from the remote file, and both can be pressed if both changes are required.
 
 -----------------------------------------------------------------------------
 
