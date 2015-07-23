@@ -26,8 +26,9 @@
 17. [Performing releases](#performing-releases)
 18. [Reverting to an original file](#reverting-to-an-original-file)
 19. [Merging changes from another branch into your feature branch](#merging-changes-from-another-branch-into-your-feature-branch)
-20. [References](#references)
-21. [TODO](#todo)
+20. [Excluding files from commit](#excluding-files-from-commit)
+21. [References](#references)
+22. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -727,6 +728,36 @@ _For another example if you are consulting on a feature branch and another consu
    ```
 
    _Note that it seems to be necessary (at least it is suggested by the git command) to add the `origina/` prefix to the branch name, presumably to indicate that the changes being merged should be obtained from the origin (upstream server) rather than locally._
+
+-----------------------------------------------------------------------------
+
+## Excluding files from commit
+
+_Sometimes it might be useful to ignore local changes to the tracked in Git files in order to avoid accidental commits.  For example property and ini files that might have your specific settings for the consultancy session you're experiencing._
+
+1. Add a file to the "ignore" list:
+
+   ```
+   $ git update-index --assume-unchanged <file>
+   ```
+
+2. List files in the "ignore" list:
+
+   ```
+   $ git ls-files -v | grep '^h'
+   ```
+
+   or:
+
+   ```
+   $ git ls-files -v | grep '^h' | cut -c3-
+   ```
+
+3. Remove a file from the "ignore" list:
+
+   ```
+   $ git update-index --no-assume-unchanged <file>
+   ```
 
 -----------------------------------------------------------------------------
 
