@@ -603,7 +603,7 @@ Create a GitHub wiki page providing a quick reference to commonly used and usefu
 
 ## Resolving a conflict - same branch
 
-_If two consultants are performing consultancy in the same branch, and have modified the same file independantly, the changes will need to be merged.  git will advise if it is unable to merge automatically._
+_If two consultants are performing consultancy in the same branch and have modified the same file independantly, the changes will need to be merged.  git will advise if it is unable to merge automatically._
 
 1. [Attempt to commit your local changes.](#committing-changes)
 
@@ -649,11 +649,13 @@ _If two consultants are performing consultancy in the same branch, and have modi
    $ git mergetool
    ```
 
-   This should invoke the previously configured merge tool (e.g. kdiff3) for each file that needs to be manually merged.  As each file is merged and saved, and the merge tool closed, the git command will automatically proceed to the next file that needs manual merging, until all conflicts have been resolved.
+   This should invoke the merge tool (e.g. kdiff3) for each file that needs to be manually merged.  As each file is merged and saved, and the merge tool closed, the git command will automatically proceed to the next file that needs manual merging, until all conflicts have been resolved.
 
    In the case of kdiff3, it is probably the case that the common base file appears in the left pane, the local changes appear in the middle pane, and the remote changes appear in the right pane.  The lower pane shows the results of the merge.  Pressing ^2 will copy the changes from the local file, pressing ^3 will copy the changes from the remote file, and both can be pressed if both changes are required.
 
 4. [Commit the merged file/s](#committing-changes) and [push them to the remote repository](#pushing-to-the-remote-repository)
+
+_Note that if user 1 changes, commits and pushes 10 files, and user 2 changes one of those same files, when user 2 resolves the conflict user 2 will have all 10 files apparently changed and ready for commit.  This probably has something to do with the way in, which git handles a commit as an atomic object - if user 2 resolves a conflict with one file in a commit "batch", they will need to commit all files in that batch, not just the file that they have resolved._
 
 -----------------------------------------------------------------------------
 
