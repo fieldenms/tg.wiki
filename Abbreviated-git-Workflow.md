@@ -537,6 +537,12 @@ _If it becomes known that additional changes are required, and the branch has al
    $ git remote prune origin
    ```
 
+5. Occasionally (or perhaps frequently) a local list of branches might include many branches that have already been deleted from the server.  The following command attempts to compensate for that:
+
+   ```
+   $ git fetch -p
+   ```
+
 -----------------------------------------------------------------------------
 
 ## Creating an issue
