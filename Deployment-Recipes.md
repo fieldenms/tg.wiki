@@ -151,27 +151,29 @@ _This only needs to be done once per server - provided the service is appropriat
 
 ## Deployment to Linux
 
+_This is suitable for CentOS 7.1._
 
-1. Identify the project URL, for example on GitHub visit the main project page and find the "SSH clone URL" to the right of the page.
+1. Receive a zip file for deployment.
 
-2. Change to the parent directory e.g. C:\eclipse_workspace or ~/git
+2. Transfer the zip file to the server.
 
-3. Issue command:
-
-   ```
-   $ git clone <url>
-   ```
-
-   For example:
+3. As root, stop the service:
 
    ```
-   $ git clone git@github.com:fieldenms/t64airways.git
+   # systemctl stop <name>
    ```
 
-4. Alternatively find/select the "HTTPS clone URL" on the project's GitHub page, and issue a similar command, for example:
+4. Rename or archive the old version.
+
+5. Extract the new version into the same directory or, if extracted into a different directory, ensure that the startup script is altered accordingly.
+
+   _This document does not cover changing the basic systemd service configuration to cater for installation of the startup script in a different location._
+
+6. As root, start the service:
+
 
    ```
-   $ git clone https://github.com/fieldenms/t64airways.git
+   # systemctl start <name>
    ```
 
 -----------------------------------------------------------------------------
