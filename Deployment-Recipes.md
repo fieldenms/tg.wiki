@@ -96,19 +96,19 @@ _This only needs to be done once per server - provided the service is appropriat
    $ su -
    ```
 
-2. Create a user &lt;username>, which will be used to run the service:
+2. Create a user &lt;username&gt;, which will be used to run the service:
 
    ```
    # useradd -m <username>
    ```
 
-   Note that the -m option will create the user's login directory under /home. To create a user with a specific login directory:
+   _Note that the -m option will create the user's login directory under /home. To create a user with a specific login directory:_
 
    ```
    # useradd -d /path/to/dir <username>
    ```
 
-3. Create the file /etc/systemd/system/<name>.service with content like:
+3. Create the file /etc/systemd/system/&lt;name&gt;.service with content like:
 
    ```
    [Unit]
