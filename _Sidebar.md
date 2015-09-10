@@ -18,3 +18,4 @@
   * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-development-insights)
   * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
 * [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
+* [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
