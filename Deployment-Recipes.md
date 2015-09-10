@@ -167,7 +167,7 @@ _This is suitable for CentOS 7.1._
 
 5. Extract the new version into the same directory or, if extracted into a different directory, ensure that the startup script is altered accordingly.
 
-   _This document does not cover changing the basic systemd service configuration to cater for installation of the startup script in a different location._
+   _This document does not cover changing the systemd service configuration to cater for placement of the startup script in a different location._
 
 6. As root, start the service:
 
