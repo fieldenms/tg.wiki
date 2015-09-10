@@ -147,6 +147,12 @@ _This only needs to be done once per server - provided the service is appropriat
    # systemctl start <name>
    ```
 
+6. Allow the service sufficient time to start, and check its status:
+
+   ```
+   # systemctl status <name>
+   ```
+
 -----------------------------------------------------------------------------
 
 ## Deployment to Linux
@@ -174,6 +180,12 @@ _This is suitable for CentOS 7.1._
 
    ```
    # systemctl start <name>
+   ```
+
+7. Allow the service sufficient time to start, and check its status:
+
+   ```
+   # systemctl status <name>
    ```
 
 -----------------------------------------------------------------------------
