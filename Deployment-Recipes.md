@@ -96,7 +96,7 @@ _This only needs to be done once per server - provided the service is appropriat
    $ su -
    ```
 
-2. Create a user <username>, which will be used to run the service:
+2. Create a user &lt;username>, which will be used to run the service:
 
    ```
    # useradd -m <username>
