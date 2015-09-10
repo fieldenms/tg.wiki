@@ -180,7 +180,7 @@ _This is suitable for CentOS 7.1._
 
 ## References
 
-* None yet.
+* [systemd](http://www.freedesktop.org/wiki/Software/systemd/)
 
 -----------------------------------------------------------------------------
 
