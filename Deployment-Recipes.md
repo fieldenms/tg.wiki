@@ -46,13 +46,13 @@ _This only needs to be done once per server - provided the changes are made perm
 3. Determine if the port is already open:
 
    ```
-   # firewall-cmd --zone=public --query-port=80/tcp
+   # firewall-cmd --zone=public --query-port=<port>/<protocol>
    ```
 
-   or if it is a known service:
+   Or if it is a known service:
 
    ```
-   # firewall-cmd --zone=public --query-service=http
+   # firewall-cmd --zone=public --query-service=<service>
    ```
 
    For example:
@@ -67,16 +67,16 @@ _This only needs to be done once per server - provided the changes are made perm
 4. Add the specific port:
 
    ```
-   # firewall-cmd --permanent --zone=public --add-port=80/tcp
+   # firewall-cmd --permanent --zone=public --add-port=<port>/<protocol>
    ```
 
-   or if it is a known service:
+   Or if it is a known service:
 
    ```
-   # firewall-cmd --permanent --zone=public --add-service=http
+   # firewall-cmd --permanent --zone=public --add-service=<service>
    ```
 
-5. Reload firewall to take effect:
+5. Reload the firewall to take effect:
 
    ```
    # firewall-cmd --reload
