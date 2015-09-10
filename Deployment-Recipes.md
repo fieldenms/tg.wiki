@@ -19,80 +19,68 @@ This document provides some brief notes that may be useful for the deployment of
 
 ## Linux server configuration - firewall
 
+_This is suitable for CentOS 7.1._
+
 _This only needs to be done once per server - provided the changes are made permanent they will take effect each time the server is rebooted._
 
-Open a firewall port:
-
-    Get active zones:
-
-        firewall-cmd --get-active-zones
-
-        [root@rowdy3 ~]# firewall-cmd --get-active-zones
-        public
-          interfaces: eth0
-
-    Determine if a port is already open:
-
-        firewall-cmd --zone=public --query-port=80/tcp
-
-        firewall-cmd --zone=public --query-service=http
-
-        [root@rowdy3 ~]# firewall-cmd --zone=public --query-port=80/tcp
-        no
-        [root@rowdy3 ~]# firewall-cmd --zone=public --query-service=http
-        no
-
-    Add a specific port:
-
-        firewall-cmd --permanent --zone=public --add-port=80/tcp
-
-    Add a specific service:
-
-        firewall-cmd --permanent --zone=public --add-service=http
-
-    Reload firewall to take effect:
-
-        firewall-cmd --reload
-
-
-
-
-
-
-
-
-
-1. Define the name you want attached to your commit transactions:
+1. Become root:
 
    ```
-   $ git config --global user.name "<name>"
+   $ su -
    ```
 
-2. Define the email you want attached to your commit transactions:
+2. Identify the active firewall zones:
 
    ```
-   $ git config --global user.email "<email address>"
+   # firewall-cmd --get-active-zones
    ```
 
-3. Enables helpful colorization of command line output:
+   For example:
 
    ```
-   $ git config --global color.ui auto
+   # firewall-cmd --get-active-zones
+   public
+     interfaces: eth0
    ```
 
-4. Define the conflict resolution utility (kdiff3 has been recommended, and should be installed first):
+3. Determine if the port is already open:
 
    ```
-   $ git config --global merge.tool kdiff3
+   # firewall-cmd --zone=public --query-port=80/tcp
    ```
 
-5. Define the default push behaviour:
+   or if it is a known service:
 
    ```
-   $ git config --global push.default simple
+   # firewall-cmd --zone=public --query-service=http
    ```
 
-_Note that git configuration is stored in ~/.gitconfig (Linux) or C:\Users\<username>\.gitconfig (Microsoft)._
+   For example:
+
+   ```
+   # firewall-cmd --zone=public --query-port=80/tcp
+   no
+   # firewall-cmd --zone=public --query-service=http
+   no
+   ```
+
+4. Add the specific port:
+
+   ```
+   # firewall-cmd --permanent --zone=public --add-port=80/tcp
+   ```
+
+   or if it is a known service:
+
+   ```
+   # firewall-cmd --permanent --zone=public --add-service=http
+   ```
+
+5. Reload firewall to take effect:
+
+   ```
+   # firewall-cmd --reload
+   ```
 
 -----------------------------------------------------------------------------
 
