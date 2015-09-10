@@ -125,15 +125,15 @@ _This only needs to be done once per server - provided the service is appropriat
    WantedBy=multi-user.target
    ```
 
-   After=network.target - specifies that the service should start after the network is available.
+   `After=network.target` - specifies that the service should start after the network is available.
 
-   Type=simple - other options are forking, oneshot, dbus, notify or idle.
+   `Type=simple` - other options are forking, oneshot, dbus, notify or idle.
 
-   Restart=on-abort - specifies that the service should be automatically restarted should it terminate uncleanly.  Other options are no, on-success, on-failure, on-abnormal, on-watchdog, or always. "no" is probably the only other suggested option, which does not restart the service should it terminate for any reason.
+   `Restart=on-abort` - specifies that the service should be automatically restarted should it terminate uncleanly.  Other options are no, on-success, on-failure, on-abnormal, on-watchdog, or always. "no" is probably the only other suggested option, which does not restart the service should it terminate for any reason.
 
-   ExecStart=... - specifies the executable file or script that should be used to start the service.  This does not set the working directory, so it is suggested to use a shell script that first of all sets the working directory, then starts the application as required.
+   `ExecStart=...` - specifies the executable file or script that should be used to start the service.  This does not set the working directory, so it is suggested to use a shell script that first of all sets the working directory, then starts the application as required.
 
-   WantedBy=multi-user.target - starts the service when the system boots into multi-user mode (i.e. boots normally).
+   `WantedBy=multi-user.target` - starts the service when the system boots into multi-user mode (i.e. boots normally).
 
 4. Configure the service to start at boot:
 
