@@ -23,7 +23,7 @@ _This is suitable for CentOS 7.1._
 
 _This only needs to be done once per server - provided the changes are made permanent they will take effect each time the server is rebooted._
 
-1. Become root:
+1. Login as, or become, root:
 
    ```
    $ su -
@@ -86,21 +86,66 @@ _This only needs to be done once per server - provided the changes are made perm
 
 ## Linux server configuration - systemd
 
-* To create a new local repository for local commits only:
+_This is suitable for CentOS 7.1, but should also work for any other system using systemd._
 
-  ```
-  $ mkdir my-project
-  $ cd my-project
-  $ git init
-  ```
+_This only needs to be done once per server - provided the service is appropriately configured it will start automatically each time the server is rebooted._
 
-* To create a new repository on a server, for others to clone and/or push to (note the .git extension to the directory name, used as a convention):
+1. Login as, or become, root:
 
-  ```
-  $ mkdir my-project.git
-  $ cd my-project.git
-  $ git init --bare
-  ```
+   ```
+   $ su -
+   ```
+
+2. Create a user <username>, which will be used to run the service:
+
+   ```
+   # useradd -m <username>
+   ```
+
+   Note that the -m option will create the user's login directory under /home. To create a user with a specific login directory:
+
+   ```
+   # useradd -d /path/to/dir <username>
+   ```
+
+3. Create the file /etc/systemd/system/<name>.service with content like:
+
+   ```
+   [Unit]
+   Description=<name> Service
+   After=network.target
+
+   [Service]
+   Type=simple
+   User=<username>
+   ExecStart=/path/to/executable --options
+   Restart=on-abort
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+   After=network.target - specifies that the service should start after the network is available.
+
+   Type=simple - other options are forking, oneshot, dbus, notify or idle.
+
+   Restart=on-abort - specifies that the service should be automatically restarted should it terminate uncleanly.  Other options are no, on-success, on-failure, on-abnormal, on-watchdog, or always. "no" is probably the only other suggested option, which does not restart the service should it terminate for any reason.
+
+   ExecStart=... - specifies the executable file or script that should be used to start the service.  This does not set the working directory, so it is suggested to use a shell script that first of all sets the working directory, then starts the application as required.
+
+   WantedBy=multi-user.target - starts the service when the system boots into multi-user mode (i.e. boots normally).
+
+4. Configure the service to start at boot:
+
+   ```
+   # systemctl enable <name>
+   ```
+
+5. Start the service immediately:
+
+   ```
+   # systemctl start <name>
+   ```
 
 -----------------------------------------------------------------------------
 
