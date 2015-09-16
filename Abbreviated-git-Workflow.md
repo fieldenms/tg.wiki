@@ -63,7 +63,7 @@ For example, the following vague workflow would apply to each separate incident 
 
   * create an issue for each subset of the main feature e.g. for each item in a quotation
   
-  * [create a new feature subset branch (inherited from the incident-nnnnn feature branch) for each of the new issues](#creating-a-new-branch)
+  * [create (inherited from the incident-nnnnn feature branch) a new feature subset branch for each of the new issues](#creating-a-new-branch)
   
     > git checkout -b issue-#nnn incident-nnnnn
 
