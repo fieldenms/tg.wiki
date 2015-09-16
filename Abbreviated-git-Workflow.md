@@ -55,9 +55,11 @@ For example, the following vague workflow would apply to each separate incident 
   * [update local repository/s (develop branch)](#pulling-changes-from-a-remote-repository)
   
     > git pull
+
   * [create and switch to a new feature branch for the incident](#creating-a-new-branch)
   
     > git checkout -b incident-nnnnn develop
+
   * [(via GitHub) create issues for each area of functionality to be enhanced](#creating-an-issue)
 
 * During consultancy:
