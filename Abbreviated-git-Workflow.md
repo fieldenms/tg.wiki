@@ -68,11 +68,11 @@ For example, the following vague workflow would apply to each separate incident 
     > git checkout -b issue-#nnn incident-nnnnn
 
 * During consultancy:
-  * [update local repository/s (feature branch)](#pulling-changes-from-a-remote-repository)
+  * [update local repository/s (feature subset branch issue-#nnn)](#pulling-changes-from-a-remote-repository)
   
     > git pull
 
-  * perform consultancy (in the issue feature subset branch)
+  * perform consultancy (in the issue feature subset branch issue-#nnn)
 
   * [commit the changes (locally)](#committing-changes)
   
@@ -90,7 +90,7 @@ For example, the following vague workflow would apply to each separate incident 
   
     > git push
 
-  * if the feature subset is finalised, the feature subset branch (issue-#nnn) can be merged into the main feature branch (incident-nnnnn) (can be done with GitHub pull requests) and the feature subset branch (issue-#nnn) can be deleted
+  * if the feature subset (the single item from the quotation) is finalised, the feature subset branch (issue-#nnn) can be merged into the main feature branch (incident-nnnnn) (can be done with GitHub pull requests) and the feature subset branch (issue-#nnn) can be deleted
 
 * When finishing consultancy:
 
