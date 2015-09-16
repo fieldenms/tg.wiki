@@ -52,21 +52,28 @@ For example, the following vague workflow would apply to each separate incident 
   * [switch to the develop branch (or the appropriate parent branch)](#switching-to-an-existing-branch)
 
     > git checkout develop
+
   * [update local repository/s (develop branch)](#pulling-changes-from-a-remote-repository)
   
     > git pull
 
-  * [create and switch to a new feature branch for the incident](#creating-a-new-branch)
+  * [create (inherited from develop) and switch to a new feature branch for the incident](#creating-a-new-branch)
   
     > git checkout -b incident-nnnnn develop
 
-  * [(via GitHub) create issues for each area of functionality to be enhanced](#creating-an-issue)
+  * create an issue for each subset of the main feature e.g. for each item in a quotation
+  
+  * [create a new feature subset branch (inherited from the incident-nnnnn feature branch) for each of the new issues](#creating-a-new-branch)
+  
+    > git checkout -b issue-#nnn incident-nnnnn
 
 * During consultancy:
   * [update local repository/s (feature branch)](#pulling-changes-from-a-remote-repository)
   
     > git pull
-  * perform consultancy (in the feature branch)
+
+  * perform consultancy (in the issue feature subset branch)
+
   * [commit the changes (locally)](#committing-changes)
   
     > git add &lt;file&gt; ...
@@ -78,27 +85,39 @@ For example, the following vague workflow would apply to each separate incident 
     > git add .
     
     > git commit -m "#nnn technical commit message"
+
   * [push to the remote repository (for other consultants to checkout/review/assist)](#pushing-to-the-remote-repository)
   
     > git push
 
+  * if the feature subset is finalised, the feature subset branch (issue-#nnn) can be merged into the main feature branch (incident-nnnnn) (can be done with GitHub pull requests) and the feature subset branch (issue-#nnn) can be deleted
+
 * When finishing consultancy:
+
   * close the issue/s (can be done via the commit message or via GitHub)
+
   * [push to the remote repository](#pushing-to-the-remote-repository)
   
     > git push
+
   * (via GitHub) issue a pull request
+
   * (via GitHub) merge the feature branch into the develop branch (or the appropriate parent branch)
+
   * [switch back to the develop branch](#switching-to-an-existing-branch)
 
     > git checkout develop
+
   * [delete the feature branch locally and remotely](#deleting-a-branch)
 
     > git branch --delete incident-nnnnn
 
     > git push origin --delete incident-nnnnn
+
   * (via WeBaCC2) transfer the incident
+
   * (if applicable) perform an integration/SIT release
+
   * (via WeBaCC2 if applicable) send invoice to client
 
 -----------------------------------------------------------------------------
