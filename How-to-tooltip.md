@@ -4,6 +4,7 @@ Let's one have a component named `my-component` and one should add tooltip suppo
 
 Below is the prototype of the Polymer component called: `my-component`:
 
+```HTML
     <link rel="import" href="/resources/polymer/polymer/polymer.html">
     <!-- Other html imports goes here. -->
 
@@ -21,9 +22,11 @@ Below is the prototype of the Polymer component called: `my-component`:
                 /* my-component's prototype goes here. */
         </script>
     </dom-module>
+```
 
 In order to add tooltips one should mixin the `TgTooltipBehavior`, that is in `Polymer.TgBehaviors` package, and add `tooltip-text` attribute to elements those should have tooltips. The value for `tooltip-text` attribute should contain the text of tooltip. Below is the example of `my-component` component with added tooltips:
 
+```HTML
     <link rel="import" href="/resources/polymer/polymer/polymer.html">
     <link rel="import" href="/resources/components/tg-tooltip-behavior.html">
 
@@ -51,9 +54,11 @@ In order to add tooltips one should mixin the `TgTooltipBehavior`, that is in `P
                 /* my-component's prototype goes here. */
         </script>
     </dom-module>
+```
 
 The above example has two elements with tooltips. First one, with `div_1` id, has simple text without binding and the other one ,with `div_2` id, has calculated tooltip that is bind (using `$=`) to the `tooltip-text` attribute. Also it is possible to add tooltip to the component itself by specifying `tooltip-text` attribute value in `hostAttributes` object of the component. The example below shows how to do that:
 
+```HTML
  <link rel="import" href="/resources/polymer/polymer/polymer.html">
     <link rel="import" href="/resources/components/tg-tooltip-behavior.html">
 
@@ -85,3 +90,4 @@ The above example has two elements with tooltips. First one, with `div_1` id, ha
                 /* my-component's prototype goes here. */
         </script>
     </dom-module>
+```
