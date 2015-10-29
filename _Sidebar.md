@@ -17,5 +17,6 @@
 * [TG Consultancy Guidelines](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Guidelines)
   * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-development-insights)
   * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
+  * [Tooltip How To](https://github.com/fieldenms/tg/wiki/How-to-tooltip)
 * [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
