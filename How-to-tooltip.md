@@ -1,4 +1,4 @@
-This is quick instruction with example about how to add tooltip support for component.
+This is quick instruction with examples about how to add tooltip support for custom component.
 
 Let's one have a component named `my-component` and one should add tooltip support for it. How to do that?
 
@@ -22,7 +22,7 @@ Below is the prototype of the Polymer component called: `my-component`:
         </script>
     </dom-module>
 
-In order to add tooltips one should mixin the `TgTooltipBehavior`, that is in `Polymer.TgBehaviors` package, and add `tooltip-text` attribute to element that should have tooltip. The value for `tooltip-text` attribute should contain the text of tooltip. Below is the example of `my-component` component with added tooltips:
+In order to add tooltips one should mixin the `TgTooltipBehavior`, that is in `Polymer.TgBehaviors` package, and add `tooltip-text` attribute to elements those should have tooltips. The value for `tooltip-text` attribute should contain the text of tooltip. Below is the example of `my-component` component with added tooltips:
 
     <link rel="import" href="/resources/polymer/polymer/polymer.html">
     <link rel="import" href="/resources/components/tg-tooltip-behavior.html">
