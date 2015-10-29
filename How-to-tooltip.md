@@ -1,0 +1,1 @@
+This is quick instruction with example about how to add tooltip to once component.
