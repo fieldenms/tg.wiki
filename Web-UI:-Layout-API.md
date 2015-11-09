@@ -191,7 +191,9 @@ The following achieves the final result:
       ['horizontal', ['flex'], ['flex']],
       ['horizontal', ['flex'], ['flex']],
    ], 
-   ['flex-1', 'vertical', ['flex']]
+   ['flex-1', 'vertical', 
+      ['flex']
+   ]
  ] 
 ```
  
