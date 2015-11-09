@@ -48,9 +48,9 @@ This section includes (or should include) a number of useful layout examples tha
 
 Flex-box can be somewhat challenging to get one's head around. It is like very much table driven, but not really: it's not possible to "insert" empty cells etc. It is best to approach layouting with flex-box as something completely new. 
 
-At its essence, `tg-flex-layout` is just an ordered collection of nested boxes that are either stacked horizontally or vertically. There is an outer box that can contain horizontally or vertically laid boxes, which themselves can contains other boxes etc.
+At its essence, `tg-flex-layout` is just an ordered collection of nested boxes that are either stacked horizontally or vertically. There is an outer box that can contain horizontally or vertically laid boxes, which themselves can contain other boxes etc.
 
-Let's have a look at the `3-2` layout and how can be build it.
+Let's have a look at the `3-2` layout and how can we build it.
 
 ```
 |------------------------------------|
@@ -62,8 +62,7 @@ Let's have a look at the `3-2` layout and how can be build it.
 
 If one would apply the "table" logic, then it looks like that there are two rows and three columns with the right bottom cell being empty. However, in terms of the flex-box layout this is something very different. Let's try to build it incrementally.
 
-First, we need to have a box (the main one) where the rest of the boxes would go. This main box needs to have to be provided how the boxes it would contain should be stacked -- `vertically` or `horizontally`.
- a box that contains two other boxes, which are laid out vertically. In our case, we need to place two boxes into our main box and stack them horizontally besides each other (will explain why this is the case a bit further).
+First, we need to have a box (the main one) where the rest of the boxes would go. This main box needs to be provided with the boxes it would contain and how they should be stacked -- `vertically` or `horizontally`. In our case, we need to place two boxes into our main box and stack them horizontally besides each other (will explain why this is the case a bit further).
 
 Basically, we want to get the following placement of boxes:
 ```
