@@ -101,4 +101,65 @@ The following code does the trick:
  ] 
 ```
 
-Keywords `flex-2` and `flex-1` are the CSS names that are provided by Polymer (`iron-flex-layout.html`) and can be conveniently used with `tg-flex-layout`. These keywords are quite self-explanatory in this context -- the first box with `flex-2` will occupy twice as much horizontal space as the second box. BTW keyword `flex-1` has the same meaning as simply `flex`. 
+Keywords `flex-2` and `flex-1` are the CSS names that are provided by Polymer (`iron-flex-layout.html`) and can be conveniently used with `tg-flex-layout`. These keywords are quite self-explanatory in this context -- the first box with `flex-2` will occupy twice as much horizontal space as the second box. BTW keyword `flex-1` has the same meaning as simply `flex`.
+
+The next step would be think how should be fill each of those two boxes. The first one is trickier at should have four elements. One of the possible solutions here is to place two boxes vertically, where each box would then have other two other boxes stacked horizontally -- one box per element. Let's do this in steps.
+
+First we place two new boxes into the first box, like this:
+
+```
+|-----------------------------|
+| |---------------| |-------| |
+| | |-----------| | |       | |
+| | |           | | |       | |
+| | |-----------| | |       | |
+| |               | |       | |
+| | |-----------| | |       | |
+| | |           | | |       | |
+| | |-----------| | |       | |
+| |---------------| |-------| |
+|-----------------------------|
+```
+
+The following code would do what's needed:
+
+```
+['horizontal',
+   ['flex-2', 'vertical',
+      [],
+      []
+   ], 
+   ['flex-1']
+ ] 
+```
+
+The last thing to do in order to complete our left box, is place boxes for individual elements into the just added two boxes, and stack them horizontally. 
+
+```
+|---------------------------------------|
+| |-------------------------| |-------| |
+| | |---------------------| | |       | |
+| | | |-------| |-------| | | |       | |
+| | | |       | |       | | | |       | |
+| | | |-------| |-------| | | |       | |
+| | |---------------------| | |       | |
+| |                         | |       | |
+| | |---------------------| | |       | |
+| | | |-------| |-------| | | |       | |
+| | | |       | |       | | | |       | |
+| | | |-------| |-------| | | |       | |
+| | |---------------------| | |-------| |
+|---------------------------------------|
+```
+
+The following code would do what's needed:
+
+```
+['horizontal',
+   ['flex-2', 'vertical',
+      ['horizontal', ['flex'], ['flex']],
+      ['horizontal', ['flex'], ['flex']],
+   ], 
+   ['flex-1']
+ ] 
+```
