@@ -42,7 +42,7 @@ Below is an image that explains the whole idea of brackets in TG Flex Layout:
 
 ## How-Tos
 
-This section includes (or should include) a number of useful layout example that can be used as is or be tweaked to achieve the desired result.
+This section includes (or should include) a number of useful layout examples that can be used as is or be tweaked to achieve the desired result.
 
 ### 3-2 layout
 
