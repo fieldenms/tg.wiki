@@ -62,9 +62,10 @@ Let's have a look at the `3-2` layout and how can we build it.
 
 If one would apply the "table" logic, then it looks like that there are two rows and three columns with the right bottom cell being empty. However, in terms of the flex-box layout this is something very different. Let's try to build it incrementally.
 
-First, we need to have a box (the main one) where the rest of the boxes would go. This main box needs to be provided with the boxes it would contain and how they should be stacked -- `vertically` or `horizontally`. In our case, we need to place two boxes into our main box and stack them horizontally besides each other (will explain why this is the case a bit further).
+First, we need to have a box (the main one) where the rest of the boxes would go. This main box needs to be provided with the boxes it would contain and the settings to stack them -- `vertically` or `horizontally`. In our case, we need to place two boxes (left and right) into our main box and stack them horizontally besides each other (will explain why this is the case a bit further).
 
 Basically, we want to get the following placement of boxes:
+
 ```
 |------------------------------------|
 | |---------------| |--------------| |
@@ -73,17 +74,19 @@ Basically, we want to get the following placement of boxes:
 |------------------------------------|
 ```
 The following code would achieve this:
+
 ```
 ['horizontal',
    [], 
    []
  ] 
 ```
-Please note that those internal two boxes are placed onto different lines for convenience as they will be provided with extra config settings.
+Please note that those internal two boxes are located on to different lines simply for convenience as they will be provided with extra configuration settings later.
 
-Now let's talk why do we need those two boxes. The idea here is to use the first box for placing elements 1, 2, 4 and 5 as they would fully fill that box and the second box would be used to place element 3 only. Since we wanted to have all elements of the same width, it is necessary to make sure that the first box has twice the width of the second box as it should accomodate two elements horizontally, but the second box only one element.
+Now let's talk why do we need those two boxes. The idea here is to use the first box (left) for placing elements 1, 2, 4 and 5 as they would fully fill that box and the second (right) box would be used to place element 3 only. Since we wanted to have all elements of the same width, it is necessary to make sure that the first box has twice the width of the second box as it should accomodate two elements horizontally, whereas the second box should accomodate only one element.
 
 Basically, we'd like to achieve something like this:
+
 ```
 |-----------------------------|
 | |---------------| |-------| |
@@ -100,11 +103,11 @@ The following code does the trick:
  ] 
 ```
 
-Keywords `flex-2` and `flex-1` are the CSS names that are provided by Polymer (`iron-flex-layout.html`) and can be conveniently used with `tg-flex-layout`. These keywords are quite self-explanatory in this context -- the first box with `flex-2` will occupy twice as much horizontal space as the second box. BTW keyword `flex-1` has the same meaning as simply `flex`.
+Keywords `flex-2` and `flex-1` are the CSS names that are provided by Polymer (refer `iron-flex-layout.html`) and can be conveniently used with `tg-flex-layout`. These keywords are quite self-explanatory in this context -- the first box with `flex-2` will occupy twice as much horizontal space (this is because their parent box has setting `horizontal`) as the second box. BTW keyword `flex-1` has the same meaning as keyword `flex` and can be used interchangeably.
 
-The next step would be think how should be fill each of those two boxes. The first one is trickier at should have four elements. One of the possible solutions here is to place two boxes vertically, where each box would then have other two other boxes stacked horizontally -- one box per element. Let's do this in steps.
+The next step would be to think how should each of those two boxes be filled. The first one is trickier at should hold four elements. One of the possible solutions here is to place two boxes vertically, where each box would then have other two other boxes stacked horizontally -- one box per element. Let's do this in steps.
 
-First we place two new boxes into the first box, like this:
+First we place two new boxes vertically into the first box, like this:
 
 ```
 |-----------------------------|
@@ -132,7 +135,7 @@ The following code would do what's needed:
  ] 
 ```
 
-The last thing to do in order to complete our left box, is place boxes for individual elements into the just added two boxes, and stack them horizontally. 
+The last thing to do in order to complete our left box, is place boxes to hold individual elements into the just added two boxes, and stack them horizontally. 
 
 ```
 |-------------------------------------------|
@@ -163,7 +166,7 @@ The following code would do what's needed:
  ] 
 ```
 
-The above changes complete the first box. The only remaining thing is to place a box into the second box to contain element 3.
+The above changes complete the first box. The only remaining thing is to place a box into the second box to hold element 3.
 
 ```
 |-------------------------------------------|
@@ -195,4 +198,6 @@ The following achieves the final result:
    ]
  ] 
 ```
+
+Please note that the use of setting `'margin-right: 20px'` inside individual containers is desired except those that are on extreme right. This setting introduces a margin of `20px` to separate elements with a bit of white space.
  
