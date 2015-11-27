@@ -14,5 +14,5 @@ Web UI unit test can be executed manually. In future these tests are planned to 
  2. VM arguments: *-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader*
  3. Add if necessary any Web UI specific logic (i.e. masters, centres registration) into *ua.com.fielden.platform.web.test.server.WebApp*.
 4. **Web UI tests start**.
- 1. Open browser with *http://localhost:8888/resources/runner.html* URI (all tests in one runner).
- 2. If you would like to enable full debugging capabilities in Chrome use the test separately like this: *http://localhost:8888/resources/master/tg-entity-master-test-save-new-entity.html*.
+ 1. Open browser with *https://tgdev.com:9999/resources/tests.html* URI (all tests in one runner).
+ 2. 'TODO needs to be updated'.
