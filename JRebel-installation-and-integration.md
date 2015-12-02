@@ -7,3 +7,5 @@ Individual `Run Configurations` need to have `jrebe.jar` specified as a `javaage
 ```
 
 It might be of interest to note that after installing the JRebel plugin, `Run Configuration` contains tabsheet `JRebel` where JRebel integration with the selected configuration could allegedly be turned off/on without specifying the `javaagent`. However, this options did not work in case of TG-based applications. Therefore, the integration options on that tabsheet should be turned off and the `javaagent` option used instead.
+
+Running the application with JRebel integration reloads any modified and recompiled classes, which ensures that any **new** instances of those classes represent the latest changes without the need to restart the application.
