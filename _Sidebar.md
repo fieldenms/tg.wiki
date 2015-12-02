@@ -20,3 +20,4 @@
   * [Tooltip How To](https://github.com/fieldenms/tg/wiki/How-to-tooltip)
 * [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
+* [JRebel Installation and Integration](https://github.com/fieldenms/tg/wiki/JRebel-installation-and-integration)
