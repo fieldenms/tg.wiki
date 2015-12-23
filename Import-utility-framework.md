@@ -4,3 +4,5 @@ On this page one can find a list of UML diagrams related to Import Utility Frame
 
 ## General structure
 
+[[import_utility_images/IU-general.jpg]]
+
