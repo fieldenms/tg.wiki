@@ -6,3 +6,7 @@ On this page one can find a list of UML diagrams related to Import Utility Frame
 
 [[import_utility_images/IU-general.jpg]]
 
+## Import file parsing process explained
+
+[[import_utility_images/IU-file-parsing.jpg]]
+
