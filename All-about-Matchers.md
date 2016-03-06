@@ -36,7 +36,8 @@ To add matcher to the centre you need to:
 
 The following code is the example of the matcher for centre that allows to filter Vehicle not only by its Key but also on radioNo and regNo.
 
-```public class VehicleByRegoOrRadioMatcher extends AbstractSearchEntityByKeyWithCentreContext<Vehicle> {
+```
+public class VehicleByRegoOrRadioMatcher extends AbstractSearchEntityByKeyWithCentreContext<Vehicle> {
 
     @Inject
     public VehicleByRegoOrRadioMatcher(final IVehicle coVehicle) {
@@ -49,7 +50,8 @@ The following code is the example of the matcher for centre that allows to filte
                 .or().prop("radioNo").iLike().val(searchString)
                 .or().prop("regNo.key").iLike().val(searchString)
                 .model();
-    }```
+    }
+```
 
 -----------------------------------------------------------------------------
 
