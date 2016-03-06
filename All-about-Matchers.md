@@ -17,13 +17,39 @@ This why there two types of matchers:
 - matcher for the centre
 - matcher for the master
 
+Both machers use the same concept and are used in the similar way, but have to be extended from the different parent classes. 
+
+Matcher for the centre has to extend AbstractSearchEntityByKeyWithCentreContext.
+Matcher for the master has to extend AbstractSearchEntityByKeyWithContext. 
+
+The good example of the use both this matchers is DriverAllocationWebUiConfig in the TridentFleet.
 
 -----------------------------------------------------------------------------
 
 ## How to add matcher on the centre
 
-To add matcher to the centre you need ...
+To add matcher to the centre you need to: 
+1. Create new class that extends AbstractSearchEntityByKeyWithCentreContext for the entity you are implementing this selection criteria for.
+2. Implement constructor and provide companion object for entity via @Inject
+3. Implement and override completeEqlBasedOnContext method that will contain the filtering logic. 
+4. In the WebUiConfiguration in the createEntityCentre() link created matcher to the selection criteria by calling the method withMatcher() and pass mather's class as parameter. The configuration of the autocompleter should be modified by calling the method  .withProps() and passing those extra filtering properties (with True for value) for them to be present in the autocompleter. 
 
+The following code is the example of the matcher for centre that allows to filter Vehicle not only by its Key but also on radioNo and regNo.
+
+public class VehicleByRegoOrRadioMatcher extends AbstractSearchEntityByKeyWithCentreContext<Vehicle> {
+
+    @Inject
+    public VehicleByRegoOrRadioMatcher(final IVehicle coVehicle) {
+        super(coVehicle);
+    }
+
+    @Override
+    protected EntityResultQueryModel<Vehicle> completeEqlBasedOnContext(final CentreContext<Vehicle, ?> context, final String searchString, final ICompoundCondition0<Vehicle> incompleteEql) {
+        return incompleteEql
+                .or().prop("radioNo").iLike().val(searchString)
+                .or().prop("regNo.key").iLike().val(searchString)
+                .model();
+    }
 -----------------------------------------------------------------------------
 
 ## How to add matcher on the master
