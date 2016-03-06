@@ -8,10 +8,11 @@
 4. [Inter dependable matcher on the centre](#inter-dependable-matcher-on-the-centre)
 
 -----------------------------------------------------------------------------
-
 ## Type of matchers
 
-There two types of matchers:
+Selection criteria for the centre (which are linked to the entity based properties and autoclompleter is used) or entity based property for the master could be used with the matching functionality or in other words additional filtering could be provided by implementation of the matcher.
+
+This why there two types of matchers:
 
 - matcher for the centre
 - matcher for the master
