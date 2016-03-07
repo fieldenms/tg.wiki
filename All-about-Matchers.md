@@ -65,7 +65,7 @@ Basically its means - use autocompleter for the Vehicle but apply some additiona
 
 User will be presented with the following look and feel when selecting the vehicle:
 
-
+Picture is comming... when I learn how to upload it into the github
 
 -----------------------------------------------------------------------------
 
