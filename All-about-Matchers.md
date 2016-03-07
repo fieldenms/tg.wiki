@@ -29,10 +29,10 @@ The good example of the use both this matchers is DriverAllocationWebUiConfig in
 ## How to add matcher on the centre
 
 To add matcher to the centre you need to: 
-- 1. Create new class that extends AbstractSearchEntityByKeyWithCentreContext for the entity you are implementing this selection criteria for.
-- 2. Implement constructor and provide companion object for entity via @Inject
-- 3. Implement and override completeEqlBasedOnContext method that will contain the filtering logic. 
-- 4. In the WebUiConfiguration in the createEntityCentre() link created matcher to the selection criteria by calling the method withMatcher() and pass mather's class as parameter. The configuration of the autocompleter should be modified by calling the method  .withProps() and passing those extra filtering properties (with True for value) for them to be present in the autocompleter. 
+ 1. Create new class that extends AbstractSearchEntityByKeyWithCentreContext for the entity you are implementing this selection criteria for.
+ 2. Implement constructor and provide companion object for entity via @Inject
+ 3. Implement and override completeEqlBasedOnContext method that will contain the filtering logic. 
+ 4. In the WebUiConfiguration in the createEntityCentre() link created matcher to the selection criteria by calling the method withMatcher() and pass mather's class as parameter. The configuration of the autocompleter should be modified by calling the method  .withProps() and passing those extra filtering properties (with True for value) for them to be present in the autocompleter. 
 
 The following code is the example of the matcher for centre that allows to filter Vehicle not only by its key, but also on radioNo and regNo.
 
@@ -63,7 +63,7 @@ This is how the matcher should be linked to the selection criteria:
 ```
 Basically its means - use autocompleter for the Vehicle but apply some additional filtering implemented via VehicleByRegoOrRadioMatcher, show extra properties desc, radioNo and regNo, but filter only on last two.
 
-User will be presented with the following look and feel when selecting the vehicle 
+User will be presented with the following look and feel when selecting the vehicle:
 
 
 -----------------------------------------------------------------------------
