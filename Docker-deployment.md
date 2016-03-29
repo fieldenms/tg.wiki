@@ -182,15 +182,15 @@ _Although logging can occur within an application container, those logs are less
 
    `-d` - runs in background mode.
 
-   `-p 514:514/udp` - maps port 514 to 514 on teh Docker machine (UDP) - this is the standard syslog port.
+   `-p 514:514/udp` - maps port 514 to 514 on the Docker machine (UDP) - this is the standard syslog port.
 
-   `-v /var/log/syslog-ng:/var/log/syslog-ng` - mounts a logs directory within the container.  Logs can be inspected on the Docker machine under /var/log/syslog-ng.
+   `-v /var/log/syslog-ng:/var/log/syslog-ng` - mounts a local directory within the container.  Logs can be inspected on the Docker machine under /var/log/syslog-ng.
 
    `--name syslog-ng` - gives the container a meaningful name
 
-   `bobrik/syslog-ng` - specified the image from, which to create the container
+   `bobrik/syslog-ng` - specifies the image from, which to create the container
 
-2. Enhance log4j.xml in the TG-based application directory, for example:
+2. Enhance log4j.xml in the TG-based application directory, for example define a syslog appender:
 
    ```
    <appender name="syslog" class="org.apache.log4j.net.SyslogAppender">
@@ -206,6 +206,8 @@ _Although logging can occur within an application container, those logs are less
 
    Note that this example specifically identifies syslog host 192.168.99.100 - yours will probably be different.
 
+   Note that facility can be one of KERN, USER, MAIL, DAEMON, AUTH, SYSLOG, LPR, NEWS, UUCP, CLOCK DAEMON, AUTHPRIV, FTP, NTP SYSTEM, LOG AUDIT, LOG ALERT, CRON, LOCAL0, LOCAL1, LOCAL2, LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCAL7.  Most of these are used (and in principal reserved) for system processes, so one should be selected from USER, LOCAL0, LOCAL1, LOCAL2, LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCAL7.
+
    Enhance the require loggers to also log to the syslog appender:
 
    ```
@@ -218,7 +220,7 @@ _Although logging can occur within an application container, those logs are less
 
 3. Build a new image based on this revised log4j.xml configuration file.  At present this is fixed within the image and thus within containers created from the image.  See above for information about creating an image.
 
-4. Run a container based on the new image.  See above for information about running a TG-based cpplication container.
+4. Run a container based on the new image.  See above for information about running a TG-based application container.
 
 5. Do something in the application to cause log messages to be generated.
 
