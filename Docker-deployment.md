@@ -166,7 +166,7 @@ _As the container runs within the Docker machine, you need to connect to the Doc
 
 -----------------------------------------------------------------------------
 
-Logging to a remote syslog server
+## Logging to a remote syslog server
 
 _Although logging can occur within an application container, those logs are less convenient to inspect, and will be lost when the container is deleted.  log4j supports logging to a remote syslog server._
 
