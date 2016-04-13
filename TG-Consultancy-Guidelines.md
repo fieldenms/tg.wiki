@@ -58,7 +58,7 @@ This document provides guidelines for performing TG-related consultancy activiti
 - An Eclipse workspace directory that does not have a full stop in it
 - Maven 3.2.1 or later
 - FMS.au mvn account on lacy (contact ML to arrange)
-- LaTeX (on OS X [MacTex](https://www.tug.org/mactex/) is suggested)
+- LaTeX (on Microsoft OS, [TexLive](https://www.tug.org/texlive/) is suggested, on OS X [MacTex](https://www.tug.org/mactex/) is suggested)
 - Git client (GitHub client is recommended for Windows and OS X)
 - GitHub.com account (self-signup, contact ML or Rowdy to add you to FMS company account)
 - ssh key registered at FMS.ua (to access FMS.ua Git repositories) (contact 0H to arrange)
