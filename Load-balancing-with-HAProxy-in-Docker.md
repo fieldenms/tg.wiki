@@ -86,30 +86,28 @@ _These TridentFleet instances will also be configured to support JMX remote moni
 4. Instruct Docker to create the new image (note the trailing dot, which refers to the current directory i.e. the TridentFleet directory where the Dockerfile is located):
 
    ```
-   docker build -t <user>/<application> .
+   docker build -t <user>/<application>:<version> .
    ```
 
    For example:
 
    ```
-   docker build -t rowdy/tridentfleet .
+   docker build -t rowdy/tridentfleet:http .
    ```
 
-   The `-t` option specifies a tag to identify the image.  By default it will be tagged as "latest", however specific and/or multiple tags can be specified, for example:
-
-   ```
-   docker build -t rowdy/tridentfleet:latest -t rowdy/tridentfleet:v1.0 .
-   ```
+   The `-t` option specifies a tag to identify the image.  By default the version will be "latest", however this example uses a specific "http" tag to differentiate from other images based on the same application.
 
 5. List images to ensure that the new image was successfully created:
 
    ```
    $ docker images
    REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
-   rowdy/tridentfleet   latest              ea48e06744ef        4 days ago          755.4 MB
-   isuper/java-oracle   jdk_8               f8ca3b3d2fd5        10 days ago         587.4 MB
-   google/cadvisor      latest              a56e3f67a48d        3 weeks ago         46.33 MB
+   rowdy/tridentfleet   http                4af5de501693        41 hours ago        777.3 MB
+   rowdy/tridentfleet   latest              4af5de501693        41 hours ago        777.3 MB
+   isuper/java-oracle   jdk_8               0b3415f56206        13 days ago         594.3 MB
    ```
+
+   _Note that both rowdy/tridentfleet:latest and rowdy/tridentfleet:http images exist - the :http one was created during this exercise._
 
 -----------------------------------------------------------------------------
 
