@@ -15,21 +15,21 @@
 
 ## Abstract
 
-This document provides some brief notes that may be useful for the deployment of TG-based applications within Docker, and uses TridentFleet as an example.
-
-Note that all the commands shown below should be executed within the Docker Quickstart Terminal.
+This document provides some brief notes that may be useful for configuring a load balancer (HAProxy) in a Docker container.  TridentFleet is used as the target application, and HAProxy is configured with SSL termination (i.e. HAProxy is listening for SSL connections, but the TridentFleet instances are listening for HTTP connections).
 
 -----------------------------------------------------------------------------
 
 ## Install Docker
 
-1. Visit the [Docker](https://www.docker.com/) web site and download and run the installer suitable for your operating system.  Note that a Linux host can run Docker natively, and it should be available via your package manager.  Microsoft and other non-supported operating systems currently need to run the Docker engine inside a VirtualBox virtual machine.
+1. It is assumed that Docker is already installed, configured and running.  For this example Docker is running under CoreOS in a XenServer environment, however any Docker environment should suffice.
 
 -----------------------------------------------------------------------------
 
-## Create image
+## Create application image
 
-_An image is a template from, which multiple containers can be created.  Images are created by selecting a base image and specifying changes to make.  Each change creates a new layer, and the resultant layers are packaged into an image._
+_TridentFleet will be used as a target image, and two instances will be created - one to serve import utility request, and one to serve all other requests._
+
+_These TridentFleet instances will also be configured to support JMX remote monitoring._
 
 1. Create a new directory on your local workstation, for example `TridentFleet`.
 
@@ -39,21 +39,21 @@ _An image is a template from, which multiple containers can be created.  Images 
 
    ```
    FROM isuper/java-oracle:jdk_8
-   EXPOSE 9092
+   EXPOSE 9092 9999
    COPY parc-web-server-1.0-test /home/fleet/parc-web-server-1.0-test
    WORKDIR /home/fleet/parc-web-server-1.0-test
-   ENTRYPOINT ["java", "-server", "-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader", "-XX:+UseConcMarkSweepGC", "-Xms1024m", "-Xmx2048m", "-cp", ".:lib/*", "fleet.webapp.Start", "application.properties"]
+   ENTRYPOINT ["java", "-server", "-Dcom.sun.management.jmxremote.port=9999", "-Dcom.sun.management.jmxremote.authenticate=false", "-Dcom.sun.management.jmxremote.ssl=false", "-Djava.net.preferIPv4Stack=true", "-Dcom.sun.management.jmxremote.rmi.port=9999", "-Djava.rmi.server.hostname=192.168.1.143", "-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader", "-Dcom.sun.management.jmxremote=", "-XX:+UseConcMarkSweepGC", "-Xms1024m", "-Xmx2048m", "-cp", ".:lib/*", "fleet.webapp.StartHTTP", "application.properties"]
    ```
 
    `FROM isuper/java-oracle:jdk_8` - indicates the parent image to use as the basis for this image, in this case an image from user isuper with Oracle Java 8 JDK installed.
 
-   `EXPOSE 9092` - specifies, which port/s this image will expose.  This should match what is configured in application.properties.
+   `EXPOSE 9092 9999` - specifies, which ports this image will expose.  TridentFleet will listen on 9092 (as configured in application.properties) and remote monitoring will listen on 9999.
 
    `COPY parc-web-server-1.0-test /home/fleet/parc-web-server-1.0-test` - copies the *contents* of the `parc-web-server-1.0-test` directory (and *not* the directory itself) into the specified directory in the new image.
 
    `WORKDIR /home/fleet/parc-web-server-1.0-test` - sets the working directory for processes once a container is created from the image.
 
-   `ENTRYPOINT ["java", "-server", "-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader", "-XX:+UseConcMarkSweepGC", "-Xms1024m", "-Xmx2048m", "-cp", ".:lib/*", "fleet.webapp.Start", "application.properties"]` - specifies the default entrypoint i.e. the default command to run when a container is created from the image.
+   `ENTRYPOINT ["java", "-server", "-Dcom.sun.management.jmxremote.port=9999", "-Dcom.sun.management.jmxremote.authenticate=false", "-Dcom.sun.management.jmxremote.ssl=false", "-Djava.net.preferIPv4Stack=true", "-Dcom.sun.management.jmxremote.rmi.port=9999", "-Djava.rmi.server.hostname=192.168.1.143", "-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader", "-Dcom.sun.management.jmxremote=", "-XX:+UseConcMarkSweepGC", "-Xms1024m", "-Xmx2048m", "-cp", ".:lib/*", "fleet.webapp.StartHTTP", "application.properties"]` - specifies the default entrypoint i.e. the default command to run when a container is created from the image.
    
    The new directory should now look something like this:
    
