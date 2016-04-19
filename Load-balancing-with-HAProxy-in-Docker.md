@@ -65,13 +65,13 @@ _These TridentFleet instances will also be configured to support JMX remote moni
    - `"-Djava.net.preferIPv4Stack=true"` - prefer IPv4 (in contradistinction to IPv6)
    - `"-Dcom.sun.management.jmxremote.rmi.port=9999"` - specifies the second remote monitoring port, should be the same as above
    - `"-Djava.rmi.server.hostname=192.168.1.143"` - the IP address of the *Docker host*
-   - `"-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader"` - TG-specific class
+   - `"-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader"` - TG-specific argument
    - `"-Dcom.sun.management.jmxremote="` - enables remote monitoring
    - `"-XX:+UseConcMarkSweepGC"` - TG-specific argument
    - `"-Xms1024m"` - TG-specific argument
    - `"-Xmx2048m"` - TG-specific argument
    - `"-cp", ".:lib/*"` - Java class path
-   - `"fleet.webapp.StartHTTP"` - startup class - note: StartHTTP starts the application listening for non-SSL connections
+   - `"fleet.webapp.StartHTTP"` - startup class - note: **StartHTTP starts the application listening for non-SSL connections**
    - `"application.properties"` - TG-based application configuration file
    
    The new directory should now look something like this:
