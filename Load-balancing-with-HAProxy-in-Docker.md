@@ -55,7 +55,8 @@ _These TridentFleet instances will also be configured to support JMX remote moni
 
    `WORKDIR /home/fleet/parc-web-server-1.0-test` - sets the working directory for processes once a container is created from the image.
 
-   `ENTRYPOINT ["java", "-server", "-Dcom.sun.management.jmxremote.port=9999", "-Dcom.sun.management.jmxremote.authenticate=false", "-Dcom.sun.management.jmxremote.ssl=false", "-Djava.net.preferIPv4Stack=true", "-Dcom.sun.management.jmxremote.rmi.port=9999", "-Djava.rmi.server.hostname=192.168.1.143", "-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader", "-Dcom.sun.management.jmxremote=", "-XX:+UseConcMarkSweepGC", "-Xms1024m", "-Xmx2048m", "-cp", ".:lib/*", "fleet.webapp.StartHTTP", "application.properties"]` - specifies the default entrypoint i.e. the default command to run when a container is created from the image.
+   `ENTRYPOINT ["java", ..., "application.properties"]` - specifies the default entrypoint i.e. the default command to run when a container is created from the image.
+
    - `"java"` - the command to run
    - `"-server"` - run as a server
    - `"-Dcom.sun.management.jmxremote.port=9999"` - specifies the remote monitoring port
