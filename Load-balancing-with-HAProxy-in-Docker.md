@@ -4,7 +4,9 @@
 
 1. [Abstract](#abstract)
 2. [Install Docker](#install-docker)
-3. [Create image](#create-image)
+3. [Create application image](#create-application-image)
+4. [Create HAProxy image](#create-haproxy-image)
+
 4. [Run container](#run-container)
 5. [Connect to a running container](#connect-to-a-running-container)
 6. [Logging to a remote syslog server](#logging-to-a-remote-syslog-server)
@@ -34,6 +36,96 @@ _TridentFleet will be used as a target image, and two instances will be created 
 _These TridentFleet instances will also be configured to support JMX remote monitoring._
 
 1. Create a new directory on your local workstation, for example `TridentFleet`.
+
+2. Copy the latest application deployment files into a directory inside this directory, called, for example, `parc-web-server-1.0-test`.
+
+3. Create a Dockerfile (a text file named `Dockerfile`) inside the TridentFleet directory.  Contents should be similar to the following:
+
+   ```
+   FROM isuper/java-oracle:jdk_8
+   EXPOSE 9092 9999
+   COPY parc-web-server-1.0-test /home/fleet/parc-web-server-1.0-test
+   WORKDIR /home/fleet/parc-web-server-1.0-test
+   ENTRYPOINT ["java", "-server", "-Dcom.sun.management.jmxremote.port=9999", "-Dcom.sun.management.jmxremote.authenticate=false", "-Dcom.sun.management.jmxremote.ssl=false", "-Djava.net.preferIPv4Stack=true", "-Dcom.sun.management.jmxremote.rmi.port=9999", "-Djava.rmi.server.hostname=192.168.1.143", "-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader", "-Dcom.sun.management.jmxremote=", "-XX:+UseConcMarkSweepGC", "-Xms1024m", "-Xmx2048m", "-cp", ".:lib/*", "fleet.webapp.StartHTTP", "application.properties"]
+   ```
+
+   `FROM isuper/java-oracle:jdk_8` - indicates the parent image to use as the basis for this image, in this case an image from user isuper with Oracle Java 8 JDK installed.
+
+   `EXPOSE 9092 9999` - specifies, which ports this image will expose.  TridentFleet will listen on 9092 (as configured in application.properties) and remote monitoring will listen on 9999.
+
+   `COPY parc-web-server-1.0-test /home/fleet/parc-web-server-1.0-test` - copies the *contents* of the `parc-web-server-1.0-test` directory (and *not* the directory itself) into the specified directory in the new image.
+
+   `WORKDIR /home/fleet/parc-web-server-1.0-test` - sets the working directory for processes once a container is created from the image.
+
+   `ENTRYPOINT ["java", ..., "application.properties"]` - specifies the default entrypoint i.e. the default command to run when a container is created from the image.
+
+   - `"java"` - the command to run
+   - `"-server"` - run as a server
+   - `"-Dcom.sun.management.jmxremote.port=9999"` - specifies the remote monitoring port
+   - `"-Dcom.sun.management.jmxremote.authenticate=false"` - omits remote monitoring authentication, not recommended for production deployments
+   - `"-Dcom.sun.management.jmxremote.ssl=false"` - omits remote monitoring authentication, not recommended for production deployments
+   - `"-Djava.net.preferIPv4Stack=true"` - prefer IPv4 (in contradistinction to IPv6)
+   - `"-Dcom.sun.management.jmxremote.rmi.port=9999"` - specifies the second remote monitoring port, should be the same as above
+   - `"-Djava.rmi.server.hostname=192.168.1.143"` - the IP address of the *Docker host*
+   - `"-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader"` - TG-specific argument
+   - `"-Dcom.sun.management.jmxremote="` - enables remote monitoring
+   - `"-XX:+UseConcMarkSweepGC"` - TG-specific argument
+   - `"-Xms1024m"` - TG-specific argument
+   - `"-Xmx2048m"` - TG-specific argument
+   - `"-cp", ".:lib/*"` - Java class path
+   - `"fleet.webapp.StartHTTP"` - startup class - note: **StartHTTP starts the application listening for non-SSL connections**
+   - `"application.properties"` - TG-based application configuration file
+   
+   The new directory should now look something like this:
+   
+   ```
+   $ ls -l
+   total 5
+   -rw-r--r-- 1 Rowdy 197121 421 Mar 24 16:39 Dockerfile
+   drwxr-xr-x 1 Rowdy 197121   0 Mar 29 09:49 parc-web-server-1.0-test/
+   ```
+
+4. Instruct Docker to create the new image (note the trailing dot, which refers to the current directory i.e. the TridentFleet directory where the Dockerfile is located):
+
+   ```
+   docker build -t <user>/<application>:<version> .
+   ```
+
+   For example:
+
+   ```
+   docker build -t rowdy/tridentfleet:http .
+   ```
+
+   The `-t` option specifies a tag to identify the image.  By default the version will be "latest", however this example uses a specific "http" tag to differentiate from other images based on the same application.
+
+5. List images to ensure that the new image was successfully created:
+
+   ```
+   $ docker images
+   REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
+   rowdy/tridentfleet   http                4af5de501693        41 hours ago        777.3 MB
+   rowdy/tridentfleet   latest              4af5de501693        41 hours ago        777.3 MB
+   isuper/java-oracle   jdk_8               0b3415f56206        13 days ago         594.3 MB
+   ```
+
+   _Note that both rowdy/tridentfleet:latest and rowdy/tridentfleet:http images exist - the :http one was created during this exercise._
+
+-----------------------------------------------------------------------------
+
+## Create HAProxy image
+
+_HAProxy is a well known open source load balancer used by companies like GitHub, Stack Overflow, Reddit, Tumblr and Twitter.  Alternative load balancers can be used, however this exampe will focus on HAProxy._
+
+_HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt the incoming HTTPS connections from web browsers, then perform filtering and/or load balancing based on the request URL, and pass unencrypted HTTP requests to the application server containers.  As all containers should be deployed within a local network environment, the only external access should be via the HAProxy incoming interface._
+
+1. Create a new directory on your local workstation, for example `HAProxy`.
+
+2. As HAProxy will be decrypting incoming HTTPS requests, it needs the private key file for the configured service.  In this example it is listening for connections to domain test.fleet.com and thus needs a private key registered to that domain.  Although a paid certificate could be obtained from a well known certificate authority (CA), for this example FMS has been declared as a CA and a certificate generated under that CA.  Thus HAProxy needs a CA file to indicate that certificates signed by FMS can be trusted, as well as the certificate itself.
+
+   This CA file and certificate should be generated by a suitable application, in this instance they were generated by an application called xca running under OS X.
+
+   [[haproxy_images/xca.png]]
 
 2. Copy the latest application deployment files into a directory inside this directory, called, for example, `parc-web-server-1.0-test`.
 
