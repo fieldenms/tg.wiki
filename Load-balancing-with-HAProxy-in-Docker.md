@@ -59,7 +59,19 @@ _These TridentFleet instances will also be configured to support JMX remote moni
    - `"java"` - the command to run
    - `"-server"` - run as a server
    - `"-Dcom.sun.management.jmxremote.port=9999"` - specifies the remote monitoring port
-, "-Dcom.sun.management.jmxremote.authenticate=false", "-Dcom.sun.management.jmxremote.ssl=false", "-Djava.net.preferIPv4Stack=true", "-Dcom.sun.management.jmxremote.rmi.port=9999", "-Djava.rmi.server.hostname=192.168.1.143", "-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader", "-Dcom.sun.management.jmxremote=", "-XX:+UseConcMarkSweepGC", "-Xms1024m", "-Xmx2048m", "-cp", ".:lib/*", "fleet.webapp.StartHTTP", "application.properties"]` - specifies the default entrypoint i.e. the default command to run when a container is created from the image.
+   - `"-Dcom.sun.management.jmxremote.authenticate=false"` - omits remote monitoring authentication, not recommended for production deployments
+   - `"-Dcom.sun.management.jmxremote.ssl=false"` - omits remote monitoring authentication, not recommended for production deployments
+   - `"-Djava.net.preferIPv4Stack=true"` - prefer IPv4 (in contradistinction to IPv6)
+   - `"-Dcom.sun.management.jmxremote.rmi.port=9999"` - specifies the second remote monitoring port, should be the same as above
+   - `"-Djava.rmi.server.hostname=192.168.1.143"` - the IP address of the *Docker host*
+   - `"-Djava.system.class.loader=ua.com.fielden.platform.classloader.TgSystemClassLoader"` - TG-specific class
+   - `"-Dcom.sun.management.jmxremote="` - enables remote monitoring
+   - `"-XX:+UseConcMarkSweepGC"` - TG-specific argument
+   - `"-Xms1024m"` - TG-specific argument
+   - `"-Xmx2048m"` - TG-specific argument
+   - `"-cp", ".:lib/*"` - Java class path
+   - `"fleet.webapp.StartHTTP"` - startup class - note: StartHTTP starts the application listening for non-SSL connections
+   - `"application.properties"` - TG-based application configuration file
    
    The new directory should now look something like this:
    
