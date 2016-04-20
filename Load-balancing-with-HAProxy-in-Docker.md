@@ -458,143 +458,51 @@ _This should be performed on the target server, in this instance on a CoreOS VM 
 
 -----------------------------------------------------------------------------
 
-## Connect to a running container
+## Connect to the application
 
-_As the container runs within the Docker machine, you need to connect to the Docker machine.  Ports on the Docker machine are mapped to exposed ports within each container._
+Although it is possible, in this configuration, to connect directly to either of the application containers using HTTP, this is insecure, and the application will not fully respond as it provides session information via encrypted cookies that cannot be transmissed over an insecure connection.
 
-1. Determine the IP address of the Docker machine:
+The connection should be made from the client workstation browser to the HAProcy instance running on the CoreOS VM in the FMS private cloud using HTTPS.  Note that the SSL certificate is issued to domain test.fleet.com, so you should map test.fleet.com to the CoreOS VM address 192.168.1.143 in your operating system hosts file.
 
-   ```
-   docker-machine env
-   ```
+An example URL would be:
 
-   For example:
-   ```
-   $ docker-machine env
-   export DOCKER_TLS_VERIFY="1"
-   export DOCKER_HOST="tcp://192.168.99.100:2376"
-   export DOCKER_CERT_PATH="C:\Users\Rowdy\.docker\machine\machines\default"
-   export DOCKER_MACHINE_NAME="default"
-   ```
+```
+https://test.fleet.com:9090/login
+```
 
-   This indicates that the current Docker machine has IP address 192.168.99.100.  Note that this may change if the Docker mechine is stopped and restarted, and obtains a new IP address via DHCP.
+This would be processed as follows:
 
-2. Determine what port on the Docker machine the image's ports are mapped to:
-
-   ```
-   docker ps
-   ```
-
-   For example:
-
-   ```
-   $ docker ps
-   CONTAINER ID        IMAGE                    COMMAND                  CREATED              STATUS              PORTS                     NAMES
-   d6a7e474384d        rowdy/tridentfleet       "java -server -Djava."   About a minute ago   Up 2 minutes        0.0.0.0:32771->9092/tcp   tridentfleet
-   21dd74f97138        google/cadvisor:latest   "/usr/bin/cadvisor -l"   6 days ago           Up 15 minutes       0.0.0.0:8080->8080/tcp    cadvisor
-   ```
-
-   This indicates that two containers are running, `google/cadvisor:latest` and `rowdy/tridentfleet`.  For the latter, `0.0.0.0:32771->9092/tcp` shows that port 32771 on the Docker machine is mapped to port 9092 within the container.
-
-3. Start your web browser and point to:
-
-   ```
-   192.168.99.100:32771
-   ```
+   - A secure connection would be established to the HAProxy container.
+   - HAProxy would decrypt the request using the certificate (authorised by the CA file).
+   - HAProxy would inspect the URI, and if the path contained 'import_util' would direct the request to an application server listening on port 9092, or to an application server listening on port 9093 otherwise.
+   - In this example the URI does not contain 'import_util' and the request would be forwarded to the port 9093 instance.
+   - The application server would respond, and would send an encrypted response back to the browser.
+   - As the browser sent an encrypted request, it is quite happy to receive the encrypted repsonse, despite the intermediate processing being unencrypted.
 
 -----------------------------------------------------------------------------
 
-## Logging to a remote syslog server
+## Monitoring HAProxy
 
-_Although logging can occur within an application container, those logs are less convenient to inspect, and will be lost when the container is deleted.  log4j supports logging to a remote syslog server._
+From a consultancy workstation, start a browser and point to address 192.168.1.143:9000 (or test.fleet.com:9000).
 
-1. Instantiate a syslog container, for example:
+This will prompt for login, and the credentials configured in the HAProxy configuration file should be provided.
 
-   ```
-   docker run -d -p 514:514/udp \
-              -v /var/log/syslog-ng:/var/log/syslog-ng \
-              --name syslog-ng bobrik/syslog-ng
-   ```
+The HAProxy monitoring page will then appear, something like:
 
-   `docker run` - specifies that Docker should create a container and run it.
-
-   `-d` - runs in background mode.
-
-   `-p 514:514/udp` - maps port 514 to 514 on the Docker machine (UDP) - this is the standard syslog port.
-
-   `-v /var/log/syslog-ng:/var/log/syslog-ng` - mounts a local directory within the container.  Logs can be inspected on the Docker machine under /var/log/syslog-ng.
-
-   `--name syslog-ng` - gives the container a meaningful name
-
-   `bobrik/syslog-ng` - specifies the image from, which to create the container
-
-2. Enhance log4j.xml in the TG-based application directory, for example define a syslog appender:
-
-   ```
-   <appender name="syslog" class="org.apache.log4j.net.SyslogAppender">
-       <param name="syslogHost" value="192.168.99.100" />
-       <param name="facility" value="USER" />
-       <param name="threshold" value="debug" />
-       <param name="facilityPrinting" value="true" />
-       <layout class="org.apache.log4j.PatternLayout">
-           <param name="conversionPattern" value="%d{ISO8601} %-5p [%t] %c{2} %x - %m%n" />
-       </layout>
-   </appender>
-   ```
-
-   Note that this example specifically identifies syslog host 192.168.99.100 - yours will probably be different.
-
-   Note that facility can be one of KERN, USER, MAIL, DAEMON, AUTH, SYSLOG, LPR, NEWS, UUCP, CLOCK DAEMON, AUTHPRIV, FTP, NTP SYSTEM, LOG AUDIT, LOG ALERT, CRON, LOCAL0, LOCAL1, LOCAL2, LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCAL7.  Most of these are used (and in principal reserved) for system processes, so one should be selected from USER, LOCAL0, LOCAL1, LOCAL2, LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCAL7.
-
-   Enhance the require loggers to also log to the syslog appender:
-
-   ```
-   <logger name="ua.com.fielden.platform" additivity="false">
-       <level value="error" />
-       <appender-ref ref="file" />
-       <appender-ref ref="syslog" />
-   </logger>
-   ```
-
-3. Build a new image based on this revised log4j.xml configuration file.  At present this is fixed within the image and thus within containers created from the image.  See above for information about creating an image.
-
-4. Run a container based on the new image.  See above for information about running a TG-based application container.
-
-5. Do something in the application to cause log messages to be generated.
-
-6. Login to the Docker machine:
-
-   ```
-   docker-machine ssh default
-   ```
-
-   Note that this assumes the Docker machine is called 'default' - adjust as required if your Docker machine is named differently.
-
-7. Inspect the contents of /var/log/syslog-ng in your Docker machine:
-
-   ```
-   root@default:~# ls -l /var/log/syslog-ng/user/
-   total 20
-   -rw-------    1 root     root         18331 Mar 29 03:48 user.log
-   ```
-
-   Note that the 'facility' defined in log4j.xml is used as both the log subdirectory name and the log filename.
+[[haproxy_images/haproxy_monitor.png]]
 
 -----------------------------------------------------------------------------
 
 ## References
 
 * [Docker](https://www.docker.com/)
-* [`docker build` command line reference](https://docs.docker.com/engine/reference/commandline/build/)
-* [`docker images` command line reference](https://docs.docker.com/engine/reference/commandline/images/)
-* [`docker run` command line reference](https://docs.docker.com/engine/reference/commandline/run/)
-* [`docker-machine env` command line reference](https://docs.docker.com/machine/reference/env/)
-* [`docker ps` command line reference](https://docs.docker.com/engine/reference/commandline/ps/)
-* [`Dockerfile` reference](https://docs.docker.com/engine/reference/builder/)
-* [`Dockerfile` writing best practices](https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/)
+* [HAProxy](http://www.haproxy.org/)
+* [HAProxy 1.6 configuration manual](http://cbonte.github.io/haproxy-dconv/configuration-1.6.html)
+* [xca](http://xca.sourceforge.net/)
 
 -----------------------------------------------------------------------------
 
 ## TODO
 
 - [x] Nothing.
+
