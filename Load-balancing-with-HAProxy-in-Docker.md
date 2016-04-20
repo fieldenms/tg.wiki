@@ -7,10 +7,9 @@
 3. [Create application image](#create-application-image)
 4. [Create HAProxy image](#create-haproxy-image)
 5. [Transfer containers to Docker environment](#transfer-containers-to-docker-environment)
-
-6. [Run container](#run-container)
-7. [Connect to a running container](#connect-to-a-running-container)
-8. [Logging to a remote syslog server](#logging-to-a-remote-syslog-server)
+6. [Run the containers](#run-the-containers)
+7. [Connect to the application](#connect-to-the-application)
+8. [Monitoring HAProxy](#monitoring-haproxy)
 9. [References](#references)
 10. [TODO](#todo)
 
@@ -348,27 +347,27 @@ _Although the Docker images could have been created in the target environment, i
 3. On the target server, remove the images in case they already exist:
 
    ```
-   $ docker rmi <image name>
+   core@coreos2 ~ $ docker rmi <image name>
    ```
 
    For example:
 
    ```
-   $ docker rmi rowdy/haproxy:sslterm
-   $ docker rmi rowdy/tridentfleet:http
+   core@coreos2 ~ $ docker rmi rowdy/haproxy:sslterm
+   core@coreos2 ~ $ docker rmi rowdy/tridentfleet:http
    ```
 
 4. On the target server, import the images from the tar balls:
 
    ```
-   $ docker load -i <filename>
+   core@coreos2 ~ $ docker load -i <filename>
    ```
 
    For example:
 
    ```
-   $ docker load -i haproxy.tar
-   $ docker load -i tridentfleet.tar
+   core@coreos2 ~ $ docker load -i haproxy.tar
+   core@coreos2 ~ $ docker load -i tridentfleet.tar
    ```
 
 5. On the target server, verify that the images were imported:
@@ -387,33 +386,75 @@ _Although the Docker images could have been created in the target environment, i
 
 -----------------------------------------------------------------------------
 
-## Transfer containers to Docker environment
+## Run the containers
 
-_At present FMS does not have a private Docker image registry, and as the images contain confidential information they will be deployed manually to the target environment._
+_This should be performed on the target server, in this instance on a CoreOS VM running in the FMS private cloud._
 
-_In this example, the target environment is Docker running on a CoreOS VM running inside XenServer._
-
-1. Run a container based on the new image:
+1. Start the application servers:
 
    ```
-   docker run -d --name <name> -P <user>/<application>
+   core@coreos2 ~ $ docker run -d --name trifleethttp9092 -p 9092:9092 rowdy/tridentfleet:http
+   core@coreos2 ~ $ docker run -d --name trifleethttp9093 -p 9093:9092 rowdy/tridentfleet:http
    ```
 
-   For example:
+   `docker run` - tells Docker to run a container.
+
+   `-d` - runs the container daemonised i.e. in the background.
+
+   `--name trifleethttp9092` and `--name trifleethttp9093` - names the container, in this case the names include the respective port for easy reference.
+
+   `-p 9092:9092` - specifies that port 9092 on the Docker host (CoreOS VM) should be mapped to port 9092 inside the container.
+
+   `-p 9093:9092` - specifies that port 9093 on the Docker host (CoreOS VM) should be mapped to port 9092 inside the container.
+
+   `rowdy/tridentfleet:http` - the image from, which to construct the container.  Note that the tag explicitly includes the ':http' version to avoid using the default ':latest' version.
+
+   As both servers are running from the same Docker image, and that image is configured in application.properties for TridentFleet to listen on port 9092, the port must be mapped when the container is created.  The first instance above actually maps to port 9092, but the second instance maps to a different port as it is challenging for two applications to bind to the same port at the same address.
+
+2. Check to ensure that the application containers are running:
 
    ```
-   docker run -d --name tridentfleet -P rowdy/tridentfleet
+   core@coreos2 ~ $ docker ps
+   CONTAINER ID        IMAGE                     COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+   894c85fe69ee        rowdy/tridentfleet:http   "java -server -Dcom.s"   26 hours ago        Up 26 hours         9999/tcp, 0.0.0.0:9093->9092/tcp                 trifleethttp9093
+   c3603df91286        rowdy/tridentfleet:http   "java -server -Dcom.s"   26 hours ago        Up 26 hours         0.0.0.0:9092->9092/tcp, 9999/tcp                 trifleethttp9092
+   b6cf327087cd        bobrik/syslog-ng          "/usr/sbin/syslog-ng "   4 days ago          Up 4 days           514/tcp, 0.0.0.0:514->514/udp                    syslog-ng
+   59023cd50d48        google/cadvisor:latest    "/usr/bin/cadvisor -l"   4 days ago          Up 4 days           0.0.0.0:8080->8080/tcp                           cadvisor
    ```
 
-   `docker run` - a command to create and run a new container based on an image.
+   _Note that this list of running containers includes a syslog-ng container (for remote logging) and cadvisor, which is a Google container for monitoring Docker._
 
-   `-d` - daemonise the container i.e. run it in the background.
+3. Start the HAProxy container:
 
-    `--name tridentfleet` - specifies the name of the container, which is sometimes more convenient to use than the auto-generated id, or the auto-generated random name.
+   ```
+   core@coreos2 ~ $ docker run -d --name haproxy_sslterm -p 9090:9090 -p 9000:9000 rowdy/haproxy:sslterm
+   ```
 
-    `-P` - instructs the Docker engine to expose all ports that are configured in the Dockerfile.
+   `docker run` - tells Docker to run a container.
 
-    `rowdy/tridentfleet` - specifies the image from, which the container will be created, in this case the user `rowdy`'s image called `tridentfleet` (by default the "latest" version/tag).
+   `-d` - runs the container daemonised i.e. in the background.
+
+   `--name haproxy_sslterm` - names the container.
+
+   `-p 9090:9090` - maps port 9090 on the CoreOS host to 9090 in the container - used for application connections.
+
+   `-p 9000:9000` - maps port 9000 on the CoreOS host to 9000 in the container - used for HAProxy monitoring.
+
+   `rowdy/haproxy:sslterm` - the image from, which to construct the container.  Note that the tag explicitly includes the ':sslterm' version to avoid using the default ':latest' version.
+
+4. Check to ensure that the application containers are running:
+
+   ```
+   core@coreos2 ~ $ docker ps
+   CONTAINER ID        IMAGE                     COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+   67dfbf439bdb        rowdy/haproxy:sslterm     "/docker-entrypoint.s"   18 hours ago        Up 18 hours         0.0.0.0:9000->9000/tcp, 0.0.0.0:9090->9090/tcp   haproxy_sslterm
+   894c85fe69ee        rowdy/tridentfleet:http   "java -server -Dcom.s"   26 hours ago        Up 26 hours         9999/tcp, 0.0.0.0:9093->9092/tcp                 trifleethttp9093
+   c3603df91286        rowdy/tridentfleet:http   "java -server -Dcom.s"   26 hours ago        Up 26 hours         0.0.0.0:9092->9092/tcp, 9999/tcp                 trifleethttp9092
+   b6cf327087cd        bobrik/syslog-ng          "/usr/sbin/syslog-ng "   4 days ago          Up 4 days           514/tcp, 0.0.0.0:514->514/udp                    syslog-ng
+   59023cd50d48        google/cadvisor:latest    "/usr/bin/cadvisor -l"   4 days ago          Up 4 days           0.0.0.0:8080->8080/tcp                           cadvisor
+   ```
+
+   _Note that this list of running containers includes a syslog-ng container (for remote logging) and cadvisor, which is a Google container for monitoring Docker._
 
 -----------------------------------------------------------------------------
 
