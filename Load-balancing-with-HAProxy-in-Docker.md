@@ -403,9 +403,9 @@ _This should be performed on the target server, in this instance on a CoreOS VM 
 
    `--name trifleethttp9092` and `--name trifleethttp9093` - names the container, in this case the names include the respective port for easy reference.
 
-   `-p 9092:9092` - specifies that port 9092 on the Docker host (CoreOS VM) should be mapped to port 9092 inside the container.
+   `-p 9092:9092` - specifies that port 9092 on the Docker host (CoreOS VM) should be mapped to port 9092 inside the container.  Reviewing the HAProxy configuration file, this is the application server container to, which import_util requests will be directed (via backend import_util).
 
-   `-p 9093:9092` - specifies that port 9093 on the Docker host (CoreOS VM) should be mapped to port 9092 inside the container.
+   `-p 9093:9092` - specifies that port 9093 on the Docker host (CoreOS VM) should be mapped to port 9092 inside the container.  Reviewing the HAProxy configuration file, this is the application server conainer to, which all other requests will be directed (via backend everything_else).
 
    `rowdy/tridentfleet:http` - the image from, which to construct the container.  Note that the tag explicitly includes the ':http' version to avoid using the default ':latest' version.
 
