@@ -462,7 +462,7 @@ _This should be performed on the target server, in this instance on a CoreOS VM 
 
 Although it is possible, in this configuration, to connect directly to either of the application containers using HTTP, this is insecure, and the application will not fully respond as it provides session information via encrypted cookies that cannot be transmissed over an insecure connection.
 
-The connection should be made from the client workstation browser to the HAProcy instance running on the CoreOS VM in the FMS private cloud using HTTPS.  Note that the SSL certificate is issued to domain test.fleet.com, so you should map test.fleet.com to the CoreOS VM address 192.168.1.143 in your operating system hosts file.
+The connection should be made from the client workstation browser to the HAProxy instance running on the CoreOS VM in the FMS private cloud using HTTPS.  Note that the SSL certificate is issued to domain test.fleet.com, so you should map test.fleet.com to the CoreOS VM address 192.168.1.143 in your operating system hosts file.
 
 An example URL would be:
 
@@ -472,9 +472,9 @@ https://test.fleet.com:9090/login
 
 This would be processed as follows:
 
-   - A secure connection would be established to the HAProxy container.
-   - HAProxy would decrypt the request using the certificate (authorised by the CA file).
-   - HAProxy would inspect the URI, and if the path contained 'import_util' would direct the request to an application server listening on port 9092, or to an application server listening on port 9093 otherwise.
+   - A secure connection would be established to the HAProxy container on port 9090.
+   - HAProxy would decrypt the request using the certificate (authorised by the FMS CA).
+   - HAProxy would inspect the URI, and if the path contained 'import_util' would direct the request to an application server listening on port 9092, or otherwise to an application server listening on port 9093.
    - In this example the URI does not contain 'import_util' and the request would be forwarded to the port 9093 instance.
    - The application server would respond, and would send an encrypted response back to the browser.
    - As the browser sent an encrypted request, it is quite happy to receive the encrypted repsonse, despite the intermediate processing being unencrypted.
@@ -483,7 +483,7 @@ This would be processed as follows:
 
 ## Monitoring HAProxy
 
-From a consultancy workstation, start a browser and point to address 192.168.1.143:9000 (or test.fleet.com:9000).
+From a consultancy workstation, start a browser and point to address 192.168.1.143:9000 (or test.fleet.com:9000 if your hosts file has been updated).
 
 This will prompt for login, and the credentials configured in the HAProxy configuration file should be provided.
 
@@ -498,6 +498,7 @@ The HAProxy monitoring page will then appear, something like:
 * [Docker](https://www.docker.com/)
 * [HAProxy](http://www.haproxy.org/)
 * [HAProxy 1.6 configuration manual](http://cbonte.github.io/haproxy-dconv/configuration-1.6.html)
+* [Docker haproxy image](https://hub.docker.com/_/haproxy/)
 * [xca](http://xca.sourceforge.net/)
 
 -----------------------------------------------------------------------------
