@@ -235,20 +235,20 @@ _HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt
    Points of specifi note:
    - the `global` section `log` command sends log messages to a separate syslog container.  This is outside the scope of this document.
    - the `frontend localhost` section:
-      - the `bind` line indicates that HAProxy should listen on port 9090 for incoming SSL connections.  The CA file (to confirm FMS is a recognised certificate authority) is specified.  The certificat file (containing domain test.fleet.com keys) is identified.
+      - the `bind` line indicates that HAProxy should listen on port 9090 for incoming SSL connections.  The CA file (to confirm FMS is a recognised certificate authority) is specified.  The certificate file (containing keys for domain test.fleet.com) is identified.
       - the `mode http` line indicates that HAProxy should forward requests on to the application servers in unencrypted HTTP mode.
-      - the `acl` line specifies a filter based on a substring of the path (`path_sub`) containing the literal `import_util`.  If found the `is_import_util` ACL will be set to TRUE.
-      - `use_backend` specifies that the `import_util` backend (described below) should be used if the `is_import_util` ACL is TRUE.
-      - `default_backend` specifies that the `everything_else` backend (described below) should be used if the `is_import-util` ACL is FALSE.
+      - the `acl` line specifies a filter based on a substring of the URI path (`path_sub`) containing the literal 'import_util'.  If found the `is_import_util` ACL will be set to TRUE.
+      - `use_backend` specifies that the `import_util` backend (described below) should be used if the `is_import_util` ACL is TRUE i.e. if the URI contains 'import_util'.
+      - `default_backend` specifies that the `everything_else` backend (described below) should be used if the `is_import-util` ACL is FALSE i.e. if the URI does not contain 'import_util'.
    - `backend import_util` defines a group of servers:
       - `mode http` specifies that traffic should be sent to the servers unencrypted.
-      - `balance roundrobin` indicates the load bnalancing algorithm - HAProxy provides 9 different algorithms.
-      - the `server` line specifies one application server at the Docker host IP address listening on port 9092.  `check` indicates that HAProxy should periodically check the server's health.
+      - `balance roundrobin` indicates the load balancing algorithm - HAProxy provides 9 different algorithms.
+      - the `server` line specifies one application server at the **Docker host IP address** listening on port 9092.  `check` indicates that HAProxy should periodically check the server's health.
       ` note that more than one server could be specified - this example specifies only one.
    - `backend everything_else` defines a group of servers:
       - `mode http` specifies that traffic should be sent to the servers unencrypted.
-      - `balance roundrobin` indicates the load bnalancing algorithm - HAProxy provides 9 different algorithms.
-      - the `server` line specifies one application server at the Docker host IP address listening on port 9093.  `check` indicates that HAProxy should periodically check the server's health.
+      - `balance roundrobin` indicates the load balancing algorithm - HAProxy provides 9 different algorithms.
+      - the `server` line specifies one application server at the **Docker host IP address** listening on port 9093.  `check` indicates that HAProxy should periodically check the server's health.
    - `listen stats` enables HAProxy's built-in monitoring facility:
       - `bind *:9000` listens for incoming connections on port 9000 (not encrypted).
       - other options enabls stats, hide the version (recommended for production), set the realm and URI, and specify the username and password.
