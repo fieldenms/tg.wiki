@@ -348,11 +348,23 @@ _Although the Docker images could have been created in the target environment, i
 3. On the target server, remove the images in case they already exist:
 
    ```
+   $ docker rmi <image name>
+   ```
+
+   For example:
+
+   ```
    $ docker rmi rowdy/haproxy:sslterm
    $ docker rmi rowdy/tridentfleet:http
    ```
 
 4. On the target server, import the images from the tar balls:
+
+   ```
+   $ docker load -i <filename>
+   ```
+
+   For example:
 
    ```
    $ docker load -i haproxy.tar
