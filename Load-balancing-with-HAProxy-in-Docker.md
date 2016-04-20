@@ -6,6 +6,7 @@
 2. [Install Docker](#install-docker)
 3. [Create application image](#create-application-image)
 4. [Create HAProxy image](#create-haproxy-image)
+5. [Transfer containers to Docker environment](#transfer-containers-to-docker-environment)
 
 4. [Run container](#run-container)
 5. [Connect to a running container](#connect-to-a-running-container)
@@ -259,20 +260,21 @@ _HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt
 
    More servers can be defined in each backend to share the load.
 
+   The directory should now look like:
 
+   ```
+   $ ls -la
+   total 96
+   -rw-r--r--  1 rowdy  staff   114 19 Apr 16:01 .dockerignore
+   -rw-r--r--  1 rowdy  staff  2078 18 Apr 17:14 CA.crt
+   -rw-r--r--  1 rowdy  staff   174 19 Apr 09:55 Dockerfile
+   -rw-r--r--  1 rowdy  staff  4310 19 Apr 16:00 TestFleetCom_chain.pem
+   -rw-r--r--  1 rowdy  staff  3247 19 Apr 15:55 TestFleetCom_prv.pem
+   -rw-r--r--  1 rowdy  staff  7557 19 Apr 16:01 cert.pem
+   -rw-r--r--  1 rowdy  staff   969 19 Apr 16:18 haproxy.cfg
+   ```
 
-
-
-
-
-
-
-
-
-
-
-
-4. Instruct Docker to create the new image (note the trailing dot, which refers to the current directory i.e. the TridentFleet directory where the Dockerfile is located):
+8. Instruct Docker to create the new image (note the trailing dot, which refers to the current directory i.e. the HAProxy directory where the Dockerfile is located):
 
    ```
    docker build -t <user>/<application>:<version> .
@@ -281,26 +283,103 @@ _HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt
    For example:
 
    ```
-   docker build -t rowdy/tridentfleet:http .
+   docker build -t rowdy/haproxy:sslterm .
    ```
 
-   The `-t` option specifies a tag to identify the image.  By default the version will be "latest", however this example uses a specific "http" tag to differentiate from other images based on the same application.
+   The `-t` option specifies a tag to identify the image.  By default the version will be "latest", however this example uses a specific "sslterm" tag to differentiate from other images based on the same application.
 
 5. List images to ensure that the new image was successfully created:
 
    ```
    $ docker images
    REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
-   rowdy/tridentfleet   http                4af5de501693        41 hours ago        777.3 MB
-   rowdy/tridentfleet   latest              4af5de501693        41 hours ago        777.3 MB
+   rowdy/haproxy        sslterm             f6b1d3c54439        18 hours ago        139 MB
+   rowdy/haproxy        latest              58d5c8850263        41 hours ago        139 MB
+   rowdy/tridentfleet   http                4af5de501693        43 hours ago        777.3 MB
+   rowdy/tridentfleet   latest              4af5de501693        43 hours ago        777.3 MB
    isuper/java-oracle   jdk_8               0b3415f56206        13 days ago         594.3 MB
    ```
 
-   _Note that both rowdy/tridentfleet:latest and rowdy/tridentfleet:http images exist - the :http one was created during this exercise._
+   _Note that both rowdy/haproxy:latest and rowdy/haproxy:sslterm images exist - the :sslterm one was created during this exercise._
 
 -----------------------------------------------------------------------------
 
-## Run container
+## Transfer containers to Docker environment
+
+_At present FMS does not have a private Docker image registry, and as the images contain confidential information they will be deployed manually to the target environment._
+
+_In this example, the target environment is Docker running on a CoreOS VM running inside XenServer._
+
+_Although the Docker images could have been created in the target environment, it is more likely that each consultant will have their own Docker environment.  This example also mirrors a potential deployment scenario to a client._
+
+1. Export both containers (the HAProxy container created in this exercise and a TridentFleet image created separately) from the Docker environment where they were created:
+
+   ```
+   $ docker save -o <filename> <image name>
+   ```
+
+   For example:
+
+   ```
+   $ docker save -o tridentfleet.tar rowdy/tridentfleet:http
+   $ docker save -o haproxy.tar rowdy/haproxy:sslterm
+   ```
+
+   This example will create two tar balls as follows:
+
+   ```
+   $ ls -l
+   -rw-r--r--   1 rowdy  staff  145165312 19 Apr 16:19 haproxy.tar
+   -rw-r--r--   1 rowdy  staff  790067200 19 Apr 09:10 tridentfleet.tar
+   ```
+
+   _Tip: do not save the tar balls in the Docker image working directory (HAProxy in this example), as that will clutter future attempts to rebuild the image._
+
+2. Transfer the tar balls to the target environment.  In this case the target environment is a CoreOS VM in the FMS private cloud, and the files can be copied like:
+
+   ```
+   $ scp haproxy.tar tridentfleet.tar core@192.168.1.143:
+   haproxy.tar                                                 100%  138MB  69.2MB/s   00:02
+   tridentfleet.tar                                            100%  753MB  94.2MB/s   00:08
+   ```
+
+   _Note that this requires your public SSH key to be registered on the target server._
+
+3. On the target server, remove the images in case they already exist:
+
+   ```
+   $ docker rmi rowdy/haproxy:sslterm
+   $ docker rmi rowdy/tridentfleet:http
+   ```
+
+4. On the target server, import the images from the tar balls:
+
+   ```
+   $ docker load -i haproxy.tar
+   $ docker load -i tridentfleet.tar
+   ```
+
+5. On the target server, verify that the images were imported:
+
+   ```
+   core@coreos2 ~ $ docker images
+   REPOSITORY           TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
+   rowdy/haproxy        sslterm             9db3bb897b01        19 hours ago        139 MB
+   rowdy/haproxy        latest              8d44809f7de4        43 hours ago        139 MB
+   rowdy/tridentfleet   http                11a4a12b1391        43 hours ago        777.2 MB
+   rowdy/tridentfleet   latest              11a4a12b1391        43 hours ago        777.2 MB
+   rowdy/nginx          latest              12b5de8577d3        43 hours ago        182.6 MB
+   google/cadvisor      latest              cbb44ae342ab        7 weeks ago         46.31 MB
+   bobrik/syslog-ng     latest              3045ad2efc9d        10 months ago       17.39 MB
+   ```
+
+-----------------------------------------------------------------------------
+
+## Transfer containers to Docker environment
+
+_At present FMS does not have a private Docker image registry, and as the images contain confidential information they will be deployed manually to the target environment._
+
+_In this example, the target environment is Docker running on a CoreOS VM running inside XenServer._
 
 1. Run a container based on the new image:
 
