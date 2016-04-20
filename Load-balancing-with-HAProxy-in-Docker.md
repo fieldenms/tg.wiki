@@ -232,7 +232,7 @@ _HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt
        stats auth admin:passw0rd
    ```
 
-   Points of specifi note:
+   Points of specific note:
    - the `global` section `log` command sends log messages to a separate syslog container.  This is outside the scope of this document.
    - the `frontend localhost` section:
       - the `bind` line indicates that HAProxy should listen on port 9090 for incoming SSL connections.  The CA file (to confirm FMS is a recognised certificate authority) is specified.  The certificate file (containing keys for domain test.fleet.com) is identified.
@@ -243,11 +243,21 @@ _HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt
    - `backend import_util` and `backend everything_else` define groups of servers:
       - `mode http` specifies that traffic should be sent to the servers unencrypted.
       - `balance roundrobin` indicates the load balancing algorithm - HAProxy provides 9 different algorithms.
-      - the `server` line specifies one application server at the **Docker host IP address** listening on a particular port.  In this example the import_util server is listening on port 9092 adn the everything_else server is listening on port 9093.  `check` indicates that HAProxy should periodically check the server's health.
-      - note that more than one server could be specified - this example specifies only one.
+      - the `server` line specifies one application server at the **Docker host IP address** listening on a particular port.  In this example the import_util server is listening on port 9092 and the everything_else server is listening on port 9093.  `check` indicates that HAProxy should periodically check the server's health.
+      - note that more than one server would usually be specified in each backend - this example specifies only one each.  The different srvers would either listen on the same port on different IP addresses, or on different ports on the same IP address.
    - `listen stats` enables HAProxy's built-in monitoring facility:
       - `bind *:9000` listens for incoming connections on port 9000 (not encrypted).
       - other options enabls stats, hide the version (recommended for production), set the realm and URI, and specify the username and password.
+
+   The way this works is basically:
+      - HAProxy receives and decrypts an HTTPS request.
+      - If the URI contains 'import_util', it is processed by the import_util backend.
+      - If the URI does not contain 'import_util', it is processed by the everything_else backend.
+      - Whichever backend proceses the request will select one of its servers based on the load balancing algorithm.
+
+   More ACLs and backends can be created to separate requests based on finer-grained URI filtering.
+
+   More servers can be defined in each backend to share the load.
 
 
 
