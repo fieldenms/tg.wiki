@@ -333,14 +333,14 @@ _Although the Docker images could have been created in the target environment, i
    -rw-r--r--   1 rowdy  staff  790067200 19 Apr 09:10 tridentfleet.tar
    ```
 
-   _Tip: do not save the tar balls in the Docker image working directory (HAProxy in this example), as that will clutter future attempts to rebuild the image._
+   _Tip: Do not save the tar balls in the Docker image working directory (HAProxy in this example), as that will clutter future attempts to rebuild the image._
 
 2. Transfer the tar balls to the target environment.  In this case the target environment is a CoreOS VM in the FMS private cloud, and the files can be copied like:
 
    ```
    $ scp haproxy.tar tridentfleet.tar core@192.168.1.143:
-   haproxy.tar                                                 100%  138MB  69.2MB/s   00:02
-   tridentfleet.tar                                            100%  753MB  94.2MB/s   00:08
+   haproxy.tar                                     100%  138MB  69.2MB/s   00:02
+   tridentfleet.tar                                100%  753MB  94.2MB/s   00:08
    ```
 
    _Note that this requires your public SSH key to be registered on the target server._
