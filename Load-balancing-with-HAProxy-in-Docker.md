@@ -240,15 +240,10 @@ _HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt
       - the `acl` line specifies a filter based on a substring of the URI path (`path_sub`) containing the literal 'import_util'.  If found the `is_import_util` ACL will be set to TRUE.
       - `use_backend` specifies that the `import_util` backend (described below) should be used if the `is_import_util` ACL is TRUE i.e. if the URI contains 'import_util'.
       - `default_backend` specifies that the `everything_else` backend (described below) should be used if the `is_import-util` ACL is FALSE i.e. if the URI does not contain 'import_util'.
-   - `backend import_util` defines a group of servers:
+   - `backend import_util` and `backend everything_else` define groups of servers:
       - `mode http` specifies that traffic should be sent to the servers unencrypted.
       - `balance roundrobin` indicates the load balancing algorithm - HAProxy provides 9 different algorithms.
-      - the `server` line specifies one application server at the **Docker host IP address** listening on port 9092.  `check` indicates that HAProxy should periodically check the server's health.
-      - note that more than one server could be specified - this example specifies only one.
-   - `backend everything_else` defines a group of servers:
-      - `mode http` specifies that traffic should be sent to the servers unencrypted.
-      - `balance roundrobin` indicates the load balancing algorithm - HAProxy provides 9 different algorithms.
-      - the `server` line specifies one application server at the **Docker host IP address** listening on port 9093.  `check` indicates that HAProxy should periodically check the server's health.
+      - the `server` line specifies one application server at the **Docker host IP address** listening on a particular port.  In this example the import_util server is listening on port 9092 adn the everything_else server is listening on port 9093.  `check` indicates that HAProxy should periodically check the server's health.
       - note that more than one server could be specified - this example specifies only one.
    - `listen stats` enables HAProxy's built-in monitoring facility:
       - `bind *:9000` listens for incoming connections on port 9000 (not encrypted).
