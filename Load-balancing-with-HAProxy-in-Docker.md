@@ -8,11 +8,11 @@
 4. [Create HAProxy image](#create-haproxy-image)
 5. [Transfer containers to Docker environment](#transfer-containers-to-docker-environment)
 
-4. [Run container](#run-container)
-5. [Connect to a running container](#connect-to-a-running-container)
-6. [Logging to a remote syslog server](#logging-to-a-remote-syslog-server)
-7. [References](#references)
-8. [TODO](#todo)
+6. [Run container](#run-container)
+7. [Connect to a running container](#connect-to-a-running-container)
+8. [Logging to a remote syslog server](#logging-to-a-remote-syslog-server)
+9. [References](#references)
+10. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
