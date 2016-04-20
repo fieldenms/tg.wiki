@@ -244,11 +244,12 @@ _HAProxy will be configured to perform SSL termination i.e. HAProxy will decrypt
       - `mode http` specifies that traffic should be sent to the servers unencrypted.
       - `balance roundrobin` indicates the load balancing algorithm - HAProxy provides 9 different algorithms.
       - the `server` line specifies one application server at the **Docker host IP address** listening on port 9092.  `check` indicates that HAProxy should periodically check the server's health.
-      ` note that more than one server could be specified - this example specifies only one.
+      - note that more than one server could be specified - this example specifies only one.
    - `backend everything_else` defines a group of servers:
       - `mode http` specifies that traffic should be sent to the servers unencrypted.
       - `balance roundrobin` indicates the load balancing algorithm - HAProxy provides 9 different algorithms.
       - the `server` line specifies one application server at the **Docker host IP address** listening on port 9093.  `check` indicates that HAProxy should periodically check the server's health.
+      - note that more than one server could be specified - this example specifies only one.
    - `listen stats` enables HAProxy's built-in monitoring facility:
       - `bind *:9000` listens for incoming connections on port 9000 (not encrypted).
       - other options enabls stats, hide the version (recommended for production), set the realm and URI, and specify the username and password.
