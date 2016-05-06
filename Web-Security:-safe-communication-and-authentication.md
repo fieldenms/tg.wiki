@@ -86,6 +86,8 @@ Once user is signed up, s/he is required to login explicitly. Each explicit logi
 
 *Specifically for user's sign up (one off operation), a pin code could be provided to a user by a system administrator verbally in person or over a phone call. This would count as a proper 2-factor authentication.*
 
+As of May 2016 Telstra seems to be providing a free and paid SMS [gateway] (https://dev.telstra.com/sms-quick-start ). Free includes up to 1000 SMS per month and 100 per day. Paid options are available with more messages.
+
 Upon login the user may choose to mark the device that is used for accessing the application as *trusted*. This would tell the system not to require explicit login on this device in the future. More about this capability is discussed in later sections.
 
 ### Password strength
