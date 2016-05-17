@@ -67,7 +67,7 @@ This document provides guidelines for performing TG-related consultancy activiti
   Note that TG Eclipse plugin is generated from ssh://gitolite@www.fielden.com.ua:10022/tg-eclipse-plugin (although 0H usually makes a binary copy available)
 - A copy of the latest edition of The Book i.e. "TG or !TG - The Developer's Guide"
 
-_Eclipse plugins are installed via Help - Install New Software..._
+_Eclipse plugins are installed via "Help - Install New Software..." except for the TG Eclipse plugin, which should be copied into the dropins directory under the Eclipse application directory._
 
 _All packages listed above should be on the path._
 
