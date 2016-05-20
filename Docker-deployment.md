@@ -7,9 +7,8 @@
 3. [Create image](#create-image)
 4. [Run container](#run-container)
 5. [Connect to a running container](#connect-to-a-running-container)
-6. [Logging to a remote syslog server](#logging-to-a-remote-syslog-server)
-7. [References](#references)
-8. [TODO](#todo)
+6. [References](#references)
+7. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -163,84 +162,6 @@ _As the container runs within the Docker machine, you need to connect to the Doc
    ```
    192.168.99.100:32771
    ```
-
------------------------------------------------------------------------------
-
-## Logging to a remote syslog server
-
-_Although logging can occur within an application container, those logs are less convenient to inspect, and will be lost when the container is deleted.  log4j supports logging to a remote syslog server._
-
-1. Instantiate a syslog container, for example:
-
-   ```
-   docker run -d -p 514:514/udp \
-              -v /var/log/syslog-ng:/var/log/syslog-ng \
-              --name syslog-ng bobrik/syslog-ng
-   ```
-
-   `docker run` - specifies that Docker should create a container and run it.
-
-   `-d` - runs in background mode.
-
-   `-p 514:514/udp` - maps port 514 to 514 on the Docker machine (UDP) - this is the standard syslog port.
-
-   `-v /var/log/syslog-ng:/var/log/syslog-ng` - mounts a local directory within the container.  Logs can be inspected on the Docker machine under /var/log/syslog-ng.
-
-   `--name syslog-ng` - gives the container a meaningful name
-
-   `bobrik/syslog-ng` - specifies the image from, which to create the container
-
-2. Enhance log4j.xml in the TG-based application directory, for example define a syslog appender:
-
-   ```
-   <appender name="syslog" class="org.apache.log4j.net.SyslogAppender">
-       <param name="syslogHost" value="192.168.99.100" />
-       <param name="facility" value="USER" />
-       <param name="threshold" value="debug" />
-       <param name="facilityPrinting" value="true" />
-       <layout class="org.apache.log4j.PatternLayout">
-           <param name="conversionPattern" value="%d{ISO8601} %-5p [%t] %c{2} %x - %m%n" />
-       </layout>
-   </appender>
-   ```
-
-   Note that this example specifically identifies syslog host 192.168.99.100 - yours will probably be different.
-
-   Note that facility can be one of KERN, USER, MAIL, DAEMON, AUTH, SYSLOG, LPR, NEWS, UUCP, CLOCK DAEMON, AUTHPRIV, FTP, NTP SYSTEM, LOG AUDIT, LOG ALERT, CRON, LOCAL0, LOCAL1, LOCAL2, LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCAL7.  Most of these are used (and in principal reserved) for system processes, so one should be selected from USER, LOCAL0, LOCAL1, LOCAL2, LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCAL7.
-
-   Enhance the require loggers to also log to the syslog appender:
-
-   ```
-   <logger name="ua.com.fielden.platform" additivity="false">
-       <level value="error" />
-       <appender-ref ref="file" />
-       <appender-ref ref="syslog" />
-   </logger>
-   ```
-
-3. Build a new image based on this revised log4j.xml configuration file.  At present this is fixed within the image and thus within containers created from the image.  See above for information about creating an image.
-
-4. Run a container based on the new image.  See above for information about running a TG-based application container.
-
-5. Do something in the application to cause log messages to be generated.
-
-6. Login to the Docker machine:
-
-   ```
-   docker-machine ssh default
-   ```
-
-   Note that this assumes the Docker machine is called 'default' - adjust as required if your Docker machine is named differently.
-
-7. Inspect the contents of /var/log/syslog-ng in your Docker machine:
-
-   ```
-   root@default:~# ls -l /var/log/syslog-ng/user/
-   total 20
-   -rw-------    1 root     root         18331 Mar 29 03:48 user.log
-   ```
-
-   Note that the 'facility' defined in log4j.xml is used as both the log subdirectory name and the log filename.
 
 -----------------------------------------------------------------------------
 
