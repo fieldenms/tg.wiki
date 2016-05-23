@@ -1,3 +1,5 @@
+# This page is deprecated.  Please refer to the equivalent [page](https://github.com/fieldenms/docker-deployment/wiki/Load-balancing-with-HAProxy-in-Docker) in the [docker-deployment repository](https://github.com/fieldenms/docker-deployment).
+
 ### Load balancing with HAProxy in Docker.
 
 ## Contents
