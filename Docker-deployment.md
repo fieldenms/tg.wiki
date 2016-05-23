@@ -1,3 +1,5 @@
+# This page is deprecated.  Please refer to the [Using Docker](https://github.com/fieldenms/docker-deployment/wiki/Using-Docker) page in the [docker-deployment repository](https://github.com/fieldenms/docker-deployment).
+
 ### Docker deployment recipe (using TridentFleet as an example).
 
 ## Contents
