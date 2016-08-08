@@ -332,6 +332,8 @@ _Prerequisite: A new app has been created from the archetype._
    -XX:+UseConcMarkSweepGC
    ```
 
+   _Note that the second line `-XX:+UseConcMarkSweepGC` is more relevant for deployment environments rather than consultancy environments._
+
 9. Create a run configuration for the client.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
 
    ```
