@@ -68,7 +68,7 @@ This document provides some checklists in an environmentally friendly format for
 
 2. Run all unit tests for the project in, which you are working. *Ensure they all pass.*
 
-   _At this stage it should be the case that the work you have done is successful._
+   _At this stage it should be the case that the work you have done is successful in and of itself._
 
 3. Merge from develop (or from the appropriate ancestor branch).
 
@@ -87,6 +87,8 @@ This document provides some checklists in an environmentally friendly format for
 -----------------------------------------------------------------------------
 
 ## What to do when criticising a pull request
+
+1. Update the feature branch from the develop branch (even if there are no conflicts).
 
 -----------------------------------------------------------------------------
 
