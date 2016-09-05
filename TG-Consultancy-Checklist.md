@@ -46,7 +46,7 @@ This document provides some checklists in an environmentally friendly format for
 
 6. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
-7. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgame-web-server, ttgams-web-ui).
+7. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgams-web-server, ttgams-web-ui).
 
 8. Refresh (press F5 or right-click and select Refresh from the popup menu).
 
@@ -63,6 +63,26 @@ This document provides some checklists in an environmentally friendly format for
 -----------------------------------------------------------------------------
 
 ## What to do before committing
+
+1. Run PopulateDb for the project in, which you are working. *Ensure it is successful.*
+
+2. Run all unit tests for the project in, which you are working. *Ensure they all pass.*
+
+At this stage it should be the case that the work you have done is successful.
+
+3. Merge from develop (or from the appropriate ancestor branch).
+
+4. Run PopulateDb again. *Ensure it is successful.*
+
+   4.1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+
+5. Run all unit tests again. *Ensure they all pass.*
+
+   5.1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+
+6. Commit your changes, ensuring that the commit message is not repetitive, and reflects the changes that were made.  The commit message should not be too long.
+
+7. Push the changes upwind.
 
 -----------------------------------------------------------------------------
 
