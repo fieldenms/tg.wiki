@@ -68,7 +68,7 @@ This document provides some checklists in an environmentally friendly format for
 
 2. Run all unit tests for the project in, which you are working. *Ensure they all pass.*
 
-At this stage it should be the case that the work you have done is successful.
+   _At this stage it should be the case that the work you have done is successful._
 
 3. Merge from develop (or from the appropriate ancestor branch).
 
