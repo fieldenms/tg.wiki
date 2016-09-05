@@ -4,7 +4,7 @@
 
 1. [Abstract](#abstract)
 2. [What to do when starting consultancy](#what-to-do-when-starting-consultancy)
-3. [What to do before committing](#what-to-do-before-committing)
+3. [What to do before creating pull request](#what-to-do-before-creating-pull-request)
 4. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
 5. [TODO](#todo)
 
