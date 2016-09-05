@@ -16,7 +16,49 @@ This document provides some checklists in an environmentally friendly format for
 
 -----------------------------------------------------------------------------
 
-## What to do when starting consultancy]
+## What to do when starting consultancy
+
+1. If the TG source is available:
+
+1.1. Update it (generally from the develop branch).
+
+1.2. ```$ mvn clean```
+
+1.3. ```$ mvn eclipse:clean```
+
+1.4. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+
+1.5. ```$ mvn clean install```
+
+1.6. In Eclipse select all TG modules.
+
+1.7. Refresh (press F5 or right-click and select Refresh from the popup menu).
+
+1.8. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 1.6, click OK.
+
+2. Checkout or create the feature branch in, which you will be working.
+
+3. Update to ensure all changes have arrived: ```$ git pull```
+
+4. ```$ mvn clean```
+
+5. ```$ mvn eclipse:clean```
+
+6. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+
+7. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgame-web-server, ttgams-web-ui).
+
+8. Refresh (press F5 or right-click and select Refresh from the popup menu).
+
+9. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 7, click OK.
+
+10. Run PopulateDb for the project in, which you are working.
+
+10.1. If there are any unexpected errors they will need to be brought to the project (mis-)manager's attention, and probably enhanced before further consultancy can take place.
+
+11. Run all unit tests for the project in, which you are working.
+
+11.1. If there are any unexpected errors they will need to be brought to the project (mis-)manager's attention, and probably enhanced before further consultancy can take place.
 
 -----------------------------------------------------------------------------
 
