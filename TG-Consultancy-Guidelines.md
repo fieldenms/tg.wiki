@@ -508,22 +508,22 @@ _Prerequisite: A new app has been created from the archetype._
 
 ## Eclipse keyboard shortcuts
 
-| Shortcut       | What                                     | Why |
-| -------------- | ---------------------------------------- | --- |
-| Ctrl-space     | Content assist.                          | Displays a dropdown list, where possible, of things that can be typed at the current insertion point location. |
-| Ctrl-1         | Quick fix.                               | When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation. |
-| Ctrl-A         | Select all.                              | Selects all text in the current editor window (select all in other contexts is nowhere near as useful). |
-| Ctrl-I         | Reformat the selected text.              | Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A. |
-| Ctrl-M         | Maximise or restore the selected window. | To see more code, or to see all windows/panels. |
-| Ctrl-O         | Outline.                                 | Displays an outline of the current source file (properties and methods) - useful for quickly finding a method definition within a source file. |
-| Ctrl-W         | Close current tabsheet.                  | Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet. |
-| Ctrl-F11       | Run unit tests.                          | Why do you reckon? |
-| Ctrl-Page Up   | Move to the previous editor tabsheet.    | Navigation between open files. |
-| Ctrl-Page Down | Move to the next editor tabsheet.        | Navigation between open files. |
-| Shift-Alt-R    | Refactor.                                | Rename a class, method or property and automatically update all references to it. |
-| Shift-Ctrl-F   | Format source.                           | Reformats all source lines in accordance with the current source formatting options. |
-| Shift-Ctrl-O   | Optimise imports.                        | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
-| Shift-Ctrl-T   | Open type.                               | Invokes the Open Type dialog, from, which a type (class) can be located. |
+| Shortcut (Microsoft) | SHortcut (Mac) | What                              | Why |
+| -------------------- | -------------- | --------------------------------- | --- |
+| Ctrl-space           | Ctrl-space     | Content assist.                   | Displays a dropdown list, where possible, of things that can be typed at the current insertion point location. |
+| Ctrl-1               | Cmd-1          | Quick fix.                        | When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation. |
+| Ctrl-A               | Cmd-A          | Select all.                       | Selects all text in the current editor window (select all in other contexts is nowhere near as useful). |
+| Ctrl-I               | Cmd-I          | Reformat the selected text.       | Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A. |
+| Ctrl-M               | Ctrl-M         | Maximise/restore selected window. | To see more code, or to see all windows/panels. |
+| Ctrl-O               | Cmd-O          | Outline.                          | Displays an outline of the current source file (properties and methods) - useful for quickly finding a method definition within a source file. |
+| Ctrl-W               | Cmd-W          | Close current tabsheet.           | Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet. |
+| Ctrl-F11             |                | Run unit tests.                   | Why do you reckon? |
+| Ctrl-Page Up         | Ctrl-Page Up   | Move to previous editor tabsheet. | Navigation between open files. |
+| Ctrl-Page Down       | Ctrl-Page Down | Move to next editor tabsheet.     | Navigation between open files. |
+| Shift-Alt-R          |                | Refactor.                         | Rename a class, method or property and automatically update all references to it. |
+| Shift-Ctrl-F         |                | Format source.                    | Reformats all source lines in accordance with the current source formatting options. |
+| Shift-Ctrl-O         |                | Optimise imports.                 | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
+| Shift-Ctrl-T         | Shift-Cmd-T    | Open type.                        | Invokes the Open Type dialog, from, which a type (class) can be located. |
 
 -----------------------------------------------------------------------------
 
