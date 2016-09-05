@@ -36,6 +36,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1.8. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 1.6, click OK.
 
+   1.9. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
+
 2. Checkout or create the feature branch in, which you will be working.
 
 3. Update to ensure all changes have arrived: ```$ git pull```
@@ -54,11 +56,11 @@ This document provides some checklists in an environmentally friendly format for
 
 10. Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-    10.1. If there are any unexpected errors they will need to be brought to the project (mis-)manager's attention, and probably enhanced before further consultancy can take place.
+    10.1. If there are any unexpected errors they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
 11. Run all unit tests for the project in, which you are working. This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-    11.1. If there are any unexpected errors they will need to be brought to the project (mis-)manager's attention, and probably enhanced before further consultancy can take place.
+    11.1. If there are any unexpected errors they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
 -----------------------------------------------------------------------------
 
