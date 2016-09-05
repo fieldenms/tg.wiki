@@ -78,13 +78,17 @@ This document provides some checklists in an environmentally friendly format for
 
    4.1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-   4.2. Any errors will need to be enhanced before starting the commit process again.
+   4.2. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
+
+   4.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
 5. Run all unit tests again. **Ensure they all pass.**
 
    5.1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-   5.2. Any errors will need to be enhanced before starting the commit process again.
+   5.2. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
+
+   5.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
 6. Commit your changes, ensuring that the commit message is not repetitive, is not too short, is not too long, and reflects the changes that were made.
 
