@@ -64,19 +64,19 @@ This document provides some checklists in an environmentally friendly format for
 
 ## What to do before committing
 
-1. Run PopulateDb for the project in, which you are working. *Ensure it is successful.*
+1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
-2. Run all unit tests for the project in, which you are working. *Ensure they all pass.*
+2. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
 
    _At this stage it should be the case that the work you have done is successful in and of itself._
 
 3. Merge from develop (or from the appropriate ancestor branch).
 
-4. Run PopulateDb again. *Ensure it is successful.*
+4. Run PopulateDb again. **Ensure it is successful.**
 
    4.1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-5. Run all unit tests again. *Ensure they all pass.*
+5. Run all unit tests again. **Ensure they all pass.**
 
    5.1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
