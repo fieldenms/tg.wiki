@@ -64,7 +64,7 @@ This document provides some checklists in an environmentally friendly format for
 
 -----------------------------------------------------------------------------
 
-## What to do before committing
+## What to do before creating pull request
 
 1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
