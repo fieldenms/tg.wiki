@@ -4,7 +4,7 @@
 
 1. [Abstract](#abstract)
 2. [What to do when starting consultancy](#what-to-do-when-starting-consultancy)
-3. [What to do before creating pull request](#what-to-do-before-creating-pull-request)
+3. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
 4. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
 5. [TODO](#todo)
 
@@ -64,7 +64,7 @@ This document provides some checklists in an environmentally friendly format for
 
 -----------------------------------------------------------------------------
 
-## What to do before creating pull request
+## What to do before creating a pull request
 
 1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
@@ -90,9 +90,7 @@ This document provides some checklists in an environmentally friendly format for
 
    5.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
-6. Commit your changes, ensuring that the commit message is not repetitive, is not too short, is not too long, and reflects the changes that were made.
-
-7. Push the changes upwind.
+6. Create the pull request.
 
 -----------------------------------------------------------------------------
 
