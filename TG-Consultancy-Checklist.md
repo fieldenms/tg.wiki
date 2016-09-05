@@ -52,11 +52,11 @@ This document provides some checklists in an environmentally friendly format for
 
 9. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 7, click OK.
 
-10. Run PopulateDb for the project in, which you are working.
+10. Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
     10.1. If there are any unexpected errors they will need to be brought to the project (mis-)manager's attention, and probably enhanced before further consultancy can take place.
 
-11. Run all unit tests for the project in, which you are working.
+11. Run all unit tests for the project in, which you are working. This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
     11.1. If there are any unexpected errors they will need to be brought to the project (mis-)manager's attention, and probably enhanced before further consultancy can take place.
 
@@ -76,11 +76,15 @@ This document provides some checklists in an environmentally friendly format for
 
    4.1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
+   4.2. Any errors will need to be enhanced before starting the commit process again.
+
 5. Run all unit tests again. **Ensure they all pass.**
 
    5.1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-6. Commit your changes, ensuring that the commit message is not repetitive, and reflects the changes that were made.  The commit message should not be too long.
+   5.2. Any errors will need to be enhanced before starting the commit process again.
+
+6. Commit your changes, ensuring that the commit message is not repetitive, is not too short, is not too long, and reflects the changes that were made.
 
 7. Push the changes upwind.
 
