@@ -68,11 +68,11 @@ This document provides some checklists in an environmentally friendly format for
 
 1. Ensure that all of the following points have been addressed in the changes you are committing:
 
-1.1. Instead of using ‘String.format’ it is preferred to import static java.lang.String.format and then simply use ‘format’.
+   1.1. Instead of using ‘String.format’ it is preferred to import static java.lang.String.format and then simply use ‘format’.
 
-1.2. Do not use the word "ensure" in unit test names.
+   1.2. Do not use the word "ensure" in unit test names.
 
-1.3. Ensure TODO items that are done have been removed from the ghoti.
+   1.3. Ensure TODO items that are done have been removed from the ghoti.
 
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
