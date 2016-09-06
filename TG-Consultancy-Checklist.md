@@ -66,31 +66,39 @@ This document provides some checklists in an environmentally friendly format for
 
 ## What to do before creating a pull request
 
-1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
+1. Ensure that all of the following points have been addressed in the changes you are committing:
 
-2. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
+1.1. Instead of using ‘String.format’ it is preferred to import static java.lang.String.format and then simply use ‘format’.
+
+1.2. Do not use the word "ensure" in unit test names.
+
+1.3. Ensure TODO items that are done have been removed from the ghoti.
+
+2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
+
+3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
 
    _At this stage it should be the case that the work you have done is successful in and of itself._
 
-3. Merge from develop (or from the appropriate ancestor branch).
+4. Merge from develop (or from the appropriate ancestor branch).
 
-4. Run PopulateDb again. **Ensure it is successful.**
+5. Run PopulateDb again. **Ensure it is successful.**
 
-   4.1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
-
-   4.2. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
-
-   4.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
-
-5. Run all unit tests again. **Ensure they all pass.**
-
-   5.1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+   5.1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
    5.2. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
 
    5.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
-6. Create the pull request.
+6. Run all unit tests again. **Ensure they all pass.**
+
+   6.1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+
+   6.2. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
+
+   6.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
+
+7. Create the pull request.
 
 -----------------------------------------------------------------------------
 
