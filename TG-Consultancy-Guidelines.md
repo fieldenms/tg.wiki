@@ -747,7 +747,7 @@ This is covered in more detail in The Book.
 
    [[tg_cons_guide_images/add_validator_03.png]]
 
-8. Back in the New (class) dialog, change the <T> in the class added to the Interfaces section to <xxx>, where xxx is the same class as the base property to, which the validator applies e.g. WorkActivity
+8. Back in the New (class) dialog, change the `<T>` in the class added to the Interfaces section to `<xxx>`, where xxx is the same class as the base property to, which the validator applies e.g. WorkActivity
 
    [[tg_cons_guide_images/add_validator_04.png]]
 
@@ -795,7 +795,7 @@ This is covered in more detail in The Book.
 
    [[tg_cons_guide_images/add_after_change_event_handler_04a.png]]
 
-8. Back in the New (class) dialog, change the <T> in the class added to the Interfaces section to <xxx>, where xxx is the same class as the base property to, which the validator applies e.g. Boolean.
+8. Back in the New (class) dialog, change the `<T>` in the class added to the Interfaces section to `<xxx>`, where xxx is the same class as the base property to, which the validator applies e.g. Boolean.
 
    [[tg_cons_guide_images/add_after_change_event_handler_05a.png]]
 
