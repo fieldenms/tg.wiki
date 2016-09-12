@@ -512,19 +512,19 @@ _Prerequisite: A new app has been created from the archetype._
 | Shortcut (Microsoft) | SHortcut (Mac) | What                              | Why |
 | -------------------- | -------------- | --------------------------------- | --- |
 | Ctrl-space           | Ctrl-space     | Content assist.                   | Displays a dropdown list, where possible, of things that can be typed at the current insertion point location. |
-| Ctrl-1               | Cmd-1          | Quick fix.                        | When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation. |
-| Ctrl-A               | Cmd-A          | Select all.                       | Selects all text in the current editor window (select all in other contexts is nowhere near as useful). |
-| Ctrl-I               | Cmd-I          | Reformat the selected text.       | Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A. |
+| Ctrl-1               | ⌘-1            | Quick fix.                        | When invoked while the insertion point is within an error, displays a list of suggestions to correct the situation. |
+| Ctrl-A               | ⌘-A            | Select all.                       | Selects all text in the current editor window (select all in other contexts is nowhere near as useful). |
+| Ctrl-I               | ⌘-I            | Reformat the selected text.       | Reformats the selected text, usually to replace tabs with spaces and thus correct all the indentation artefacts.  Often used after Ctrl-A. |
 | Ctrl-M               | Ctrl-M         | Maximise/restore selected window. | To see more code, or to see all windows/panels. |
-| Ctrl-O               | Cmd-O          | Outline.                          | Displays an outline of the current source file (properties and methods) - useful for quickly finding a method definition within a source file. |
-| Ctrl-W               | Cmd-W          | Close current tabsheet.           | Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet. |
+| Ctrl-O               | ⌘-O            | Outline.                          | Displays an outline of the current source file (properties and methods) - useful for quickly finding a method definition within a source file. |
+| Ctrl-W               | ⌘-W            | Close current tabsheet.           | Close the current tabsheet, including closing a file and conditionally prompting to save changes if it is an editor tabsheet. |
 | Ctrl-F11             |                | Run unit tests.                   | Why do you reckon? |
 | Ctrl-Page Up         | Ctrl-Page Up   | Move to previous editor tabsheet. | Navigation between open files. |
 | Ctrl-Page Down       | Ctrl-Page Down | Move to next editor tabsheet.     | Navigation between open files. |
 | Shift-Alt-R          |                | Refactor.                         | Rename a class, method or property and automatically update all references to it. |
 | Shift-Ctrl-F         |                | Format source.                    | Reformats all source lines in accordance with the current source formatting options. |
 | Shift-Ctrl-O         |                | Optimise imports.                 | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
-| Shift-Ctrl-T         | Shift-Cmd-T    | Open type.                        | Invokes the Open Type dialog, from, which a type (class) can be located. |
+| Shift-Ctrl-T         | Shift-⌘-T      | Open type.                        | Invokes the Open Type dialog, from, which a type (class) can be located. |
 
 -----------------------------------------------------------------------------
 
@@ -781,7 +781,7 @@ This is covered in more detail in The Book.
    private boolean highRisk = false;
    ```
 
-4. EscCocHighRiskDefiner.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
+4. EscCocHighRiskDefiner.class will initially be flagged as an error.  Position the insertion point on it and press ⌘-1 and select "Create class ..." from the popup menu.
 
    [[tg_cons_guide_images/add_after_change_event_handler_02.png]]
 
@@ -803,7 +803,7 @@ This is covered in more detail in The Book.
 
    [[tg_cons_guide_images/add_after_change_event_handler_06.png]]
 
-10. Move the insertion point to the class name (e.g. EscCocHighRiskDefiner) and press Ctrl-1.  Select "Add unimplemented methods" from the popup menu.
+10. Move the insertion point to the class name (e.g. EscCocHighRiskDefiner) and press ⌘-1.  Select "Add unimplemented methods" from the popup menu.
 
    [[tg_cons_guide_images/add_after_change_event_handler_07.png]]
 
