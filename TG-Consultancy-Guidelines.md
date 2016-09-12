@@ -807,7 +807,7 @@ This is covered in more detail in The Book.
 
    [[tg_cons_guide_images/add_after_change_event_handler_07.png]]
 
-11. The final validator class should be ready for the actual validation to be implemented.
+11. The final after change class should be ready for the actual after change ghoti to be implemented.
 
     ```java
     package fielden.work.definers;
