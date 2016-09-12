@@ -28,20 +28,21 @@
 19. [Creating a new Master entity (class)](#creating-a-new-master-entity-class)
 20. [Creating a new One-2-Many entity (class)](#creating-a-new-one-2-many-entity-class)
 21. [Adding a validator](#adding-a-validator)
-22. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
-23. [Auto-generating a key](#auto-generating-a-key)
-24. [Injection](#injection)
-25. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
-26. [Commit message format](#commit-message-format)
-27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
-28. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
-29. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
-30. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
-31. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
-32. [Upon the use of @Dependent](#upon-the-use-of-dependent)
-33. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
-33. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
-35. [TODO](#todo)
+22. [Adding an after change handler](#adding-an-after-change-handler)
+23. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
+24. [Auto-generating a key](#auto-generating-a-key)
+25. [Injection](#injection)
+26. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
+27. [Commit message format](#commit-message-format)
+28. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
+29. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
+30. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
+31. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
+32. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
+33. [Upon the use of @Dependent](#upon-the-use-of-dependent)
+34. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
+35. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
+36. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -761,6 +762,67 @@ This is covered in more detail in The Book.
 11. The final validator class should be ready for the actual validation to be implemented.
 
      [[tg_cons_guide_images/add_validator_07.png]]
+
+-----------------------------------------------------------------------------
+
+## Adding an after change handler]
+
+1. Switch to the Java perspective in Eclipse.
+
+2. Locate the class and property to, which an after change handler is to be added.
+
+3. Insert a line like the one below starting with `@AfterChange`:
+
+   ```java
+   @IsProperty
+   @MapTo
+   @Title("High Risk")
+   @AfterChange(EscCocHighRiskDefiner.class)
+   private boolean highRisk = false;
+   ```
+
+4. EscCocHighRiskDefiner.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
+
+   [[tg_cons_guide_images/add_after_change_event_handler_02.png]]
+
+5. The New (class) dialog will appear.
+
+   [[tg_cons_guide_images/add_after_change_event_handler_03a.png]]
+
+6. The package into, which the after change handler is placed should be the same package as the base class with ".definers" appended e.g. ```fielden.work.definers```
+
+7. Click the Add... button next to Interfaces and select `IAfterChangeEventHandler`.  Click OK.
+
+   [[tg_cons_guide_images/add_after_change_event_handler_04a.png]]
+
+8. Back in the New (class) dialog, change the <T> in the class added to the Interfaces section to <xxx>, where xxx is the same class as the base property to, which the validator applies e.g. Boolean.
+
+   [[tg_cons_guide_images/add_after_change_event_handler_05a.png]]
+
+9. Click the Finish button in the New (class) dialog.  The new class source should be displayed in a new editor tab.
+
+   [[tg_cons_guide_images/add_after_change_event_handler_06.png]]
+
+10. Move the insertion point to the class name (e.g. EscCocHighRiskDefiner) and press Ctrl-1.  Select "Add unimplemented methods" from the popup menu.
+
+   [[tg_cons_guide_images/add_after_change_event_handler_07.png]]
+
+11. The final validator class should be ready for the actual validation to be implemented.
+
+    ```java
+    package fielden.work.definers;
+
+    import ua.com.fielden.platform.entity.meta.IAfterChangeEventHandler;
+    import ua.com.fielden.platform.entity.meta.MetaProperty;
+
+    public class EscCocHighRiskDefiner implements IAfterChangeEventHandler<Boolean> {
+
+        @Override
+        public void handle(MetaProperty<Boolean> property, Boolean entityPropertyValue) {
+            // TODO Auto-generated method stub
+        }
+    }
+    ```
 
 -----------------------------------------------------------------------------
 
