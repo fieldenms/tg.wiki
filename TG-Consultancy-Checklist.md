@@ -68,7 +68,7 @@ This document provides some checklists in an environmentally friendly format for
 
 1. Ensure that all of the following points have been addressed in the changes you are committing:
 
-   1.1. Instead of using `String.format` it is preferred to `import static java.lang.String.format` and then simply use `format`.
+   1.1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1.2. Do not use the word "ensure" in unit test names.
 
