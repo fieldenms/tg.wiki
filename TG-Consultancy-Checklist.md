@@ -74,6 +74,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1.3. Ensure TODO items that are done have been removed from the ghoti.
 
+   1.4. Ensure that any System.out.println() have been removed.
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
