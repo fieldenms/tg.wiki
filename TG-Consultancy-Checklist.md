@@ -76,6 +76,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1.4. Ensure that any `System.out.println();` have been removed.
 
+   1.5. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g. `private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();`
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
