@@ -78,6 +78,38 @@ This document provides some checklists in an environmentally friendly format for
 
    1.5. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g. `private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();`
 
+   1.6. Without attributing any specific ghoti to any specific consultant, the following pattern:
+
+        ```
+        Eo eo = null;
+        if (!locationSubsystemEoList.isEmpty()) {
+            eo = locationSubsystemEoList.get(0).getEo();
+        } else {
+            eo = rotableEoList.get(0).getEo();
+        }
+        ```
+
+        should be replaced by something more like:
+
+        ```
+        final Eo eo;
+        if (!locationSubsystemEoList.isEmpty()) {
+            eo = locationSubsystemEoList.get(0).getEo();
+        } else {
+            eo = rotableEoList.get(0).getEo();
+        }
+        ```
+
+        or even something like:
+
+        ```
+        final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
+        ```
+
+   1.7. Ensure that your ghoti complies with the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
+
+   1.8. Ensure that each decision path in the business rules is covered by a separate unit test.
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
