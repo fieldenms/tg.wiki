@@ -80,14 +80,14 @@ This document provides some checklists in an environmentally friendly format for
 
    1.6. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-        ```Java
-        Eo eo = null;
-        if (!locationSubsystemEoList.isEmpty()) {
-            eo = locationSubsystemEoList.get(0).getEo();
-        } else {
-            eo = rotableEoList.get(0).getEo();
-        }
-        ```
+   ```Java
+   Eo eo = null;
+   if (!locationSubsystemEoList.isEmpty()) {
+       eo = locationSubsystemEoList.get(0).getEo();
+   } else {
+       eo = rotableEoList.get(0).getEo();
+   }
+   ```
 
         should be replaced by something more like:
 
