@@ -91,20 +91,20 @@ This document provides some checklists in an environmentally friendly format for
 
         should be replaced by something more like:
 
-        ```Java
-        final Eo eo;
-        if (!locationSubsystemEoList.isEmpty()) {
-            eo = locationSubsystemEoList.get(0).getEo();
-        } else {
-            eo = rotableEoList.get(0).getEo();
-        }
-        ```
+   ```Java
+   final Eo eo;
+   if (!locationSubsystemEoList.isEmpty()) {
+       eo = locationSubsystemEoList.get(0).getEo();
+   } else {
+       eo = rotableEoList.get(0).getEo();
+   }
+   ```
 
         or even something like:
 
-        ```Java
-        final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
-        ```
+   ```Java
+   final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
+   ```
 
    1.7. Ensure that your ghoti complies with the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
 
