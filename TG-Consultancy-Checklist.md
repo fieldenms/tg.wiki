@@ -89,7 +89,7 @@ This document provides some checklists in an environmentally friendly format for
    }
    ```
 
-        should be replaced by something more like:
+   should be replaced by something more like:
 
    ```Java
    final Eo eo;
@@ -100,7 +100,7 @@ This document provides some checklists in an environmentally friendly format for
    }
    ```
 
-        or even something like:
+   or even something like:
 
    ```Java
    final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
