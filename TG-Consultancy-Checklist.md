@@ -157,7 +157,9 @@ This document provides some checklists in an environmentally friendly format for
 
    6.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
-7. Create the pull request.
+7. Perform front end testing - ensure it passes.
+
+8. Create the pull request.
 
 -----------------------------------------------------------------------------
 
