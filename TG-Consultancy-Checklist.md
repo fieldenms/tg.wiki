@@ -154,6 +154,8 @@ This document provides some checklists in an environmentally friendly format for
 
    ```
 
+   1.12. Check whether any data retrieval can be instrumental or otherwise (e.g. change `co(Something.class).findByKey(...)` to `co(Something.class).uninstrumented().findByKey()`.
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
