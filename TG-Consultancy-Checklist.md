@@ -135,6 +135,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1.9. Check that all assertions are appropriate, e.g. `assertTrue()` is asserting a simple boolean value, `assertEquals()` is asserting an expected results is the same as an actual result.
 
+   1.10. Check that entitys are compared using EntityUtils.areEqual() instead of, for example, wa.getWaType().equals(woTypeEO).
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
