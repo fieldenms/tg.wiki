@@ -166,7 +166,7 @@ This document provides some checklists in an environmentally friendly format for
 
 4. Merge from develop (or from the appropriate ancestor branch).
 
-4.1. Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
+   4.1. Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
 
 5. Run PopulateDb again. **Ensure it is successful.**
 
