@@ -137,6 +137,23 @@ This document provides some checklists in an environmentally friendly format for
 
    1.10. Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
 
+   1.11. Without attributing any specific ghoti to any specific consultant, the following pattern:
+
+   ```
+   final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
+
+   assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
+   ```
+
+   could be replaced with:
+
+   ```
+   import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
+
+   assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
+
+   ```
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
