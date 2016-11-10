@@ -186,7 +186,7 @@ This document provides some checklists in an environmentally friendly format for
 
 7. Perform front end testing - ensure it passes.
 
-8. Create the pull request.
+8. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
 
 -----------------------------------------------------------------------------
 
