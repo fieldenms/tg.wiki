@@ -190,7 +190,7 @@ This document provides some checklists in an environmentally friendly format for
 
 8. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
 
-9. Remove the "in progress" GitHub issue label from the issue that was addressed.
+9. Remove the "in progress" GitHub issue label from the issue that was addressed and add the "pull request" label.
 
 -----------------------------------------------------------------------------
 
