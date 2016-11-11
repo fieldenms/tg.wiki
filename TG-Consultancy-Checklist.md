@@ -62,6 +62,8 @@ This document provides some checklists in an environmentally friendly format for
 
     11.1. If there are any unexpected errors they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
+12. Add the "in progress" GitHub issue label to the issue being addressed.
+
 -----------------------------------------------------------------------------
 
 ## What to do before creating a pull request
@@ -187,6 +189,8 @@ This document provides some checklists in an environmentally friendly format for
 7. Perform front end testing - ensure it passes.
 
 8. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
+
+9. Remove the "in progress" GitHub issue label from the issue that was addressed.
 
 -----------------------------------------------------------------------------
 
