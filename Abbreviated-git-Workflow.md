@@ -59,20 +59,20 @@ For example, the following vague workflow would apply to each separate incident 
 
   * [create (inherited from develop) and switch to a new feature branch for the incident](#creating-a-new-branch)
   
-    > git checkout -b incident-nnnnn develop
+    > git checkout -b Incident-nnnnn develop
 
   * create an issue for each subset of the main feature e.g. for each item in a quotation
   
   * [create (inherited from the incident-nnnnn feature branch) a new feature subset branch for each of the new issues](#creating-a-new-branch)
   
-    > git checkout -b issue-#nnn incident-nnnnn
+    > git checkout -b Issue-#nnn Incident-nnnnn
 
 * During consultancy:
-  * [update local repository/s (feature subset branch issue-#nnn)](#pulling-changes-from-a-remote-repository)
+  * [update local repository/s (feature subset branch Issue-#nnn)](#pulling-changes-from-a-remote-repository)
   
     > git pull
 
-  * perform consultancy (in the issue feature subset branch issue-#nnn)
+  * perform consultancy (in the issue feature subset branch Issue-#nnn)
 
   * [commit the changes (locally)](#committing-changes)
   
@@ -90,7 +90,7 @@ For example, the following vague workflow would apply to each separate incident 
   
     > git push
 
-  * if the feature subset (the single item from the quotation) is finalised, the feature subset branch (issue-#nnn) can be merged into the main feature branch (incident-nnnnn) (can be done with GitHub pull requests) and the feature subset branch (issue-#nnn) can be deleted
+  * if the feature subset (the single item from the quotation) is finalised, the feature subset branch (Issue-#nnn) can be merged into the main feature branch (incident-nnnnn) (can be done with GitHub pull requests) and the feature subset branch (Issue-#nnn) can be deleted
 
 * When finishing consultancy:
 
@@ -408,9 +408,9 @@ Branch names should be as follows:
   * `develop` - A generic consultancy branch into, which completed feature branches should be merged.
   * `release-x.y` - A branch representing a formal release to a client.
   * `hotfix-x.y.z` - A hotfix branch representing an incremental upgrade to a previous formal release to a client.
-  * `incident-nnnnn` - A feature branch relating to an incident.
-  * `incident-nnnnn.m` - A subsequent feature branch based on an earlier feature branch, which has already been deleted, when additional changes are suddenly required.
-  * `issue-#nnn` - A feature branch relating to an issue.
+  * `Incident-nnnnn` - A feature branch relating to an incident.
+  * `Incident-nnnnn.m` - A subsequent feature branch based on an earlier feature branch, which has already been deleted, when additional changes are suddenly required.
+  * `Issue-#nnn` - A feature branch relating to an issue.
 
 1. Create a new git branch based on the incident number (the base branch is usually develop).  **Ensure that the base branch is up to date before creating the new branch**:
 
