@@ -14,7 +14,7 @@ Web facing applications are exposed to a lot more risk than Intranet application
   7. [Suspending user sessions](#suspending-user-sessions)
 
 
-##Server Authentication for User Protection
+## Server Authentication for User Protection
 
 Application users should be certain that they are accessing the right application on the correct server, and that their communication with the server is secure. This basically means three things:
 
@@ -64,11 +64,11 @@ The most reasonable option is to provide those password as an application server
 
 In addition, different TLS certificates should be used for development and deployment purposes, and kept in different keystore files. In fact, the deployment keystore file should only be kept at the deployment server, and it would be best if the only person who knows the password to that keystore and Public Keys is the administrator of the deployment server. This way any accidental information leaks would be significantly reduced. 
 
-##Client Authentication for Server Protection
+## Client Authentication for Server Protection
 
 The previous section describes a way to protect the user from connecting to an untrusted server and from eavesdropping adversary listening to the data being exchanged. This, however, does not protect the server from being accessed by an interrogative adversary, who would want to access the data that is stored at the server side. There are no bullet proof methods agains user imposters, but there are approaches that would most certainly make it really challenging to break.
 
-If a server needs to be protected from anonymous access, a client authentication mechanism would need to be put in place. Unfortunately, unlike in case of HTTPS, there are no standard reliable HTTP mechanisms for user authentication. However, there are very reasonable approaches on top of HTTP that proved to be highly reliable. Article [Dos and Don’ts of Client Authentication on the Web](http://cookies.lcs.mit.edu/pubs/webauth:tr.pdf) by *MIT Laboratory for Computer Science* provides a really good insight into the problem with client authentication and offers one possible solution that was well analysed from different penetration perspectives. TG employs the systems based on the proposed approach, but with its own modification that further hardens the proposed schema.
+If a server needs to be protected from anonymous access, a client authentication mechanism would need to be put in place. Unfortunately, unlike in case of HTTPS, there are no standard reliable HTTP mechanisms for user authentication. However, there are very reasonable approaches on top of HTTP that proved to be highly reliable. Article [Dos and Don’ts of Client Authentication on the Web](https://pdos.csail.mit.edu/papers/webauth:sec10.pdf) by *MIT Laboratory for Computer Science* provides a really good insight into the problem with client authentication and offers one possible solution that was well analysed from different penetration perspectives. TG employs the systems based on the proposed approach, but with its own modification that further hardens the proposed schema.
 
 The rest of the discussion is presented in several subsections, each addressing specific concerns of the developed methodology for client authentication.
 
@@ -176,12 +176,12 @@ Although, extremely unlikely, it is still possible to envisage a situation where
 
 There are two possible case: an authenticator is stolen from an untrusted devices, and from a trusted device.
 
-#####Untrusted Device
+##### Untrusted Device
 Due to a very short (minutes) session life for untrusted devices, an adversary can only obtain a still valid session if s/he has access to the authenticated device immediately after the user performed the last request from that device. In this case, an adversary would have a full access to the same application functionality and data as the original user. Again, this is a very unlikely event, but still possible.
 
 In order to prevent this from happening, the user must logout from the system before stoping the use of an untrusted device. If this does not happen, it would only be possible to recognise a potentially unauthorised access by performing usage pattern analysis (e.g. too intensive system usage due to multiple simultaneous or close to each other requests that are not typical for a normal user activity, the same user may have started using the system from a different device, but there is still some activity associated with another session).
 
-#####Trusted Device
+##### Trusted Device
 
 Due to employment of HTTPS for communication and HttpOnly cookies for storing authenticators at the client side, the only way for an adversary to obtain an authenticator from a trusted device is to have direct access to that device (e.g. the user provided their credentials to a coworker for him to log into that device for some work related purpose). 
 
