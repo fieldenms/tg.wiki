@@ -158,6 +158,16 @@ This document provides some checklists in an environmentally friendly format for
 
    1.13. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
+   1.14. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.
+
+   1.15. Ensure that properties of type `Money` are not annotated with `(precision = 18, scale = 2)` as this is the default.
+
+   1.16. Ensure that all field (property) names start with a lowercase character.
+
+   1.17. Endeavour to not do inside a loop anything that can be done outside a loop, especially database-intensive operations.
+
+   1.18. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
