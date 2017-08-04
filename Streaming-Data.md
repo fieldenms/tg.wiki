@@ -6,7 +6,9 @@ These streaming method offer two major benefits:
 
 In order to illustrate both of the points above, let's consider a situation where a large number of timesheets needs to be processed. This assumes that such processing is only possible to be implemented in the application logic using Java. Always remember to EQL's ability to get what you need from a database if possible -- this is a lot more performant!
 
-The snippet below uses now deprecated method `getAllEntities(qem)` to sequentially process the matching timesheets.
+### Processing large datasets
+
+The snippet below uses now deprecated method `getAllEntities(qem)` to sequentially process the matching timesheets. Hint `lightweight()` is used to gain additional performance associated with entity instantiation in cases where those are used strictly for read-only purposes.
 
 ```Java
 for (final Timesheet ts: getAllEntities(from(query).with(fetch).lightweight().model())) {
@@ -25,7 +27,7 @@ try(final Stream<Timesheet> timesheets = stream(from(query).with(fetch).lightwei
 
 Deep underneath the streaming implementation uses an instance of the JDBC `ResultSet`, which reads the data from the database in batches of the specified size and gets closed as the same time as the associated stream. There are two points of notice here:
 
-1. It is critical to close the stream once it is no longer needed. The best way to achieve this is by using the `try-with-resource` construct as in the example above.
+1. It is critical to close the stream once it is no longer needed. Otherwise database resources will start leaking. The best way to achieve this is by using the `try-with-resource` construct as in the example above. It is alright pass open streams around such as to have methods that return an open stream, but then the users of such streams are responsible for closing them.
 
 2. The batch size for reading the data can be controlled. Some times it make sense to increase the default batch size (currently `25`), which might result in performance improvement -- usually loading less larger chunks of data is faster than loading more smaller chunks of data. Method `stream` has two versions -- one takes only an instance of `QueryExecutionModel`, another -- takes a batch size in addition.
 
@@ -37,3 +39,12 @@ try(final Stream<Timesheet> timesheets = stream(from(query).with(fetch).lightwei
 }
 ```
 The general recommendation is to start with the default batch size and only increase it if there are practical benefits when running against the production size data. At the same time, one should NEVER EVER set the batch size as `count(query)`. This is an anti-pattern to "read all data into memory".
+
+More about the expected behaviour of the streaming methods can be obtained by studying `CommonEntityDaoStreamingTestCase`.
+
+### The convenience of the Streaming API
+
+Even in cases of medium and small datasets, the Streaming API is very convenient. Stream methods such as `map`, `takeWhile/dropWhile` (Java 9), `reduce`, `.collect(Collectors.partitioningBy(...))` and even `filter` are very convenient.
+
+The following example demonstrates partitioning of timesheets by person. It is important to understand that resultant `Map` contains all the timesheets that match the query. So, it won't be appropriate in case of large datasets that can blow the heap.
+
