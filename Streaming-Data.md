@@ -36,4 +36,4 @@ try(final Stream<Timesheet> timesheets = stream(from(query).with(fetch).lightwei
     timesheets.forEach(ts -> /* do things to a timesheet instance */);
 }
 ```
-The general recommendation is to start with the default batch size and only increase it if there are practical benefits when running agains the production size data. At the same time, one should NEVER EVER set the batch size as `count(query)`. This is an anti-pattern to "read all data into memory".
+The general recommendation is to start with the default batch size and only increase it if there are practical benefits when running against the production size data. At the same time, one should NEVER EVER set the batch size as `count(query)`. This is an anti-pattern to "read all data into memory".
