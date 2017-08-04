@@ -44,7 +44,16 @@ More about the expected behaviour of the streaming methods can be obtained by st
 
 ### The convenience of the Streaming API
 
-Even in cases of medium and small datasets, the Streaming API is very convenient. Stream methods such as `map`, `takeWhile/dropWhile` (Java 9), `reduce`, `.collect(Collectors.partitioningBy(...))` and even `filter` are very convenient.
+Even in cases of medium and small datasets, the Streaming API is very convenient. Stream methods such as `map`, `takeWhile/dropWhile` (Java 9), `reduce`, `.collect(Collectors.partitioningBy(...))`, `.collection(Collectors.groupBy(...)` and even `filter` are very convenient.
 
-The following example demonstrates partitioning of timesheets by person. It is important to understand that resultant `Map` contains all the timesheets that match the query. So, it won't be appropriate in case of large datasets that can blow the heap.
+The following example demonstrates partitioning of work activities by its type. It is important to understand that the resultant `Map` contains all work activities that match the query. So, it won't be appropriate in cases of large datasets that can blow the heap.
 
+```Java
+final Map<WorkActivityType, List<WorkActivity>> wasByType;
+try(final Stream<WorkActivity> was = stream(from(query).with(fetch).lightweight().model())) {
+    wasByType = was.collect(Collectors.groupingBy(ts -> ts.getWaType()));
+}
+// do things with wasByType
+```
+
+Always remember to close the stream after using it. It is useful to know that closing of derived streams (such as those obtained by applying `map` or `filter`) closes the base stream.
