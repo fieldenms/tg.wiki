@@ -4,9 +4,10 @@
 
 1. [Abstract](#abstract)
 2. [What to do when starting consultancy](#what-to-do-when-starting-consultancy)
-3. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
-4. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
-5. [TODO](#todo)
+3. [What to do while performing consultancy](#what-to-do-while-performing-consultancy)
+4. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
+5. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
+6. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -62,7 +63,15 @@ This document provides some checklists in an environmentally friendly format for
 
     11.1. If there are any unexpected errors they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
-12. Add the "in progress" GitHub issue label to the issue being addressed.
+12. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
+
+13. Add the "in progress" GitHub issue label to the issue being addressed.
+
+-----------------------------------------------------------------------------
+
+## What to do while performing consultancy
+
+1. Make detailed notes regarding any significant refactoring that is carried out in order to be able to fully justify the refactoring when responding to criticism at a later date.
 
 -----------------------------------------------------------------------------
 
@@ -167,6 +176,12 @@ This document provides some checklists in an environmentally friendly format for
    1.17. Endeavour to not do inside a loop anything that can be done outside a loop, especially database-intensive operations.
 
    1.18. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
+
+   1.19. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  Methods that are called from several different placed (e.g. business logic and unit tests) should be implemented in the dao.  This is to reduce the scope of the methods.
+
+   1.20. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+
+   1.21. For sufficient trivial methods, they can be implemented in the companion object interface (e.g. IWorkActivity) rather than being declared there and implemented in the dao (e.g. WorkActivityDao).  This is to facilitate tracing the ghoti at a later date e.g. when performing criticism.
 
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
