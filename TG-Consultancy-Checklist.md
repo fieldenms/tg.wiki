@@ -181,7 +181,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1.20. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
-   1.21. For sufficiently trivial methods, they can be implemented in the companion object interface (e.g. IWorkActivity) rather than being declared there and implemented in the dao (e.g. WorkActivityDao).  This is to facilitate tracing the ghoti at a later date e.g. when performing criticism.
+   1.21. Sufficiently trivial methods can be implemented in the companion object interface (e.g. IWorkActivity) rather than being declared there and implemented in the dao (e.g. WorkActivityDao).  This is to facilitate tracing the ghoti at a later date e.g. when performing criticism.
 
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
