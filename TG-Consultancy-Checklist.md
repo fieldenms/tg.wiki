@@ -163,7 +163,7 @@ This document provides some checklists in an environmentally friendly format for
          assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
          ```
 
-   1.12. Check whether any data retrieval needs to be instrumental, or can bs uninstrumented (e.g. change `co(Something.class).findByKey(...)` to `co(Something.class).uninstrumented().findByKey()`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).
+   1.12. Check whether any data retrieval needs to be instrumental, or can bs uninstrumented (i.e. change `co(Something.class).findByKey(...)` to `co(Something.class).uninstrumented().findByKey()`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
    1.13. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
@@ -181,9 +181,11 @@ This document provides some checklists in an environmentally friendly format for
 
    1.20. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
-   1.21. Sufficiently trivial methods can be implemented as a default method in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date e.g. when performing criticism.
+   1.21. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
 
    1.22. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
+
+   1.23. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.
 
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
