@@ -163,7 +163,7 @@ This document provides some checklists in an environmentally friendly format for
          assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
          ```
 
-   1.12. Check whether any data retrieval can be instrumental or otherwise (e.g. change `co(Something.class).findByKey(...)` to `co(Something.class).uninstrumented().findByKey()`.
+   1.12. Check whether any data retrieval needs to be instrumental, or can bs uninstrumented (e.g. change `co(Something.class).findByKey(...)` to `co(Something.class).uninstrumented().findByKey()`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).
 
    1.13. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
@@ -181,7 +181,9 @@ This document provides some checklists in an environmentally friendly format for
 
    1.20. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
-   1.21. Sufficiently trivial methods can be implemented in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date e.g. when performing criticism.
+   1.21. Sufficiently trivial methods can be implemented as a default method in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date e.g. when performing criticism.
+
+   1.22. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
 
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
