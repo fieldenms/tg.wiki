@@ -46,6 +46,8 @@ More about the expected behaviour of the streaming methods can be obtained by st
 
 Even in cases of medium and small datasets, the Streaming API is very convenient. Stream methods such as `map`, `takeWhile/dropWhile` (Java 9), `reduce`, `.collect(Collectors.partitioningBy(...))`, `.collection(Collectors.groupBy(...)` and even `filter` are very convenient.
 
+> In general filtering a stream is extremely useful. However, in case of EQL it is best to construct a query that would produce a stream only with required entities. Filtering data at the database level is a lot more more efficient than at the application level.
+
 A simple example that collects all entities from a stream into a list is provided below. This example can be thought of as a way to implement `getAllEntities(qem)`. However, such total collecting should not be abuse and should never be used for large result set -- this was the reason for at first deprecating and then removing `getAllEntities(qem)` from the entity reader API (`IEntityReader`).
 
 ```Java
