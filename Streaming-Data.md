@@ -51,7 +51,7 @@ A simple example that collects all entities from a stream into a list is provide
 ```Java
 final List<T> allEntities;
 try (final Stream<T> stream = stream(qem)) {
-  allEntities = stream.collect(toList());
+    allEntities = stream.collect(toList());
 }
 // use allEntities
 ```
