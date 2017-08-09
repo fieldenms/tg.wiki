@@ -56,4 +56,4 @@ try(final Stream<WorkActivity> was = stream(from(query).with(fetch).lightweight(
 // do things with wasByType
 ```
 
-Always remember to close the stream after using it. It is useful to know that closing of derived streams (such as those obtained by applying `map` or `filter`) closes the base stream.
+Always remember to close the stream after using it. It is useful to know that closing of derived streams (such as those obtained by applying `map` or `filter`) close the base stream.
