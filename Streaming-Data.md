@@ -46,6 +46,16 @@ More about the expected behaviour of the streaming methods can be obtained by st
 
 Even in cases of medium and small datasets, the Streaming API is very convenient. Stream methods such as `map`, `takeWhile/dropWhile` (Java 9), `reduce`, `.collect(Collectors.partitioningBy(...))`, `.collection(Collectors.groupBy(...)` and even `filter` are very convenient.
 
+A simple example that collects all entities from a stream into a list is provided below. This example can be thought of as a way to implement `getAllEntities(qem)`. However, such total collecting should not be abuse and should never be used for large result set -- this was the reason for deprecating and removing `getAllEntities(qem)` from the entity reader API.
+
+```Java
+final List<T> allEntities;
+try (final Stream<T> stream = stream(qem)) {
+  allEntities = stream.collect(toList());
+}
+// use allEntities
+```
+
 The following example demonstrates partitioning of work activities by its type. It is important to understand that the resultant `Map` contains all work activities that match the query. So, it won't be appropriate in cases of large datasets that can blow the heap.
 
 ```Java
@@ -55,5 +65,4 @@ try(final Stream<WorkActivity> was = stream(from(query).with(fetch).lightweight(
 }
 // do things with wasByType
 ```
-
 Always remember to close the stream after using it. It is useful to know that closing of derived streams (such as those obtained by applying `map` or `filter`) close the base stream.
