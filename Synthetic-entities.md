@@ -6,6 +6,6 @@ In the most general case, `synthetic entities` do not have an ID associated with
 
 For `persistent entities` property `id` is fetched by default every time they are read from a database. Due to the intrinsic nature of `synthetic entities` fetching `id` by default is not possible. So, the platform tries to be smart where it can to dynamically identify cases where automatic fetching of`id` is possible. In other cases, the developers need do some manual transformation to ensure that `id` values are present. 
 
-Before discussing these two cases, it is important to emphasise that `yielding` anything when constructing an underlying EQL model for some `synthetic entity` does not mean it will be fetched. The fetch model controls what is actually read from the database, while `yield` only defines what is available for fetching.
+Before discussing these two cases, it is important to emphasise that `yielding` some property when constructing an underlying EQL model for some `synthetic entity`, does not mean that property will be fetched. The fetch model controls what is actually read from the database, while `yield` only defines what is available for fetching.
 
  
