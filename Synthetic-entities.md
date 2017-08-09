@@ -17,6 +17,20 @@ There are two situations where automatic fetching of `id` happens for `synthetic
 
 In all other situations `id` is not fetched.
 
-#### Manual transformations for fetching of `id`
-A special interested in the case where the developers can 
+#### Manual transformations for `id` fetching
+
+There potentially many different cases where `id` values can be derived. This subsection touches only two of them.
+
+One, if there the base model for a `synthetic entity` represents a `sum type`. A good example from TG Air domain is synthetic entity `Manpower` that could be based on either persistent entity `Team` or `Person`. In this case, the key for such synthetic entity `Manpower` is composite, consisting of an instance of either `Team` or `Person`.
+
+This means that every instance of `Manpower` has a principle entity it is based on (`Team` or `Person`), which is persistent and has `id`. This, in turn, suggests that it is possible to derive `id` for `Manpower`. But, this is a very specific case and the platform does not handle it at the moment -- no automatic fetch of `id`.
+
+This is where the power of transformation comes handy. Here are the steps:
+
+1. Define property `computedId: Long` as part of a synthetic entity.
+2. Override getter `getId()` to return `computedId`.
+3. Yield both `id` and `computedId` as part of the underlying EQL model.
+
+The above recipe will ensure that such synthetic entities can be correctly represented in the Entity Centre, selected entries can be exported to Excel and even the type-specific Entity Masters can be invoked from such centre.
+
  
