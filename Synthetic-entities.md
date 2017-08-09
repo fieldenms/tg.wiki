@@ -33,4 +33,7 @@ This is where the power of transformation comes handy. Here are the steps:
 
 The above recipe will ensure that such synthetic entities can be correctly represented in the Entity Centre, selected entries can be exported to Excel and even the type-specific Entity Masters can be invoked for them.
 
-Another situation, which boils down to the one above, is where several entity types with a common base type are used for defining an EQL model that underpins a synthetic entity.
+Another situation, which boils down to the one above, is where several persistent entity types with a common base type are used for defining an EQL model that underpins a synthetic entity. A good example of this from the TG Air domain is entity `EscCoc` with an EQL model, which is based on four (4) sub-model. 
+
+Each of those sub-models is based on a separate persistent entity type. And because of that, the values for `id` can be derived for each sub-model and by extension for each instance of `EscCoc`. In order to achieve this the steps described above should be used.
+
