@@ -19,11 +19,11 @@ In all other situations `id` is not fetched.
 
 #### Manual transformations for `id` fetching
 
-There potentially many different cases where `id` values can be derived. This subsection touches only two of them.
+There potentially many different situations where `id` values can be derived manually. This subsection describes two situations where the base model for a `synthetic entity` effectively represents a `sum type` (either one or another [or another...] type). And although on the surface these situations are different, they boil down to the same transformation technique.
 
-One, if there the base model for a `synthetic entity` represents a `sum type`. A good example from TG Air domain is synthetic entity `Manpower` that could be based on either persistent entity `Team` or `Person`. In this case, the key for such synthetic entity `Manpower` is composite, consisting of an instance of either `Team` or `Person`.
+A good example for the first situation is from the TG Air domain -- synthetic entity `Manpower`. Each instance of this entity could be based on either persistent entity `Team` or `Person`. In this case, the key for such synthetic entity `Manpower` is composite, consisting of an instance of either `Team` or `Person` (although, this is not important).
 
-This means that every instance of `Manpower` has a principle entity it is based on (`Team` or `Person`), which is persistent and has `id`. This, in turn, suggests that it is possible to derive `id` for `Manpower`. But, this is a very specific case and the platform does not handle it at the moment -- no automatic fetch of `id`.
+Because, every instance of `Manpower` has a persistent entity with `id` as its basis (`Team` or `Person`), it is possible to derive `id` for instances of `Manpower`. However, this is a very specific case and the platform does not handle it at the moment. Hence, no automatic fetching of `id`.
 
 This is where the power of transformation comes handy. Here are the steps:
 
@@ -31,6 +31,6 @@ This is where the power of transformation comes handy. Here are the steps:
 2. Override getter `getId()` to return `computedId`.
 3. Yield both `id` and `computedId` as part of the underlying EQL model.
 
-The above recipe will ensure that such synthetic entities can be correctly represented in the Entity Centre, selected entries can be exported to Excel and even the type-specific Entity Masters can be invoked from such centre.
+The above recipe will ensure that such synthetic entities can be correctly represented in the Entity Centre, selected entries can be exported to Excel and even the type-specific Entity Masters can be invoked for them.
 
- 
+Another situation, which boils down to the one above, is where several entity types with a common base type are used for defining an EQL model that underpins a synthetic entity.
