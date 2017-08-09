@@ -46,7 +46,7 @@ More about the expected behaviour of the streaming methods can be obtained by st
 
 Even in cases of medium and small datasets, the Streaming API is very convenient. Stream methods such as `map`, `takeWhile/dropWhile` (Java 9), `reduce`, `.collect(Collectors.partitioningBy(...))`, `.collection(Collectors.groupBy(...)` and even `filter` are very convenient.
 
-A simple example that collects all entities from a stream into a list is provided below. This example can be thought of as a way to implement `getAllEntities(qem)`. However, such total collecting should not be abuse and should never be used for large result set -- this was the reason for deprecating and removing `getAllEntities(qem)` from the entity reader API.
+A simple example that collects all entities from a stream into a list is provided below. This example can be thought of as a way to implement `getAllEntities(qem)`. However, such total collecting should not be abuse and should never be used for large result set -- this was the reason for at first deprecating and then removing `getAllEntities(qem)` from the entity reader API (`IEntityReader`).
 
 ```Java
 final List<T> allEntities;
