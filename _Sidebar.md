@@ -21,6 +21,7 @@
   * [Tooltip How To](https://github.com/fieldenms/tg/wiki/How-to-tooltip)
   * [All about Matchers](https://github.com/fieldenms/tg/wiki/All-about-Matchers)
   * [Streaming data](https://github.com/fieldenms/tg/wiki/streaming-data)
+  * [Synthetic entities](https://github.com/fieldenms/tg/wiki/Synthetic-entities)
 * [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
   * [Docker](https://github.com/fieldenms/tg/wiki/Docker-deployment)
