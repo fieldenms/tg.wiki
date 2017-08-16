@@ -90,7 +90,7 @@ Here is a Java streaming solution of the imperative code above, which creates `h
 try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
     final Iterator<Timesheet> iter = stream.iterator();
     final Person timesheetPerson = iter.next().getPerson();
-    if (!(iter.hasNext() ? generate(iter::next) : empty()).allMatch(ts -> areEqual(ts.getPerson(), timesheetPerson))) {
+    if ((iter.hasNext() ? generate(iter::next) : empty()).anyMatch(ts -> !areEqual(ts.getPerson(), timesheetPerson))) {
         throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
     }
 }
@@ -98,7 +98,7 @@ try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
 
 Line by line, the above implementation is as concise as the imperative one and has the benefit of being based on a stream (i.e. it is lazy and can process large dataset of matching timesheets). But, it could be a bit more difficult to follow for functional enthusiasts.
 
-Here is an "expanded" version, which has more intermediate results captured as local variables.
+Here is an "expanded" version, which has more intermediate results captured as local variables. Once could argue that this implementation is actually easier to follow than the original imperative one.
 
 ```Java
 try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
@@ -106,8 +106,8 @@ try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
     // compute head and tail, the tail is a stream
     final Person timesheetPerson /* head */ = iter.next().getPerson(); // iter has at least one element
     final Stream<Timesheet> restOfTimesheets /*tail*/ = iter.hasNext() ? generate(iter::next) : empty();
-    final boolean areAllTimesheetsForTheSamePerson = restOfTimesheets.allMatch(ts -> areEqual(ts.getPerson(), timesheetPerson));
-    if (!areAllTimesheetsForTheSamePerson) {
+    final boolean areThereTimesheetsForAnotherPerson = restOfTimesheets.anyMatch(ts -> !areEqual(ts.getPerson(), timesheetPerson));
+    if (areThereTimesheetsForAnotherPerson) {
         throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
     }
 }
