@@ -104,8 +104,8 @@ With the help of a little utility `StreamUtils` this can be streamlined and more
 
 ```Java
 try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
-    final T2<Optional<Timesheet>, Stream<Timesheet> head_and_tail = StreamUtils.head_and_tail(stream);
-    final Person timesheetPerson = head_and_tail._1.getPerson(); // getting person from head
+    final T2<Optional<Timesheet>, Stream<Timesheet>> head_and_tail = StreamUtils.head_and_tail(stream);
+    final Person timesheetPerson = head_and_tail._1.get().getPerson(); // getting person from head
     if (head_and_tail._2.anyMatch(ts -> !areEqual(ts.getPerson(), timesheetPerson))) {
         throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
     }
