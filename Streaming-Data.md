@@ -68,3 +68,47 @@ try(final Stream<WorkActivity> was = stream(from(query).with(fetch).lightweight(
 // do things with wasByType
 ```
 Always remember to close the stream after using it. It is useful to know that closing of derived streams (such as those obtained by applying `map` or `filter`) close the base stream.
+
+### An interesting example with head and tail
+
+Consider a situation where one needs to ensure that all timesheets that match some query `qem` with specific order, have the same `person` as the first retrieved timesheet entity. An imperative solution that would retrieve all matching timesheets at once could look like this:
+
+```Java
+    final List<Timesheet> selectedTimesheets = co(Timesheet.class).getAllEntities(qem);
+    final Person timesheetPerson = selectedTimesheets.get(0).getPerson();
+    for (final Timesheet timesheet : selectedTimesheets) {
+        if (!areEqual(timesheet.getPerson(), timesheetPerson)) {
+            throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
+        }
+    }
+```
+In proper functional languages such as Scala or Clojure streams have operations `head` and `tail`, which would be used to translate the above imperative code to an elegant simple functional streaming solution. Regrettably, streams in Java do not have those operations defined and an ad-hoc solution is required. 
+
+Here is a Java streaming solution of the imperative code above, which creates `head` and `tail` ad-hoc.
+
+```Java
+try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
+    final Iterator<Timesheet> iter = stream.iterator();
+    final Person timesheetPerson = iter.next().getPerson();
+    if (!(iter.hasNext() ? generate(iter::next) : empty()).allMatch(ts -> areEqual(ts.getPerson(), timesheetPerson))) {
+        throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
+    }
+}
+```
+
+Line by line, the above implementation is as concise as the imperative one and has the benefit of being based on a stream (i.e. it is lazy and can process large dataset of matching timesheets). But, it could be a bit more difficult to follow for functional enthusiasts.
+
+Here is an "expanded" version, which has more intermediate results captured as local variables.
+
+```Java
+try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
+    final Iterator<Timesheet> iter = stream.iterator();
+    // compute head and tail, the tail is a stream
+    final Person timesheetPerson /* head */ = iter.next().getPerson(); // iter has at least one element
+    final Stream<Timesheet> restOfTimesheets /*tail*/ = iter.hasNext() ? generate(iter::next) : empty();
+    final boolean areAllTimesheetsForTheSamePerson = restOfTimesheets.allMatch(ts -> areEqual(ts.getPerson(), timesheetPerson));
+    if (!areAllTimesheetsForTheSamePerson) {
+        throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
+    }
+}
+```
