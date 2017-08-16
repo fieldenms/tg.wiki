@@ -89,25 +89,24 @@ Here is a Java streaming solution of the imperative code above, which creates `h
 ```Java
 try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
     final Iterator<Timesheet> iter = stream.iterator();
-    final Person timesheetPerson = iter.next().getPerson();
-    if ((iter.hasNext() ? generate(iter::next) : empty()).anyMatch(ts -> !areEqual(ts.getPerson(), timesheetPerson))) {
+    final Person timesheetPerson = iter.next().getPerson(); // getting person from head
+    final Iterable<T> iterable = () -> iter;
+    final Stream<T> restOfTimesheets = StreamSupport.stream(iterable.spliterator(), false);
+    if (restOfTimesheets.anyMatch(ts -> !areEqual(ts.getPerson(), timesheetPerson))) {
         throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
     }
 }
 ```
 
-Line by line, the above implementation is as concise as the imperative one and has the benefit of being based on a stream (i.e. it is lazy and can process large dataset of matching timesheets). But, it could be a bit more difficult to follow for functional enthusiasts.
+Line by line, the above implementation is a bit longer that the imperative one due to tail stream construction, but has the benefit of being based on a stream (i.e. it is lazy and can process large dataset of matching timesheets).
 
-Here is an "expanded" version, which has more intermediate results captured as local variables. Once could argue that this implementation is actually easier to follow than the original imperative one.
+With the help of a little utility `StreamUtils` this can be streamlined and more concise.
 
 ```Java
 try(final Stream<Timesheet> stream = co(Timesheet.class).stream(qem)) {
-    final Iterator<Timesheet> iter = stream.iterator();
-    // compute head and tail, the tail is a stream
-    final Person timesheetPerson /* head */ = iter.next().getPerson(); // iter has at least one element
-    final Stream<Timesheet> restOfTimesheets /*tail*/ = iter.hasNext() ? generate(iter::next) : empty();
-    final boolean areThereTimesheetsForAnotherPerson = restOfTimesheets.anyMatch(ts -> !areEqual(ts.getPerson(), timesheetPerson));
-    if (areThereTimesheetsForAnotherPerson) {
+    final T2<Optional<Timesheet>, Stream<Timesheet> head_and_tail = StreamUtils.head_and_tail(stream);
+    final Person timesheetPerson = head_and_tail._1.getPerson(); // getting person from head
+    if (head_and_tail._2.anyMatch(ts -> !areEqual(ts.getPerson(), timesheetPerson))) {
         throw failure(MULTIPLE_CRAFTS_SELECTED_ERROR);
     }
 }
