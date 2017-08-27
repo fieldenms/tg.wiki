@@ -105,7 +105,7 @@ This document provides some checklists in an environmentally friendly format for
         private Project fetchProjectUsingWaFetchProvider(final String key) {
             final IFetchProvider<WorkActivity> waFetchProvider = co(WorkActivity.class).getFetchProvider();
             final fetch<Project> projectFetch = waFetchProvider.<Project> fetchFor("project").fetchModel();
-            return co(Project.class).uninstrumented().findByKeyAndFetch(projectFetch, key);
+            return co(Project.class).findByKeyAndFetch(projectFetch, key);
         }
         ```
 
@@ -167,7 +167,7 @@ This document provides some checklists in an environmentally friendly format for
          assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
          ```
 
-   1.12. Check whether any data retrieval needs to be instrumental, or can bs uninstrumented (i.e. change `co(Something.class).findByKey(...)` to `co(Something.class).uninstrumented().findByKey()`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
+   1.12. Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
    1.13. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
