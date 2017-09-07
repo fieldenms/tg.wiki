@@ -1,4 +1,4 @@
-#HTTP Redirects
+# HTTP Redirects
 
 In order to share some insights with others, I would like to comment on the subject of HTTP redirection in web applications for handling unauthenticated requests by redirecting users to a login page.
 
@@ -8,7 +8,7 @@ Here is how it works. The client sends a request to a server. The server decides
 
 The new request, issued by the client to the redirected URI, may have different HTTP method and may not carry the same payload as the original request. In fact, modern web browsers handle HTTP redirection codes 301, 302 and 303 by always specifying method GET that cannot have any payload by its design. Only HTTP code 307 promises to reproduce the original request (e.g. POST with relevant payload), but the specification requires web browsers to produce a scary confirmation dialog to the user requesting permission to proceed. The reason for this is quite understanding, as redirecting POST request may actually lead to potential information leaking. Therefore, the most sensible approach is to always use codes 301 or 302. The first code specifies a permanent redirect, indicating that the previously references by the specified URI resource has been relocated permanently to a new URI. This allows search crawlers update their references. The second code indicates a temporary relocation of the requested resource, with a promise to return to its original location referenced by the specified in the original request URI.
 
-#Is HTTP redirection to a Login page a good idea?
+# Is HTTP redirection to a Login page a good idea?
 
 At first it seems to be a very logical thing to do -- implement HTTP redirection to a login page as part of a server side resource authentication mechanism (aka a web resource guard). Many web sites take this approach. Indeed, such a guard could verify authenticity of a HTTP request and, in case of a negative result, would simply redirect the original request to a login page. The user would immediately understand that a login is required, log in, and could even be automatically taken to the originally requested resource (if such functionality is provisioned for).
 
