@@ -1,4 +1,4 @@
-##User Authorisation
+## User Authorisation
 
 An application user -- a entity that could represent a human or some other information system, which has been identified an authentic, and all associated with such user requests are considered to be authenticated. All requests to the systems (with rare exception) are required to be authenticated. Most authenticated requests require to be authorised.
 
@@ -9,7 +9,7 @@ Due to the fact that any authenticated request is always associated with a user,
 3. [Dynamic Authorisation Scopes](#dynamic-authorisation-scopes)
 3. [UI Authorisation Scopes](#ui-authorisation-scopes)
 
-###General Principles
+### General Principles
 In explaining the general principles for TG authorisation model, a T32 security model (Security Matrix) should be used for comparison. In T32 there is a notion of `security string` -- a specific string value, which is associated with some UI control such as button, tab or potentially some event handler such as mouse double click. Since all UI controls are layered in a hierarchical structure (a button is on a panel, panel is on a tab, tab is no a form etc.) T32 builds a hierarchical representation of security strings called "Security Matrix".
 
 There are several disadvantages with the approach used in T32, most significant of which are outlined below:
@@ -25,7 +25,7 @@ TG security model consists of the  following elements and principles:
  * Declarative security -- the developer declares a need for a method call to be authorised by annotating that method with annotation `Authorise`, which takes a security token class as its default parameter; the system automatically takes care of performing the actual authorisation upon method invocation based on the specified security token and the application specific authorisation model; the same security token can be used for annotating multiple methods effectively putting them into the same security zone.
  * Authorisation result caching -- if user authorisation of any particular security token was evaluated at least once, the authorisation result can be cached for making all subsequent authorisations of the same token a very fast process; such caching should have an eviction strategy in order not to prevent dynamic modification of permissions (e.g. a time based eviction strategy could be a good default option). 
 
-###Security Tokens
+### Security Tokens
 Unlike security strings, security tokens are fully fledged classes. One of the advantages of this is that compiler ensures the existence of security tokens used in the application. Another, is the ability to naturally form hierarchies. Being classes, security tokens can extend other tokens, thus composing a hierarchical structure of security tokens if necessary.
 
 In order for a class to become a security token it needs to implement contract `ISecurityToken`. Security token classes never get instantiated as all the required information they carry is provided as part of their definition.
@@ -53,7 +53,7 @@ public void delete(final TgFuelType entity) {
 ...
 ```
 
-###Dynamic Authorisation Scopes
+### Dynamic Authorisation Scopes
 A very important question is in relation to nested invocation of methods that have different authorisation tokens allocated to them with different permission level for the user making the invocation. In order to illustrate the practicality of this problem as well as to make it more obvious, let's review the following use case.
 
 An application domain has four business entities -- `WorkOrder`, `WorkOrderType`, `Vehicle` and `VehicleStatus`. The application has authorisation rules that workshop personnel who create work orders should not be able to change information pertaining directly to vehicles. This is, for example, could be required to prevent workshop personnel from directly changing vehicle statuses, but they still might be able to view vehicle information, including vehicle status change history. In order to achieve this, there would need to be two security tokes -- `WorkOrderSave`, to authorise saving of work orders, and `VehicleSave` to authorise saving of vehicles. Under the above requirement, it seems only natural to deny workshop personnel from invoking methods that are annotated with `@Authorise(VehicleSave.class)`, such as method `VehicleDao.save(Vehicle)`:
@@ -95,7 +95,7 @@ So, what should happen? Should the restricted invocation to `VehicleCo.save` fai
 
 This is where dynamic authorisation scoping comes to play. The platform follows a very simple, yet very logical rule -- the top most authorisation scope wins. In the above case, there to scopes. The top most is demarcated by `@Authorise(WorkOrderSave.class)`, and the nested scope demarcated by `@Authorise(VehicleSave.class)`. Due to the fact that workshop users are authorised to enter the top most scope they're automatically allowed to enter any nested scope without any restrictions. This ensures correct execution of the method in question.
 
-###UI Authorisation Scopes
+### UI Authorisation Scopes
 
 Although, the developed authorisation mechanism can declaratively define authorisation scopes on the business model, it is often desired to have the user authorisation be associated with UI entry points. As always, first it is best to clarify what does it mean "UI entry point" as it may mean different things to different people.
 
