@@ -31,18 +31,17 @@
 22. [Adding an after change handler](#adding-an-after-change-handler)
 23. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
 24. [Auto-generating a key](#auto-generating-a-key)
-25. [Injection](#injection)
-26. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
-27. [Commit message format](#commit-message-format)
-28. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
-29. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
-30. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
-31. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
-32. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
-33. [Upon the use of @Dependent](#upon-the-use-of-dependent)
-34. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
-35. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
-36. [TODO](#todo)
+25. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
+26. [Commit message format](#commit-message-format)
+27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
+28. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
+29. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
+30. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
+31. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
+32. [Upon the use of @Dependent](#upon-the-use-of-dependent)
+33. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
+34. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
+35. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -55,17 +54,17 @@ This document provides guidelines for performing TG-related consultancy activiti
 ## Prerequisites
 
 - Java 8 (preferably the latest update)
-- Eclipse 4.4.1 (Luna) or later
+- Eclipse 4.6.3 (Neon) or later
 - An Eclipse workspace directory that does not have a full stop in it
-- Maven 3.2.1 or later
-- FMS.au mvn account on lacy (contact ML to arrange)
+- Maven 3.3 or later
+- FMS.oc mvn account on boomer (contact ML to arrange)
 - LaTeX (on Microsoft OS, [TexLive](https://www.tug.org/texlive/) is suggested, on OS X [MacTex](https://www.tug.org/mactex/) is suggested)
-- Git client (GitHub client is recommended for Windows and OS X)
+- Git client (GitHub client is recommended by those who like fluffy clicky GUIs for Windows and OS X, everyone else prefers the command line tools)
 - GitHub.com account (self-signup, contact ML or Rowdy to add you to FMS company account)
-- ssh key registered at FMS.ua (to access FMS.ua Git repositories) (contact 0H to arrange)
+- ssh key registered at FMS.eu (to access FMS.eu Git repositories) (contact 0H to arrange) (only required to use the archetype)
 - ssh key registered with GitHub (see https://help.github.com/articles/generating-ssh-keys/ for details)
 - TG plugin for Eclipse (place into eclipse/dropins directory and restart Eclipse)
-  Note that TG Eclipse plugin is generated from ssh://gitolite@www.fielden.com.ua:10022/tg-eclipse-plugin (although 0H usually makes a binary copy available)
+  Note that TG Eclipse plugin is available from GitHub tg-tools project (although ML usually makes a binary copy available)
 - A copy of the latest edition of The Book i.e. "TG or !TG - The Developer's Guide"
 
 _Eclipse plugins are installed via "Help - Install New Software..." except for the TG Eclipse plugin, which should be copied into the dropins directory under the Eclipse application directory._
@@ -765,7 +764,7 @@ This is covered in more detail in The Book.
 
 -----------------------------------------------------------------------------
 
-## Adding an after change handler]
+## Adding an after change handler
 
 1. Switch to the Java perspective in Eclipse.
 
@@ -935,132 +934,6 @@ This is covered in more detail in The Book.
 
 -----------------------------------------------------------------------------
 
-## Injection
-
-Injection is a way of making some application functionality available by magic in seemingly totally unrelated areas of the application.  For example in the Stocktake entity there is a need to manipulate StocktakeDetail entities, but there is no way to do so.  To work around this, the StocktakeDetail interface is injected into the Stocktake class as a companion object, and this companion object can be used to manipulate StocktakeDetail instances.
-
-1. Switch to the Java perspective in Eclipse.
-
-2. Ensure the project is up to date and built without errors.
-
-3. Note that this example includes a number of injected things, and has been consulted over time by a number of dedicated individuals.
-
-   From Stocktake.java, the following variables are declared:
-
-   ```java
-    private final IKeyNumber keyGen;
-    private final IInventoryBin coInventoryBin;
-    private final IStocktakeDetail coStocktakeDetail;
-    private final EntityFactory factory;
-    private final IUniversalConstants constants;
-   ```
-
-4. The following constructor has been created:
-
-   ```java
-    @Inject
-    public StocktakeDao(final IFilter filter, final IKeyNumber keyGen, final IInventoryBin coInventoryBin, final IStocktakeDetail coStocktakeDetail, final EntityFactory factory, final IUniversalConstants constants) {
-        super(filter);
-        this.keyGen = keyGen;
-        this.coInventoryBin = coInventoryBin;
-        this.coStocktakeDetail = coStocktakeDetail;
-        this.factory = factory;
-        this.constants = constants;
-    }
-   ```
-
-   This example includes a number of injected things:
-
-   - A filter
-   - A key generator
-   - Several companion objects
-   - An entity factory
-   - The global constants
-
-5. The filter is called in the constructor, and probably does something very important.
-
-   ```java
-    @Inject
-    public StocktakeDao(final IFilter filter, final IKeyNumber keyGen, final IInventoryBin coInventoryBin, final IStocktakeDetail coStocktakeDetail, final EntityFactory factory, final IUniversalConstants constants) {
-        super(filter);
-        this.keyGen = keyGen;
-        this.coInventoryBin = coInventoryBin;
-        this.coStocktakeDetail = coStocktakeDetail;
-        this.factory = factory;
-        this.constants = constants;
-    }
-   ```
-
-6. The key generator is used in the `save()` method (as described elsewhere in this document):
-
-   ```java
-    @Override
-    @SessionRequired
-    public Stocktake save(final Stocktake entity) {
-        if (!entity.isPersisted() && (entity.getKey() == null)) {
-            entity.setKey(keyGen.nextNumber("ST"));
-        }
-        return super.save(entity);
-    }
-   ```
-
-7. The companion objects are useful when processing, for example, stocktake batch details:
-
-   ```java
-    @SessionRequired
-    public Stocktake createBatch(final Date stocktakeDate, final Person batchManager, final String partFrom, final String partTo, final String binFrom, final String binTo,
-            final Warehouse warehouse, final Keyword keyword, final StockGroup stockGroup) {
-    <snip>
-
-        final List<InventoryBin> bins = coInventoryBin.getAllEntities(qInventoryBins);
-        for (final InventoryBin inventoryBin : bins) {
-
-            final StocktakeDetail detail = factory.newByKey(StocktakeDetail.class, savedStocktake, inventoryBin);
-            detail.setBookTotal(inventoryBin.getQuantityOnHand());
-            coStocktakeDetail.save(detail);
-        }
-        return savedStocktake;
-    }
-   ```
-
-8. The entity factory is used, for example, when creating a new batch:
-
-   ```java
-    @SessionRequired
-    public Stocktake createBatch(final Date stocktakeDate, final Person batchManager, final String partFrom, final String partTo, final String binFrom, final String binTo,
-            final Warehouse warehouse, final Keyword keyword, final StockGroup stockGroup) {
-
-        //Lets create a new Stocktake
-        final Stocktake stocktake = factory.newEntity(Stocktake.class);
-        stocktake.setSupervisor(batchManager);
-        stocktake.setStocktakeDate(stocktakeDate);
-        final Stocktake savedStocktake = save(stocktake);
-        <...>
-   ```
-
-9. The global constants are used to retrieve global information:
-
-   ```java
-    @SessionRequired
-    public Stocktake authoriseBatch(final Stocktake entity) {
-        <snip>
-        //3. Set the Stocktake Stock Auth By to currently logged in user, Stock Auth Date to system date, set the Stocktake to active = false.
-
-        //Set the Stocktake Stock Auth By to currently logged in user
-        entity.setStockAuthBy(authoriser);
-
-        //Stock Auth Date to system date
-        entity.setStockAuthDate(constants.now().toDate());
-
-        // set the Stocktake to active = false
-        entity.setActive(false);
-
-        return save(entity);
-    }
-   ```
-
------------------------------------------------------------------------------
-
 ## Constructing a meaningful warning message
 
 Warning messages issued to the user should be reasonably verbose, relevant to what the user was trying to do, and contain as much identifying information as possible.  To facilitate the creation of warning messages, there are several facilities available.
@@ -1145,24 +1018,10 @@ Messages can then be constructed like:
 When committing changes into GitHub (or wherever the ghoti is stored), you are usually required to provide a commit message.  The commit message (for GitHub in particular) should appear as follows:
 
 ```
-#issue short_comment
-
-c1/c2 X-YYY nnnnn
-
-Additional comment as required.
+#issue comment describing the changes in relatively precise detail
 ```
 
 `#issue` should refer to the GitHub issue number that is being addressed by the commit.
-
-`short_comment` should be a brief description of what was changed.
-
-`c1/c2` are the initials or other identifying mark of the consultant/s involved in the changes being committed.
-
-`X-YYY` is the relevant project code.
-
-`Nnnnn` is the relevant incident number.
-
-An additional comment can be provided as required.
 
 When an issue is resolved by whatever is being committed, the text "closes" can be added in front of the #issue number (separated from the #issue number by a space).  This will trigger GitHub to automatically close the issue.
 
