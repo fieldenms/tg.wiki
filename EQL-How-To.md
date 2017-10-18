@@ -1,4 +1,4 @@
-**Q:** How to translate into EQL the following SQL:
+**Q1:** How to translate into EQL the following SQL:
 
 ```SQL
 SELECT * FROM ROTMAST WHERE ROTABLE_NO IN (SELECT ROTABLE_NO FROM STI_ROTABLE_STAT)
@@ -24,11 +24,15 @@ final EntityResultQueryModel<Rotable> rotableQuery =
       select(Rotable.class).where().exists(subQuery).model();
 ```
 
-**A2:** 
+**A1 (less optimal alternative):** 
 
-`final EntityResultQueryModel<Rotable> subQuery = select(RotableEo.class).yield().prop("rotable").modelAsEntity(Rotable.class);`
+```Java
+final EntityResultQueryModel<Rotable> subQuery = 
+      select(RotableEo.class).yield().prop("rotable").modelAsEntity(Rotable.class);
 
-`final EntityResultQueryModel<Rotable> mainQuery = select(Rotable.class).where().prop("id").in(subQuery);`
+final EntityResultQueryModel<Rotable> mainQuery = 
+      select(Rotable.class).where().prop("id").in(subQuery);
+```
 
 But of course rewritten sql in **A1** should be more performant!
 
@@ -36,9 +40,9 @@ But of course rewritten sql in **A1** should be more performant!
 ***
 ***
 
-**Q3: How to make calculated boolean properties that simply check the existence of something in the database.**
+**Q2: How to make calculated boolean properties that simply check the existence of something in the database.**
 
-**A3:**
+**A2:**
 Let's have a look at an example of an EQL model for boolean calculated property in entity `Person` that determines whether some person is a "delegated certification manager" based on the presence of current delegations. Delegations are considered "current" if the current date/time (now) is between `fromDate` and `toDate`.
 
 The most natural approach to building the required EQL model is to use a `caseWhen` expression.
