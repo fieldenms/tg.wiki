@@ -191,6 +191,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1.23. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.
 
+   1.24. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
