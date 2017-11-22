@@ -1,4 +1,4 @@
-##What is "in-place editing"?
+## What is "in-place editing"?
 
 What does this term actually entail? There is an "intuitive" understanding, which suggests that something can be modified in the place where it is current observed without the need to navigate to any other part of the application. 
 
@@ -24,7 +24,7 @@ The main disadvantage of using a full Entity Master instead of its embedded repr
 
 However, in many cases we could achieve a more fluent (uninterrupted) behaviour by means of embedding an Entity Master in pace of the entity's representation in EGI in response to user's edit action. The **embedding* process should be accompanied by a smooth transition animation such as [this](http://web-animations.github.io/web-animations-demos/hide-show/) (works only under Opera or Chrome(ium)) that would further facilitate smoothness of the context modification.
 
->####Alternative (better?) embedding. 
+>#### Alternative (better?) embedding. 
 >An alternative approach to "embedding" of an Entity Master by expanding a table row, is to use a dialog with edges aligned to the nearest row divider and table edges. More specifically, the left border of the dialog should be aligned with the left border of the table, and the top border of the dialog should be aligned with the top border of the row being edited. The top border of a dialog that represents an entity just being created should be aligned with the bottom divider of the heading row.
 
 > This alternative embedding approach has a clear benefit when it comes to wide grids that require horizontal scrolling. It can always fit into the page width by following responsive layout settings that are defined for a corresponding master. Also, dialog driven embedding fully corresponds to in-place editing of individual properties that also use dialogs as discussed further in the text.
@@ -49,7 +49,7 @@ This "Main" menu item is effectively opens up is a Simple Entity Master that is 
 
 A question may arise as to whether the layout for an Entity Master in full and embedded mode should differ. The answer is no. The same layout for the same device should be used in both modes. This will contribute to better user's association between two different representation of the same entity.
 
-###Editing of individual properties
+### Editing of individual properties
 
 Often there is a need to edit individual entity properties as opposed an entity as a whole. In such cases bringing up or even embedding a fully fledged Entity Maser might be inconvenient from the user perspective. The user just want to tap the value and start changing it.
 
