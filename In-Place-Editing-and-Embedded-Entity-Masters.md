@@ -10,7 +10,7 @@ So, if changing some value would require opening a new page then the user would 
 
 It would seem that there are two variations of the in-place editing, both pertaining to editing of entities that are represented by EGI (either in a grid or card mode).
 
-###Changing multiple entity properties
+### Changing multiple entity properties
 
 Users may need to edit an entity instance as a whole -- not just a single property, but multiple properties or a property with dependencies to other ones, where the change could lead to an automatic modification or invalidation of the dependent ones.
 
