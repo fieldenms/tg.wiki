@@ -41,7 +41,8 @@
 32. [Upon the use of @Dependent](#upon-the-use-of-dependent)
 33. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
 34. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
-35. [TODO](#todo)
+35. [How to create customised icon in TG](#how-to-create-customised-icon-in-TG)
+36. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -1330,6 +1331,13 @@ $ export MAVEN_OPTS="-Xms256m -Xmx1024m -Xss1024k"
 ```
 
 The values can be tweaked to suit the consultancy environment, then the `mvn clean install` command repeated.
+
+-----------------------------------------------------------------------------
+## How to create customised icon in TG
+
+1. Create customised  SVG image for your icon. Inkscape or any other software could be used to do this.
+
+2. Optimise the SVG code after exporting it from the editor to reduce its size. Use https://jakearchibald.github.io/svgomg/
 
 -----------------------------------------------------------------------------
 
