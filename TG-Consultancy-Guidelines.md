@@ -1336,7 +1336,7 @@ The values can be tweaked to suit the consultancy environment, then the `mvn cle
 ## How to create customised icon in TG
 
 1. Create customised  SVG image for your icon. Inkscape or any other software could be used to do this. 
-Provide it with id (id="sequential-edit") by including it into the <svg> tag.  
+Provide it with id (id="sequential-edit") by including it into the ``<svg>`` tag.  
 Example: SequentialEdit.svg  was created and located into ttgams-web-ui\src\main\resources\images_editing\ 
 
 2. Optimise the SVG code after exporting it from the editor to reduce its size. Use https://jakearchibald.github.io/svgomg/
