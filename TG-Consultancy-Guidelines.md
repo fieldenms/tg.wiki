@@ -1337,6 +1337,7 @@ The values can be tweaked to suit the consultancy environment, then the `mvn cle
 
 1. Create customised  SVG image for your icon. Inkscape or any other software could be used to do this. 
 Provide it with id (id="sequential-edit") by including it into the ``<svg>`` tag.  
+
 Example: SequentialEdit.svg  was created and located into ttgams-web-ui\src\main\resources\images_editing\ 
 
 2. Optimise the SVG code after exporting it from the editor to reduce its size. Use https://jakearchibald.github.io/svgomg/
@@ -1347,12 +1348,15 @@ Modify ``srcFolder = "src/main/resources/images_editing";
         final String outputFile = "src/main/resources/ttgams-editing.html";``
          
 Run it and as result it will generate  ttgams-<Your>.html
+
 Example: EditingIconsetCreator was created and ttgams-editing.html generated.
 
 4. Include name of this generated html file into ttgams-web-ui\src\main\web\fielden\desktop-application-startup-resources.html
+
 ``<link rel="import" href="/resources/ttgams-editing.html">``
 
 5. Use your icon where required in the code as following:
+
 ``StandardActions.SEQUENTIAL_EDIT_ACTION.mkActionWithIcon(WorkActivityTaskTextualResultSheet.class, "ttgams-editing:sequential-edit", Optional.empty())``
 "ttgams-editing:sequential-edit" consists of "name_of_the_html_file:id"
 
