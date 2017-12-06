@@ -195,6 +195,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1.25. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
+   1.26. Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
+
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
