@@ -91,7 +91,11 @@ This document provides some checklists in an environmentally friendly format for
 
    1.4. Ensure that any `System.out.println();` have been removed.
 
-   1.5. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g. `private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();`
+   1.5. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g.
+
+   ```java
+   private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();
+   ```
 
    Or, for example, when working with work orders and a need arises to retrieve the project, instead of just:
 
@@ -117,31 +121,31 @@ This document provides some checklists in an environmentally friendly format for
 
    1.6. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-        ```Java
-        Eo eo = null;
-        if (!locationSubsystemEoList.isEmpty()) {
-            eo = locationSubsystemEoList.get(0).getEo();
-        } else {
-            eo = rotableEoList.get(0).getEo();
-        }
-        ```
+   ```Java
+   Eo eo = null;
+   if (!locationSubsystemEoList.isEmpty()) {
+       eo = locationSubsystemEoList.get(0).getEo();
+   } else {
+       eo = rotableEoList.get(0).getEo();
+   }
+   ```
 
-        should be replaced by something more like:
+   should be replaced by something more like:
 
-        ```Java
-        final Eo eo;
-        if (!locationSubsystemEoList.isEmpty()) {
-            eo = locationSubsystemEoList.get(0).getEo();
-        } else {
-            eo = rotableEoList.get(0).getEo();
-        }
-        ```
+   ```Java
+   final Eo eo;
+   if (!locationSubsystemEoList.isEmpty()) {
+       eo = locationSubsystemEoList.get(0).getEo();
+   } else {
+       eo = rotableEoList.get(0).getEo();
+   }
+   ```
 
-        or even something like:
+   or even something like:
 
-        ```Java
-        final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
-        ```
+   ```Java
+   final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
+   ```
 
    1.7. Ensure that your ghoti complies with the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
 
@@ -153,19 +157,19 @@ This document provides some checklists in an environmentally friendly format for
 
    1.11. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-         ```
-         final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
+    ```
+    final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
 
-         assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
-         ```
+    assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
+    ```
 
-         could be replaced with:
+    could be replaced with:
 
-         ```
-         import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
+    ```
+    import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
 
-         assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
-         ```
+    assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
+    ```
 
    1.12. Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
