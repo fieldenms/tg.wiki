@@ -95,7 +95,7 @@ This document provides some checklists in an environmentally friendly format for
 
         Or, for example, when working with work orders and a need arises to retrieve the project, instead of just:
 
-        ```Java
+        ```java
         final Project project10474 = co(Project.class).findByKey("10474");
         ```
 
