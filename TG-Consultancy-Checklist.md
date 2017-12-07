@@ -93,27 +93,27 @@ This document provides some checklists in an environmentally friendly format for
 
    1.5. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g. `private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();`
 
-        Or, for example, when working with work orders and a need arises to retrieve the project, instead of just:
+   Or, for example, when working with work orders and a need arises to retrieve the project, instead of just:
 
    ```java
    final Project project10474 = co(Project.class).findByKey("10474");
    ```
 
-        perhaps implement something like:
+   perhaps implement something like:
 
-        ```java
-        private Project fetchProjectUsingWaFetchProvider(final String key) {
-            final IFetchProvider<WorkActivity> waFetchProvider = co(WorkActivity.class).getFetchProvider();
-            final fetch<Project> projectFetch = waFetchProvider.<Project> fetchFor("project").fetchModel();
-            return co(Project.class).findByKeyAndFetch(projectFetch, key);
-        }
-        ```
+   ```java
+   private Project fetchProjectUsingWaFetchProvider(final String key) {
+       final IFetchProvider<WorkActivity> waFetchProvider = co(WorkActivity.class).getFetchProvider();
+       final fetch<Project> projectFetch = waFetchProvider.<Project> fetchFor("project").fetchModel();
+       return co(Project.class).findByKeyAndFetch(projectFetch, key);
+   }
+   ```
 
-        and call it with something like:
+   and call it with something like:
 
-        ``` java
-        final Project project10474 = fetchProjectUsingWaFetchProvider("10474");
-        ```
+   ```java
+   final Project project10474 = fetchProjectUsingWaFetchProvider("10474");
+   ```
 
    1.6. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
