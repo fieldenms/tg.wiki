@@ -101,7 +101,7 @@ This document provides some checklists in an environmentally friendly format for
 
         perhaps implement something like:
 
-        ```Java
+        ```java
         private Project fetchProjectUsingWaFetchProvider(final String key) {
             final IFetchProvider<WorkActivity> waFetchProvider = co(WorkActivity.class).getFetchProvider();
             final fetch<Project> projectFetch = waFetchProvider.<Project> fetchFor("project").fetchModel();
@@ -111,7 +111,7 @@ This document provides some checklists in an environmentally friendly format for
 
         and call it with something like:
 
-        ```Java
+        ``` java
         final Project project10474 = fetchProjectUsingWaFetchProvider("10474");
         ```
 
