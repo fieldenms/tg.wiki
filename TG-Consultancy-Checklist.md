@@ -121,7 +121,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1.6. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-   ```Java
+   ```java
    Eo eo = null;
    if (!locationSubsystemEoList.isEmpty()) {
        eo = locationSubsystemEoList.get(0).getEo();
@@ -132,7 +132,7 @@ This document provides some checklists in an environmentally friendly format for
 
    should be replaced by something more like:
 
-   ```Java
+   ```java
    final Eo eo;
    if (!locationSubsystemEoList.isEmpty()) {
        eo = locationSubsystemEoList.get(0).getEo();
@@ -143,7 +143,7 @@ This document provides some checklists in an environmentally friendly format for
 
    or even something like:
 
-   ```Java
+   ```java
    final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
    ```
 
@@ -157,7 +157,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1.11. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-    ```
+    ```java
     final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
 
     assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
@@ -165,7 +165,7 @@ This document provides some checklists in an environmentally friendly format for
 
     could be replaced with:
 
-    ```
+    ```java
     import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
 
     assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
