@@ -153,7 +153,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1.9. Check that all assertions are appropriate, e.g. `assertTrue()` is asserting a simple boolean value, `assertEquals()` is asserting an expected results is the same as an actual result.
 
-   1.10. Check that arguments to assertEquals() are in the correct order i.e. expected avlue first, actual value second.
+   1.10. Check that arguments to assertEquals() are in the correct order i.e. expected value first, actual value second.
 
    1.11. Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
 
