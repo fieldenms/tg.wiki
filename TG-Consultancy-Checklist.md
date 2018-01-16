@@ -189,23 +189,25 @@ This document provides some checklists in an environmentally friendly format for
 
    1.20. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
 
-   1.21. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
+   1.21. Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
 
-   1.22. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+   1.22. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
 
-   1.23. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
+   1.23. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
-   1.24. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
+   1.24. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
 
-   1.25. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.
+   1.25. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
 
-   1.26. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
+   1.26. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.
 
-   1.27. Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
+   1.27. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
-   1.28. If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
+   1.28. Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
 
-   1.29. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
+   1.29. If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
+
+   1.30. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
 
    ```java
    final AlternateRotable contraryAlternativeRotable = co(AlternateRotable.class).findByKey(entity.getAlternatePart(), entity.getRotablePart());
@@ -222,6 +224,8 @@ This document provides some checklists in an environmentally friendly format for
        // do the needful
    }
    ```
+
+   1.31. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
 
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
