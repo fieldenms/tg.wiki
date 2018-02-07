@@ -255,9 +255,11 @@ This document provides some checklists in an environmentally friendly format for
 
 7. Perform front end testing - ensure it passes.
 
-8. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
+8. Double-check that all changes have actually been committed and pushed upwind.
 
-9. Remove the "in progress" GitHub issue label from the issue that was addressed and add the "pull request" label.
+9. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
+
+10. Remove the "in progress" GitHub issue label from the issue that was addressed and add the "pull request" label.
 
 -----------------------------------------------------------------------------
 
