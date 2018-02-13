@@ -37,3 +37,4 @@ Another situation, which boils down to the one above, is where several persisten
 
 Each of those sub-models is based on a separate persistent entity type. And because of that, the values for `id` can be derived for each sub-model and by extension for each instance of `EscCoc`. In order to achieve this the steps described above should be used.
 
+**N.B.** In order for `id` to be included as part of synthetic entities that are displayed on their corresponding Entity Centres, the centres need to be configured to include `this`. If `this` does not need to be displayed then simply specify its width as 0. For example, `.addProp("this").order(100).asc().width(0)`, where `.order(100)` is used not to upset ordering by adding `this`.
