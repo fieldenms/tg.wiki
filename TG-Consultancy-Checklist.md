@@ -181,19 +181,19 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-       ```java
-       final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
+      ```java
+      final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
 
-       assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
-       ```
+      assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
+      ```
 
-    could be replaced with:
+      could be replaced with:
 
-       ```java
-       import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
+      ```java
+      import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
 
-       assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
-       ```
+      assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
+      ```
 
    1. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
@@ -219,21 +219,21 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
 
-   ```java
-   final AlternateRotable contraryAlternativeRotable = co(AlternateRotable.class).findByKey(entity.getAlternatePart(), entity.getRotablePart());
-   if (contraryAlternativeRotable == null) {
-       // do the needful
-   }
-   ```
+      ```java
+      final AlternateRotable contraryAlternativeRotable = co(AlternateRotable.class).findByKey(entity.getAlternatePart(), entity.getRotablePart());
+      if (contraryAlternativeRotable == null) {
+          // do the needful
+      }
+      ```
 
-   it is better to simply do:
+      it is better to simply do:
 
-   ```java
-   final boolean contraryExist = co(AlternateRotable.class).entityWithKeyExists(entity.getAlternatePart(), entity.getRotablePart());
-   if (!contraryExist) {
-       // do the needful
-   }
-   ```
+      ```java
+      final boolean contraryExist = co(AlternateRotable.class).entityWithKeyExists(entity.getAlternatePart(), entity.getRotablePart());
+      if (!contraryExist) {
+          // do the needful
+      }
+      ```
 
 2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
