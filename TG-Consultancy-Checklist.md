@@ -93,7 +93,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Fetchings**
 
-   1. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g.
+      1. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g.
 
          ```java
          private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();
@@ -121,33 +121,33 @@ This document provides some checklists in an environmentally friendly format for
          final Project project10474 = fetchProjectUsingWaFetchProvider("10474");
          ```
 
-      1.2.2. Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
+      1. Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
-   1.4. **Unit tests**
+   1. **Unit tests**
 
-        1.4.1. Ensure that each decision path in the business rules is covered by a separate unit test.
+        1. Ensure that each decision path in the business rules is covered by a separate unit test.
 
-        1.4.2. Check that all assertions are appropriate, e.g. `assertTrue()` is asserting a simple boolean value, `assertEquals()` is asserting an expected results is the same as an actual result.
+        1. Check that all assertions are appropriate, e.g. `assertTrue()` is asserting a simple boolean value, `assertEquals()` is asserting an expected results is the same as an actual result.
 
-        1.4.3. Check that arguments to assertEquals() are in the correct order i.e. expected value first, actual value second.
+        1. Check that arguments to assertEquals() are in the correct order i.e. expected value first, actual value second.
 
-        1.4.4. Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
+        1. Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
 
-        1.4.5. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
+        1. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
-        1.4.6. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
+        1. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
 
-   1.5. **Webui**
+   1. **Webui**
 
-        1.5.1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.
+        1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.
 
-   1.6. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
+   1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
-   1.7. Ensure TODO items that are done have been removed from the ghoti.
+   1. Ensure TODO items that are done have been removed from the ghoti.
 
-   1.8. Ensure that any `System.out.println();` have been removed.
+   1. Ensure that any `System.out.println();` have been removed.
 
-   1.9. Without attributing any specific ghoti to any specific consultant, the following pattern:
+   1. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
    ```java
    Eo eo = null;
@@ -175,11 +175,11 @@ This document provides some checklists in an environmentally friendly format for
    final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
    ```
 
-   1.10. Ensure that your ghoti complies with the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
+   1. Ensure that your ghoti complies with the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
 
-   1.11. Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
+   1. Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
 
-   1.12. Without attributing any specific ghoti to any specific consultant, the following pattern:
+   1. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
     ```java
     final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
@@ -195,29 +195,29 @@ This document provides some checklists in an environmentally friendly format for
     assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
     ```
 
-   1.13. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
+   1. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
-   1.14. Ensure that properties of type `Money` are not annotated with `(precision = 18, scale = 2)` as this is the default.
+   1. Ensure that properties of type `Money` are not annotated with `(precision = 18, scale = 2)` as this is the default.
 
-   1.15. Endeavour to not do inside a loop anything that can be done outside a loop, especially database-intensive operations.
+   1. Endeavour to not do inside a loop anything that can be done outside a loop, especially database-intensive operations.
 
-   1.16. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
+   1. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
 
-   1.17. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
+   1. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
 
-   1.18. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+   1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
-   1.19. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
+   1. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
 
-   1.20. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
+   1. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
 
-   1.21. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.
+   1. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.
 
-   1.22. Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
+   1. Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
 
-   1.23. If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
+   1. If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
 
-   1.24. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
+   1. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
 
    ```java
    final AlternateRotable contraryAlternativeRotable = co(AlternateRotable.class).findByKey(entity.getAlternatePart(), entity.getRotablePart());
