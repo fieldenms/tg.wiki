@@ -143,6 +143,10 @@ This document provides some checklists in an environmentally friendly format for
 
         1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.
 
+        1. Ensure that all standard actions are present (e.g. insert, delete, sort, export).
+
+        1. Ensure that the same master is displayed when clicking the insert button as when clicking the edit button for an existing row.
+
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1. Ensure TODO items that are done have been removed from the ghoti.
