@@ -83,17 +83,17 @@ This document provides some checklists in an environmentally friendly format for
 
 1. Ensure that all of the following points have been addressed in the changes you are committing:
 
-   1.1. **Naming conventions**
+   1. **Naming conventions**
 
-       1.1.1. Ensure that the word "ensure" is not used in unit test names.
+       1. Ensure that the word "ensure" is not used in unit test names.
 
-       1.1.2. Ensure that all field (property) names start with a lowercase character.
+       1. Ensure that all field (property) names start with a lowercase character.
 
-       1.1.3. Ensure that all method names start with a lowercase character.
+       1. Ensure that all method names start with a lowercase character.
 
-   1.2. **Fetchings**
+   1. **Fetchings**
 
-   1.2.1. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g.
+   1. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g.
 
          ```java
          private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();
