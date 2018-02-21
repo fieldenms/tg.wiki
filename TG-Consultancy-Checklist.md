@@ -235,39 +235,39 @@ This document provides some checklists in an environmentally friendly format for
       }
       ```
 
-2. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
+1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
-3. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
+1. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
 
    _At this stage it should be the case that the work you have done is successful in and of itself._
 
-4. Merge from develop (or from the appropriate ancestor branch).
+1. Merge from develop (or from the appropriate ancestor branch).
 
-   4.1. Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
+   1. Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
 
-5. Run PopulateDb again. **Ensure it is successful.**
+1. Run PopulateDb again. **Ensure it is successful.**
 
-   5.1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+   1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-   5.2. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
+   1. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
 
-   5.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
+   1. Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
-6. Run all unit tests again. **Ensure they all pass.**
+1. Run all unit tests again. **Ensure they all pass.**
 
-   6.1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+   1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-   6.2. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
+   1. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
 
-   6.3. Any errors you probably did cause will need to be enhanced before starting the commit process again.
+   1. Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
-7. Perform front end testing - ensure it passes.
+1. Perform front end testing - ensure it passes.
 
-8. Double-check that all changes have actually been committed and pushed upwind.
+1. Double-check that all changes have actually been committed and pushed upwind.
 
-9. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
+1. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
 
-10. Remove the "in progress" GitHub issue label from the issue that was addressed and add the "pull request" label.
+1. Remove the "in progress" GitHub issue label from the issue that was addressed and add the "pull request" label.
 
 -----------------------------------------------------------------------------
 
