@@ -149,31 +149,31 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-   ```java
-   Eo eo = null;
-   if (!locationSubsystemEoList.isEmpty()) {
-       eo = locationSubsystemEoList.get(0).getEo();
-   } else {
-       eo = rotableEoList.get(0).getEo();
-   }
-   ```
+      ```java
+      Eo eo = null;
+      if (!locationSubsystemEoList.isEmpty()) {
+          eo = locationSubsystemEoList.get(0).getEo();
+      } else {
+          eo = rotableEoList.get(0).getEo();
+      }
+      ```
 
-   should be replaced by something more like:
+      should be replaced by something more like:
 
-   ```java
-   final Eo eo;
-   if (!locationSubsystemEoList.isEmpty()) {
-       eo = locationSubsystemEoList.get(0).getEo();
-   } else {
-       eo = rotableEoList.get(0).getEo();
-   }
-   ```
+      ```java
+      final Eo eo;
+      if (!locationSubsystemEoList.isEmpty()) {
+          eo = locationSubsystemEoList.get(0).getEo();
+      } else {
+          eo = rotableEoList.get(0).getEo();
+      }
+      ```
 
-   or even something like:
+      or even something like:
 
-   ```java
-   final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
-   ```
+      ```java
+      final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
+      ```
 
    1. Ensure that your ghoti complies with the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
 
@@ -181,19 +181,19 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-    ```java
-    final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
+       ```java
+       final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
 
-    assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
-    ```
+       assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
+       ```
 
     could be replaced with:
 
-    ```java
-    import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
+       ```java
+       import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
 
-    assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
-    ```
+       assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
+       ```
 
    1. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
