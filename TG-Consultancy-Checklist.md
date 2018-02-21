@@ -3,11 +3,11 @@
 ## Contents
 
 1. [Abstract](#abstract)
-2. [What to do when starting consultancy](#what-to-do-when-starting-consultancy)
-3. [What to do while performing consultancy](#what-to-do-while-performing-consultancy)
-4. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
-5. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
-6. [TODO](#todo)
+1. [What to do when starting consultancy](#what-to-do-when-starting-consultancy)
+1. [What to do while performing consultancy](#what-to-do-while-performing-consultancy)
+1. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
+1. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
+1. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
