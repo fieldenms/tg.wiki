@@ -243,23 +243,23 @@ This document provides some checklists in an environmentally friendly format for
 
 1. Merge from develop (or from the appropriate ancestor branch).
 
-   1. Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
+   * Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
 
 1. Run PopulateDb again. **Ensure it is successful.**
 
-   1. If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+   * If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-   1. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
+   * Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
 
-   1. Any errors you probably did cause will need to be enhanced before starting the commit process again.
+   * Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
 1. Run all unit tests again. **Ensure they all pass.**
 
-   1. If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
+   * If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
-   1. Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
+   * Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
 
-   1. Any errors you probably did cause will need to be enhanced before starting the commit process again.
+   * Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
 1. Perform front end testing - ensure it passes.
 
