@@ -59,15 +59,15 @@ This document provides some checklists in an environmentally friendly format for
 
 1. Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-   1. If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
+   * If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
-   1. If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
+   * If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
 1. Run all unit tests for the project in, which you are working. This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-   1. If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
+   * If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
-   1. If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
+   * If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
 1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
 
