@@ -19,9 +19,9 @@ This document provides some checklists in an environmentally friendly format for
 
 ## What to do when starting consultancy
 
-1. If the TG source is available:
+1. Update the TG source (if available):
 
-   1. Update it (generally from the develop branch).
+   1. ```$ git pull```
 
    1. ```$ mvn clean```
 
@@ -35,25 +35,27 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Refresh (press F5 or right-click and select Refresh from the popup menu).
 
-   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 1.6, click OK.
+   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the relevant modules, click OK.
 
    1. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
 
 1. Checkout or create the feature branch in, which you will be working.
 
-1. Update to ensure all changes have arrived: ```$ git pull```
+1. Update to ensure all changes have arrived:
 
-1. ```$ mvn clean```
+   1. ```$ git pull```
 
-1. ```$ mvn eclipse:clean```
+   1. ```$ mvn clean```
 
-1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+   1. ```$ mvn eclipse:clean```
 
-1. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgams-web-server, ttgams-web-ui).
+   1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
-1. Refresh (press F5 or right-click and select Refresh from the popup menu).
+   1. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgams-web-server, ttgams-web-ui).
 
-1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 7, click OK.
+   1. Refresh (press F5 or right-click and select Refresh from the popup menu).
+
+   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the relevant modules, click OK.
 
 1. Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
