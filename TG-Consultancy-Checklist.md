@@ -21,55 +21,55 @@ This document provides some checklists in an environmentally friendly format for
 
 1. If the TG source is available:
 
-   1.1. Update it (generally from the develop branch).
+   1. Update it (generally from the develop branch).
 
-   1.2. ```$ mvn clean```
+   1. ```$ mvn clean```
 
-   1.3. ```$ mvn eclipse:clean```
+   1. ```$ mvn eclipse:clean```
 
-   1.4. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+   1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
-   1.5. ```$ mvn clean install```
+   1. ```$ mvn clean install```
 
-   1.6. In Eclipse select all TG modules.
+   1. In Eclipse select all TG modules.
 
-   1.7. Refresh (press F5 or right-click and select Refresh from the popup menu).
+   1. Refresh (press F5 or right-click and select Refresh from the popup menu).
 
-   1.8. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 1.6, click OK.
+   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 1.6, click OK.
 
-   1.9. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
+   1. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
 
-2. Checkout or create the feature branch in, which you will be working.
+1. Checkout or create the feature branch in, which you will be working.
 
-3. Update to ensure all changes have arrived: ```$ git pull```
+1. Update to ensure all changes have arrived: ```$ git pull```
 
-4. ```$ mvn clean```
+1. ```$ mvn clean```
 
-5. ```$ mvn eclipse:clean```
+1. ```$ mvn eclipse:clean```
 
-6. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
-7. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgams-web-server, ttgams-web-ui).
+1. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgams-web-server, ttgams-web-ui).
 
-8. Refresh (press F5 or right-click and select Refresh from the popup menu).
+1. Refresh (press F5 or right-click and select Refresh from the popup menu).
 
-9. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 7, click OK.
+1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the modules from step 7, click OK.
 
-10. Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+1. Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-    10.1. If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
+   1. If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
-    10.2. If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
+   1. If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
-11. Run all unit tests for the project in, which you are working. This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+1. Run all unit tests for the project in, which you are working. This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-    11.1. If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
+   1. If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
-    11.2. If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
+   1. If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
-12. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
+1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
 
-13. Add the "in progress" GitHub issue label to the issue being addressed.
+1. Add the "in progress" GitHub issue label to the issue being addressed.
 
 -----------------------------------------------------------------------------
 
