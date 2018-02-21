@@ -85,11 +85,11 @@ This document provides some checklists in an environmentally friendly format for
 
    1.1. **Naming conventions**
 
-      1.1.1. Ensure that the word "ensure" is not used in unit test names.
+       1.1.1. Ensure that the word "ensure" is not used in unit test names.
 
-      1.1.2. Ensure that all field (property) names start with a lowercase character.
+       1.1.2. Ensure that all field (property) names start with a lowercase character.
 
-      1.1.3. Ensure that all method names start with a lowercase character.
+       1.1.3. Ensure that all method names start with a lowercase character.
 
    1.2. **Fetchings**
 
