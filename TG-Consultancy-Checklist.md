@@ -209,6 +209,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
 
+   1. Particularly in @Calculated expressions, such as `ifNull().<some expression>.then().val(Money.zero)`, use `Money.zero` (for Money) or `new BigDecimal("0.00")` for non-Money i.e. do not use `BigDecimal.ZERO` as this has a precision of 0 and might not produce the intended result.
+
    1. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
 
    1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
