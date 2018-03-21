@@ -147,6 +147,10 @@ This document provides some checklists in an environmentally friendly format for
 
         1. Ensure that the same master is displayed when clicking the insert button as when clicking the edit button for an existing row.
 
+        1. Ensure that desc is on a separate line in masters, especially when using a multi-line editor.
+
+        1. Double-check that small details, like spacing in menu and form titles, have been addressed.
+
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1. Ensure TODO items that are done have been removed from the ghoti.
