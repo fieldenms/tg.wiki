@@ -11,7 +11,6 @@ Web facing applications are exposed to a lot more risk than Intranet application
   4. [Reduced Sign-On instead of Single Sign-On](#reduced-sign-on-instead-of-single-sign-on)
   5. [Restoring a password](#restoring-a-password)
   6. [Authenticators](#authenticators)
-  7. [Suspending user sessions](#suspending-user-sessions)
 
 
 ## Server Authentication for User Protection
@@ -189,10 +188,6 @@ If an adversary would keep using the same trusted device then the only way to id
 
 In this case, there two possible scenarios -- the usage pattern analysis as before, or the legitimate user tries to access the system from the same trusted device where the authenticator was stolen from. The latter case can be easily identified as an attack due to the property of continuity for series identifiers. Basically, if a verified by HMAC code authenticator is presented, but a series identifier is no longer associated with the username (due to its regeneration upon every request) then all user sessions should be invalidated and an explicit login required. This would affect both the legitimate user and the adversary who was accessing the system with a stolen authenticator.
 
-### Suspending user sessions
+#### Deactivating users
 
-Users should be able to suspend their authenticators and resume them. Explicit login required in both cases, involving 2-factor authentication. This would enable users to suspend their known sessions with the systems when going to holidays, indicating to the system that no one should be authenticated by using the currently associated with user authenticators. This is relevant strictly for sessions on trusted devices where sessions may not expire for days.
-
-Authenticators do not get removed, just marked as suspended. The next time the user accesses the system by presenting one of the suspended authenticators, a login prompt would appear requiring the user to login explicitly. If correct credentials (including a pin code) are presented, the system resumes the current authenticator. After this, the user may use the system as usual, but all other authenticators remain suspended. The user may choose to resume the remaining authenticators by visiting a specially designed for this purpose area of the application. Otherwise, the user would need to be logged in explicitly from every device associated with the remaining suspended sessions. It is important to understand that suspended, but expired user sessions cannot be resumed, and an explicit login would be required to re-authenticate corresponding devices.
-
-System administrator should be able to suspend user sessions on their behalf. In addition, system administrators should have the functionality to lock user accounts, which would result in removal of all current authenticators and would prevent the user from logging explicitly. Users should be presented with a relevant message stating that their account has been locked out and its reason, which needs to be provided by the system administrator when performing a lock up.
+System administrators should have the functionality to lock user accounts, which would result in removal of all current authenticators and would prevent the user from logging explicitly. Users should be presented with a relevant message stating that their account has been locked out and its reason, which needs to be provided by the system administrator when performing a lock up.
