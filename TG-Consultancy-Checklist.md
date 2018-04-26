@@ -151,6 +151,8 @@ This document provides some checklists in an environmentally friendly format for
 
         1. Double-check that small details, like spacing in menu and form titles, have been addressed.
 
+        1. When designing Webui layouts for smaller masters, which do not need to take the most of the screen width, please refrain from specifying width in % and specify in (logical) pixels instead - this will ensure that the desired layout is consistent regardless of the screen resolution and browser zoom.
+
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1. Ensure TODO items that are done have been removed from the ghoti.
