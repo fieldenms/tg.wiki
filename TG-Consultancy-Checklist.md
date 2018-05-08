@@ -155,6 +155,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
+   1. Instead of using `BigDecimal.multiply(new BigDecimal("-1.0"))` it is possible to use `BigDecimal.negate()`.
+
    1. Ensure TODO items that are done have been removed from the ghoti.
 
    1. Ensure that any `System.out.println();` have been removed.
