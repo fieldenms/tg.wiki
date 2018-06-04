@@ -251,6 +251,12 @@ This document provides some checklists in an environmentally friendly format for
       }
       ```
 
+   1. Instead of `if (predicate() == false)` use `if (!predicate())` (and positive equivalent).
+
+   1. Instead of `if (expression) return false else return true` use `return !expression` (and positive equivalent).
+
+   1. Instead of `coPerson.currentPerson().getUser()` use `coPerson.getUser()`.
+
 1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 1. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
