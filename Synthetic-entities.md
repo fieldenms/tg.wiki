@@ -13,7 +13,7 @@ There are two situations where automatic fetching of `id` happens for `synthetic
 
 1. Synthetic entity has a key type, which is a `persistent entity`.
 
-2. Synthetic entity extends a `persistent entity`. `yieldAll()` could/should be used in the underlying EQL model in this case to avoid enumeration of all inherited properties for yielding manually.
+2. Synthetic entity extends a `persistent entity`. `yieldAll()` should be used in the underlying EQL model in this case to avoid enumeration of all inherited properties for yielding manually.
 
 In all other situations `id` is not fetched.
 
