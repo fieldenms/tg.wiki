@@ -97,39 +97,47 @@ This document provides some checklists in an environmentally friendly format for
 
       1. `@EntityTitle` is *not* necessary in the following situations:
 
-         ```@EntityTitle("Supplier")
+         ```java
+         @EntityTitle("Supplier")
          public class Supplier extends ...
 
          @EntityTitle("Cost Centre")
-         public class CostCentre extends ...```
+         public class CostCentre extends ...
+         ```
 
       1. `@EntityTitle` *is* necessary in the following situations:
 
-         ```@EntityTitle("PM Routine")
+         ```java
+         @EntityTitle("PM Routine")
          public class PmRoutine extends ...
 
          @EntityTitle("GL Transaction")
-         public class GlTransaction extends ...```
+         public class GlTransaction extends ...
+         ```
 
       1. `@Title` is *not* necessary in the following situations:
 
-         ```@IsProperty
+         ```java
+         @IsProperty
          @Title("Cost Centre")
          private CostCentre costCentre;
 
          @IsProperty
          @Title("Supplier")
-         private Supplier supplier;```
+         private Supplier supplier;
+         ```
 
       1. `@Title` *is* necessary in the following situations:
 
-         ```@IsProperty
+         ```java
+         @IsProperty
          @Title("Credit Account")
          private GlAccount crAccount;
 
          @IsProperty
          @Title("Quantity on Hand")
-         private Integer quantityOnHand;```
+         private Integer quantityOnHand;
+         ```
 
       1. All entity and property titles should follow capitalisation rules that are normally applied to titles of newspaper articles - http://grammar.yourdictionary.com/capitalization/rules-for-capitalization-in-titles.html
          There is even a website, which does this automagically - https://capitalizemytitle.com/
