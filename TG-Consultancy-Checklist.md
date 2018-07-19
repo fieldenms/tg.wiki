@@ -204,6 +204,8 @@ This document provides some checklists in an environmentally friendly format for
 
         1. When designing Webui layouts for smaller masters, which do not need to take the most of the screen width, please refrain from specifying width in % and specify in (logical) pixels instead - this will ensure that the desired layout is consistent regardless of the screen resolution and browser zoom.
 
+        1. Ensure that the centre webui layout dimensions are sufficient to display all criteria, and that there are no empty fields with "Element not found!" warnings.
+
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1. Instead of using `BigDecimal.multiply(new BigDecimal("-1.0"))` it is possible to use `BigDecimal.negate()`.
