@@ -206,6 +206,25 @@ This document provides some checklists in an environmentally friendly format for
 
         1. Ensure that the centre webui layout dimensions are sufficient to display all criteria, and that there are no empty fields with "Element not found!" warnings.
 
+   1. **Streaming**
+
+        1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+
+        1. The following anti-pattern should not be used:
+
+           ```java
+           try (final Stream<Something> stream = coSomething.stream(from(query).lightweight().model())) {
+               final List<Something> things = stream.collect(toList());
+               if (!things.contains(newThing)) {
+                   return failure(newThing, ERR_NOT_ACCEPTABLE_THING);
+               }
+           }
+           ```
+
+           Instead, check the existence of `newThing` during query generation and just check if query count equals 1.
+
+           Note that in the future method `co.exists(query)` will be provided.
+
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1. Instead of using `BigDecimal.multiply(new BigDecimal("-1.0"))` it is possible to use `BigDecimal.negate()`.
@@ -273,8 +292,6 @@ This document provides some checklists in an environmentally friendly format for
    1. Particularly in @Calculated expressions, such as `ifNull().<some expression>.then().val(Money.zero)`, use `Money.zero` (for Money) or `new BigDecimal("0.00")` for non-Money i.e. do not use `BigDecimal.ZERO` as this has a precision of 0 and might not produce the intended result.
 
    1. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
-
-   1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
    1. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
 
@@ -357,4 +374,3 @@ This document provides some checklists in an environmentally friendly format for
 ## TODO
 
 - [X] Nothing.
-
