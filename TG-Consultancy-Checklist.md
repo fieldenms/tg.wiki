@@ -229,75 +229,75 @@ This document provides some checklists in an environmentally friendly format for
 
       _Please note that _security_ is not a dirty word._
 
-      1. Now that bulk of the security tokens have been created and mapped, each issue has to take care of its own.
+      Now that bulk of the security tokens have been created and mapped, each issue has to take care of its own.
 
-         1. In the dao, ensure that the save() method is overridden and has the appropriate CanSave token, e.g.:
+      1. In the dao, ensure that the save() method is overridden and has the appropriate CanSave token, e.g.:
 
-            ```java
-            @Override
-            @SessionRequired
-            @Authorise(GlTransactionType_CanSave_Token.class)
-            public GlTransactionType save(final GlTransactionType entity) {
-                return super.save(entity);
-            }
-            ```
+         ```java
+         @Override
+         @SessionRequired
+         @Authorise(GlTransactionType_CanSave_Token.class)
+         public GlTransactionType save(final GlTransactionType entity) {
+             return super.save(entity);
+         }
+         ```
 
-         1. If deletion is supported, do the same for the batchDelete() method with a CanDelete token, e.g.:
+      1. If deletion is supported, do the same for the batchDelete() method with a CanDelete token, e.g.:
 
-            ```java
-            @Override
-            @SessionRequired
-            @Authorise(Address_CanDelete_Token.class)
-            public int batchDelete(final Collection<Long> entitiesIds) {
-                return defaultBatchDelete(entitiesIds);
-            }
-            ```
+         ```java
+         @Override
+         @SessionRequired
+         @Authorise(Address_CanDelete_Token.class)
+         public int batchDelete(final Collection<Long> entitiesIds) {
+             return defaultBatchDelete(entitiesIds);
+         }
+         ```
 
-         1. In 20160903-security-migration.sql ensure that rows are deleted from table SECURITY_ROLE_ASSOCIATION where the user does not have appropriate access in T64, e.g.:
+      1. In 20160903-security-migration.sql ensure that rows are deleted from table SECURITY_ROLE_ASSOCIATION where the user does not have appropriate access in T64, e.g.:
 
-            ```sql
-            DELETE FROM SECURITY_ROLE_ASSOCIATION
-             WHERE TOKEN LIKE '%GlTransactionType_CanSave_Token'
-               AND USER_ROLE NOT IN (SELECT U.USER_CODE
-              FROM USER_FUNCTIONS U INNER JOIN TRIDENT_FUNCTIONS F ON U.TF_REFNO = F.TF_REFNO
-             WHERE U.ALLOW = 'w' AND F.TF_DESC = 'GL Transaction Type Auto-verby')
-            GO
-            ```
+         ```sql
+         DELETE FROM SECURITY_ROLE_ASSOCIATION
+          WHERE TOKEN LIKE '%GlTransactionType_CanSave_Token'
+            AND USER_ROLE NOT IN (SELECT U.USER_CODE
+           FROM USER_FUNCTIONS U INNER JOIN TRIDENT_FUNCTIONS F ON U.TF_REFNO = F.TF_REFNO
+          WHERE U.ALLOW = 'w' AND F.TF_DESC = 'GL Transaction Type Auto-verby')
+         GO
+         ```
 
-         1. Implement a CanSave token, e.g. GlTransactionType_CanSave_Token.java:
+      1. Implement a CanSave token, e.g. GlTransactionType_CanSave_Token.java:
 
-            ```java
-            package fielden.security.tokens.persistent;
-            import [...]
+         ```java
+         package fielden.security.tokens.persistent;
+         import [...]
 
-            public class GlTransactionType_CanSave_Token extends AdministrationModuleToken {
-                private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(GlTransactionType.class).getKey();
-                public final static String TITLE = String.format(Template.SAVE.forTitle(), ENTITY_TITLE);
-                public final static String DESC = String.format(Template.SAVE.forDesc(), ENTITY_TITLE);
-            }
-            ```
+         public class GlTransactionType_CanSave_Token extends AdministrationModuleToken {
+             private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(GlTransactionType.class).getKey();
+             public final static String TITLE = String.format(Template.SAVE.forTitle(), ENTITY_TITLE);
+             public final static String DESC = String.format(Template.SAVE.forDesc(), ENTITY_TITLE);
+         }
+         ```
 
-         1. If deletion is supported, implement a CanDelete token, e.g. Address_CanDelete_Token.java:
+      1. If deletion is supported, implement a CanDelete token, e.g. Address_CanDelete_Token.java:
 
-            ```java
-            package fielden.security.tokens.persistent;
+         ```java
+         package fielden.security.tokens.persistent;
 
-            import [...]
+         import [...]
 
-            public class Address_CanDelete_Token extends StoresAndPurchasingModuleToken {
-                private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(Address.class).getKey();
-                public final static String TITLE = String.format(Template.DELETE.forTitle(), ENTITY_TITLE);
-                public final static String DESC = String.format(Template.DELETE.forDesc(), ENTITY_TITLE);
-            }
-            ```
+         public class Address_CanDelete_Token extends StoresAndPurchasingModuleToken {
+             private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(Address.class).getKey();
+             public final static String TITLE = String.format(Template.DELETE.forTitle(), ENTITY_TITLE);
+             public final static String DESC = String.format(Template.DELETE.forDesc(), ENTITY_TITLE);
+         }
+         ```
 
-         1. Remove references to the above CanSave and CanDelete tokens from tokens-to-skip-from-generation.txt.
+      1. Remove references to the above CanSave and CanDelete tokens from tokens-to-skip-from-generation.txt.
 
-         1. For menu invisibility, in file PreImportMasseur.java in method preMassageMenuInvisibility() add a reference to the new class in the appropriate place based on its appearance in the main menu, e.g.:
+      1. For menu invisibility, in file PreImportMasseur.java in method preMassageMenuInvisibility() add a reference to the new class in the appropriate place based on its appearance in the main menu, e.g.:
 
-            ```java
-            rwList.add(t2(t2(GlTransactionType.class, ""), t2(Modules.ADMINISTRATION, "'GL Transaction Type Auto-verby'")));
-            ```
+         ```java
+         rwList.add(t2(t2(GlTransactionType.class, ""), t2(Modules.ADMINISTRATION, "'GL Transaction Type Auto-verby'")));
+         ```
 
    1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
