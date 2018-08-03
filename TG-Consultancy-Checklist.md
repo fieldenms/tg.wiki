@@ -178,52 +178,128 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Unit tests**
 
-        1. Ensure that each decision path in the business rules is covered by a separate unit test.
+      1. Ensure that each decision path in the business rules is covered by a separate unit test.
 
-        1. Check that all assertions are appropriate, e.g. `assertTrue()` is asserting a simple boolean value, `assertEquals()` is asserting an expected results is the same as an actual result.
+      1. Check that all assertions are appropriate, e.g. `assertTrue()` is asserting a simple boolean value, `assertEquals()` is asserting an expected results is the same as an actual result.
 
-        1. Check that arguments to assertEquals() are in the correct order i.e. expected value first, actual value second.
+      1. Check that arguments to assertEquals() are in the correct order i.e. expected value first, actual value second.
 
-        1. Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
+      1. Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
 
-        1. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
+      1. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
-        1. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
+      1. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
 
    1. **Webui**
 
-        1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.
+      1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.
 
-        1. Ensure that all standard actions are present (e.g. insert, delete, sort, export).
+      1. Ensure that all standard actions are present (e.g. insert, delete, sort, export).
 
-        1. Ensure that the same master is displayed when clicking the insert button as when clicking the edit button for an existing row.
+      1. Ensure that the same master is displayed when clicking the insert button as when clicking the edit button for an existing row.
 
-        1. Ensure that desc is on a separate line in masters, especially when using a multi-line editor.
+      1. Ensure that desc is on a separate line in masters, especially when using a multi-line editor.
 
-        1. Double-check that small details, like spacing in menu and form titles, have been addressed.
+      1. Double-check that small details, like spacing in menu and form titles, have been addressed.
 
-        1. When designing Webui layouts for smaller masters, which do not need to take the most of the screen width, please refrain from specifying width in % and specify in (logical) pixels instead - this will ensure that the desired layout is consistent regardless of the screen resolution and browser zoom.
+      1. When designing Webui layouts for smaller masters, which do not need to take the most of the screen width, please refrain from specifying width in % and specify in (logical) pixels instead - this will ensure that the desired layout is consistent regardless of the screen resolution and browser zoom.
 
-        1. Ensure that the centre webui layout dimensions are sufficient to display all criteria, and that there are no empty fields with "Element not found!" warnings.
+      1. Ensure that the centre webui layout dimensions are sufficient to display all criteria, and that there are no empty fields with "Element not found!" warnings.
 
    1. **Streaming**
 
-        1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+      1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
-        1. The following anti-pattern should not be used:
+      1. The following anti-pattern should not be used:
 
-           ```java
-           try (final Stream<Something> stream = coSomething.stream(from(query).lightweight().model())) {
-               final List<Something> things = stream.collect(toList());
-               if (!things.contains(newThing)) {
-                   return failure(newThing, ERR_NOT_ACCEPTABLE_THING);
-               }
-           }
-           ```
+         ```java
+         try (final Stream<Something> stream = coSomething.stream(from(query).lightweight().model())) {
+             final List<Something> things = stream.collect(toList());
+             if (!things.contains(newThing)) {
+                 return failure(newThing, ERR_NOT_ACCEPTABLE_THING);
+             }
+         }
+         ```
 
-           Instead, check the existence of `newThing` during query generation and just check if query count equals 1.
+         Instead, check the existence of `newThing` during query generation and just check if query count equals 1.
 
-           Note that in the future method `co.exists(query)` will be provided.
+         Note that in the future method `co.exists(query)` will be provided.
+
+   1. **Security**
+
+      _Please note that _security_ is not a dirty word._
+
+      1. Now that bulk of the security tokens have been created and mapped, each issue has to take care of its own.
+
+         1. In the dao, ensure that the save() method is overridden and has the appropriate CanSave token, e.g.:
+
+            ```java
+            @Override
+            @SessionRequired
+            @Authorise(GlTransactionType_CanSave_Token.class)
+            public GlTransactionType save(final GlTransactionType entity) {
+                return super.save(entity);
+            }
+            ```
+
+         1. If deletion is supported, do the same for the batchDelete() method with a CanDelete token, e.g.:
+
+            ```java
+            @Override
+            @SessionRequired
+            @Authorise(Address_CanDelete_Token.class)
+            public int batchDelete(final Collection<Long> entitiesIds) {
+                return defaultBatchDelete(entitiesIds);
+            }
+            ```
+
+         1. In 20160903-security-migration.sql ensure that rows are deleted from table SECURITY_ROLE_ASSOCIATION where the user does not have appropriate access in T64, e.g.:
+
+            ```sql
+            DELETE FROM SECURITY_ROLE_ASSOCIATION
+             WHERE TOKEN LIKE '%GlTransactionType_CanSave_Token'
+               AND USER_ROLE NOT IN (SELECT U.USER_CODE
+              FROM USER_FUNCTIONS U INNER JOIN TRIDENT_FUNCTIONS F ON U.TF_REFNO = F.TF_REFNO
+             WHERE U.ALLOW = 'w' AND F.TF_DESC = 'GL Transaction Type Auto-verby')
+            GO
+            ```
+
+         1. Implement a CanSave token, e.g. GlTransactionType_CanSave_Token.java:
+
+            ```java
+            package fielden.security.tokens.persistent;
+            import [...]
+
+            public class GlTransactionType_CanSave_Token extends AdministrationModuleToken {
+                private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(GlTransactionType.class).getKey();
+                public final static String TITLE = String.format(Template.SAVE.forTitle(), ENTITY_TITLE);
+                public final static String DESC = String.format(Template.SAVE.forDesc(), ENTITY_TITLE);
+            }
+            ```
+
+         1. If deletion is supported, implement a CanDelete token, e.g. Address_CanDelete_Token.java:
+
+            ```java
+            package fielden.security.tokens.persistent;
+
+            import [...]
+
+            public class Address_CanDelete_Token extends StoresAndPurchasingModuleToken {
+                private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(Address.class).getKey();
+                public final static String TITLE = String.format(Template.DELETE.forTitle(), ENTITY_TITLE);
+                public final static String DESC = String.format(Template.DELETE.forDesc(), ENTITY_TITLE);
+            }
+            ```
+
+         1. Remove references to the above CanSave and CanDelete tokens from tokens-to-skip-from-generation.txt.
+
+         1. For menu invisibility, in file PreImportMasseur.java in method preMassageMenuInvisibility() add a reference to the new class in the appropriate place based on its appearance in the main menu, e.g.:
+
+            ```java
+            rwList.add(t2(t2(GlTransactionType.class, ""), t2(Modules.ADMINISTRATION, "'GL Transaction Type Auto-verby'")));
+            ```
+
+   1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
