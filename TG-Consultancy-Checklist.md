@@ -268,6 +268,7 @@ This document provides some checklists in an environmentally friendly format for
 
          ```java
          package fielden.security.tokens.persistent;
+
          import [...]
 
          public class GlTransactionType_CanSave_Token extends AdministrationModuleToken {
