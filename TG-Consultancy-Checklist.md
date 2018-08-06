@@ -374,7 +374,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
 
-   1. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.
+   1. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.  Also see [this commit](https://github.com/fieldenms/TTGAMS/commit/a49090cf98a2803d86a41aa734713c52874dcd08).
 
    1. Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
 
