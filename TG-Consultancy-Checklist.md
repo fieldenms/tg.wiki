@@ -273,8 +273,8 @@ This document provides some checklists in an environmentally friendly format for
 
          public class GlTransactionType_CanSave_Token extends AdministrationModuleToken {
              private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(GlTransactionType.class).getKey();
-             public final static String TITLE = String.format(Template.SAVE.forTitle(), ENTITY_TITLE);
-             public final static String DESC = String.format(Template.SAVE.forDesc(), ENTITY_TITLE);
+             public final static String TITLE = format(Template.SAVE.forTitle(), ENTITY_TITLE);
+             public final static String DESC = format(Template.SAVE.forDesc(), ENTITY_TITLE);
          }
          ```
 
@@ -287,8 +287,8 @@ This document provides some checklists in an environmentally friendly format for
 
          public class Address_CanDelete_Token extends StoresAndPurchasingModuleToken {
              private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(Address.class).getKey();
-             public final static String TITLE = String.format(Template.DELETE.forTitle(), ENTITY_TITLE);
-             public final static String DESC = String.format(Template.DELETE.forDesc(), ENTITY_TITLE);
+             public final static String TITLE = format(Template.DELETE.forTitle(), ENTITY_TITLE);
+             public final static String DESC = format(Template.DELETE.forDesc(), ENTITY_TITLE);
          }
          ```
 
