@@ -192,7 +192,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Webui**
 
-      1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.  The browser windows should be reduced in size horizontalls until the horizontal scroll bar just appears, and the column titles checked.
+      1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.  The browser window should be reduced in size horizontally until the horizontal scroll bar just appears, and the column titles checked.
 
       1. Ensure that all standard actions are present (e.g. insert, delete, sort, export).
 
