@@ -208,6 +208,8 @@ This document provides some checklists in an environmentally friendly format for
 
       1. Ensure that the centre webui layout dimensions are sufficient to display all criteria, and that there are no empty fields with "Element not found!" warnings.
 
+      1. When adding menu items to a compound master, ensure that the `Open<class>ActionDao` constructor includes a call to `addViewBinding()` for the new menu item (to ensure that the icons turn blue when the compound master is opened and there is data present).
+
    1. **Streaming**
 
       1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
