@@ -41,7 +41,7 @@ This document provides some checklists in an environmentally friendly format for
 
 1. [Checkout](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#switching-to-an-existing-branch) or [create](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#creating-a-new-branch) the feature branch in, which you will be working.
 
-1. Update to ensure all changes have arrived:
+1. Update TTGAMS to ensure all changes have arrived:
 
    1. ```$ git pull```
 
