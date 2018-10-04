@@ -236,14 +236,17 @@ This document provides some checklists in an environmentally friendly format for
       1. Most streams, and all streams involving database queries, must be wrapped in try (), for example:
 
          ```java
-         final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
+         try (final Stream<StocktakeDetail> stream = co(StocktakeDetail.class).stream(qem)) {
              stream.forEach(stocktakeDetail -> {
                   // do something with stocktakeDetail
              });
          }
          ```
 
-   1. **Security**
+        try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
+        try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
+
+1. **Security**
 
       _Please note that _security_ is not a dirty word._
 
