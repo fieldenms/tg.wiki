@@ -233,6 +233,16 @@ This document provides some checklists in an environmentally friendly format for
 
          Note that in the future method `co.exists(query)` will be provided.
 
+      1. Most streams, and all streams involving database queries, must be wrapped in try (), for example:
+
+         ```java
+         final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
+             stream.forEach(stocktakeDetail -> {
+                  // do something with stocktakeDetail
+             });
+         }
+         ```
+
    1. **Security**
 
       _Please note that _security_ is not a dirty word._
