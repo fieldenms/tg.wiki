@@ -246,7 +246,7 @@ This document provides some checklists in an environmentally friendly format for
         try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
         try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
 
-1. **Security**
+   1. **Security**
 
       _Please note that _security_ is not a dirty word._
 
