@@ -39,8 +39,6 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
 
-1. [Checkout](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#switching-to-an-existing-branch) or [create](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#creating-a-new-branch) the feature branch in, which you will be working.
-
 1. Update TTGAMS to ensure all changes have arrived:
 
    1. ```$ git pull```
@@ -56,6 +54,8 @@ This document provides some checklists in an environmentally friendly format for
    1. Refresh (press F5 or right-click and select Refresh from the popup menu).
 
    1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the relevant modules, click OK.
+
+1. [Checkout](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#switching-to-an-existing-branch) or [create](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#creating-a-new-branch) the feature branch in, which you will be working.
 
 1. Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
