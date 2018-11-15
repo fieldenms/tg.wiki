@@ -320,7 +320,10 @@ This document provides some checklists in an environmentally friendly format for
       1. In T64 identify the relevant security string, and then the list of user classes allowed write access to that feature, for example:
 
          ```sql
-         select * from user_functions where tf_refno in (select tf_refno from trident_functions where tf_desc = 'Personnel Utilities') and allow = 'w' order by user_code
+         SELECT * FROM USER_FUNCTIONS
+             WHERE TF_REFNO IN (SELECT TF_REFNO FROM TRIDENT_FUNCTIONS WHERE TF_DESC = 'Personnel Utilities') AND
+                   ALLOW = 'w'
+             ORDER BY USER_CODE
          ```
 
          This example results in:
