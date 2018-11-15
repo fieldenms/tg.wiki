@@ -218,14 +218,15 @@ This document provides some checklists in an environmentally friendly format for
 
          ```sql
          INSERT INTO WEBMENUITEMINVISIBILITY_(_ID, _VERSION, OWNER_, MENUITEMURI_, CREATEDDATE_)
-             SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, _ID, 'Users%20%2F%20Personnel/Personnel/Person%20Replacement', GETDATE()
-                 FROM USER_
-                 WHERE BASEDONUSER_ is null
+            SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, _ID, 'Users%20%2F%20Personnel/Personnel/Person%20Replacement', GETDATE()
+               FROM USER_
+               WHERE BASE_ = 'Y'
+               AND KEY_ NOT IN ('ADMIN_BASE', 'TRIDENT_BASE')
          ```
 
          _The value for MENUITEMURI_ is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
 
-         _Note that this populates menu invisibility for all base users i.e. where basedonuser is null._
+         _Note that this populates menu invisibility for all base users except those who have write access to the feature (see the section on security for determining who has write access)._
 
    1. **Streaming**
 
