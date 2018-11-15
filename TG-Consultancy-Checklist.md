@@ -225,7 +225,7 @@ This document provides some checklists in an environmentally friendly format for
 
          _The value for MENUITEMURI_ is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
 
-         _Note that this populates menu invisibility for all base users i.e. where basedonuser_ is null._
+         _Note that this populates menu invisibility for all base users i.e. where basedonuser is null._
 
    1. **Streaming**
 
@@ -319,22 +319,28 @@ This document provides some checklists in an environmentally friendly format for
 
       1. In T64 identify the relevant security string, and then the list of user classes allowed write access to that feature, for example:
 
-         ```select * from user_functions where tf_refno in (select tf_refno from trident_functions where tf_desc = 'Personnel Utilities') and allow = 'w' order by user_code```
+         ```sql
+         select * from user_functions where tf_refno in (select tf_refno from trident_functions where tf_desc = 'Personnel Utilities') and allow = 'w' order by user_code
+         ```
 
          This example results in:
 
-         ```USER_CODE   TF_REFNO    ALLOW
+         ```
+         USER_CODE   TF_REFNO    ALLOW
          ADMIN       904         w
          SUPER_TI    904         w
          SUPERUSE    904         w
-         TRIDENT     904         w```
+         TRIDENT     904         w
+         ```
 
       1. In the newly created SQL script cconstruct an SQL insert statement like this (specifying the new token and the list of user codes identified above):
 
-         ```INSERT INTO SecurityRoleAssociation_(_ID, _VERSION, SECURITYTOKEN_, ROLE_, CREATEDDATE_)
-         SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, 'fielden.security.tokens.persistent.PersonReplacement_CanSave_Token', _ID, GETDATE()
-            FROM USER_ROLE
-            WHERE KEY_ in ('ADMIN', 'SUPER_TI', 'SUPERUSE', 'TRIDENT')```
+         ```sql
+         INSERT INTO SecurityRoleAssociation_(_ID, _VERSION, SECURITYTOKEN_, ROLE_, CREATEDDATE_)
+             SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, 'fielden.security.tokens.persistent.PersonReplacement_CanSave_Token', _ID, GETDATE()
+                 FROM USER_ROLE
+                 WHERE KEY_ in ('ADMIN', 'SUPER_TI', 'SUPERUSE', 'TRIDENT')
+         ```
 
    1. **Database changes**
 
