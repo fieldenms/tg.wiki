@@ -353,7 +353,7 @@ This document provides some checklists in an environmentally friendly format for
 
          1. Run PopulateDb on, say, a consultancy database.
 
-         1. Connect to the consultancy database with MSSQL tools, locate the database and table and select "Script - Create Table" to generate an SQL script to create the table.  For convenience it can be sent to the clipboard (one of the popup menu options) and pasted into the newly created SQL script.
+         1. Connect to the consultancy database with MSSQL tools, locate the database and table and select "Script - Create Table" to generate an SQL script to create the table.  For convenience it can be sent immediately to the clipboard (one of the popup menu options) and pasted into the newly created SQL script.
 
          1. Remove the "USE" statement at the top of the script.
 
