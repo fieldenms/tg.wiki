@@ -214,6 +214,17 @@ This document provides some checklists in an environmentally friendly format for
 
       1. Do not include unused icons in the iconsets.
 
+      1. For menu invisibility, create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql and add a line like:
+
+         ```INSERT INTO WEBMENUITEMINVISIBILITY_(_ID, _VERSION, OWNER_, MENUITEMURI_, CREATEDDATE_)
+         SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, _ID, 'Users%20%2F%20Personnel/Personnel/Person%20Replacement', GETDATE()
+             FROM USER_
+             WHERE BASEDONUSER_ is null```
+
+         _The value for MENUITEMURI_ is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
+
+         _Note that this populates menu invisibility for all base users i.e. where basedonuser_ is null._
+
    1. **Streaming**
 
       1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
@@ -274,17 +285,6 @@ This document provides some checklists in an environmentally friendly format for
          }
          ```
 
-      1. In 20160903-security-migration.sql ensure that rows are deleted from table SECURITY_ROLE_ASSOCIATION where the user does not have appropriate access in T64, e.g.:
-
-         ```sql
-         DELETE FROM SECURITY_ROLE_ASSOCIATION
-          WHERE TOKEN LIKE '%GlTransactionType_CanSave_Token'
-            AND USER_ROLE NOT IN (SELECT U.USER_CODE
-           FROM USER_FUNCTIONS U INNER JOIN TRIDENT_FUNCTIONS F ON U.TF_REFNO = F.TF_REFNO
-          WHERE U.ALLOW = 'w' AND F.TF_DESC = 'GL Transaction Type Auto-verby')
-         GO
-         ```
-
       1. Implement a CanSave token, e.g. GlTransactionType_CanSave_Token.java:
 
          ```java
@@ -313,13 +313,40 @@ This document provides some checklists in an environmentally friendly format for
          }
          ```
 
-      1. Remove references to the above CanSave and CanDelete tokens from tokens-to-skip-from-generation.txt.
+      1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
 
-      1. For menu invisibility, in file PreImportMasseur.java in method preMassageMenuInvisibility() add a reference to the new class in the appropriate place based on its appearance in the main menu, e.g.:
+      1. In T64 identify the relevant security string, and then the list of user classes allowed write access to that feature, for example:
 
-         ```java
-         rwList.add(t2(t2(GlTransactionType.class, ""), t2(Modules.ADMINISTRATION, "'GL Transaction Type Auto-verby'")));
-         ```
+         ```select * from user_functions where tf_refno in (select tf_refno from trident_functions where tf_desc = 'Personnel Utilities') and allow = 'w' order by user_code```
+
+         This example results in:
+
+         ```USER_CODE   TF_REFNO    ALLOW
+         ADMIN       904         w
+         SUPER_TI    904         w
+         SUPERUSE    904         w
+         TRIDENT     904         w```
+
+      1. In the newly created SQL script cconstruct an SQL insert statement like this (specifying the new token and the list of user codes identified above):
+
+         ```INSERT INTO SecurityRoleAssociation_(_ID, _VERSION, SECURITYTOKEN_, ROLE_, CREATEDDATE_)
+         SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, 'fielden.security.tokens.persistent.PersonReplacement_CanSave_Token', _ID, GETDATE()
+            FROM USER_ROLE
+            WHERE KEY_ in ('ADMIN', 'SUPER_TI', 'SUPERUSE', 'TRIDENT')```
+
+   1. **Database changes**
+
+      1. If a new entity is created, the corresponding database table must be created.
+
+         1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
+
+         1. Run PopulateDb on, say, a consultancy database.
+
+         1. Connect to the consultancy database with MSSQL tools, locate the database and table and select "Script - Create Table" to generate an SQL script to create the table.  For convenience it can be sent to the clipboard (one of the popup menu options) and pasted into the newly created SQL script.
+
+         1. Remove the "USE" statement at the top of the script.
+
+      1. If an entity is altered e.g. a new property is added, the above steps for a new entity should be followed, but the "CREATE TABLE" statement should be changed to "ALTER TABLE" and only the changes reflected in the script.
 
    1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
