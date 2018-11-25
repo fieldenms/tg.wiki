@@ -71,6 +71,8 @@ This document provides some checklists in an environmentally friendly format for
 
 1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
 
+1. If schema changes are anticipated, using MSSQL tools connect to the database against, which PopulateDb was just run, and extract the full schema.  This can be used later when constructing schema update SQL statements by comparing it with the latest schema from a working consultancy database.
+
 1. Add the "in progress" GitHub issue label to the issue being addressed.
 
 -----------------------------------------------------------------------------
