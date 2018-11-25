@@ -360,6 +360,8 @@ This document provides some checklists in an environmentally friendly format for
 
       1. If an entity is altered e.g. a new property is added, the above steps for a new entity should be followed, but the "CREATE TABLE" statement should be changed to "ALTER TABLE" and only the changes reflected in the script.
 
+      1. Create a copy of the most recent production database and run any SQL scripts against it to ensure correct functionality.
+
    1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
