@@ -339,7 +339,7 @@ This document provides some checklists in an environmentally friendly format for
          TRIDENT     904         w
          ```
 
-      1. In the newly created SQL script cconstruct an SQL insert statement like this (specifying the new token and the list of user codes identified above):
+      1. In the newly created SQL script construct an SQL insert statement like this (specifying the new token and the list of user codes identified above):
 
          ```sql
          INSERT INTO SecurityRoleAssociation_(_ID, _VERSION, SECURITYTOKEN_, ROLE_, CREATEDDATE_)
