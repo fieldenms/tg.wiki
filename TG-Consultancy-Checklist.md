@@ -232,7 +232,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Streaming**
 
-      1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+      1. Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise ensure that streaming is used (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
       1. The following anti-pattern should not be used:
 
@@ -247,7 +247,14 @@ This document provides some checklists in an environmentally friendly format for
 
          Instead, check the existence of `newThing` during query generation and just check if query count equals 1.
 
-         Note that in the future method `co.exists(query)` will be provided.
+         Alternatively use method `co.exists(query)`, for example:
+
+         ```java
+         final EntityResultQueryModel<Rotable> qRotable = select(Rotable.class).where()
+                 .prop("rotablePart").eq().val(rotablePart012382).and()
+                 .prop("serialNo").eq().val(serialNo).model();
+         assertTrue(co(Rotable.class).exists(qRotable));
+         ```
 
       1. Most streams, and all streams involving database queries, must be wrapped in try (), for example:
 
