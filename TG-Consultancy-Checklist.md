@@ -232,7 +232,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Streaming**
 
-      1. Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise ensure that streaming is used (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+      1. Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise use streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
       1. The following anti-pattern should not be used:
 
