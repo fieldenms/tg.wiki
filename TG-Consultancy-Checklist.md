@@ -379,6 +379,24 @@ This document provides some checklists in an environmentally friendly format for
 
          Then an SQL script needs to be included to recalculate refcount.
 
+         For example, such an SQL script might resemble this:
+
+         ```sql
+         BEGIN TRANSACTION;
+
+         UPDATE Rotable_ SET REFCOUNT_ = 0;
+
+         UPDATE Rotable_ SET REFCOUNT_ = REFCOUNT_
+           + (SELECT COUNT(*) FROM Equipment_ AS DEPENDENT_
+              WHERE DEPENDENT_.ACTIVE_ = 'Y' AND
+                    DEPENDENT_.Rotable_ = Rotable_._ID
+             )
+          WHERE ACTIVE_ = 'Y';
+
+         COMMIT WORK;
+         GO
+         ```
+
    1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
