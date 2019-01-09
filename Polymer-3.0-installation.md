@@ -1,12 +1,12 @@
-This article describes steps one-by-one how to install Polymer 3.0.
+This article describes how to install Polymer 3.0.
 
 Before you install Polymer you should make sure that all prerequisites were properly installed and their versions are supported by Polymer.
 
 ### Install the Polymer 3.0 prerequisites
 
-1. Install Git the detail information about how to install git is here: [Install Git](https://git-scm.com/download/)
+1. Install Git the detail information about how to install git can be find here: [Install Git](https://git-scm.com/download/)
 
-2. Install npm and Node.js. Currently Polymer supports node 8.x and 10.x versions and npm v3 or newer. If you have previously installed node and npm, please make sure that your version is supported, and update them if it is not. There are two options how you can install Node.js and npm:
+2. Install npm and Node.js. Currently Polymer supports node 8.x and 10.x versions and npm v3 or newer. If you have previously installed node and npm, please make sure that their versions are supported, and update them otherwise. You can choose one of the options below to install Node.js and npm:
     * Download and install binaries. Detail documentation can be found here: [Download Node](https://nodejs.org/en/download/) and here: [Node installation instruction](https://github.com/nodejs/help/wiki/Installation). If you follow this instruction please do create links as it was described here: [Create node links](https://github.com/nodejs/help/wiki/Installation#to-create-a-sudo-link)
     * Install Node.js using Node Version Manager. The detail documentation is here: [Install Node via nvm](https://nodesource.com/blog/installing-node-js-tutorial-using-nvm-on-mac-os-x-and-ubuntu/).
 
@@ -17,6 +17,10 @@ Before you install Polymer you should make sure that all prerequisites were prop
     `npm -v`
 
 ### Install Polymer CLI
-Install Polymer CLI using the following command: `npm install -g polymer-cli`. In some cases when you encountered with problem during polymer installation, you should try this command: `sudo npm install -g polymer-cli` and as the last resort, if the previous command didn't work, use this one: `sudo npm install --unsafe-perm=true -g polymer-cli`.
+Install Polymer CLI using the following command: `npm install -g polymer-cli`. If the previous command caused an exception, then please try this command: `sudo npm install -g polymer-cli` and as the last resort, use this one: `sudo npm install --unsafe-perm=true -g polymer-cli`. After that please make sure that polymer was installed properly, to do that please restart the terminal and type: `polymer --version`. If you can see the Polymer-CLI version then everything is fine, otherwise you can create a link for the installed polymer. In order to do that you should know where it was installed. The next command: `npm root -g` will print out the path to the global npm directory where all global packages should be installed. Then create link using this command:
+
+`sudo ln -s $GLOBAL_NPM_PATH/polymer-cli/bin/polymer.js /usr/bin/polymer`
+
+replacing `$GLOBAL_NPM_PATH` with the path received by the previous command.
 
 In order to install polymer on windows please follow this [Instruction in section: Installing Polymer CLI pre-requisites on Windows 10](https://polymer-library.polymer-project.org/3.0/docs/tools/polymer-cli) 
