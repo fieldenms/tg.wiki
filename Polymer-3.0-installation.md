@@ -4,10 +4,10 @@ Before you install Polymer you should make sure that all prerequisites were prop
 
 ### Install the Polymer 3.0 prerequisites
 
-1. Install Git the detail information about how to install git can be find here: [Install Git](https://git-scm.com/download/)
+1. Install Git, the detail information about how to install git can be fond here: [Install Git](https://git-scm.com/download/)
 
 2. Install npm and Node.js. Currently Polymer supports node 8.x and 10.x versions and npm v3 or newer. If you have previously installed node and npm, please make sure that their versions are supported, and update them otherwise. You can choose one of the options below to install Node.js and npm:
-    * Download and install binaries. Detail documentation can be found here: [Download Node](https://nodejs.org/en/download/) and here: [Node installation instruction](https://github.com/nodejs/help/wiki/Installation). If you follow this instruction please do create links as it was described here: [Create node links](https://github.com/nodejs/help/wiki/Installation#to-create-a-sudo-link)
+    * Download and install binaries. Detail documentation can be found here: [Download Node](https://nodejs.org/en/download/) and here: [Node installation instruction](https://github.com/nodejs/help/wiki/Installation). If you followed this instruction please do create links as it was described here: [Create node links](https://github.com/nodejs/help/wiki/Installation#to-create-a-sudo-link)
     * Install Node.js using Node Version Manager. The detail documentation is here: [Install Node via nvm](https://nodesource.com/blog/installing-node-js-tutorial-using-nvm-on-mac-os-x-and-ubuntu/).
 
    For those who has previously installed node and wants to update to newer version please see this instruction:[Update node and npm](https://www.hostingadvice.com/how-to/update-node-js-latest-version/). To make sure that you have installed supported versions of Node.js and npm please run next commands and see the versions:
