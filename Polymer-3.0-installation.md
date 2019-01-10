@@ -23,4 +23,8 @@ Install Polymer CLI using the following command: `npm install -g polymer-cli`. I
 
 replacing `$GLOBAL_NPM_PATH` with the path received by the previous command.
 
-In order to install polymer on windows please follow this [Instruction in section: Installing Polymer CLI pre-requisites on Windows 10](https://polymer-library.polymer-project.org/3.0/docs/tools/polymer-cli) 
+In order to install polymer on windows please follow this [Instruction in section: Installing Polymer CLI pre-requisites on Windows 10](https://polymer-library.polymer-project.org/3.0/docs/tools/polymer-cli)
+
+### Install Polymer components
+
+In order to install or update Polymer and its components to use them in TG application one may `cd` to `platform-web-ui/src/main/resources` directory and run `install-polymer.sh` (for linux) or `install-polymer.bat` (for Windows) script.
