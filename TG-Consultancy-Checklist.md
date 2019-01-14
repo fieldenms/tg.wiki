@@ -397,8 +397,6 @@ This document provides some checklists in an environmentally friendly format for
          GO
          ```
 
-   1. Ensure that deprecated method getAllEntities() is not used.  This has been supplanted by streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
-
    1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1. Instead of inheriting a property (e.g. `active`) from an ancestor class in order to apply a default, the default can be provided in method `new_()` in the dao.
