@@ -503,6 +503,8 @@ This document provides some checklists in an environmentally friendly format for
 
    1. When enhancing partial query conditions as part of query enhancers and value matchers, exercise caution and care when adding `.or()` condition.  Partial queries constructed outside these enhancers and matchers may already have some conditions constructed using `.and()` conditions - adding `.or()` condition is most likely to produce undesired results.
 
+   1. Instead of declaring a new `ERR_REQUIRED = "Required property [%s] is not specified for entity [%s]."`, reuse the one now available in `MetaProperty` i.e. `MetaProperty.ERR_REQUIRED`.
+
 1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 1. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
