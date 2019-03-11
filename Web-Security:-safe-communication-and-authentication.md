@@ -25,7 +25,7 @@ The HTTP protocol over TLS (Transport Layer Security, aka SSL, Secure Sockets La
 
 ### How HTTPS works
 
-Without going to much into the details, it is beneficial to have a general understanding of the HTTPS security and how it actually makes communication safe. There are two parts to the TLS mechanism. One has todo with encrypting the communication channel, another has to do with certification, which identifies the server as the entity it claims to be. Let's start with channel encryption.
+Without going too much into the details, it is beneficial to have a general understanding of the HTTPS security and how it actually makes communication safe. There are two parts to the TLS mechanism. One has todo with encrypting the communication channel, another has to do with certification, which identifies the server as the entity it claims to be. Let's start with channel encryption.
 
 #### Channel encryption
 
