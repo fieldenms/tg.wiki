@@ -108,7 +108,7 @@ A better approach would be to slow down the rate at which passwords can be prese
 
 ### Reduced Sign-On instead of Single Sign-On
 
-A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) states for following about the very nature of single sign-on (SSO):
+A quote from a Wikipedia [entry](http://en.wikipedia.org/wiki/Single_sign-on) states the following about the very nature of single sign-on (SSO):
 
 > Single sign-on (SSO) is a property of access control of multiple related, but independent software systems. With this property a user logs in once and gains access to all systems without being prompted to log in again at each of them. 
 
