@@ -543,17 +543,17 @@ This document provides some checklists in an environmentally friendly format for
 
 ## What to do when criticising a pull request
 
-_If any of the steps undergo ugprade, report to the author of the pull request and request rectification._
+_If any of the steps undergo upgrade, report to the author of the pull request and request rectification._
 
 1. Update the feature branch from the develop branch (even if there are no conflicts).
 
-1. Perform a mvn build/compile/install for all affected modules - ensure everything succeeds.
+1. Perform, variously, a mvn build/compile/install for all dependencies and affected repositories - ensure everything succeeds.
 
 1. Run PopulateDb for the project - ensure it succeeds.
 
 1. Run all unit tests for the project (e.g. `mvn test`) - ensure all tests pass.
 
-1. Run the application and check, front end, whetner it seems that the fundamental requirements in the issue have been addressed.
+1. Run the application and check, front end, whether it seems that the fundamental requirements in the issue have been addressed.
 
 1. Run through the [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request) checks and ensure that everything has been attended to.
 
@@ -563,7 +563,7 @@ _If any of the steps undergo ugprade, report to the author of the pull request a
 
    1. For individual lines of ghoti:
 
-      1. On the GitHub web page, click on a commit hash to review ghoti changes.
+      1. Scroll down the pull request details page in GitHub and locate a commit to be reviewed - click the link to see commit details including ghoti changes.
 
       1. Move the mouse pointer just to the right of the line number for a line of interesting ghoti - a white on blue "+" button should appear.  Click it.
 
@@ -581,7 +581,7 @@ _If any of the steps undergo ugprade, report to the author of the pull request a
 
 1. Scroll down the pull request details page in GitHub and locate where the `user started a review` text appears.
 
-1. Under the preamble comment text field are radio buttons to simply add a comment, approve the pull request, or request changes.  Select the appropriate radio button and click the `Submit review` button.
+1. Under the preamble comment text field are radio buttons to simply add a comment, approve the pull request, or request changes (seen in the above image).  Select the appropriate radio button and click the `Submit review` button.
 
 -----------------------------------------------------------------------------
 
