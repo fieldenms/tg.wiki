@@ -435,7 +435,7 @@ This document provides some checklists in an environmentally friendly format for
       final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
       ```
 
-   1. Ensure that your ghoti complies with the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
+   1. Ensure that your ghoti complies with the [SOLID principle](https://en.wikipedia.org/wiki/SOLID).
 
    1. Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
 
