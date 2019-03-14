@@ -551,7 +551,7 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. Run PopulateDb for the project - ensure it succeeds.
 
-1. Run all unit tests for the project (e.g. `mvn test`) - ensure all tests pass.
+1. Run all unit tests for the project (e.g. `mvn clean test`) - ensure all tests pass.
 
 1. Run the application and check, front end, whether it seems that the fundamental requirements in the issue have been addressed.
 
