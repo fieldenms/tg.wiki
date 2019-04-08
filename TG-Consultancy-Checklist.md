@@ -182,7 +182,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Unit tests**
 
-      1. Ensure that each decision path in the traininess rules is covered by a separate unit test.
+      1. Ensure that each decision path in the business rules is covered by a separate unit test.
 
       1. Check that all assertions are appropriate, e.g. `assertTrue()` is asserting a simple boolean value, `assertEquals()` is asserting an expected results is the same as an actual result.
 
@@ -465,7 +465,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Particularly in @Calculated expressions, such as `ifNull().<some expression>.then().val(Money.zero)`, use `Money.zero` (for Money) or `new BigDecimal("0.00")` for non-Money i.e. do not use `BigDecimal.ZERO` as this has a precision of 0 and might not produce the intended result.
 
-   1. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. traininess logic and unit tests) should be implemented in the dao.
+   1. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
 
    1. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
 
