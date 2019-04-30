@@ -505,6 +505,10 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Instead of declaring a new `ERR_REQUIRED = "Required property [%s] is not specified for entity [%s]."`, reuse the one now available in `MetaProperty` i.e. `MetaProperty.ERR_REQUIRED`.
 
+   1. Ensure that `@SessionRequired` annotations are not applied to methods, which are `private` - the methods must be at least `protected` or `public`.
+
+   1. Ensure that `@SessionRequired` annotations are not applied to methods of classes, which do not implement `ISessionEnabled` interface.
+
 1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
 1. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
