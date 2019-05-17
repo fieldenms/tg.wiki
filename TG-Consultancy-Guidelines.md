@@ -3,46 +3,47 @@
 ## Contents
 
 1. [Abstract](#abstract)
-2. [Prerequisites](#prerequisites)
-3. [Configuration of Eclipse](#configuration-of-eclipse)
+1. [Prerequisites](#prerequisites)
+1. [Configuration of Eclipse](#configuration-of-eclipse)
   1. [Install code completion template into Eclipse](#install-code-completion-template-into-eclipse)
-  2. [Install code formatting template into Eclipse](#install-code-formatting-template-into-eclipse)
-  3. [Configure Eclipse save actions](#configure-eclipse-save-actions)
-  4. [Registering a new JRE](#registering-a-new-jre)
-  5. [Setupping Maven](#setupping-maven)
-4. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
-5. [Creating a new TG-based application from the archetype](#creating-a-new-tg-based-application-from-the-archetype)
-6. [Importing a new project into Eclipse](#importing-a-new-project-into-eclipse)
-7. [Initially retrieving a project from GitHub via command line](#initially-retrieving-a-project-from-github-via-command-line)
-8. [Initially retrieving a project from GitHub not via command line](#initially-retrieving-a-project-from-github-not-via-command-line)
-9. [Updating an existing project from GitHub via command line](#updating-an-existing-project-from-github-via-command-line)
-10. [Updating an existing project from GitHub not via command line](#updating-an-existing-project-from-github-not-via-command-line)
-11. [Committing changes to GitHub via command line](#committing-changes-to-github-via-command-line)
-12. [Committing changes to GitHub not via command line](#committing-changes-to-github-not-via-command-line)
-13. [Eclipse keyboard shortcuts](#eclipse-keyboard-shortcuts)
-14. [Useful TG functions or shortcuts](#useful-tg-functions-or-shortcuts)
-15. [Adding a property to a class](#adding-a-property-to-a-class)
-16. [Adding a unit test](#adding-a-unit-test)
-17. [Displaying a newly added property in the UI](#displaying-a-newly-added-property-in-the-ui)
-18. [Adding a new package](#adding-a-new-package)
-19. [Creating a new Master entity (class)](#creating-a-new-master-entity-class)
-20. [Creating a new One-2-Many entity (class)](#creating-a-new-one-2-many-entity-class)
-21. [Adding a validator](#adding-a-validator)
-22. [Adding an after change handler](#adding-an-after-change-handler)
-23. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
-24. [Auto-generating a key](#auto-generating-a-key)
-25. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
-26. [Commit message format](#commit-message-format)
-27. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
-28. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
-29. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
-30. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
-31. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
-32. [Upon the use of @Dependent](#upon-the-use-of-dependent)
-33. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
-34. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
-35. [How to create customised icon in TG](#how-to-create-customised-icon-in-tg)
-36. [TODO](#todo)
+  1. [Install code formatting template into Eclipse](#install-code-formatting-template-into-eclipse)
+  1. [Configure Eclipse save actions](#configure-eclipse-save-actions)
+  1. [Registering a new JRE](#registering-a-new-jre)
+  1. [Setupping Maven](#setupping-maven)
+1. [Checkout/update tg-app-archetype](#checkoutupdate-tg-app-archetype)
+1. [Creating a new TG-based application from the archetype](#creating-a-new-tg-based-application-from-the-archetype)
+1. [Importing a new project into Eclipse](#importing-a-new-project-into-eclipse)
+1. [Initially retrieving a project from GitHub via command line](#initially-retrieving-a-project-from-github-via-command-line)
+1. [Initially retrieving a project from GitHub not via command line](#initially-retrieving-a-project-from-github-not-via-command-line)
+1. [Updating an existing project from GitHub via command line](#updating-an-existing-project-from-github-via-command-line)
+1. [Updating an existing project from GitHub not via command line](#updating-an-existing-project-from-github-not-via-command-line)
+1. [Committing changes to GitHub via command line](#committing-changes-to-github-via-command-line)
+1. [Committing changes to GitHub not via command line](#committing-changes-to-github-not-via-command-line)
+1. [Eclipse keyboard shortcuts](#eclipse-keyboard-shortcuts)
+1. [Useful TG functions or shortcuts](#useful-tg-functions-or-shortcuts)
+1. [Adding a property to a class](#adding-a-property-to-a-class)
+1. [Adding a unit test](#adding-a-unit-test)
+1. [Displaying a newly added property in the UI](#displaying-a-newly-added-property-in-the-ui)
+1. [Adding a new package](#adding-a-new-package)
+1. [Creating a new Master entity (class)](#creating-a-new-master-entity-class)
+1. [Creating a new One-2-Many entity (class)](#creating-a-new-one-2-many-entity-class)
+1. [Adding a validator](#adding-a-validator)
+1. [Adding an after change handler](#adding-an-after-change-handler)
+1. [Using the EQL (Entity Query Language)](#using-the-eql-entity-query-language)
+1. [Auto-generating a key](#auto-generating-a-key)
+1. [Constructing a meaningful warning message](#constructing-a-meaningful-warning-message)
+1. [Commit message format](#commit-message-format)
+1. [Naming classes, properties and methods](#naming-classes-properties-and-methods)
+1. [Upon the use of AbstractEntity.isPersisted()](#upon-the-use-of-abstractentityispersisted)
+1. [Upon the use of AbstractEntity.isInitialising()](#upon-the-use-of-abstractentityisinitialising)
+1. [Upon the use of BigDecimal](#upon-the-use-of-bigdecimal)
+1. [Upon the use of tgprop-persistently-calculated](#upon-the-use-of-tgprop-persistently-calculated)
+1. [Upon the use of @Dependent](#upon-the-use-of-dependent)
+1. [Upon the use of StringValidator](#upon-the-use-of-stringvalidator)
+1. [Solving a stack overflow from Maven](#solving-a-stack-overflow-from-maven)
+1. [How to create customised icon in TG](#how-to-create-customised-icon-in-tg)
+1. [Troubleshooting](#troubleshooting)
+1. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -153,9 +154,9 @@ This only needs to be done prior to generating a new TG-based application from t
 
 1. Start a command prompt or shell.
 
-2. Navigate to the Eclipse workspace directory.
+1. Navigate to the Eclipse workspace directory.
 
-3. If tg-app-archetype is not already checkouted:
+1. If tg-app-archetype is not already checkouted:
 
    1. Issue command:
 
@@ -163,17 +164,17 @@ This only needs to be done prior to generating a new TG-based application from t
 
       _Ensure that the command has finished successfully._
 
-4. If tg-app-archetype is already checkouted:
+1. If tg-app-archetype is already checkouted:
 
    1. Change to tg-app-archetype directory within the Eclipse workspace.
 
-   2. Issue command:
+   1. Issue command:
 
       ```git pull```
 
       _Ensure that the command has finished successfully._
 
-5. Change into the tg-app-archetype directory (if not already) and issue command:
+1. Change into the tg-app-archetype directory (if not already) and issue command:
 
    ```mvn install```
 
@@ -187,9 +188,9 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
 1. Start a command prompt or shell.
 
-2. Navigate to the Eclipse workspace directory.
+1. Navigate to the Eclipse workspace directory.
 
-3. Issue command:
+1. Issue command:
 
    ```mvn archetype:generate -Dfilter=fielden:```
 
@@ -205,7 +206,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       Here there is only one archetype, select it by typing "1".
 
-   2. Group id:
+   1. Group id:
 
       ```
       Define value for property 'groupId': :
@@ -213,7 +214,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       This should be a short name without any non-alpha characters, e.g. "fielden".
 
-   3. Artifact id:
+   1. Artifact id:
 
       ```
       Define value for property 'artifactId': :
@@ -221,7 +222,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       This is basically the (short) name of the project, without special characters e.g. "coolapp".
 
-   4. Version:
+   1. Version:
 
       ```
       Define value for property 'version':  1.0-SNAPSHOT: :
@@ -229,7 +230,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       Press enter to confirm the default.
 
-   5. Package:
+   1. Package:
 
       ```
       Define value for property 'package':  fielden: :
@@ -237,7 +238,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       The Java package name, often the same as the company name.  Press Enter to accept the default.
 
-   6. Company name:
+   1. Company name:
 
       ```
       Define value for property 'companyName': :
@@ -245,7 +246,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       The full name of the company e.g. "Fielden Management Services".
 
-   7. Platform version:
+   1. Platform version:
 
       ```
       Define value for property 'platformVersion': :
@@ -253,7 +254,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       The version of the TG platform that should be used.  Currently "1.2-SNAPSHOT".
 
-   8. Project name:
+   1. Project name:
 
       ```
       Define value for property 'projectName': :
@@ -261,7 +262,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       The full name of the project e.g. "Cool App"
 
-   9. Project web site:
+   1. Project web site:
 
       ```
       Define value for property 'projectWebSite': :
@@ -269,7 +270,7 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
       The project's web site.  The site does not have to exist, but must be a full and valid URL e.g. http://www.fielden.com.au/coolapp
 
-   10. Support email:
+   1. Support email:
 
        ```
        Define value for property 'supportEmail': :
@@ -277,9 +278,9 @@ _Prerequisite: Ensure that the tg-app-archetype project is already checkouted an
 
        The project's support email address.  The address does not have to exist, but must be a full and valid email address e.g. coolapp_support@fielden.com.au
 
-4. Maven will summarise the parameters, and prompt for final confirmation.  Press Enter to accept the default "Y" to confirm, or type "N" to go through the prompts again.
+1. Maven will summarise the parameters, and prompt for final confirmation.  Press Enter to accept the default "Y" to confirm, or type "N" to go through the prompts again.
 
-5. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
+1. Ensure that the app was created successfully.  There should also be a directory in the Eclipse workspace corresponding to the app's short name e.g. coolapp.
 
 -----------------------------------------------------------------------------
 
@@ -289,39 +290,39 @@ _Prerequisite: A new app has been created from the archetype._
 
 1. Start a command prompt or shell.
 
-2. Navigate to the Eclipse workspace directory, and then the project directory within the Eclipse workspace e.g. /workspace/coolapp
+1. Navigate to the Eclipse workspace directory, and then the project directory within the Eclipse workspace e.g. /workspace/coolapp
 
-3. Issue command:
+1. Issue command:
 
    ```mvn eclipse:clean```
 
    _Ensure that the command has finished successfully._
 
-4. Issue command:
+1. Issue command:
 
    ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
    _Ensure that the command has finished successfully._
 
-5. Start Eclipse pointing to the workspace used for the above actions.
+1. Start Eclipse pointing to the workspace used for the above actions.
 
-6. Import the project using the steps outlined in The Book section 2.3.2 "Importing Project into Eclipse".  It is recommended to also setup a working set during project import for convenience.
+1. Import the project using the steps outlined in The Book section 2.3.2 "Importing Project into Eclipse".  It is recommended to also setup a working set during project import for convenience.
 
-7. Run `PopulateDb` to create an initial consultancy database:
+1. Run `PopulateDb` to create an initial consultancy database:
 
-   a. Switch to the Java perspective in Eclipse.
+   1. Switch to the Java perspective in Eclipse.
 
-   b. Press Ctrl-Shift-T to invoke the Open Type dialog.
+   1. Press Ctrl-Shift-T to invoke the Open Type dialog.
 
-   c. Type PopulateDb in the filter field at the top of the Open Type dialog.
+   1. Type PopulateDb in the filter field at the top of the Open Type dialog.
 
    [[tg_cons_guide_images/OpenType_PopulateDb.png]]
 
-   d. Click OK.
+   1. Click OK.
 
-   e. Press Ctrl-F11 (in the Eclipse editor) to run PopulateDb.
+   1. Press Ctrl-F11 (in the Eclipse editor) to run PopulateDb.
 
-8. Create a run configuration for the server.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
+1. Create a run configuration for the server.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
 
    ```
    application.properties
@@ -335,7 +336,7 @@ _Prerequisite: A new app has been created from the archetype._
 
    _Note that the second line `-XX:+UseConcMarkSweepGC` is more relevant for deployment environments rather than consultancy environments._
 
-9. Create a run configuration for the client.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
+1. Create a run configuration for the client.  Follow the instructions in The Book section 2.3.3 "Setting up Run Configurations".  Note that Program arguments should be:
 
    ```
    application.properties
@@ -356,9 +357,9 @@ _Prerequisite: A new app has been created from the archetype._
 
 1. Start a command prompt or shell.
 
-2. Navigate to the git working directory e.g. ~/git
+1. Navigate to the git working directory e.g. ~/git
 
-3. Issue command:
+1. Issue command:
 
    ```git clone git@github.com:fieldenms/TTGAMS.git```
 
@@ -366,17 +367,17 @@ _Prerequisite: A new app has been created from the archetype._
 
     _Ensure that the command has finished successfully.  There should be a new subdirectory called TTGAMS._
 
-4. Navigate to the new project directory e.g. ~/git/TTGAMS and then the source directory inside that (e.g. ttgams), in, which directory should be pom.xml
+1. Navigate to the new project directory e.g. ~/git/TTGAMS and then the source directory inside that (e.g. ttgams), in, which directory should be pom.xml
 
-5. Issue command:
+1. Issue command:
 
    ```mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
 
    _Ensure that the command has finished successfully._
 
-6. Start Eclipse and [import the new project/s into Eclipse](#importing-a-new-project-into-eclipse).
+1. Start Eclipse and [import the new project/s into Eclipse](#importing-a-new-project-into-eclipse).
 
-7. Switch to the Java perspective in Eclipse before performing any further consultancy.
+1. Switch to the Java perspective in Eclipse before performing any further consultancy.
 
 -----------------------------------------------------------------------------
 
@@ -390,39 +391,39 @@ _Prerequisite: A new app has been created from the archetype._
 
 1. Start a command prompt or shell.
 
-2. If the TG platform source is present:
+1. If the TG platform source is present:
 
-   a. Navigate to the TG platform source directory.
+   1. Navigate to the TG platform source directory.
 
-   b. Issue command:
-
-   ```git pull```
-
-   _Ensure that the command has finished successfully._
-
-   c. Ensure the Java perspective is selected in Eclipse.
-
-   d. Select all Eclipse projects corresponding to the TG platform and press F5 to refresh.
-
-   e. Select Project - Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
-
-3. For the project itself (e.g. TTGAMS):
-
-   a. Navigate to the project's git working directory e.g. ~/git/TTGAMS
-
-   b. Issue command:
+   1. Issue command:
 
    ```git pull```
 
    _Ensure that the command has finished successfully._
 
-   c. Ensure the Java perspective is selected in Eclipse.
+   1. Ensure the Java perspective is selected in Eclipse.
 
-   d. Select all Eclipse projects corresponding to the Git project and press F5 to refresh.
+   1. Select all Eclipse projects corresponding to the TG platform and press F5 to refresh.
 
-   e. Select Project - Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
+   1. Select Project - Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
 
-   f. If there are compilation errors:
+1. For the project itself (e.g. TTGAMS):
+
+   1. Navigate to the project's git working directory e.g. ~/git/TTGAMS
+
+   1. Issue command:
+
+   ```git pull```
+
+   _Ensure that the command has finished successfully._
+
+   1. Ensure the Java perspective is selected in Eclipse.
+
+   1. Select all Eclipse projects corresponding to the Git project and press F5 to refresh.
+
+   1. Select Project - Clean, ensure the projects selected in the treeview are selected in the checkbox list, and click OK.
+
+   1. If there are compilation errors:
 
       - Navigate to the project directory within the project's git working directory e.g. if the project's git working directory is ~/git/TTGAMS and then the project directory inside that should be something like ~/git/TTGAMS/ttgams
 
@@ -460,9 +461,9 @@ _Prerequisite: A new app has been created from the archetype._
 
 1. Start a command prompt or shell.
 
-2. Navigate to the project directory inside the git working directory e.g. ~/git/TTGAMS
+1. Navigate to the project directory inside the git working directory e.g. ~/git/TTGAMS
 
-3. Issue command:
+1. Issue command:
 
    ```git status -s```
 
@@ -477,13 +478,13 @@ _Prerequisite: A new app has been created from the archetype._
 
    Lines beginning with M identify modified files, lines beginning with ?? identify new files.
 
-4. If any new files were added that need to be committed, add each one with a command like:
+1. If any new files were added that need to be committed, add each one with a command like:
 
    ```
    git add <filename>
    ```
 
-5. Issue the following command to commit the changes locally:
+1. Issue the following command to commit the changes locally:
 
    ```
    git commit -m "commit message goes here"
@@ -491,7 +492,7 @@ _Prerequisite: A new app has been created from the archetype._
 
    _Ensure that the command has finished successfully._
 
-6. Issue the following command to push the recently committed changes to the upstream repository:
+1. Issue the following command to push the recently committed changes to the upstream repository:
 
    ```
    git push
@@ -544,23 +545,23 @@ _This is covered in more detail in The Book._
 
 1. Ensure the Java perspective is selected in Eclipse.
 
-2. Locate the class in application-pojo-bl.
+1. Locate the class in application-pojo-bl.
 
    [[tg_cons_guide_images/add_property_to_class_01.png]]
 
-3. Move the insertion point to just after the last property definition.
+1. Move the insertion point to just after the last property definition.
 
-4. Type "tgp" (without quotes) and press Ctrl-space.  Something like the following list of options should be shown:
+1. Type "tgp" (without quotes) and press Ctrl-space.  Something like the following list of options should be shown:
 
    [[tg_cons_guide_images/add_property_to_class_02.png]]
 
-5. For an ordinary property, select tgprop-ordinary from the list of code completion suggestions (, which are obtained from Java code templates imported previously).  Note that the other property types should be selected where applicable.
+1. For an ordinary property, select tgprop-ordinary from the list of code completion suggestions (, which are obtained from Java code templates imported previously).  Note that the other property types should be selected where applicable.
 
-6. Complete the required details by typing in the field place-holders and using Tab to move between them.
+1. Complete the required details by typing in the field place-holders and using Tab to move between them.
 
-7. Run `PopulateDb` to add the new column to the table in the database.
+1. Run `PopulateDb` to add the new column to the table in the database.
 
-8. If the property is boolean, then change the getter's name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
+1. If the property is boolean, then change the getter's name from getSomething() to isSomething().  This small change makes ghoti elsewhere more readable.
 
 -----------------------------------------------------------------------------
 
@@ -570,13 +571,13 @@ _This is covered in more detail in The Book._
 
 1. Switch to the Java perspective in Eclipse.
 
-2. With Shift-Ctrl-T locate the respective unit test class for the entity e.g. for Person the unit test class is called (slightly inconsistently) `PersonnelTest`, so the Open Type filter could be PersonT.  Select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
+1. With Shift-Ctrl-T locate the respective unit test class for the entity e.g. for Person the unit test class is called (slightly inconsistently) `PersonnelTest`, so the Open Type filter could be PersonT.  Select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
 
    Note also that unit tests are in the <project>-dao module.
 
    [[tg_cons_guide_images/adding_unit_test_01.png]]
 
-3. Perhaps copy/paste an existing test, change the method name to something explicitly relevant to what is being tested.
+1. Perhaps copy/paste an existing test, change the method name to something explicitly relevant to what is being tested.
 
    Unit tests should be named as explicitly and verbosely specific as possible, all in lower case, and with underscores separating words in the name.  For example:
 
@@ -595,13 +596,13 @@ _This is covered in more detail in The Book._
    - `test_something()`
    - `testSomethingElse()`
 
-4. Implement the test.
+1. Implement the test.
 
-5. Run the test - at this stage (of the test-driven consultancy process) the test is expected to undergo upgrade.
+1. Run the test - at this stage (of the test-driven consultancy process) the test is expected to undergo upgrade.
 
-6. Enhance the business rules to implement the necessary conditions.
+1. Enhance the business rules to implement the necessary conditions.
 
-7. Run the test again - if all goes well the test should pass.
+1. Run the test again - if all goes well the test should pass.
 
 -----------------------------------------------------------------------------
 
@@ -611,13 +612,13 @@ _This is covered in more detail in The Book._
 
 1. Switch to the Java perspective in Eclipse.
 
-2. With Shift-Ctrl-T locate the respective main view class e.g. searching for the main view class for person you could type PMV (PersonMainView) in the Open Type filter field.  Then select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
+1. With Shift-Ctrl-T locate the respective main view class e.g. searching for the main view class for person you could type PMV (PersonMainView) in the Open Type filter field.  Then select the one that is most appropriate for the project you are working on (bearing in mind that there could be several similar, or almost identical, files in several different TG-based projects in the workspace).
 
    [[tg_cons_guide_images/display_property_in_ui_01.png]]
 
-3. Locate in the source where "row 1" and "row 2" (and perhaps other rows) are already defined.
+1. Locate in the source where "row 1" and "row 2" (and perhaps other rows) are already defined.
 
-4. Insert code to add the new field in an appropriate position.
+1. Insert code to add the new field in an appropriate position.
 
 -----------------------------------------------------------------------------
 
@@ -627,21 +628,21 @@ Typically done when about to create a new class.
 
 1. Switch to the Java perspective in Eclipse.
 
-2. Locate the <project>-pojo-bl branch in the Package Explorer and expand the tree to show the parent package.
+1. Locate the <project>-pojo-bl branch in the Package Explorer and expand the tree to show the parent package.
 
    [[tg_cons_guide_images/adding_new_package_01.png]]
 
-3. Right click on the parent package and select New -> Package from the popup menu.
+1. Right click on the parent package and select New -> Package from the popup menu.
 
    [[tg_cons_guide_images/adding_new_package_02.png]]
 
-4. Specify the new class name, noting that a full stop can be used to create multiple levels of package hierarchy, and that a convention is sometimes to prefix the package name with "fielden".
+1. Specify the new class name, noting that a full stop can be used to create multiple levels of package hierarchy, and that a convention is sometimes to prefix the package name with "fielden".
 
    Note that packages names are generally always lower case.
 
    [[tg_cons_guide_images/adding_new_package_03.png]]
 
-5. Click Finish and the new package should be created and selected.  Note the different icon as the package is initially empty.
+1. Click Finish and the new package should be created and selected.  Note the different icon as the package is initially empty.
 
    [[tg_cons_guide_images/adding_new_package_04.png]]
 
@@ -653,15 +654,15 @@ _This is covered in more detail in The Book._
 
 1. Switch to the Java perspective in Eclipse.
 
-2. Select and expand pojo-bl in the Package Explorer in Eclipse.
+1. Select and expand pojo-bl in the Package Explorer in Eclipse.
 
-3. Locate the parent package in the Package Explorer, right-click on it and select TG Model Actions -> Create master Entity/Companion Objects.
+1. Locate the parent package in the Package Explorer, right-click on it and select TG Model Actions -> Create master Entity/Companion Objects.
 
    Note that this is the simplest case, typically used for a simple entity with a single base-type key (such as String or Integer).
 
    [[tg_cons_guide_images/creating_new_master_entity_01.png]]
 
-4. Specify a name for the new entity, noting that camel case with an initial upper is conventional.
+1. Specify a name for the new entity, noting that camel case with an initial upper is conventional.
 
    Inspect and adjust, if required, the checkboxes in the lower part of the dialog to specify whether a description is required, whether the entity should be persistent (saved in the database), whether mixin should be used, and whether deletion should be supported.
 
@@ -669,17 +670,17 @@ _This is covered in more detail in The Book._
 
    [[tg_cons_guide_images/creating_new_master_entity_02.png]]
 
-5. After clicking the Finish button in the above dialog, the following reminder dialog is displayed.
+1. After clicking the Finish button in the above dialog, the following reminder dialog is displayed.
 
    It is recommended to do this action now, to avoid forgetting later on.
 
    [[tg_cons_guide_images/creating_new_master_entity_03.png]]
 
-6. Press Shift-Ctrl-T to invoke the Open Type dialog.  Specify "ApplicationD" as the type name prefix.  Select the ApplicationDomain that is relevant to the project you are working on and click OK.
+1. Press Shift-Ctrl-T to invoke the Open Type dialog.  Specify "ApplicationD" as the type name prefix.  Select the ApplicationDomain that is relevant to the project you are working on and click OK.
 
    [[tg_cons_guide_images/creating_new_master_entity_04.png]]
 
-7. In the ApplicationDomain.java source, add a line similar to the existing lines, but replace the class name with the name of the class that has just been added.
+1. In the ApplicationDomain.java source, add a line similar to the existing lines, but replace the class name with the name of the class that has just been added.
 
    Note that this will be flagged as an error initially, but if "optimise imports" is enabled then this will be automatically resolved when the file is saved.
 
@@ -693,23 +694,23 @@ This is covered in more detail in The Book.
 
 1. Refer to and follow all of the steps in section "Creating a new Master entity (class)", except you should select "Create One-2-Many Entity/Companion Objects..." from the TG Model Actions sub-menu.
 
-2. "One-2-Many" will create, essentially, a multi-segment key with multiple entity members.  To create one of these, select the class corresponding to the first segment of the key, and TG will automatically use that selected existing entity as the first segment.  Then you only need to add additional entities to the key as required.
+1. "One-2-Many" will create, essentially, a multi-segment key with multiple entity members.  To create one of these, select the class corresponding to the first segment of the key, and TG will automatically use that selected existing entity as the first segment.  Then you only need to add additional entities to the key as required.
 
-3. `@KeyTitle` in the new entity should be changed, typically to the same as the entity title.  For example:
+1. `@KeyTitle` in the new entity should be changed, typically to the same as the entity title.  For example:
 
    `@KeyTitle("Inventory Supplier")`
 
-4. The associated mixin would be generated with a syntax error in `findDetails()` method - `orderBy()` will have a reference to undefined "property_name" - this needs to be replaced with actual property name, typically `@CompositeKeyMember(2)`.
+1. The associated mixin would be generated with a syntax error in `findDetails()` method - `orderBy()` will have a reference to undefined "property_name" - this needs to be replaced with actual property name, typically `@CompositeKeyMember(2)`.
 
-      a. A new (artificial) One-2-Many entity WorkActivityPerson was created, with the intention of having WorkActivity as the first key member, and Person as the second.
+      1. A new (artificial) One-2-Many entity WorkActivityPerson was created, with the intention of having WorkActivity as the first key member, and Person as the second.
 
       [[tg_cons_guide_images/add_one_to_many_01.png]]
 
-      b. The mixin (in package fielden.work.mixin) contained an error, as Eclipse did not know what the second key member would be when the mixin was created.
+      1. The mixin (in package fielden.work.mixin) contained an error, as Eclipse did not know what the second key member would be when the mixin was created.
 
       [[tg_cons_guide_images/add_one_to_many_02.png]]
 
-      c. The string "property_name" was replaced with the actual property name corresponding to the second segment of the key.
+      1. The string "property_name" was replaced with the actual property name corresponding to the second segment of the key.
 
       [[tg_cons_guide_images/add_one_to_many_03.png]]
 
@@ -719,9 +720,9 @@ This is covered in more detail in The Book.
 
 1. Switch to the Java perspective in Eclipse.
 
-2. Locate the class and property to, which a validator is to be added.
+1. Locate the class and property to, which a validator is to be added.
 
-3. Insert a line like the one below starting with `@BeforeChange`:
+1. Insert a line like the one below starting with `@BeforeChange`:
 
    ```java
    @IsProperty
@@ -731,35 +732,35 @@ This is covered in more detail in The Book.
    private WorkActivity parentWorkActivity;
    ```
 
-4. ParentWorkActivityValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
+1. ParentWorkActivityValidator.class will initially be flagged as an error.  Position the insertion point on it and press Ctrl-1 and select "Create class ..." from the popup menu.
 
    [[tg_cons_guide_images/add_validator_01.png]]
 
    Note that if this menu option does not appear (sometimes only the "Rename in file" option appears), close the source file and reopen it.  This is believed to be a feature of Eclipse.  If it still does not appear, try inserting a space before the closing parenthesis, save the file and do the Ctrl-1 again.  If it still does not appear, try closing and reopening Eclipse.  If it still does not appear, keep trying the above solution as in most cases at least one of these eventually results in success.
 
-5. The New (class) dialog will appear:
+1. The New (class) dialog will appear:
 
    [[tg_cons_guide_images/add_validator_02.png]]
 
-6. The package into, which the validator is placed should be the same package as the base class with ".validation" appended e.g. ```fielden.work.validation```
+1. The package into, which the validator is placed should be the same package as the base class with ".validation" appended e.g. ```fielden.work.validation```
 
-7. Click the Add... button next to Interfaces and select `IBeforeChangeEventHandler`.  Click OK.
+1. Click the Add... button next to Interfaces and select `IBeforeChangeEventHandler`.  Click OK.
 
    [[tg_cons_guide_images/add_validator_03.png]]
 
-8. Back in the New (class) dialog, change the `<T>` in the class added to the Interfaces section to `<xxx>`, where xxx is the same class as the base property to, which the validator applies e.g. WorkActivity
+1. Back in the New (class) dialog, change the `<T>` in the class added to the Interfaces section to `<xxx>`, where xxx is the same class as the base property to, which the validator applies e.g. WorkActivity
 
    [[tg_cons_guide_images/add_validator_04.png]]
 
-9. Click the Finish button in the New (class) dialog.  The new class source should be displayed in a new editor tab.
+1. Click the Finish button in the New (class) dialog.  The new class source should be displayed in a new editor tab.
 
    [[tg_cons_guide_images/add_validator_05.png]]
 
-10. Move the insertion point to the class name (e.g. ParentWorkActivityValidator) and press Ctrl-1.  Select "Add unimplemented methods" from the popup menu.
+1. Move the insertion point to the class name (e.g. ParentWorkActivityValidator) and press Ctrl-1.  Select "Add unimplemented methods" from the popup menu.
 
     [[tg_cons_guide_images/add_validator_06.png]]
 
-11. The final validator class should be ready for the actual validation to be implemented.
+1. The final validator class should be ready for the actual validation to be implemented.
 
      [[tg_cons_guide_images/add_validator_07.png]]
 
@@ -769,9 +770,9 @@ This is covered in more detail in The Book.
 
 1. Switch to the Java perspective in Eclipse.
 
-2. Locate the class and property to, which an after change handler is to be added.
+1. Locate the class and property to, which an after change handler is to be added.
 
-3. Insert a line like the one below starting with `@AfterChange`:
+1. Insert a line like the one below starting with `@AfterChange`:
 
    ```java
    @IsProperty
@@ -781,33 +782,33 @@ This is covered in more detail in The Book.
    private boolean highRisk = false;
    ```
 
-4. EscCocHighRiskDefiner.class will initially be flagged as an error.  Position the insertion point on it and press ⌘-1 and select "Create class ..." from the popup menu.
+1. EscCocHighRiskDefiner.class will initially be flagged as an error.  Position the insertion point on it and press ⌘-1 and select "Create class ..." from the popup menu.
 
    [[tg_cons_guide_images/add_after_change_event_handler_02.png]]
 
-5. The New (class) dialog will appear.
+1. The New (class) dialog will appear.
 
    [[tg_cons_guide_images/add_after_change_event_handler_03a.png]]
 
-6. The package into, which the after change handler is placed should be the same package as the base class with ".definers" appended e.g. ```fielden.work.definers```
+1. The package into, which the after change handler is placed should be the same package as the base class with ".definers" appended e.g. ```fielden.work.definers```
 
-7. Click the Add... button next to Interfaces and select `IAfterChangeEventHandler`.  Click OK.
+1. Click the Add... button next to Interfaces and select `IAfterChangeEventHandler`.  Click OK.
 
    [[tg_cons_guide_images/add_after_change_event_handler_04a.png]]
 
-8. Back in the New (class) dialog, change the `<T>` in the class added to the Interfaces section to `<xxx>`, where xxx is the same class as the base property to, which the validator applies e.g. Boolean.
+1. Back in the New (class) dialog, change the `<T>` in the class added to the Interfaces section to `<xxx>`, where xxx is the same class as the base property to, which the validator applies e.g. Boolean.
 
    [[tg_cons_guide_images/add_after_change_event_handler_05a.png]]
 
-9. Click the Finish button in the New (class) dialog.  The new class source should be displayed in a new editor tab.
+1. Click the Finish button in the New (class) dialog.  The new class source should be displayed in a new editor tab.
 
    [[tg_cons_guide_images/add_after_change_event_handler_06.png]]
 
-10. Move the insertion point to the class name (e.g. EscCocHighRiskDefiner) and press ⌘-1.  Select "Add unimplemented methods" from the popup menu.
+1. Move the insertion point to the class name (e.g. EscCocHighRiskDefiner) and press ⌘-1.  Select "Add unimplemented methods" from the popup menu.
 
    [[tg_cons_guide_images/add_after_change_event_handler_07.png]]
 
-11. The final after change class should be ready for the actual after change ghoti to be implemented.
+1. The final after change class should be ready for the actual after change ghoti to be implemented.
 
     ```java
     package fielden.work.definers;
@@ -830,11 +831,11 @@ This is covered in more detail in The Book.
 
 1. Switch to the Java perspective in Eclipse.
 
-2. Ensure the project is up to date and built without errors.
+1. Ensure the project is up to date and built without errors.
 
-3. Select the source file in, which it is desired to utilise EQL.
+1. Select the source file in, which it is desired to utilise EQL.
 
-4. Type "tgq" and press Ctrl-space.  For this example select tgquery-entity from the autocompleter list.
+1. Type "tgq" and press Ctrl-space.  For this example select tgquery-entity from the autocompleter list.
 
    [[tg_cons_guide_images/using_eql_01.png]]
 
@@ -847,7 +848,7 @@ This is covered in more detail in The Book.
    final QueryExecutionModel<type, EntityResultQueryModel<type>> qem = from(query).with(fetch).with(orderBy).model();
    ```
 
-5. Complete the ghoti by specifying the "type" and "prop1" property names.  Here is an example that was prepared earlier:
+1. Complete the ghoti by specifying the "type" and "prop1" property names.  Here is an example that was prepared earlier:
 
    ```java
    final EntityResultQueryModel<WorkActivityStatusRequiredProperty> propQuery = select(WorkActivityStatusRequiredProperty.class).where().prop("workActivityStatus").eq().val(workActivityStatus).model();
@@ -859,14 +860,14 @@ This is covered in more detail in The Book.
 
    Note that this example has been enhanced slightly further, with less generic names applied to the variables, a filter added to the fetch, and the data actually retrieved into a List.
 
-6. For the sake of completeness, the ghoti parts are as follows:
+1. For the sake of completeness, the ghoti parts are as follows:
 
    - `EntityResultQueryModel<type> query` - specifies, which entities are to be retrieved, and the selection criteria used to select them
    - `fetch<type> fetch` - the fetch model, whether to fetch base types only, whether to include entities, whether to include child entities, whether to include specific properties
    - `OrderingModel orderBy` - how to sort the results
    - `QueryExecutionModel<type, EntityResultQueryModel<type>> qem` - puts all of the above items together, but note that it still does not actually retrieve anything
 
-7. In order to actually retrieve the data, you then need to do something like this:
+1. In order to actually retrieve the data, you then need to do something like this:
 
    ```java
    final List<WorkActivityStatusRequiredProperty> propList = coWorkActivityStatusRequiredProperty.getAllEntities(propQem);
@@ -874,7 +875,7 @@ This is covered in more detail in The Book.
 
    This will use the `QueryExecutionModel` that was prepared earlier to actually retrieve data, returning it in a List<of the appropriate type>.  Note that a companion object is required.
 
-8. In order to process the data, you can iterate through the list, with a construct created as follows:
+1. In order to process the data, you can iterate through the list, with a construct created as follows:
 
    Just under where the List is created, type "foreach" and press Ctrl-space.  From the auto-completer dropdown select "foreach - iterate over an array or iterable".
 
@@ -900,11 +901,11 @@ This is covered in more detail in The Book.
 
 1. Switch to the Java perspective in Eclipse.
 
-2. Ensure the project is up to date and built without errors.
+1. Ensure the project is up to date and built without errors.
 
-3. Decide, which class would benefit from an auto-generated sequential key.  Open the corresponding DAO.  For example the Stocktake class would benefit from an auto-generated batch number, so open the StocktakeDao.java file.
+1. Decide, which class would benefit from an auto-generated sequential key.  Open the corresponding DAO.  For example the Stocktake class would benefit from an auto-generated batch number, so open the StocktakeDao.java file.
 
-4. Override the `save()` method (if not already overridden, add to it if it is already overridden), and create something like the following ghoti:
+1. Override the `save()` method (if not already overridden, add to it if it is already overridden), and create something like the following ghoti:
 
    ```java
    @Override
@@ -927,7 +928,7 @@ This is covered in more detail in The Book.
    
    `entity.setKey(keyGen.nextNumber("ST"));` generates the next number from the "ST" sequence and assigns it to the entity's key.
 
-5. In `PopulateDb` add something like the following, to set an initial value for the "generator" (note that the comment serves to remind what that particular "generator" is used for):
+1. In `PopulateDb` add something like the following, to set an initial value for the "generator" (note that the comment serves to remind what that particular "generator" is used for):
 
    ```java
    save(new_(KeyNumber.class, "ST").setValue("0")); // used by Stocktake key generator
@@ -1333,6 +1334,7 @@ $ export MAVEN_OPTS="-Xms256m -Xmx1024m -Xss1024k"
 The values can be tweaked to suit the consultancy environment, then the `mvn clean install` command repeated.
 
 -----------------------------------------------------------------------------
+
 ## How to create customised icon in TG
 
 1. Create customised  SVG image for your icon. Inkscape or any other software could be used to do this. 
@@ -1340,9 +1342,9 @@ Provide it with id (id="sequential-edit") by including it into the ``<svg>`` tag
 
 Example: SequentialEdit.svg  was created and located into ttgams-web-ui\src\main\resources\images_editing\ 
 
-2. Optimise the SVG code after exporting it from the editor to reduce its size. Use https://jakearchibald.github.io/svgomg/
+1. Optimise the SVG code after exporting it from the editor to reduce its size. Use https://jakearchibald.github.io/svgomg/
 
-3. Create <Your>IconsetCreator Java class as a copy of  EditingIconsetCreator for example. 
+1. Create <Your>IconsetCreator Java class as a copy of  EditingIconsetCreator for example. 
 Modify ``srcFolder = "src/main/resources/images_editing";
         iconsetId = "ttgams-editing";        
         final String outputFile = "src/main/resources/ttgams-editing.html";``
@@ -1351,14 +1353,26 @@ Run it and as result it will generate  ttgams-<Your>.html
 
 Example: EditingIconsetCreator was created and ttgams-editing.html generated.
 
-4. Include name of this generated html file into ttgams-web-ui\src\main\web\fielden\desktop-application-startup-resources.html
+1. Include name of this generated html file into ttgams-web-ui\src\main\web\fielden\desktop-application-startup-resources.html
 
 ``<link rel="import" href="/resources/ttgams-editing.html">``
 
-5. Use your icon where required in the code as following:
+1. Use your icon where required in the code as following:
 
 ``StandardActions.SEQUENTIAL_EDIT_ACTION.mkActionWithIcon(WorkActivityTaskTextualResultSheet.class, "ttgams-editing:sequential-edit", Optional.empty())``
 "ttgams-editing:sequential-edit" consists of "name_of_the_html_file:id"
+
+-----------------------------------------------------------------------------
+
+## Troubleshooting
+
+1. When running a run configuration, Eclipse responds with an error message to the effect that the main class cannot be found, despite all evidence to the contrary.
+
+   1. Delete and re-create the run configuration.
+
+1. Running unit tests from within Eclipse hangs.
+
+   1. There could be a corrupt H2 database left over from previous tests.  Locate the delete such databases, often found in the *-dao/src/test/resources/db directory.
 
 -----------------------------------------------------------------------------
 
