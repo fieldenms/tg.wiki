@@ -91,7 +91,7 @@ This document provides some checklists in an environmentally friendly format for
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that the word "ensure" is not used in unit test names.
 
-       1. Ensure that all field (property) names start with a lowercase character.
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that all field (property) names start with a lowercase character.
 
        1. Ensure that all method names start with a lowercase character.
 
@@ -178,7 +178,7 @@ This document provides some checklists in an environmentally friendly format for
          final Project project10474 = fetchProjectUsingWaFetchProvider("10474");
          ```
 
-      1. Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
    1. **Unit tests**
 
@@ -193,6 +193,8 @@ This document provides some checklists in an environmentally friendly format for
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
       1. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
+
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that data population is not being saved to a script, or used from a previously saved script.
 
    1. **Webui**
 
@@ -469,7 +471,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
 
-   1. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.  Also see [this commit](https://github.com/fieldenms/TTGAMS/commit/a49090cf98a2803d86a41aa734713c52874dcd08).
 
