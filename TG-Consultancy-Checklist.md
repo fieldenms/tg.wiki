@@ -89,7 +89,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Naming conventions**
 
-       1. Ensure that the word "ensure" is not used in unit test names.
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that the word "ensure" is not used in unit test names.
 
        1. Ensure that all field (property) names start with a lowercase character.
 
@@ -190,7 +190,7 @@ This document provides some checklists in an environmentally friendly format for
 
       1. Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
 
-      1. @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
       1. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
 
@@ -210,7 +210,7 @@ This document provides some checklists in an environmentally friendly format for
 
       1. Ensure that the centre webui layout dimensions are sufficient to display all criteria, and that there are no empty fields with "Element not found!" warnings.
 
-      1. When adding menu items to a compound master, ensure that the `Open<class>ActionDao` constructor includes a call to `addViewBinding()` for the new menu item (to ensure that the icons turn blue when the compound master is opened and there is data present).
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] When adding menu items to a compound master, ensure that the `Open<class>ActionDao` constructor includes a call to `addViewBinding()` for the new menu item (to ensure that the icons turn blue when the compound master is opened and there is data present).
 
       1. Ensure that custom SVG icons are optimised to keep the size of the vulcanised application at the absolute minimum.  For example, using a service like [SVGOMG!](https://jakearchibald.github.io/svgomg/).
 
@@ -232,7 +232,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. **Streaming**
 
-      1. Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise use streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise use streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
       1. The following anti-pattern should not be used:
 
@@ -397,17 +397,17 @@ This document provides some checklists in an environmentally friendly format for
          GO
          ```
 
-   1. Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
    1. Instead of inheriting a property (e.g. `active`) from an ancestor class in order to apply a default, the default can be provided in method `new_()` in the dao.
 
-   1. Instead of using `BigDecimal.multiply(new BigDecimal("-1.0"))` it is possible to use `BigDecimal.negate()`.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `BigDecimal.multiply(new BigDecimal("-1.0"))` it is possible to use `BigDecimal.negate()`.
 
-   1. Ensure TODO items that are done have been removed from the ghoti.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure TODO items that are done have been removed from the ghoti.
 
-   1. Ensure that any `System.out.println();` have been removed.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that any `System.out.println();` have been removed.
 
-   1. Without attributing any specific ghoti to any specific consultant, the following pattern:
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Without attributing any specific ghoti to any specific consultant, the following pattern:
 
       ```java
       Eo eo = null;
@@ -437,7 +437,7 @@ This document provides some checklists in an environmentally friendly format for
 
    1. Ensure that your ghoti complies with the [SOLID principle](https://en.wikipedia.org/wiki/SOLID).
 
-   1. Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
 
    1. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
@@ -471,11 +471,11 @@ This document provides some checklists in an environmentally friendly format for
 
    1. It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
 
-   1. Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.  Also see [this commit](https://github.com/fieldenms/TTGAMS/commit/a49090cf98a2803d86a41aa734713c52874dcd08).
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.  Also see [this commit](https://github.com/fieldenms/TTGAMS/commit/a49090cf98a2803d86a41aa734713c52874dcd08).
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
 
-   1. If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
 
    1. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
 
@@ -495,19 +495,19 @@ This document provides some checklists in an environmentally friendly format for
       }
       ```
 
-   1. Instead of `if (predicate() == false)` use `if (!predicate())` (and positive equivalent).
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of `if (predicate() == false)` use `if (!predicate())` (and positive equivalent).
 
    1. Instead of `if (expression) return false else return true` use `return !expression` (and positive equivalent).
 
-   1. Instead of `coPerson.currentPerson().getUser()` use `coPerson.getUser()`.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of `coPerson.currentPerson().getUser()` use `coPerson.getUser()`.
 
    1. When enhancing partial query conditions as part of query enhancers and value matchers, exercise caution and care when adding `.or()` condition.  Partial queries constructed outside these enhancers and matchers may already have some conditions constructed using `.and()` conditions - adding `.or()` condition is most likely to produce undesired results.
 
    1. Instead of declaring a new `ERR_REQUIRED = "Required property [%s] is not specified for entity [%s]."`, reuse the one now available in `MetaProperty` i.e. `MetaProperty.ERR_REQUIRED`.
 
-   1. Ensure that `@SessionRequired` annotations are not applied to methods, which are `private` - the methods must be at least `protected` or `public`.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods, which are `private` - the methods must be at least `protected` or `public`.
 
-   1. Ensure that `@SessionRequired` annotations are not applied to methods of classes, which do not implement `ISessionEnabled` interface.
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods of classes, which do not implement `ISessionEnabled` interface.
 
 1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
