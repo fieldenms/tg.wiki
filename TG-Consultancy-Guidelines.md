@@ -1338,29 +1338,29 @@ The values can be tweaked to suit the consultancy environment, then the `mvn cle
 ## How to create customised icon in TG
 
 1. Create customised  SVG image for your icon. Inkscape or any other software could be used to do this. 
-Provide it with id (id="sequential-edit") by including it into the ``<svg>`` tag.  
+   Provide it with id (id="sequential-edit") by including it into the ``<svg>`` tag.  
 
-Example: SequentialEdit.svg  was created and located into ttgams-web-ui\src\main\resources\images_editing\ 
+   Example: SequentialEdit.svg  was created and located into ttgams-web-ui\src\main\resources\images_editing\ 
 
 1. Optimise the SVG code after exporting it from the editor to reduce its size. Use https://jakearchibald.github.io/svgomg/
 
 1. Create <Your>IconsetCreator Java class as a copy of  EditingIconsetCreator for example. 
-Modify ``srcFolder = "src/main/resources/images_editing";
-        iconsetId = "ttgams-editing";        
-        final String outputFile = "src/main/resources/ttgams-editing.html";``
+   Modify ``srcFolder = "src/main/resources/images_editing";
+           iconsetId = "ttgams-editing";        
+           final String outputFile = "src/main/resources/ttgams-editing.html";``
          
-Run it and as result it will generate  ttgams-<Your>.html
+   Run it and as result it will generate  ttgams-<Your>.html
 
-Example: EditingIconsetCreator was created and ttgams-editing.html generated.
+   Example: EditingIconsetCreator was created and ttgams-editing.html generated.
 
 1. Include name of this generated html file into ttgams-web-ui\src\main\web\fielden\desktop-application-startup-resources.html
 
-``<link rel="import" href="/resources/ttgams-editing.html">``
+   ``<link rel="import" href="/resources/ttgams-editing.html">``
 
 1. Use your icon where required in the code as following:
 
-``StandardActions.SEQUENTIAL_EDIT_ACTION.mkActionWithIcon(WorkActivityTaskTextualResultSheet.class, "ttgams-editing:sequential-edit", Optional.empty())``
-"ttgams-editing:sequential-edit" consists of "name_of_the_html_file:id"
+   ``StandardActions.SEQUENTIAL_EDIT_ACTION.mkActionWithIcon(WorkActivityTaskTextualResultSheet.class, "ttgams-editing:sequential-edit", Optional.empty())``
+   "ttgams-editing:sequential-edit" consists of "name_of_the_html_file:id"
 
 -----------------------------------------------------------------------------
 
