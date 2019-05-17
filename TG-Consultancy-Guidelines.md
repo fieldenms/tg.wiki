@@ -1321,7 +1321,7 @@ For example, to validate a string with a regular expression to ensure that the c
 
 -----------------------------------------------------------------------------
 
-## Solving a stack overflow from Maven]
+## Solving a stack overflow from Maven
 
 It has been observed that Maven might cause a stack overflow when performing `mvn clean install`.
 
