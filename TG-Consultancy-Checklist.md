@@ -15,6 +15,8 @@
 
 This document provides some checklists in an environmentally friendly format for preparing and finalising TG-related consultancy activities.
 
+Although some of the entries refer specifically to TTGAMS (TG Air), the document is applicable to all TG-based applications.
+
 -----------------------------------------------------------------------------
 
 ## What to do when starting consultancy
@@ -399,117 +401,121 @@ This document provides some checklists in an environmentally friendly format for
          GO
          ```
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
+   1. **Other**
 
-   1. Instead of inheriting a property (e.g. `active`) from an ancestor class in order to apply a default, the default can be provided in method `new_()` in the dao.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `BigDecimal.multiply(new BigDecimal("-1.0"))` it is possible to use `BigDecimal.negate()`.
+      1. Instead of inheriting a property (e.g. `active`) from an ancestor class in order to apply a default, the default can be provided in method `new_()` in the dao.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure TODO items that are done have been removed from the ghoti.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `BigDecimal.multiply(new BigDecimal("-1.0"))` it is possible to use `BigDecimal.negate()`.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that any `System.out.println();` have been removed.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure TODO items that are done have been removed from the ghoti.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Without attributing any specific ghoti to any specific consultant, the following pattern:
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that any `System.out.println();` have been removed.
 
-      ```java
-      Eo eo = null;
-      if (!locationSubsystemEoList.isEmpty()) {
-          eo = locationSubsystemEoList.get(0).getEo();
-      } else {
-          eo = rotableEoList.get(0).getEo();
-      }
-      ```
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-      should be replaced by something more like:
+         ```java
+         Eo eo = null;
+         if (!locationSubsystemEoList.isEmpty()) {
+             eo = locationSubsystemEoList.get(0).getEo();
+         } else {
+             eo = rotableEoList.get(0).getEo();
+         }
+         ```
 
-      ```java
-      final Eo eo;
-      if (!locationSubsystemEoList.isEmpty()) {
-          eo = locationSubsystemEoList.get(0).getEo();
-      } else {
-          eo = rotableEoList.get(0).getEo();
-      }
-      ```
+         should be replaced by something more like:
 
-      or even something like:
+         ```java
+         final Eo eo;
+         if (!locationSubsystemEoList.isEmpty()) {
+             eo = locationSubsystemEoList.get(0).getEo();
+         } else {
+             eo = rotableEoList.get(0).getEo();
+         }
+         ```
 
-      ```java
-      final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
-      ```
+         or even something like:
 
-   1. Ensure that your ghoti complies with the [SOLID principle](https://en.wikipedia.org/wiki/SOLID).
+         ```java
+         final Eo eo = (!locationSubsystemEoList.isEmpty()) ? locationSubsystemEoList.get(0).getEo() : rotableEoList.get(0).getEo();
+         ```
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
+      1. Ensure that your ghoti complies with the [SOLID principle](https://en.wikipedia.org/wiki/SOLID).
 
-   1. Without attributing any specific ghoti to any specific consultant, the following pattern:
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check that entitys are compared using `EntityUtils.areEqual()` instead of, for example, `wa.getWaType().equals(woTypeEO)`.
 
-      ```java
-      final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
+      1. Without attributing any specific ghoti to any specific consultant, the following pattern:
 
-      assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
-      ```
+         ```java
+         final WorkActivityStatus workActivityStatusF = fetchWorkActivityStatusUsingWaFetchProvider("F");
 
-      could be replaced with:
+         assertNotEquals(workActivityStatusF, workActivity189510.getStatus());
+         ```
 
-      ```java
-      import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
+         could be replaced with:
 
-      assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
-      ```
+         ```java
+         import static fielden.work.common.WorkActivityStatus.FixedStatuses.F;
 
-   1. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
+         assertNotEquals(F.name(), workActivity101168.getStatus().getKey());
+         ```
 
-   1. Ensure that properties of type `Money` are not annotated with `(precision = 18, scale = 2)` as this is the default.
+      1. Instead of ghoti like `variable.equals(constant)` it is safer to use `constant.equals(variable)`.
 
-   1. Endeavour to not do inside a loop anything that can be done outside a loop, especially database-intensive operations.
+      1. Ensure that properties of type `Money` are not annotated with `(precision = 18, scale = 2)` as this is the default.
 
-   1. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
+      1. Endeavour to not do inside a loop anything that can be done outside a loop, especially database-intensive operations.
 
-   1. Particularly in @Calculated expressions, such as `ifNull().<some expression>.then().val(Money.zero)`, use `Money.zero` (for Money) or `new BigDecimal("0.00")` for non-Money i.e. do not use `BigDecimal.ZERO` as this has a precision of 0 and might not produce the intended result.
+      1. Ensure that `BigDecimal` is never equated to `0`. Instead always use comparison with `0` (`BigDecimal.ZERO.compareTo(value)`).
 
-   1. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
+      1. Particularly in @Calculated expressions, such as `ifNull().<some expression>.then().val(Money.zero)`, use `Money.zero` (for Money) or `new BigDecimal("0.00")` for non-Money i.e. do not use `BigDecimal.ZERO` as this has a precision of 0 and might not produce the intended result.
 
-   1. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
+      1. Methods that are only called from one place do not need to be implemented in the dao - they can be implemented exactly (and only) where they are needed.  This is to reduce the scope of the methods.  Methods that are called from several different places (e.g. business logic and unit tests) should be implemented in the dao.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
+      1. Sufficiently trivial methods can be implemented as a default methods in the companion object interface (e.g. `IWorkActivity`) rather than being declared there and implemented in the dao (e.g. `WorkActivityDao`).  This is to facilitate tracing the ghoti at a later date such as when performing criticism.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.  Also see [this commit](https://github.com/fieldenms/TTGAMS/commit/a49090cf98a2803d86a41aa734713c52874dcd08).
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] It is generally not necessary to explicitly retrieve property.key in a fetch provider as it is implied that the key will be retrieved.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Injecting a companion into validators, definers and companions has apparently been deprecated.  Instead the co() API should be used, as sort of documented in [the respective TG issue](https://github.com/fieldenms/tg/issues/584).  Note that matchers do not provide this functionality and thus may still use injected companions.  Also see [this commit](https://github.com/fieldenms/TTGAMS/commit/a49090cf98a2803d86a41aa734713c52874dcd08).
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Joda-Time's DateMidnight is @Deprecated. You are recommended to avoid DateMidnight and use toDateTimeAtStartOfDay() instead.  For more information please refer [Recommended use for Joda-Time's DateMidnight](https://stackoverflow.com/questions/17665921/recommended-use-for-joda-times-datemidnight) and [Class DateMidnight](http://www.joda.org/joda-time/apidocs/org/joda/time/DateMidnight.html).
 
-   1. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] If at all possible, ensure that there are not extra blank lines where they are not required, multiple consecutive blank lines or extraneous trailing spaces.  Spaces are preferred over tabs - please ensure that tabs are not inserted and any tabs are converted to spaces.
 
-      ```java
-      final AlternateRotable contraryAlternativeRotable = co(AlternateRotable.class).findByKey(entity.getAlternatePart(), entity.getRotablePart());
-      if (contraryAlternativeRotable == null) {
-          // do the needful
-      }
-      ```
+      1. Without attributing any specific ghoti to any specific consultant, when confronted with the following pattern:
 
-      it is better to simply do:
+         ```java
+         final AlternateRotable contraryAlternativeRotable = co(AlternateRotable.class).findByKey(entity.getAlternatePart(), entity.getRotablePart());
+         if (contraryAlternativeRotable == null) {
+             // do the needful
+         }
+         ```
 
-      ```java
-      final boolean contraryExist = co(AlternateRotable.class).entityWithKeyExists(entity.getAlternatePart(), entity.getRotablePart());
-      if (!contraryExist) {
-          // do the needful
-      }
-      ```
+         it is better to simply do:
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of `if (predicate() == false)` use `if (!predicate())` (and positive equivalent).
+         ```java
+         final boolean contraryExist = co(AlternateRotable.class).entityWithKeyExists(entity.getAlternatePart(), entity.getRotablePart());
+         if (!contraryExist) {
+             // do the needful
+         }
+         ```
 
-   1. Instead of `if (expression) return false else return true` use `return !expression` (and positive equivalent).
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of `if (predicate() == false)` use `if (!predicate())` (and positive equivalent).
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of `coPerson.currentPerson().getUser()` use `coPerson.getUser()`.
+      1. Instead of `if (expression) return false else return true` use `return !expression` (and positive equivalent).
 
-   1. When enhancing partial query conditions as part of query enhancers and value matchers, exercise caution and care when adding `.or()` condition.  Partial queries constructed outside these enhancers and matchers may already have some conditions constructed using `.and()` conditions - adding `.or()` condition is most likely to produce undesired results.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of `coPerson.currentPerson().getUser()` use `coPerson.getUser()`.
 
-   1. Instead of declaring a new `ERR_REQUIRED = "Required property [%s] is not specified for entity [%s]."`, reuse the one now available in `MetaProperty` i.e. `MetaProperty.ERR_REQUIRED`.
+      1. When enhancing partial query conditions as part of query enhancers and value matchers, exercise caution and care when adding `.or()` condition.  Partial queries constructed outside these enhancers and matchers may already have some conditions constructed using `.and()` conditions - adding `.or()` condition is most likely to produce undesired results.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods, which are `private` - the methods must be at least `protected` or `public`.
+      1. Instead of declaring a new `ERR_REQUIRED = "Required property [%s] is not specified for entity [%s]."`, reuse the one now available in `MetaProperty` i.e. `MetaProperty.ERR_REQUIRED`.
 
-   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods of classes, which do not implement `ISessionEnabled` interface.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods, which are `private` - the methods must be at least `protected` or `public`.
+
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods of classes, which do not implement `ISessionEnabled` interface.
+
+      1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
 
 1. Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
