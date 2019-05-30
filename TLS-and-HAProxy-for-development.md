@@ -141,7 +141,7 @@ Regardless of the OS you're using, the result should look like the screen captur
 
 The steps to make our certificate trusted are different for macOS and Ubuntu. Let's start with macOS.
 
-### Making certificate trusted in macOs
+### Making certificate trusted in macOS
 Click "View certificate" button as indicated with label 1 in the screen capture below -- a certificate dialog is opened.
 
 ![View certificate in Chrome](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/04-chrome-view-certificate.png)
@@ -168,3 +168,23 @@ Now close the Keychain Access app, delete file `localhost.cer` as no longer need
 
 Please note that you might need to restart Chrome for it to load updated certificate policies, but it was not necessary in may case.
 
+### Making certificate trusted in Ubuntu
+
+The situation with Ubuntu is slightly more complicated, but does not requires as many screen captures (:.
+First, export the certificate from the certificate dialog, which appears after clicking button "View certificate" (the same as under macOS). The "Export" button is located in tab "Details".
+
+![Ubuntu Chrome view certificate details tab, export](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/10-chrome-ubuntu-view-certificate.png)
+
+Make sure your select option "single certificate" during the export ad indicated in the screen capture below.
+Take a note of where the file is exported and the file name -- `localhost.crt`. This is needed for the steps that follow.
+
+![Ubuntu Chrome export certificate](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/11-chrome-ubuntu-view-certificate-export.png)
+
+Start a terminal and change the directory to the one where `localhost.crt` has been exported.
+Then execute the following commands:
+
+1. `sudo apt-get install libnss3-tools` — install utility `crtutil`, which is needed to manage keys and certificates.
+2. `certutil -d sql:$HOME/.pki/nssdb -A -t "P,," -n localhost.crt -i localhost.crt` — import the certificate into the local database.
+3. `certutil -d sql:$HOME/.pki/nssdb -L` — this is just to list what the resultant DB contains to make sure our certificate is present.
+
+This is it -- refresh the page in Chrome (may need to restart it) and the privacy exception should be no more.
