@@ -112,5 +112,6 @@ docker run -d \
            -v /home/username/haproxy:/usr/local/etc/haproxy:ro \
            haproxy:1.9.8
 ```
+Please note also the use of option `--restart=always`. It means that HAProxy will be started automatically upon crashes and Docker or computer restarts. Remove this option if it is preferred to start/stop HAProxy manually. For more details refer Docker [documentation](https://docs.docker.com/config/containers/start-containers-automatically/).
 
 Now everything should be ready for us to start a TG app behind HAProxy.
