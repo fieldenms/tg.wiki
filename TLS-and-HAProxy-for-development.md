@@ -103,7 +103,7 @@ docker run -d \
            -v <local haproxy config directory>:/usr/local/etc/haproxy:ro \
            haproxy:1.9.8
 ```
-Line `-v <local haproxy config directory>:/usr/local/etc/haproxy:ro \` of the interest. Its part `<local haproxy config directory>` needs to be changed to the path where all three of the files mentioned above are located. Let's say this is directory `/home/username/haproxy`, and so `start_haproxy.sh` should be changed to reflect this:
+Line `-v <local haproxy config directory>:/usr/local/etc/haproxy:ro \` is of interest. Its part `<local haproxy config directory>` needs to be changed to the path where all three of the files mentioned above are located. Let's say this is directory `/home/username/haproxy`, and so `start_haproxy.sh` should be changed to reflect this:
 ```
 docker run -d \
            -p 80:80 -p 443:443 -p 9000:9000 \
