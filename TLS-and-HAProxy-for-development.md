@@ -134,3 +134,37 @@ If HAProxy starts with an alert about `tgdev` having no server available, as dep
 ![ALERT: tgdev has no server available.](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/02-haproxy-tgdev-down.png)
 
 Assuming that HAProxy started without the above alert, open Chrome and load `https://tgdev.com/login`.
+
+Regardless of the OS you're using, the result should look like the screen capture below. Open the Developer Tools and switch to the Security tab.
+
+![Privacy error in Chrome](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/03-privacy-error-in-chrome.png)
+
+The steps to make our certificate trusted are different for macOS and Ubuntu. Let's start with macOS.
+
+### Making certificate trusted in macOs
+Click "View certificate" button as indicated with label 1 in the screen capture below -- a certificate dialog is opened.
+
+![View certificate in Chrome](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/04-chrome-view-certificate.png)
+
+Drag the certificate icon from the dialog to some directory in Finder. This should create file `localhost.cer` on that folder.
+
+![Drag certificate from Chrome to Finder](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/05-chrome-dnd-certificate-to-finder.png)
+
+Double click that file to open it in the Keychain Access application (this will prompt for a system password). The following screen capture shows the result of this after selecting category "Certificates" in this application to see only certificates. As you can see entry "localhost" is present.
+
+![Open certificate with Keychain Access app](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/06-macos-add-certificate-to-keychain.png)
+
+Double click entry "localhost" in the Keychain Access window, and mark it as "Always Trusted" under "Trust", option "When using this certificate".
+
+![Open certificate details in Keychain Access app and mark it Always Trusted](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/07-macos-mark-certificate-as-trusted.png)
+
+Closing this dialog will prompt for a system password to apply changes. And once applied, entry "localhost" should have a little "+" sign at the start as depicted in the screen capture below.
+
+![Trusted certificates have + sign in Keychain Access app](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/08-macos-certificate-is-trusted.png)
+
+Now close the Keychain Access app, delete file `localhost.cer` as no longer needed and refresh the page in Chrome. The page should load successfully without any privacy exceptions as per the screen capture below.
+
+![Trusted certificates have + sign in Keychain Access app](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/09-chrome-certificate-is-trusted.png)
+
+Please note that you might need to restart Chrome for it to load updated certificate policies, but it was not necessary in may case.
+
