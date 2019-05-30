@@ -5,7 +5,7 @@ HAProxy is an excellent reverse proxy server as well as load balancer. The use o
 * _HTTP/2 front-end_ -- provides a simple way to take advantage of HTTP/2 multiplexing.
 * _Load balancing_ -- can be used for application load balancing.
 
-Running TG applications behind HAProxy in production makes it also extremely desirable, if not required, to do the same in development. This article discusses how HAProxy and self-signed certificates can be stablished for the local development purposes.
+Running TG applications behind HAProxy in production makes it also extremely desirable, if not required, to do the same in development. This article discusses how HAProxy and self-signed certificates can be established for the local development purposes.
 
 Some assumptions/prerequisites:
 * macOS or Ubuntu is the OS of choice.
@@ -21,7 +21,7 @@ The following steps are required:
 3. Register the certificate as trusted with the operating system.
 
 ## Generate public/private keys and a self-signed certificate
-This steps involves the use of `openssl`, which needs to be installed if it isn't to proceed with this step.
+This step involves the use of `openssl`, which needs to be installed if it isn't to proceed with this step.
 
 In the past Chrome was looking at "commonName" of the certificate to match the domain name and the certificate in use. Since some version (58?) this has changed to look at the certificate's extension "subjectAltName", but the fact of that change is not properly disseminated. Therefore, certificate generation needs to take this into account.
 
@@ -47,15 +47,15 @@ The three critical options to generate `subjectAltName` are:
 * `-config <(cat /etc/ssl/openssl.cnf \
            <(printf "\n[SAN]\nsubjectAltName=DNS:localhost,DNS:tgdev.com")) \` -- appends section `[SAN]` with entry `subjectAltName=DNS:localhost,DNS:tgdev.com` to the content of the default `openssl.cnf` configuration file.
 
-Having both values `DNS:localhost`and `DNS:tgdev.com` for `subjectAltName` ensures that accessing either `https://localhost` or `https://tgdev.com` should correctly domain names by Chrome. Naturally, value `DNS:tgdev.com` can be changed to any other appropriate domain name that you may use for local development. However, remember to use that consistently throughout in all places where `tgdev.com` is referenced in this article.
+Having both values `DNS:localhost`and `DNS:tgdev.com` for `subjectAltName` ensures that accessing either `https://localhost` or `https://tgdev.com` should correctly identify domain names by Chrome. Naturally, value `DNS:tgdev.com` can be changed to any other appropriate domain name that you may use for local development. However, remember to use that consistently throughout in all places where `tgdev.com` is referenced in this article.
 
-There should be two files generates as the result of running the above command -- `localhost.key` and `localhost.pem`. It is a good idea to very that certificate contains the `subjectAltName`. This can be done by running the following command:
+There should be two files generated as the result of running the above command -- `localhost.key` and `localhost.pem`. It is a good idea to verify that certificate contains the `subjectAltName`. This can be done by running the following command:
 
 ```
 openssl x509 -in ./localhost.pem -text -noout
 ```
 
-The output should look like a screen capture below:
+The output should look like the screen capture below:
 
 ![The result of inspecting a pem file.](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/01-openssl-inspect-pem.png)
 
@@ -166,7 +166,7 @@ Now close the Keychain Access app, delete file `localhost.cer` as no longer need
 
 ![Trusted certificates have + sign in Keychain Access app](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/09-chrome-certificate-is-trusted.png)
 
-Please note that you might need to restart Chrome for it to load updated certificate policies, but it was not necessary in may case.
+Please note that you might need to restart Chrome for it to load updated certificate policies, but it was not necessary in my case.
 
 ### Making certificate trusted in Ubuntu
 
@@ -175,7 +175,7 @@ First, export the certificate from the certificate dialog, which appears after c
 
 ![Ubuntu Chrome view certificate details tab, export](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/10-chrome-ubuntu-view-certificate.png)
 
-Make sure your select option "single certificate" during the export ad indicated in the screen capture below.
+Make sure your select option "single certificate" during the export as indicated in the screen capture below.
 Take a note of where the file is exported and the file name -- `localhost.crt`. This is needed for the steps that follow.
 
 ![Ubuntu Chrome export certificate](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/11-chrome-ubuntu-view-certificate-export.png)
@@ -183,7 +183,7 @@ Take a note of where the file is exported and the file name -- `localhost.crt`. 
 Start a terminal and change the directory to the one where `localhost.crt` has been exported.
 Then execute the following commands:
 
-1. `sudo apt-get install libnss3-tools` — install utility `crtutil`, which is needed to manage keys and certificates.
+1. `sudo apt-get install libnss3-tools` — install utility `certutil`, which is needed to manage keys and certificates (you only need to install this once, the first time you want to import a certificate).
 2. `certutil -d sql:$HOME/.pki/nssdb -A -t "P,," -n localhost.crt -i localhost.crt` — import the certificate into the local database.
 3. `certutil -d sql:$HOME/.pki/nssdb -L` — this is just to list what the resultant DB contains to make sure our certificate is present.
 
