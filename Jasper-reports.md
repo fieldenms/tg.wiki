@@ -11,6 +11,7 @@ There are two type of reports:
 * more complex report; such report will contain one or more subreport (in this case data usually is presented as lines, with header and grid on the background)
 
 Usually some sort of logo is presented in the report.
+
 For example for TGPSA project Fielden's logo is stored at the following place:
 C:\work\tgpsa\tgpsa\tgpsa-web-server\src\main\resources\report_templates\images\logo.png
 
