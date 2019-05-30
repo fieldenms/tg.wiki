@@ -122,6 +122,15 @@ Now everything should be ready for us to start a TG app behind HAProxy. And this
 
 Ordinarily the order in which TG app and HAProxy are started hardly matters. However, for the first time it highly recommended to first start a TG app and then, only after it is fully loaded, start HAProxy by running `./start_haproxy.sh`.
 
+**Please note that TG app must be started in HTTP mode, not HTTPS.**
+Make sure that the following lines appear in the console (e.g. Eclipse console) before starting HAProxy:
+```
+Starting the Jetty [HTTP/1.1] server on port 8091
+Starting fielden.webapp.WebUiResources application
+```
+
 If HAProxy starts with an alert about `tgdev` having no server available, as depicted in the screen capture below, then either the TG app has not started or HAProxy binding on line 104 was not correctly updated. In that case please re-read section "Adjusting `haproxy.cfg`" above and make sure it is followed properly.
 
 ![ALERT: tgdev has no server available.](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/02-haproxy-tgdev-down.png)
+
+Assuming that HAProxy started without the above alert, open Chrome and load `https://tgdev.com/login`.
