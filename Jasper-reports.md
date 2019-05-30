@@ -1,3 +1,5 @@
+Here you will learn how to create Jasper report.
+
 ### Tools
 
 To develop Jasper report for TG based projects **Jaspersoft iReport Designer 4.7.1** should be used.
@@ -11,3 +13,8 @@ There are two type of reports:
 Usually some sort of logo is presented in the report.
 For example for TGPSA project Fielden's logo is stored at the following place:
 C:\work\tgpsa\tgpsa\tgpsa-web-server\src\main\resources\report_templates\images\logo.png
+
+Two templates were created for TGPSA project: SimpleReportWithLogo.jrxml and ReportWithSubreport.jrxml to simplify the process.
+
+
+
