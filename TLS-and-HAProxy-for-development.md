@@ -56,3 +56,5 @@ openssl x509 -in ./localhost.pem -text -noout
 ```
 
 The output should look like a screen capture below:
+
+![The result of inspecting a pem file.](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/01-openssl-inspect-pem.png)
