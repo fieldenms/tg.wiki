@@ -10,7 +10,7 @@ Running TG applications behind HAProxy in production makes it also extremely des
 Some assumptions/prerequisites:
 * macOS or Ubuntu is the OS of choice.
 * Docker is installed.
-* Chrome is the browser of choice. 
+* Chrome is the browser of choice.
 
 Please note that much of the covered material should be transferrable to Windows.
 
@@ -58,3 +58,59 @@ openssl x509 -in ./localhost.pem -text -noout
 The output should look like a screen capture below:
 
 ![The result of inspecting a pem file.](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/01-openssl-inspect-pem.png)
+
+The two generated files need to be concatenated into file `haproxy.pem`, which is going to be used by HAProxy:
+```
+cat ./localhost.pem localhost.key > haproxy.pem
+```
+
+All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-mics/local-cert-gen-scripts/genkey.sh).
+
+## Installing and configuring HAProxy
+HAProxy version 1.9.8 is assumed. Installing HAProxy with Docker is a breeze by running:
+```
+docker pull haproxy:1.9.8
+```
+For convenience, it is best to create a separate directory to contain HAProxy configuration files and a startup script to start/restart it. Let's say this directory is `/Users/username/haproxy` (macOS) or `/home/username/haproxy` (Ubuntu).
+This folder should contain three files:
+1. `haproxy.pem`, which was generated in the previous step.
+2. `haproxy.cfg`, which a configuration file for HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-mics/haproxy/haproxy.cfg); requires some changes for local use.
+3. `start_haproxy.sh`, which is a script to start/restart HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-mics/haproxy/start_haproxy.sh); requires some changes for local use.
+
+#### Adjusting `haproxy.cfg`
+As mentioned earlier, it is assumed that domain `tgdev.com` is used for running TG applications locally.
+This means that file `application.propeties` for TG applications has entry `web.domain=tgdev.com` and file `/etc/hosts` contains a mapping between this domain name and the local IP address (e.g. `192.168.1.43	tgdev.com`).
+Let's also assume that file `application.propeties` has ports specified as `8091`:
+```
+port.listen=8091
+port=8091
+```
+The domain name is used in the referenced file `haproxy.cfg` on line 75 -- `acl is_tgdev hdr_beg(host) tgdev.com`, which can remain as is if `tgdev.com` is used.
+
+The port as well as the local IP address need to be specified on line 104 of `haproxy.cfg` -- `server eclipse1 local-ip-address:port check`. More specifically, part `local-ip-address:port` needs to be changed to reflect the local IP address and the port designated for a TG app. For example, `server eclipse1 192.168.1.43:8091 check`.
+
+This is pretty much all that needs to be adjusted in `haproxy.cfg`.
+
+### Adjusting `start_haproxy.sh`
+
+The startup script contains the command to run HAProxy, which needs to include a mapping between the directory where HAProxy configuration lives locally and inside the running Docker container. Here is an excerpt from the referenced shell script:
+
+```
+docker run -d \
+           -p 80:80 -p 443:443 -p 9000:9000 \
+           --restart=always \
+           --name haproxy \
+           -v <local haproxy config directory>:/usr/local/etc/haproxy:ro \
+           haproxy:1.9.8
+```
+Line `-v <local haproxy config directory>:/usr/local/etc/haproxy:ro \` of the interest. Its part `<local haproxy config directory>` needs to be changed to the path where all three of the files mentioned above are located. Let's say this is directory `/home/username/haproxy`, and so `start_haproxy.sh` should be changed to reflect this:
+```
+docker run -d \
+           -p 80:80 -p 443:443 -p 9000:9000 \
+           --restart=always \
+           --name haproxy \
+           -v /home/username/haproxy:/usr/local/etc/haproxy:ro \
+           haproxy:1.9.8
+```
+
+Now everything should be ready for us to start a TG app behind HAProxy.
