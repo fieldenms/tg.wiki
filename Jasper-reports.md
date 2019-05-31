@@ -19,5 +19,9 @@ Two templates were created for TGPSA project: SimpleReportWithLogo.jrxml and Rep
 
 [[jasper_images/SimpleReportWithLogo.png]]
 
+[[jasper_images/SimpleSubreport.png]]
+
+[[jasper_images/ReportWithSubreport.png]]
+
 
 
