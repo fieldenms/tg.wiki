@@ -17,5 +17,7 @@ C:\work\tgpsa\tgpsa\tgpsa-web-server\src\main\resources\report_templates\images\
 
 Two templates were created for TGPSA project: SimpleReportWithLogo.jrxml and ReportWithSubreport.jrxml to simplify the process.
 
+[[jasper_images/SimpleReportWithLogo.png]]
+
 
 
