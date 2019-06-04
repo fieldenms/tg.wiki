@@ -4,7 +4,7 @@ Here you will learn how to create a Jasper report, include it into TG based appl
 
 ## Tools
 
-To develop Jasper report for TG-based projects (Jaspersoft iReport Designer 4.7.1)[https://sourceforge.net/projects/ireport/files/iReport/iReport-4.7.1/] should be used.
+To develop Jasper report for TG-based projects [Jaspersoft iReport Designer 4.7.1](https://sourceforge.net/projects/ireport/files/iReport/iReport-4.7.1/) should be used.
 
 ## Templates
 
