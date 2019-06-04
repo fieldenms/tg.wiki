@@ -129,6 +129,76 @@ imagePath, subReport and subReportData.
 JasperFillManager and JRPdfExporter taking care of the rest functionality:  filling report and producing output as PDF file.
 
 # How to produce PDF file and presented it for printing
+
+Usually action has to be created to trigger report creation and printing process.
+ 
+In this particular case already existing `InvoiceApprovalAction` was used and extended with printing functionality (as invoice approval triggers Tax Invoice print out by design). 
+
+Three additional properties `mime`, `fileName` and `data` were added to the `InvoiceApprovalAction` entity.
+
+```public class InvoiceApprovalAction extends AbstractFunctionalEntityWithCentreContext<String>
+
+    // the following 3 properties pertain to the creation of the PDF representation of the invoice
+    @IsProperty
+    @Readonly
+    @Title(value = "MIME", desc = "File MIME Type.")
+    private String mime; // application/pdf, application/vnd.ms-excel, text/plain, text/html
+
+    @IsProperty
+    @Title(value = "File Name", desc = "The name of file that Invoice report will produce. For eg. InvoiceNo_002161.pdf.")
+    private String fileName;
+
+    @IsProperty
+    @Title(value = "Data", desc = "Raw binary data that was produced by Jasper report and needs to be persisted.")
+    private byte[] data;
+```
+
+Value for mine property is provided in the `new_()` method.
+
+```
+@Override
+    public InvoiceApprovalAction new_() {
+        return super.new_().setMime("PDF");
+    }
+```
+
+Value for fileName property is provided in the producer.
+
+```
+            final String fileName = "InvoiceNo_" + invoiceHeader.getKey() + ".pdf";
+
+            entity.beginInitialising();
+            entity.setFileName(fileName);
+            entity.endInitialising();
+```
+
+While property data will contain outcome from Jasper report generation, which is done in the `save()` method.
+
+```
+        // lets generate report as PDF file with fileName
+        try {
+            final byte[] reportOutputStream = new InvoiceReport().reportAsPdf(invoiceHeader, co(InvoiceLine.class));
+            entity.setData(reportOutputStream);
+        } catch (final JRException e) {
+            throw Result.asRuntime(e);
+        }
+
+```
+
+Now to present this generated PDF file to the user for review and printing the post action for this `InvoiceApprovalAction` should be modified and new FileSaverPostAction() used.
+
+```
+        final EntityActionConfig approvalAction = action(InvoiceApprovalAction.class)
+                .withContext(context().withSelectionCrit().withSelectedEntities().build())
+                .postActionSuccess(new FileSaverPostAction())
+                .icon("icons:check-circle")
+                .withStyle(CUSTOM_ACTION_COLOUR)
+                .shortDesc("Approve selected Invoice")
+                .longDesc("Approve selected Invoice")
+                .build();
+```
+
+
 Jasper related dependencies have to be included into pom files.
 
 All fonts used during report development should be included in the tgpsa-dao\pom.xml for testing purposes and tgpsa\tgpsa-web-server\pom.xml for production release.
