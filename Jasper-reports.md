@@ -65,6 +65,16 @@ Some properties of subreport object are very important.
 For example **Width** and **Height** [2] should correspond to Page size of the subreport.
 **Subreport Expression** and **Data Source Expression** [2] should point to our additional parameters subreport and subreportData.     
 
+# How to include jasper report into TG based application
+Lets use Tax Invoice report from the TGPSA project as example. 
+InvoiceReport.jrxml was designed, which contains subreport InvoiceLinesSubreport.jrxml. 
+
+[[jasper_images/InvoiceLinesSubreport.png]]
+[[jasper_images/InvoiceReport.png]]
+
+# How to produce PDF file and presented it for printing
+
+# How to email it as attachment.
 
 
 
