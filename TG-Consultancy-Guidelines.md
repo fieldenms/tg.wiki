@@ -526,6 +526,8 @@ _Prerequisite: A new app has been created from the archetype._
 | Shift-Ctrl-F         |                | Format source.                    | Reformats all source lines in accordance with the current source formatting options. |
 | Shift-Ctrl-O         |                | Optimise imports.                 | When adding cod, Eclipse cannot or does not always automatically add the require import statements.  This forces it to do so. |
 | Shift-Ctrl-T         | Shift-⌘-T      | Open type.                        | Invokes the Open Type dialog, from, which a type (class) can be located. |
+| Shift-Ctrl-X         | Shift-⌘-X      | Uppercase selected text.          | Converts the selected text to uppercase. |
+| Shift-Ctrl-Y         | Shift-⌘-Y      | Lowercase selected text.          | Converts the selected text to lowercase. |
 
 -----------------------------------------------------------------------------
 
