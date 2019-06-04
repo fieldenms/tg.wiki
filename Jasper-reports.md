@@ -1,31 +1,34 @@
-Here you will learn how to create Jasper report, include it into TG based application, produce PDF file, presented it for printing or email it as attachment.
+Here you will learn how to create a Jasper report, include it into TG based application, produce a PDF file, and how to present it for printing or email it as an attachment.
 
 # Development of Jasper reports
+
 ## Tools
 
-To develop Jasper report for TG based projects **Jaspersoft iReport Designer 4.7.1** should be used.
+To develop Jasper report for TG-based projects (Jaspersoft iReport Designer 4.7.1)[https://sourceforge.net/projects/ireport/files/iReport/iReport-4.7.1/] should be used.
 
 ## Templates
 
-There are two types of reports: 
-* simple report (all data is gathered from one or few entities and is simply presented)
-* more complex report; such report will contain one or more subreports (in this case data usually is presented as lines, with header and grid on the background)
+There are two types of reports:
+* simple report (all data is gathered from one or a few entities and is simply presented)
+* more complex report; such a report will contain one or more sub-reports (in this case data usually is presented as lines, with header and grid on the background)
 
-Usually some sort of logo is presented in the report.
+Often some sort of logo is presented in the report.
 
-For example for TGPSA project Fielden's logo is stored at the following place:
-C:\work\tgpsa\tgpsa\tgpsa-web-server\src\main\resources\report_templates\images\logo.png
+For example for the TG PSA project Fielden's logo is stored at the following location:
 
-Two templates were created for TGPSA project: SimpleReportWithLogo.jrxml and ReportWithSubreport.jrxml to simplify process of developing reports. This templates are located at C:\work\tgpsa\tgpsa\tgpsa-web-server\src\main\resources\report_templates\.
+`tgpsa\tgpsa\tgpsa-web-server\src\main\resources\report_templates\images\logo.png`
+
+Two templates were created for the TG PSA project: `SimpleReportWithLogo.jrxml` and `ReportWithSubreport.jrxml` to simplify the process of developing reports. These templates are located at `tgpsa\tgpsa\tgpsa-web-server\src\main\resources\report_templates`.
 
 ### Report Styles
-Three report styles [1] are introduced: reportStyle, reportBoldStyle and reportStyleArialBlack, which and used in both report and subreport.
 
-Style reportStyleArialBlack is used for Report Title only.
+Three report styles [1] are introduced: `reportStyle`, `reportBoldStyle` and `reportStyleArialBlack`, which are used in both report and sub-report.
 
-Style reportBoldStyle is used for labeling of data. Word **Description** in report or column headers: **Item No**, **Description**, **Amount** in the subreport are using this style.
+Style `reportStyleArialBlack` is used for Report Title only.
 
-Style reportStyle is used for data fields.
+Style `reportBoldStyle` is used for labeling of data. The word **Description** in a report or column headers: **Item No**, **Description**, **Amount** in the sub-report are using this style.
+
+Style `reportStyle` is used for data fields.
 
 [[jasper_images/SimpleReportWithLogo.png]]
 
@@ -34,47 +37,49 @@ Style reportStyle is used for data fields.
 To include logo into the report the **report parameter imagePath** [2] is introduced to provide location for all images. This parameter is used in the **Image Expression** of the image object to specify what picture would be shown.
 
 ### Representing of data
-To represent data in the report new **Fields** [3] should be added, same is applicable to the subreports. 
-Field should be of String type as all formatting would be done in TG. Names are case sensitive! 
-Better to use same rules as in TG when naming variables here and make sure when you provide real data in TG you are using correct names.
 
-**Page Footer** [4] contains some useful examples which are some times necessary when designing report: today's date/time and page numbering.
+To represent data in the report new **Fields** [3] should be added.  The same is applicable to the sub-reports.
+The field should be of type `String` as all formatting would be done in TG. Names are case sensitive!
+Better to use same rules as in TG when naming variables here and make sure when you provide real data in TG you are using the correct names.
 
-### Development of subreport 
-Subreport usually contains two sections: **Column Header** and **Details**. 
+**Page Footer** [4] contains some useful examples which are sometimes necessary when designing a report: today's date/time and page numbering.
+
+### Development of sub-reports
+
+A sub-report usually contains two sections: **Column Header** and **Details**.
 
 [[jasper_images/SimpleSubreport.png]]
 
-It should contain same **Styles** [1] for consistency with a main report.
-Please specify meaningful name into the **Report name** [2] and **Page size** [3] should be size of the area used in the report by subreport, this is especially important when you have few subreports! Job Pack for TG GAMS is good example when 5 subreports are presented one after another.
+It should contain the same **Styles** [1] for consistency with the main report.
+Please specify meaningful names for **Report name** [2], and **Page size** [3] should be the size of the area used by the sub-report in the report, this is especially important when you have a few sub-reports! The Job Pack for TTGAMS is good example where 5 sub-reports are presented one after the other.
 
-**Subreport has to be compiled** and as result the SimpleSubreport.jasper will be created. This jasper file has to be committed and released to the client. TG based application will be looking for this jasper file for subreport as only main report could be compiled in the run time.   
+**Sub-report has to be compiled** and as result SimpleSubreport.jasper will be created. This Jasper file has to be committed and released to the client. The TG-based application will be looking for this Jasper file for sub-reports as only the main report could be compiled at run time.
 
-To generate jasper file simply press **Preview** option in the design.
+To generate the Jasper file simply press the **Preview** option in the designer.
 
-### Including subreport into the main report
+### Including sub-report into the main report
 
 Two additional parameters are introduced: **subreport** and **subreportData** [1].
 
 [[jasper_images/ReportWithSubreport.png]]
 
-Object **Subreport** [2] is added into the **Details** section, also some rectangles to represent grid on the background.
+Object **Subreport** [2] is added into the **Details** section, also some rectangles to represent a grid on the background.
 
-Some properties of subreport object are very important. 
+Some properties of a sub-report object are very important.
 
-For example **Width** and **Height** [2] should correspond to Page size of the subreport.
-**Subreport Expression** and **Data Source Expression** [2] should point to our additional parameters subreport and subreportData.     
+For example **Width** and **Height** [2] should correspond to the Page size of the sub-report.
+**sub-report Expression** and **Data Source Expression** [2] should point to our additional parameters `subreport` and `subreportData`.
 
-# How to include jasper report into TG based application
-Lets use **Tax Invoice** report from the TGPSA project as example. 
+# How to include a Jasper report into TG based application
 
-InvoiceReport.jrxml was designed (it contains subreport InvoiceLinesSubreport.jrxml) by taking templates described above as base during development. 
+Let's use the **Tax Invoice** report from the TG PSA project as an example.
+
+`InvoiceReport.jrxml` was designed (it contains sub-report InvoiceLinesSubreport.jrxml) by using the templates described above as a base during development.
 
 [[jasper_images/InvoiceLinesSubreport.png]]
 [[jasper_images/InvoiceReport.png]]
 
-
-Next step is to create java class that will collect all necessary data, provide it to the jasper report and compile it into PDF file.
+The next step is to create a Java class that will collect all the necessary data, provide it to the Jasper report, and compile it into a PDF file.
 
 [[jasper_images/InvoiceReportJavaClass.png]]
 
@@ -118,25 +123,27 @@ This class has a `public method reportAsPdf(final InvoiceHeader invoiceHeader, f
 
         return outputStream.toByteArray();
     }
- ```
-Method `createInvoiceHeader(invoiceHeader)` retrieves all necessary data for main report using provided `invoiceHeader`.
+```
 
-Method `aggregateLines(invoiceHeader, coInvoiceLine)` retrieves all necessary data for subreport,  produces `List<EntityAggregates>` that is transformed into the `JRRewindableDataSource`.
+Method `createInvoiceHeader(invoiceHeader)` retrieves all necessary data for the main report using the provided `invoiceHeader`.
 
-After that main report is compiled, three report styles are included, data is provided for additional parameters:  
-imagePath, subReport and subReportData.
+Method `aggregateLines(invoiceHeader, coInvoiceLine)` retrieves all the necessary data for the sub-report, produces `List<EntityAggregates>` that is transformed into the `JRRewindableDataSource`.
 
-JasperFillManager and JRPdfExporter taking care of the rest functionality:  filling report and producing output as PDF file.
+After that the main report is compiled, three report styles are included, data is provided for additional parameters:
+`imagePath`, `subReport` and `subReportData`.
 
-# How to produce PDF file and presented it for printing
+JasperFillManager and JRPdfExporter take care of the rest of the functionality: filling the report and producing output as a PDF file.
 
-Usually action has to be created to trigger report creation and printing process.
- 
-In this particular case already existing `InvoiceApprovalAction` was used and extended with printing functionality (as invoice approval triggers Tax Invoice print out by design). 
+# How to produce a PDF file and present it for printing
+
+Usually an action has to be created to trigger the report creation and printing process.
+
+In this particular case existing action `InvoiceApprovalAction` was used and extended with printing functionality (as invoice approval triggers Tax Invoice print out by design).
 
 Three additional properties `mime`, `fileName` and `data` were added to the `InvoiceApprovalAction` entity.
 
-```public class InvoiceApprovalAction extends AbstractFunctionalEntityWithCentreContext<String>
+```Java
+public class InvoiceApprovalAction extends AbstractFunctionalEntityWithCentreContext<String>
 
     // the following 3 properties pertain to the creation of the PDF representation of the invoice
     @IsProperty
@@ -153,29 +160,29 @@ Three additional properties `mime`, `fileName` and `data` were added to the `Inv
     private byte[] data;
 ```
 
-Value for mine property is provided in the `new_()` method.
+A value for property `mime` is provided in the `new_()` method:
 
-```
-@Override
+``` Java
+    @Override
     public InvoiceApprovalAction new_() {
         return super.new_().setMime("PDF");
     }
 ```
 
-Value for fileName property is provided in the producer.
+A value for property `fileName` is provided in the producer:
 
+```Java
+        final String fileName = "InvoiceNo_" + invoiceHeader.getKey() + ".pdf";
+
+        entity.beginInitialising();
+        entity.setFileName(fileName);
+        entity.endInitialising();
 ```
-            final String fileName = "InvoiceNo_" + invoiceHeader.getKey() + ".pdf";
 
-            entity.beginInitialising();
-            entity.setFileName(fileName);
-            entity.endInitialising();
-```
+Property `data` will contain the outcome from Jasper report generation, which is done in the `save()` method:
 
-While property data will contain outcome from Jasper report generation, which is done in the `save()` method.
-
-```
-        // lets generate report as PDF file with fileName
+```Java
+        // let's generate report as PDF file with fileName
         try {
             final byte[] reportOutputStream = new InvoiceReport().reportAsPdf(invoiceHeader, co(InvoiceLine.class));
             entity.setData(reportOutputStream);
@@ -185,9 +192,9 @@ While property data will contain outcome from Jasper report generation, which is
 
 ```
 
-Now to present this generated PDF file to the user for review and printing the post action for this `InvoiceApprovalAction` should be modified and new FileSaverPostAction() used.
+Now to present this generated PDF file to the user for review and printing, the post action for this `InvoiceApprovalAction` should be modified and `new FileSaverPostAction()` used.
 
-```
+```Java
         final EntityActionConfig approvalAction = action(InvoiceApprovalAction.class)
                 .withContext(context().withSelectionCrit().withSelectedEntities().build())
                 .postActionSuccess(new FileSaverPostAction())
@@ -199,72 +206,68 @@ Now to present this generated PDF file to the user for review and printing the p
 ```
 
 
-Jasper related dependencies have to be included into pom files.
+Jasper-related dependencies have to be included into pom files.
 
-All fonts used during report development should be included in the tgpsa-dao\pom.xml for testing purposes and tgpsa\tgpsa-web-server\pom.xml for production release.
-
-```<dependency>
-			<groupId>fielden</groupId>
-			<artifactId>jasper-fonts</artifactId>
-			<classifier>ariblk</classifier>
-			<version>1.0</version>
-		</dependency>
-		<dependency>
-			<groupId>fielden</groupId>
-			<artifactId>jasper-fonts</artifactId>
-			<classifier>calibri</classifier>
-			<version>1.0</version>
-		</dependency>
-		<dependency>
-			<groupId>fielden</groupId>
-			<artifactId>jasper-fonts</artifactId>
-			<classifier>times</classifier>
-			<version>1.0</version>
-		</dependency>
-		<dependency>
-			<groupId>fielden</groupId>
-			<artifactId>jasper-fonts</artifactId>
-			<classifier>wingding</classifier>
-			<version>1.0</version>
-		</dependency>
+All fonts used during report development should be included in `tgpsa-dao\pom.xml` for testing purposes and `tgpsa\tgpsa-web-server\pom.xml` for production release.
 
 ```
-tgpsa\tgpsa-web-server\pom.xml should also contain instructions on coping of jasper reports.
-
-```
-<execution>
-                        <id>copy-jasper-reports</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>copy-resources</goal>
-                        </goals>
-                        <configuration>
-                            <encoding>UTF-8</encoding>
-                            <outputDirectory>${staging.dir}/deployment/report_templates</outputDirectory>
-                            <resources>
-                                <resource>
-                                    <directory>${project.build.directory}/report_templates</directory>
-                                    <includes>
-                                       <include>**/*</include>
-                                    </includes>
-                                </resource>
-                            </resources>
-                        </configuration>
-                    </execution>
-```
-
-Sometimes SVG pictures have to be used and rendered (see ElectricalSafetyCertificate.jrxml from TTGAMS project as example). In this case Batik bridge is required to render SVG in JasperReports and should be introduced as dependency in the tgpsa-pojo-bl\pom.xml.
-
-```
-<dependency>
-			<groupId>org.apache.xmlgraphics</groupId>
-			<artifactId>batik-bridge</artifactId>
-			<version>1.7</version>
-		</dependency>
+    <dependency>
+        <groupId>fielden</groupId>
+        <artifactId>jasper-fonts</artifactId>
+        <classifier>ariblk</classifier>
+        <version>1.0</version>
+    </dependency>
+    <dependency>
+        <groupId>fielden</groupId>
+        <artifactId>jasper-fonts</artifactId>
+        <classifier>calibri</classifier>
+        <version>1.0</version>
+    </dependency>
+    <dependency>
+        <groupId>fielden</groupId>
+        <artifactId>jasper-fonts</artifactId>
+        <classifier>times</classifier>
+        <version>1.0</version>
+    </dependency>
+    <dependency>
+        <groupId>fielden</groupId>
+        <artifactId>jasper-fonts</artifactId>
+        <classifier>wingding</classifier>
+        <version>1.0</version>
+    </dependency>
 ```
 
+`tgpsa\tgpsa-web-server\pom.xml` should also contain instructions on coping of Jasper reports.
 
+```
+    <execution>
+        <id>copy-jasper-reports</id>
+        <phase>package</phase>
+        <goals>
+            <goal>copy-resources</goal>
+        </goals>
+        <configuration>
+            <encoding>UTF-8</encoding>
+            <outputDirectory>${staging.dir}/deployment/report_templates</outputDirectory>
+            <resources>
+                <resource>
+                    <directory>${project.build.directory}/report_templates</directory>
+                    <includes>
+                        <include>**/*</include>
+                    </includes>
+                </resource>
+            </resources>
+        </configuration>
+    </execution>
+```
 
+Sometimes SVG pictures have to be used and rendered (see `ElectricalSafetyCertificate.jrxml` from the TTGAMS project as an example). In this case Batik bridge is required to render SVG in JasperReports and should be introduced as a dependency in `tgpsa-pojo-bl\pom.xml`.
 
-
+```
+    <dependency>
+        <groupId>org.apache.xmlgraphics</groupId>
+        <artifactId>batik-bridge</artifactId>
+        <version>1.7</version>
+    </dependency>
+```
 
