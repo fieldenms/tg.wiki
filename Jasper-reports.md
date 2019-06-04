@@ -66,11 +66,58 @@ For example **Width** and **Height** [2] should correspond to Page size of the s
 **Subreport Expression** and **Data Source Expression** [2] should point to our additional parameters subreport and subreportData.     
 
 # How to include jasper report into TG based application
-Lets use Tax Invoice report from the TGPSA project as example. 
-InvoiceReport.jrxml was designed, which contains subreport InvoiceLinesSubreport.jrxml. 
+Lets use **Tax Invoice** report from the TGPSA project as example. 
+
+InvoiceReport.jrxml was designed (it contains subreport InvoiceLinesSubreport.jrxml) by taking templates described above as base during development. 
 
 [[jasper_images/InvoiceLinesSubreport.png]]
 [[jasper_images/InvoiceReport.png]]
+
+
+Next step is to create java class that will collect all necessary data, provide it to the jasper report and compile it into PDF file.
+
+[[jasper_images/InvoiceReportJavaClass.png]]
+
+InvoiceReport.java was created in the C:\work\tgpsa\tgpsa\tgpsa-pojo-bl\src\main\java\fielden\project\reports\.
+This class has a public method reportAsPdf(final InvoiceHeader invoiceHeader, final IInvoiceLine coInvoiceLine), which does all necessary steps.
+
+``    public byte[] reportAsPdf(final InvoiceHeader invoiceHeader, final IInvoiceLine coInvoiceLine) throws JRException {
+        // retrieve all necessary data using provided invoiceHeader
+        final List<Map<String, ?>> data = new ArrayList<>();
+        data.add(createInvoiceHeader(invoiceHeader));
+
+        // creating data source for lines sub report
+        final List<EntityAggregates> lines = aggregateLines(invoiceHeader, coInvoiceLine);
+        final JRRewindableDataSource jrsLines = new EntityAggregatesReportSource(lines.toArray(new EntityAggregates[] {}), subreportProps);
+
+        final JasperReport report = JasperCompileManager.compileReport(reportTemplatePath);
+        addPdfFontsToStyles(report.getStyles());
+
+        // filling report template with data and parameters
+        final JRMapCollectionDataSource dataSource = new JRMapCollectionDataSource(data);
+
+        final Map<String, Object> params = new HashMap<>();
+        params.put("imagePath", reportImagePath);
+        params.put("subReport", subreportTemplatePath);
+        params.put("subReportData", jrsLines);
+
+        final JasperPrint print = JasperFillManager.fillReport(report, params, dataSource);
+
+        // exporting to PDF file as byte array
+        final JRPdfExporter exporter = new JRPdfExporter();
+        exporter.setParameter(JRExporterParameter.CHARACTER_ENCODING, "UTF-8");
+
+        final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        exporter.setParameter(JRExporterParameter.JASPER_PRINT, print);
+        exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, outputStream);
+        // will automatically also show "Print" dialog upon opening
+        exporter.setParameter(JRPdfExporterParameter.PDF_JAVASCRIPT, "this.print();");
+        exporter.exportReport();
+
+        return outputStream.toByteArray();
+    }
+ 
+
 
 # How to produce PDF file and presented it for printing
 
