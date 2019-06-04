@@ -31,20 +31,42 @@ Style reportStyle is used for data fields.
 
 ### Images
 
-To include logo into the **report parameter imagePath** [2] is introduced to provide location for all images. This parameter is used in the **Image Expression** of the image object to specify what picture would be shown.
+To include logo into the report the **report parameter imagePath** [2] is introduced to provide location for all images. This parameter is used in the **Image Expression** of the image object to specify what picture would be shown.
 
 ### Representing of data
 To represent data in the report new **Fields** [3] should be added, same is applicable to the subreports. 
 Field should be of String type as all formatting would be done in TG. Names are case sensitive! 
 Better to use same rules as in TG when naming variables here and make sure when you provide real data in TG you are using correct names.
 
-**Page Footer** [4] contains some useful examples that some times are necessary when designing report: todays date/time and page numbering.
+**Page Footer** [4] contains some useful examples which are some times necessary when designing report: today's date/time and page numbering.
 
-### Development of sub report 
+### Development of subreport 
+Subreport usually contains two sections: **Column Header** and **Details**. 
 
 [[jasper_images/SimpleSubreport.png]]
 
+It should contain same **Styles** [1] for consistency with a main report.
+Please specify meaningful name into the **Report name** [2] and **Page size** [3] should be size of the area used in the report by subreport, this is especially important when you have few subreports! Job Pack for TG GAMS is good example when 5 subreports are presented one after another.
+
+**Subreport has to be compiled** and as result the SimpleSubreport.jasper will be created. This jasper file has to be committed and released to the client. TG based application will be looking for this jasper file for subreport as only main report could be compiled in the run time.   
+
+To generate jasper file simply press **Preview** option in the design.
+
+### Including subreport into the main report
+
+Two additional parameters are introduced: **subreport** and **subreportData** [1].
+
 [[jasper_images/ReportWithSubreport.png]]
+
+Object **Subreport** [2] is added into the **Details** section, also some rectangles to represent grid on the background.
+
+Some properties of subreport object are very important. 
+
+For example **Width** and **Height** [2] should correspond to Page size of the subreport.
+**Subreport Expression** and **Data Source Expression** [2] should point to our additional parameters subreport and subreportData.     
+
+
+
 
 
 
