@@ -53,7 +53,7 @@ A sub-report usually contains two sections: **Column Header** and **Details**.
 It should contain the same **Styles** [1] for consistency with the main report.
 Please specify meaningful names for **Report name** [2], and **Page size** [3] should be the size of the area used by the sub-report in the report, this is especially important when you have a few sub-reports! The Job Pack for TTGAMS is good example where five sub-reports are presented one after the other.
 
-**Sub-report has to be compiled** and as result SimpleSubreport.jasper will be created. This Jasper file has to be committed and released to the client. The TG-based application will be looking for this Jasper file for sub-reports as only the main report could be compiled at run time.
+**The sub-report has to be compiled** and as result `SimpleSubreport.jasper` will be created. This Jasper file has to be committed and released to the client. The TG-based application will be looking for this Jasper file for sub-reports as only the main report could be compiled at run time.
 
 To generate the Jasper file simply press the **Preview** option in the designer.
 
@@ -74,7 +74,7 @@ For example **Width** and **Height** [2] should correspond to the Page size of t
 
 Let's use the **Tax Invoice** report from the TG PSA project as an example.
 
-`InvoiceReport.jrxml` was designed (it contains sub-report InvoiceLinesSubreport.jrxml) by using the templates described above as a base during development.
+`InvoiceReport.jrxml` was designed (it contains sub-report `InvoiceLinesSubreport.jrxml`) by using the templates described above as a base during development.
 
 [[jasper_images/InvoiceLinesSubreport.png]]
 [[jasper_images/InvoiceReport.png]]
@@ -172,37 +172,37 @@ A value for property `mime` is provided in the `new_()` method:
 A value for property `fileName` is provided in the producer:
 
 ```Java
-        final String fileName = "InvoiceNo_" + invoiceHeader.getKey() + ".pdf";
+    final String fileName = "InvoiceNo_" + invoiceHeader.getKey() + ".pdf";
 
-        entity.beginInitialising();
-        entity.setFileName(fileName);
-        entity.endInitialising();
+    entity.beginInitialising();
+    entity.setFileName(fileName);
+    entity.endInitialising();
 ```
 
 Property `data` will contain the outcome from Jasper report generation, which is done in the `save()` method:
 
 ```Java
-        // let's generate report as PDF file with fileName
-        try {
-            final byte[] reportOutputStream = new InvoiceReport().reportAsPdf(invoiceHeader, co(InvoiceLine.class));
-            entity.setData(reportOutputStream);
-        } catch (final JRException e) {
-            throw Result.asRuntime(e);
-        }
+    // let's generate report as PDF file with fileName
+    try {
+        final byte[] reportOutputStream = new InvoiceReport().reportAsPdf(invoiceHeader, co(InvoiceLine.class));
+        entity.setData(reportOutputStream);
+    } catch (final JRException e) {
+        throw Result.asRuntime(e);
+    }
 
 ```
 
 Now to present this generated PDF file to the user for review and printing, the post action for this `InvoiceApprovalAction` should be modified and `new FileSaverPostAction()` used.
 
 ```Java
-        final EntityActionConfig approvalAction = action(InvoiceApprovalAction.class)
-                .withContext(context().withSelectionCrit().withSelectedEntities().build())
-                .postActionSuccess(new FileSaverPostAction())
-                .icon("icons:check-circle")
-                .withStyle(CUSTOM_ACTION_COLOUR)
-                .shortDesc("Approve selected Invoice")
-                .longDesc("Approve selected Invoice")
-                .build();
+    final EntityActionConfig approvalAction = action(InvoiceApprovalAction.class)
+            .withContext(context().withSelectionCrit().withSelectedEntities().build())
+            .postActionSuccess(new FileSaverPostAction())
+            .icon("icons:check-circle")
+            .withStyle(CUSTOM_ACTION_COLOUR)
+            .shortDesc("Approve selected Invoice")
+            .longDesc("Approve selected Invoice")
+            .build();
 ```
 
 
