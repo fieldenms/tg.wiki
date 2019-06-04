@@ -51,7 +51,7 @@ A sub-report usually contains two sections: **Column Header** and **Details**.
 [[jasper_images/SimpleSubreport.png]]
 
 It should contain the same **Styles** [1] for consistency with the main report.
-Please specify meaningful names for **Report name** [2], and **Page size** [3] should be the size of the area used by the sub-report in the report, this is especially important when you have a few sub-reports! The Job Pack for TTGAMS is good example where 5 sub-reports are presented one after the other.
+Please specify meaningful names for **Report name** [2], and **Page size** [3] should be the size of the area used by the sub-report in the report, this is especially important when you have a few sub-reports! The Job Pack for TTGAMS is good example where five sub-reports are presented one after the other.
 
 **Sub-report has to be compiled** and as result SimpleSubreport.jasper will be created. This Jasper file has to be committed and released to the client. The TG-based application will be looking for this Jasper file for sub-reports as only the main report could be compiled at run time.
 
