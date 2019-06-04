@@ -78,10 +78,12 @@ Next step is to create java class that will collect all necessary data, provide 
 
 [[jasper_images/InvoiceReportJavaClass.png]]
 
-InvoiceReport.java was created in the C:\work\tgpsa\tgpsa\tgpsa-pojo-bl\src\main\java\fielden\project\reports\.
-This class has a public method reportAsPdf(final InvoiceHeader invoiceHeader, final IInvoiceLine coInvoiceLine), which does all necessary steps.
+`InvoiceReport.java` was created in `tgpsa-pojo-bl\src\main\java\fielden\project\reports\`.
 
-``    public byte[] reportAsPdf(final InvoiceHeader invoiceHeader, final IInvoiceLine coInvoiceLine) throws JRException {
+This class has a `public method reportAsPdf(final InvoiceHeader invoiceHeader, final IInvoiceLine coInvoiceLine)`, which does all necessary steps.
+
+```Java
+    public byte[] reportAsPdf(final InvoiceHeader invoiceHeader, final IInvoiceLine coInvoiceLine) throws JRException {
         // retrieve all necessary data using provided invoiceHeader
         final List<Map<String, ?>> data = new ArrayList<>();
         data.add(createInvoiceHeader(invoiceHeader));
@@ -116,7 +118,16 @@ This class has a public method reportAsPdf(final InvoiceHeader invoiceHeader, fi
 
         return outputStream.toByteArray();
     }
- 
+ ```
+Method `createInvoiceHeader(invoiceHeader)` retrieves all necessary data for main report using provided `invoiceHeader`.
+
+Method `aggregateLines(invoiceHeader, coInvoiceLine)` retrieves all necessary data for subreport,  produces `List<EntityAggregates>` that is transformed into the `JRRewindableDataSource`.
+
+After that main report is compiled, three report styles are included, data is provided for additional parameters:  
+imagePath, subReport and subReportData.
+
+JasperFillManager and JRPdfExporter taking care of the rest functionality:  filling report and producing output as PDF file.
+
 
 
 # How to produce PDF file and presented it for printing
