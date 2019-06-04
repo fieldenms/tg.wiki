@@ -128,11 +128,71 @@ imagePath, subReport and subReportData.
 
 JasperFillManager and JRPdfExporter taking care of the rest functionality:  filling report and producing output as PDF file.
 
-
-
 # How to produce PDF file and presented it for printing
+Jasper related dependencies have to be included into pom files.
 
-# How to email it as attachment.
+All fonts used during report development should be included in the tgpsa-dao\pom.xml for testing purposes and tgpsa\tgpsa-web-server\pom.xml for production release.
+
+```<dependency>
+			<groupId>fielden</groupId>
+			<artifactId>jasper-fonts</artifactId>
+			<classifier>ariblk</classifier>
+			<version>1.0</version>
+		</dependency>
+		<dependency>
+			<groupId>fielden</groupId>
+			<artifactId>jasper-fonts</artifactId>
+			<classifier>calibri</classifier>
+			<version>1.0</version>
+		</dependency>
+		<dependency>
+			<groupId>fielden</groupId>
+			<artifactId>jasper-fonts</artifactId>
+			<classifier>times</classifier>
+			<version>1.0</version>
+		</dependency>
+		<dependency>
+			<groupId>fielden</groupId>
+			<artifactId>jasper-fonts</artifactId>
+			<classifier>wingding</classifier>
+			<version>1.0</version>
+		</dependency>
+
+```
+tgpsa\tgpsa-web-server\pom.xml should also contain instructions on coping of jasper reports.
+
+```
+<execution>
+                        <id>copy-jasper-reports</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <encoding>UTF-8</encoding>
+                            <outputDirectory>${staging.dir}/deployment/report_templates</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.build.directory}/report_templates</directory>
+                                    <includes>
+                                       <include>**/*</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+```
+
+Sometimes SVG pictures have to be used and rendered (see ElectricalSafetyCertificate.jrxml from TTGAMS project as example). In this case Batik bridge is required to render SVG in JasperReports and should be introduced as dependency in the tgpsa-pojo-bl\pom.xml.
+
+```
+<dependency>
+			<groupId>org.apache.xmlgraphics</groupId>
+			<artifactId>batik-bridge</artifactId>
+			<version>1.7</version>
+		</dependency>
+```
+
 
 
 
