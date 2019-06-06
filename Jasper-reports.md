@@ -5,7 +5,9 @@ Here you will learn how to create a Jasper report, include it into TG based appl
 ## Tools
 
 To develop a Jasper report for TG-based projects [Jaspersoft iReport Designer 4.7.1](https://sourceforge.net/projects/ireport/files/iReport/iReport-4.7.1/) should be used. 
+
 This is a separate tool and installation could be downloaded from https://ireport.software.informer.com/4.7/.
+
 Also more detail information about Jasper Reports could be obtain here: http://jasperreports.sourceforge.net/JasperReports-Ultimate-Guide-3.pdf 
 
 ## Templates
@@ -272,4 +274,28 @@ Sometimes SVG pictures have to be used and rendered (see `ElectricalSafetyCertif
         <version>1.7</version>
     </dependency>
 ```
+# How to email PDF file as attachment
 
+To send generated PDF file as attachment please use one of the methods provided in the IEmailSender interface.
+
+```
+ final File fileToAttach = new File(entity.getFileName());
+
+                // Write the binary data into the file
+                try (final FileOutputStream fos = new FileOutputStream(fileToAttach)) {
+                    fos.write(entity.getData());
+
+                    emailSender.sendPlainMessageWithAttachments(fromPersonEmail, toPersonEmail, subject, wholeMessage, fileToAttach.toPath()).flatMap(ex -> emailSendingErrorHandler.map(handler -> {
+                        try {
+                            handler.accept(invoiceHeader, ex);
+                            return null;
+                        } catch (final Exception e) {
+                            return e;
+                        }
+                    }));
+                } catch (final IOException e) {
+                    throw Result.asRuntime(e);
+                } finally {
+                    fileToAttach.delete();
+                }
+```
