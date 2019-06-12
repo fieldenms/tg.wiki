@@ -73,7 +73,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
 
-1. If schema changes are anticipated, using MSSQL tools connect to the database against, which PopulateDb was just run, and extract the full schema.  This can be used later when constructing schema update SQL statements by comparing it with the latest schema from a working consultancy database.
+1. If schema changes are anticipated, using MSSQL tools or PostgreSQL tools (or DBeaver, which is a cross-platform cross-database tool with useful schema comparison features) connect to the database against, which PopulateDb was just run, and extract the full schema.  This can be used later when constructing schema update SQL statements by comparing it with the latest schema from a working consultancy database.
 
 1. Add the "in progress" GitHub issue label to the issue being addressed.
 
@@ -196,7 +196,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
-      1. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular, ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
+      1. To avoid unit tests undergoing upgrade when run against an MSSQL database in particular (or PostgreSQL, if the application primarily connects to a PostgreSQL database), ensure that all properties that resemble a "transaction date" and are part of a composite key are populated.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that data population is not being saved to a script, or used from a previously saved script.
 
@@ -222,7 +222,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Do not include unused icons in the iconsets.
 
-      1. For menu invisibility, create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql and add a line like:
+      1. For menu invisibility, create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql and add a line like (for MSSQL):
 
          ```sql
          INSERT INTO WEBMENUITEMINVISIBILITY_(_ID, _VERSION, OWNER_, MENUITEMURI_, CREATEDDATE_)
@@ -230,6 +230,16 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
                FROM USER_
                WHERE BASE_ = 'Y'
                AND KEY_ NOT IN ('ADMIN_BASE', 'TRIDENT_BASE')
+         ```
+
+         or (for PostgreSQL):
+
+         ```sql
+         insert into webmenuiteminvisibility_(_id, _version, owner_, menuitemuri_, createddate_)
+            select nextval('tg_entity_id_seq'), 0, _id, 'Users%20%2F%20Personnel/Personnel/Person%20Replacement', current_timestamp
+               from user_
+               where base_ = 'Y'
+               and key_ not in ('ADMIN_BASE', 'TRIDENT_BASE')
          ```
 
          _The value for MENUITEMURI_ is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
@@ -333,7 +343,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
 
-      1. In T64 identify the relevant security string, and then the list of user classes allowed write access to that feature, for example:
+      1. When migrating security functionality from T64 to TTGAMS, in T64 identify the relevant security string, and then the list of user classes allowed write access to that feature, for example:
 
          ```sql
          SELECT * FROM USER_FUNCTIONS
@@ -352,13 +362,22 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          TRIDENT     904         w
          ```
 
-      1. In the newly created SQL script construct an SQL insert statement like this (specifying the new token and the list of user codes identified above):
+      1. In the newly created SQL script construct an SQL insert statement like this (specifying the new token and the list of user codes identified above) (for MSSQL):
 
          ```sql
          INSERT INTO SecurityRoleAssociation_(_ID, _VERSION, SECURITYTOKEN_, ROLE_, CREATEDDATE_)
              SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, 'fielden.security.tokens.persistent.PersonReplacement_CanSave_Token', _ID, GETDATE()
                  FROM USER_ROLE
                  WHERE KEY_ in ('ADMIN', 'SUPER_TI', 'SUPERUSE', 'TRIDENT')
+         ```
+
+         or (for PostgreSQL):
+
+         ```sql
+         insert into securityroleassociation_(_id, _version, securitytoken_, role_, createddate_)
+             select nextval('tg_entity_id_seq'), 0, 'fielden.security.tokens.persistent.PersonReplacement_CanSave_Token', _id, current_timestamp
+                 from user_rolE
+                 where key_ in ('ADMIN', 'SUPER_TI', 'SUPERUSE', 'TRIDENT')
          ```
 
    1. **Database changes**
@@ -369,7 +388,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          1. Run PopulateDb on, say, a consultancy database.
 
-         1. Connect to the consultancy database with MSSQL tools, locate the database and table and select "Script - Create Table" to generate an SQL script to create the table.  For convenience it can be sent immediately to the clipboard (one of the popup menu options) and pasted into the newly created SQL script.
+         1. Connect to the consultancy database with MSSQL tools (or PostgreSQL tools, as appropriate), locate the database and table and select "Script - Create Table" to generate an SQL script to create the table.  For convenience it can be sent immediately to the clipboard (one of the popup menu options) and pasted into the newly created SQL script.
 
          1. Remove the "USE" statement at the top of the script.
 
@@ -385,7 +404,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          Then an SQL script needs to be included to recalculate refcount.
 
-         For example, such an SQL script might resemble this:
+         For example, such an SQL script (for MSSQL; for PostgreSQL it would more closely resemble standard SQL) might resemble this:
 
          ```sql
          BEGIN TRANSACTION;
