@@ -530,6 +530,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. When enhancing partial query conditions as part of query enhancers and value matchers, exercise caution and care when adding `.or()` condition.  Partial queries constructed outside these enhancers and matchers may already have some conditions constructed using `.and()` conditions - adding `.or()` condition is most likely to produce undesired results.
 
+         _Note that partial queries used as part of user-driven filtering are already enclosed in parentheses in the generated SQL._
+
       1. Instead of declaring a new `ERR_REQUIRED = "Required property [%s] is not specified for entity [%s]."`, reuse the one now available in `MetaProperty` i.e. `MetaProperty.ERR_REQUIRED`.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods, which are `private` - the methods must be at least `protected` or `public`.
