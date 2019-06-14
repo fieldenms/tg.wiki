@@ -36,4 +36,4 @@ Install them by running `npm install -g rollup`, `npm install -g rollup-plugin-r
 Also in some cases the following environment variable is needed in `.profile` (Ubuntu) to resolve `rollup-plugin-root-import` during `rollup` vulcanisation:
 `export NODE_PATH=/usr/local/lib/nodejs/node-v10.15.0/lib/node_modules`.
 
-Under macOs node modules are located in `/usr/local/lib/node_modules`.
+Under macOS node modules are located in `/usr/local/lib/node_modules`.
