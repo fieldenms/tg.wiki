@@ -19,7 +19,7 @@ There are many really cool and advanced algorithms to perform text relevancy ran
 Lucene is a set of Java libraries that implement a variety of search algorithms -- all listed on the referenced site. There are already products that are build on top of Lucene and provide additional services, including integration with relational databases. 
 
 [Apache Solr](http://lucene.apache.org/solr/) is one of such products that is based on the Lucene engine. 
-The communication link between Solr and the RDBMS from an indexing perspective can be handled by Solr’s [DIH](https://cwiki.apache.org/confluence/display/solr/Uploading+Structured+Data+Store+Data+with+the+Data+Import+Handler) delta-import feature and a UNIX cron job to periodically invoke a Solr + DIH URL to index any changes or by pushing changes directly into Solr by POSTing updates.
+The communication link between Solr and the RDBMS from the indexing perspective can be handled by Solr’s [DIH](https://cwiki.apache.org/confluence/display/solr/Uploading+Structured+Data+Store+Data+with+the+Data+Import+Handler) delta-import feature and a UNIX cron job to periodically invoke a Solr + DIH URL to index any changes or by pushing changes directly into Solr by POSTing updates.
 
 In order to better understand the difference between Lucene (the engine) and Solr (the car) [this](http://www.lucenetutorial.com/lucene-vs-solr.html) site provides a comprehensive discussion.
 
