@@ -11,6 +11,8 @@ Web facing applications are exposed to a lot more risk than Intranet application
   4. [Reduced Sign-On instead of Single Sign-On](#reduced-sign-on-instead-of-single-sign-on)
   5. [Restoring a password](#restoring-a-password)
   6. [Authenticators](#authenticators)
+3. [Mics](#misc)
+
 
 
 ## Server Authentication for User Protection
@@ -191,3 +193,17 @@ In this case, there two possible scenarios -- the usage pattern analysis as befo
 #### Deactivating users
 
 System administrators should have the functionality to lock user accounts, which would result in removal of all current authenticators and would prevent the user from logging explicitly. Users should be presented with a relevant message stating that their account has been locked out and its reason, which needs to be provided by the system administrator when performing a lock up.
+
+Dormant users accounts (e.g. those not used for more than 90 days) should be automatically deactivated.
+
+## Misc
+
+### How does changing your password every 90 days increase security?
+In short, it does not.
+However, many organisations keep practicing this so called "good security practice".
+Here is a summary from [this research](https://www.cs.unc.edu/~reiter/papers/2010/CCS.pdf):
+
+> Password expiration is widely practiced, owing to the potential it holds for revoking attackers’ access to accounts for which they have learned (or broken) the passwords. In this paper we present the first large-scale measurement (we are aware of) of the extent to which this potential is realized in practice. Our study is grounded in a novel search framework and an algorithm for devising a search strategy that is approximately optimal. Using this framework, we confirm previous conjectures that the effectiveness of expiration in meeting its intended goal is weak. Our study goes beyond this, however, in evaluating susceptibility of accounts to our search techniques even when passwords in those accounts are individually strong, and the extent to which use of particular types of transforms predicts the transforms the same user might employ in the future.
+>We believe our study calls into question the continued use of expiration and, in the longer term, provides one more piece of evidence to facilitate a move away from passwords altogether.
+
+Please also refer [this discussion](https://security.stackexchange.com/questions/4704/how-does-changing-your-password-every-90-days-increase-security) at Security StackExchange.
