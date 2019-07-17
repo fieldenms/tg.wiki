@@ -343,6 +343,11 @@ Rowdys-iMac:MacOS rowdy$ echo $JAVA_HOME
 /Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home
 Rowdys-iMac:MacOS rowdy$ which java
 /usr/bin/java
+Rowdys-iMac:MacOS rowdy$ java -version
+Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+java version "1.8.0_201"
+Java(TM) SE Runtime Environment (build 1.8.0_201-b09)
+Java HotSpot(TM) 64-Bit Server VM (build 25.201-b09, mixed mode)
 ```
 
 Specifying the `-jdkhome` option, as suggested above, results in the following:
