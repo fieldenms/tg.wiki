@@ -360,7 +360,7 @@ Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
 Java HotSpot(TM) 64-Bit Server VM warning: ignoring option MaxPermSize=512m; support was removed in 8.0
 ```
 
-Ah, yes, we have JAVA_TOOL_OPTIONS set to not headless due to issues attempting to run almost every other Java application.
+Ah, yes, we have JAVA_TOOL_OPTIONS set to headless due to issues attempting to run almost every other Java application.
 
 Trying again without that variable set:
 
