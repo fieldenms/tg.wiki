@@ -2,6 +2,20 @@ Here you will learn how to create a Jasper report, include it into TG based appl
 
 # Development of Jasper reports
 
+## Table of contents
+
+1. [Tools](#tools)
+1. [Templates](#templates)
+   1. [Report Styles](#report-styles)
+   1. [Images](#images)
+   1. [Representing of data](#representing-of-data)
+   1. [ Development of sub-reports](#development-of-sub-reports)
+   1. [ Including sub-report into the main report](#including-sub-report-into-the-main-report)
+1. [How to include a Jasper report into TG based application](#how-to-include-a-jasper-report-into-tg-based-application )
+1. [How to produce a PDF file and present it for printing](#how-to-produce-a-pdf-file-and-present-it-for-printing)
+1. [How to email PDF file as attachment](#how-to-email-pdf-file-as-attachment)
+1. [Running iReport on macOS](#running-ireport-on-macos)
+
 ## Tools
 
 To develop a Jasper report for TG-based projects [Jaspersoft iReport Designer 4.7.1](https://sourceforge.net/projects/ireport/files/iReport/iReport-4.7.1/) should be used. 
@@ -299,3 +313,92 @@ To send generated PDF file as attachment please use one of the methods provided 
                     fileToAttach.delete();
                 }
 ```
+
+# Running iReport on macOS
+
+Jaspersoft iReport Designer 4.7.1 is rather old, but does run on macOS Mojave, however it seems that it needs an older version of Java (e.g. 7) and must be run manually.
+
+Installation is the usual "drag to Applications directory" simple process.
+
+Attempting to start it will undergo upgrade due to [GateKeeper](https://support.apple.com/en-au/HT202491).  Although you can right-click the .app file and manually open it, it will still undergo upgrade to start.
+
+Attempting to start it from the command line results in:
+
+```
+Rowdys-iMac:tgpsa rowdy$ open /Applications/Jaspersoft\ iReport\ Designer.app
+LSOpenURLsWithRole() failed with error -10810 for the file /Applications/Jaspersoft iReport Designer.app.
+```
+
+Attempting to run the actual executable results in:
+
+```
+Rowdys-iMac:MacOS rowdy$ /Applications/Jaspersoft\ iReport\ Designer.app/Contents/MacOS/ireport 
+Cannot find java. Please use the --jdkhome switch.
+```
+
+This is despite Java being correctly installed:
+
+```
+Rowdys-iMac:MacOS rowdy$ echo $JAVA_HOME
+/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home
+Rowdys-iMac:MacOS rowdy$ which java
+/usr/bin/java
+```
+
+Specifying the `-jdkhome` option, as suggested above, results in the following:
+
+```
+Rowdys-iMac:MacOS rowdy$ /Applications/Jaspersoft\ iReport\ Designer.app/Contents/MacOS/ireport --jdkhome /Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home
+Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+Java HotSpot(TM) 64-Bit Server VM warning: ignoring option MaxPermSize=512m; support was removed in 8.0
+```
+
+Ah, yes, we have JAVA_TOOL_OPTIONS set to not headless due to issues attempting to run almost every other Java application.
+
+Trying again without that variable set:
+
+```
+Rowdys-iMac:MacOS rowdy$ JAVA_TOOL_OPTIONS= /Applications/Jaspersoft\ iReport\ Designer.app/Contents/MacOS/ireport --jdkhome /Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home
+Picked up JAVA_TOOL_OPTIONS: 
+Java HotSpot(TM) 64-Bit Server VM warning: ignoring option MaxPermSize=512m; support was removed in 8.0
+```
+
+The application does attempt to start, displays a splash screen, but again undergoes upgrade and silently exits.
+
+Trying again with an older version of Java:
+
+```
+Rowdys-iMac:MacOS rowdy$ JAVA_TOOL_OPTIONS= /Applications/Jaspersoft\ iReport\ Designer.app/Contents/MacOS/ireport --jdkhome /Library/Java/JavaVirtualMachines/jdk1.7.0_80.jdk/Contents/Home
+Picked up JAVA_TOOL_OPTIONS: 
+```
+
+And it actually seems to start and run.
+
+Quitting the application raises the following exception:
+
+```
+2019-07-18 09:39:45.646 java[89711:13605019] org.netbeans.ExitSecurityException: Illegal attempt to exit early
+        at org.netbeans.TopSecurityManager.checkExitImpl(TopSecurityManager.java:192)
+        at org.netbeans.TopSecurityManager$PrivilegedCheck.run(TopSecurityManager.java:648)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at org.netbeans.TopSecurityManager$PrivilegedCheck.check(TopSecurityManager.java:673)
+        at org.netbeans.TopSecurityManager$PrivilegedCheck.checkExit(TopSecurityManager.java:661)
+        at org.netbeans.TopSecurityManager.checkExit(TopSecurityManager.java:153)
+        at java.lang.Runtime.exit(Runtime.java:107)
+        at java.lang.System.exit(System.java:962)
+        at com.apple.eawt._AppEventHandler.performQuit(_AppEventHandler.java:145)
+        at com.apple.eawt.QuitResponse.performQuit(QuitResponse.java:51)
+        at com.apple.eawt._AppEventHandler$_QuitDispatcher.performDefaultAction(_AppEventHandler.java:390)
+        at com.apple.eawt._AppEventHandler$_AppEventDispatcher.dispatch(_AppEventHandler.java:512)
+        at com.apple.eawt._AppEventHandler.handleNativeNotification(_AppEventHandler.java:202)
+```
+
+For simplicity, a script was created and placed into a directory on the PATH as follows:
+
+```
+#!/usr/bin/env bash
+JAVA_TOOL_OPTIONS= /Applications/Jaspersoft\ iReport\ Designer.app/Contents/MacOS/ireport --jdkhome /Library/Java/JavaVirtualMachines/jdk1.7.0_80.jdk/Contents/Home &
+```
+
+Now it starts, doesn't lock up the terminal while it is running, but still displays the stack trace upon exit.  Seems like that's about as good as it will get.
+
