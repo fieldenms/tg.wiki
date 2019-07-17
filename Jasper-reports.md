@@ -341,8 +341,10 @@ This is despite Java being correctly installed:
 ```
 Rowdys-iMac:MacOS rowdy$ echo $JAVA_HOME
 /Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home
+
 Rowdys-iMac:MacOS rowdy$ which java
 /usr/bin/java
+
 Rowdys-iMac:MacOS rowdy$ java -version
 Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
 java version "1.8.0_201"
