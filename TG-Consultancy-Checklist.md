@@ -59,7 +59,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. [Checkout](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#switching-to-an-existing-branch) or [create](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#creating-a-new-branch) the feature branch in, which you will be working.
 
-1. ~~Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.~~ _Note that since some time before 16-Jul-2019 PopulateDb is deprecated (and even broken) in favour of using a copy of the production database._
+1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+
+   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
    * If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
@@ -386,7 +388,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
 
-         1. ~~Run PopulateDb on, say, a consultancy database.~~  _Note that since some time before 16-Jul-2019 PopulateDb is deprecated (and even broken) in favour of using a copy of the production database._
+         1. (Not TTGAMS) Run PopulateDb on, say, a consultancy database.
+
+            _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
          1. Connect to the consultancy database with MSSQL tools (or PostgreSQL tools, as appropriate), locate the database and table and select "Script - Create Table" to generate an SQL script to create the table.  For convenience it can be sent immediately to the clipboard (one of the popup menu options) and pasted into the newly created SQL script.
 
@@ -542,7 +546,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
 
-1. ~~Run PopulateDb for the project in, which you are working. **Ensure it is successful.**~~  _Note that since some time before 16-Jul-2019 PopulateDb is deprecated (and even broken) in favour of using a copy of the production database._
+1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
+
+   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
 1. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
 
@@ -552,7 +558,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    * Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
 
-1. ~~Run PopulateDb again. **Ensure it is successful.**~~ _Note that since some time before 16-Jul-2019 PopulateDb is deprecated (and even broken) in favour of using a copy of the production database._
+1. (Not TTGAMS) Run PopulateDb again. **Ensure it is successful.**
+
+   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
    * If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
@@ -586,7 +594,9 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. Perform, variously, a mvn build/compile/install for all dependencies and affected repositories - ensure everything succeeds.
 
-1. ~~Run PopulateDb for the project - ensure it succeeds.~~ _Note that since some time before 16-Jul-2019 PopulateDb is deprecated (and even broken) in favour of using a copy of the production database._
+1. (Not TTGAMS) Run PopulateDb for the project - ensure it succeeds.
+
+   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
 1. Run all unit tests for the project (e.g. `mvn clean test`) - ensure all tests pass.
 
