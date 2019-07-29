@@ -3,7 +3,7 @@
 		<profile>
 			<id>sqlServer-User1</id>
 			<properties>
-				<databaseUri.prefix>//192.168.1.142:1433;database=TG_AIR_TEST_DB_</databaseUri.prefix>
+				<databaseUri.prefix>//localhost:1433;database=TG_AIR_TEST_DB_</databaseUri.prefix>
 				<fork.count>3</fork.count>
 			</properties>
 		</profile>
