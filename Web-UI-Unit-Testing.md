@@ -1,4 +1,4 @@
-The following information on how to crate and execute Web UI unit test has been moved from a comment on issue #106 to this wiki page to facilitate its accessibility.
+The following information on how to create and execute Web UI unit test has been moved from a comment on issue #106 to this wiki page to facilitate its accessibility.
 
 Web UI unit test can be executed manually. In future these tests are planned to be put on maven runner to be used in CI tools.
 
