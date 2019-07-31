@@ -1,4 +1,4 @@
-Web facing applications are exposed to a lot more risk than Intranet applications, and thus require a lot more resilient to hacking security system that could withstand both eavesdropping and interrogative adversaries. This document provides a detailed overview of the security system for TG-based applications that is provided as part of the platform.
+Web facing applications are exposed to a lot more risk than Intranet applications, and thus require a lot more resilience to hacking security system that could withstand both eavesdropping and interrogative adversaries. This document provides a detailed overview of the security system for TG-based applications that is provided as part of the platform.
 
 
 1. [Server Authentication for User Protection](#server-authentication-for-user-protection)
