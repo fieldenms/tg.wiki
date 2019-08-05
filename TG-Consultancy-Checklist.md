@@ -244,7 +244,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
                and key_ not in ('ADMIN_BASE', 'TRIDENT_BASE')
          ```
 
-         _The value for MENUITEMURI_ is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
+         _The value for MENUITEMURI (sic) is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
 
          _Note that this populates menu invisibility for all base users except those who have write access to the feature (see the section on security for determining who has write access)._
 
