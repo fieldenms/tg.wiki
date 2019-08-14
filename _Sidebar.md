@@ -19,6 +19,7 @@
   * [TG Development Checklist](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Checklist)
   * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-development-insights)
   * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
+  * [EQL critOnly] (https://github.com/fieldenms/tg/wiki/EQL-critOnly-operator)
   * [SQL Findings](https://github.com/fieldenms/tg/wiki/SQL-Findings)
   * [Tooltip How To](https://github.com/fieldenms/tg/wiki/How-to-tooltip)
   * [All about Matchers](https://github.com/fieldenms/tg/wiki/All-about-Matchers)
