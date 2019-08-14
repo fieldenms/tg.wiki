@@ -31,9 +31,7 @@ These defaults can be overridden using `mnemonics` attribute, e.g.
     private String searchWord;
 ```
 
-`WITH` / `WITHOUT` configuration also applies to sub-properties of the `@CritOnly` properties.
-
-TODO - to be confirmed.
+`WITH` / `WITHOUT` configuration also applies to the sub-properties of the `@CritOnly` properties.
 
 ## Generated entities
 
