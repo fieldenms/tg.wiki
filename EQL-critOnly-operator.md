@@ -1,2 +1,193 @@
-### Abstract
+## Abstract
 This wiki discusses how EQL operator `critOnly` (issue #947) can and should be used, where it is applicable and what advantages does it provide to developers and end users.
+
+## Table of contents
+
+1. [Mnemonics for @CritOnly properties](#mnemonics-for-critonly-properties)
+1. [Generated entities](#generated-entities)
+1. [Synthetic entities](#synthetic-entities)
+   1. [With @CritOnly properties](#with-critonly-properties)
+      1. [In application to properties of the entity itself](#in-application-to-properties-of-the-entity-itself)
+      1. [In application to properties of One-2-Many (i.e. collectional) dependencies](#in-application-to-properties-of-one-2-many-ie-collectional-dependencies)
+   1. [Without @CritOnly properties](#without-critonly-properties)
+      1. [Using @CritOnly properties of master entity](#using-critonly-properties-of-master-entity)
+      1. [Using regular properties of master entity](#using-regular-properties-of-master-entity)
+1. [Value matchers](#value-matchers)
+   1. [Using @CritOnly properties](#using-critonly-properties)
+   1. [Using regular properties](#using-regular-properties)
+
+## Mnemonics for @CritOnly properties
+
+Mnemonics were not previously supported for `@CritOnly` properties.
+However, following the implementation of #947 mnemonics are supported for `@CritOnly` properties and their sub-properties.
+
+By default, `RANGE` and `MULTI` `@CritOnly` properties have mnemonics enabled, while `SINGLE` - disabled.
+These defaults can be overridden using `mnemonics` attribute, e.g.
+
+```Java
+    @IsProperty
+    @CritOnly(value = MULTI, mnemonics = WITHOUT)
+    @Title("Search Word(s), comma separated")
+    private String searchWord;
+```
+
+`WITH` / `WITHOUT` configuration also applies to sub-properties of the `@CritOnly` properties.
+
+TODO - to be confirmed.
+
+## Generated entities
+
+Where the generation logic was previously using `@CritOnly` properties in the following manner
+```Java
+    .where().prop("workActivity.waType.key").iLike().anyOfIParams("waTypeCrit")
+```
+with the new API, the developer would write
+```Java
+    .where().critCondition("workActivity.waType.key", "waTypeCrit")
+```
+This applies regardless whether `@CritOnly` property is `SINGLE`, `MULTI` or `RANGE` and whether it is `WITH` or `WITHOUT` mnemonics.
+
+It is important to note that the resultant query should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
+
+```Java
+    final Map<String, Object> queryParams = MiscUtilities.extractExactParams(params);
+```
+
+## Synthetic entities
+
+### With @CritOnly properties
+
+#### In application to properties of the entity itself
+
+It is believed that `@CritOnly` properties with mnemonics should not be necessary in application to properties of the entity itself, or at least there are no such known use cases. It is believed that such functionality is available out of the box, via mnemonics for regular properties.
+
+#### In application to properties of One-2-Many (i.e. collectional) dependencies
+
+Where the model of the synthetic entity was previously using `@CritOnly` properties in the following manner
+```Java
+    begin().
+        exists(select(KeyNumber.class).where().allOfIParams("waDetailCommentCrit").isNull().model()). 
+        or().
+        exists(select(WorkActivityDetail.class).where().prop("comment").iLike().anyOfIParams("waDetailCommentCrit").and().prop("workActivity").eq().extProp("id").model()).
+    end().
+```
+with the new API, the developer would write
+```Java
+    .critCondition(select(WorkActivityDetail.class).where().prop("workActivity").eq().extProp("id"), "comment", "waDetailCommentCrit")
+```
+i.e. the developer is required to provide a start of the query to link the dependent collectional entity to the master entity.
+
+A more complex case involves several dependent collections with the same condition being applied across all of the collections. I.e. where the model of the synthetic entity was previously using `@CritOnly` properties in the following manner
+```Java
+    where().
+    begin().
+        existsAnyOf(
+            select(KeyNumber.class).where().allOfIParams("workActivityCrit").isNull().model(), 
+            select(DcPoExpendableLine.class).where().prop("workActivity.key").iLike().anyOfIParams("workActivityCrit").and().prop("purchaseOrder").eq().extProp("id").model(), 
+            select(DcPoPurchaseRotableLine.class).where().prop("workActivity.key").iLike().anyOfIParams("workActivityCrit").and().prop("purchaseOrder").eq().extProp("id").model(), 
+            select(DcPoRepairRotableLine.class).where().prop("workActivity.key").iLike().anyOfIParams("workActivityCrit").and().prop("purchaseOrder").eq().extProp("id").model(), 
+            select(DcPoServiceLine.class).where().prop("workActivity.key").iLike().anyOfIParams("workActivityCrit").and().prop("purchaseOrder").eq().extProp("id").model()). 
+    end().
+```
+with the new API, the developer would write
+```Java
+            where().
+                    critCondition(makeUnifiedModel("workActivity", DcPoExpendableLine.class, DcPoPurchaseRotableLine.class, DcPoRepairRotableLine.class, DcPoServiceLine.class, PoFreightLine.class), "workActivity.key", "workActivityCrit").
+```
+where`makeUnifiedModel()` is as follows:
+```Java 
+    private static ICompoundCondition0<EntityAggregates> makeUnifiedModel(final String propName, final Class<? extends AbstractPoLine<?, ?>>... lineTypes) {
+        final List<AggregatedResultQueryModel> queryModels = new ArrayList<>();
+        for (final Class<? extends AbstractPoLine<?, ?>> lineType : lineTypes) {
+            queryModels.add(select(lineType)
+                    .yield().prop("purchaseOrder").as("purchaseOrder")
+                    .yield().prop(propName).as(propName)
+                    .modelAsAggregate());
+        }
+
+        return select(queryModels.toArray(new AggregatedResultQueryModel[0])).where().prop("purchaseOrder").eq().extProp("id");
+    }
+```
+
+### Without @CritOnly properties
+
+In some cases `critCondition` may be required in the model for a synthetic entity, which does not have `@CritOnly` properties itself. This would be typically required in the drill-down centres, which rely on selection criteria from the master entity.
+
+In those cases the developer is required to construct model applying `critCondition` as if there were `@CritOnly` properties. The values for the query params will then need to be passed via a query enhancer, which will depend on whether `@CritOnly` or regular properties of the master entity are used.
+
+#### Using @CritOnly properties of master entity
+
+```Java
+        @Override
+        public ICompleted<DetailEntity> enhanceQuery(final IWhere0<DetailEntity> where, final Optional<CentreContext<DetailEntity, ?>> context) {
+            return where.val(1).eq().val(1);
+        }
+
+        @Override
+        public Map<String, Object> enhanceQueryParams(final Map<String, Object> queryParams, final Optional<CentreContext<MasterEntity, ?>> context) {
+            // Need to extract the selection criteria. There two different contexts:
+            // 1. selection criteria can be retrieved from master entity if the action was invoked from entity centre.
+            // 2. selection criteria can be retrieved from master entity of master entity if the action was invoked from a chart
+            final EnhancedCentreEntityQueryCriteria<?, ?> selectionCrit;
+            if (decompose(context).ofMasterEntity().selectionCrit() == null) {
+                selectionCrit = decompose(context).ofMasterEntity().selectionCritOfMasterEntity();
+            } else {
+                selectionCrit = decompose(context).ofMasterEntity().selectionCrit();
+            }
+            final Map<String, Object> parameters = selectionCrit.getParameters();
+            queryParams.putAll(parameters);
+            return queryParams;
+        }
+```
+
+#### Using regular properties of master entity
+
+```Java
+        @Override
+        public ICompleted<DetailEntity> enhanceQuery(final IWhere0<DetailEntity> where, final Optional<CentreContext<DetailEntity, ?>> context) {
+            return where.val(1).eq().val(1);
+        }
+
+        @Override
+        public Map<String, Object> enhanceQueryParams(final Map<String, Object> queryParams, final Optional<CentreContext<MasterEntity, ?>> context) {
+            final EnhancedCentreEntityQueryCriteria<?, ?> selectionCrit = decompose(context).ofMasterEntity().selectionCrit();
+            final Map<String, Pair<Object, Object>> paramMap = createParamValuesMap(selectionCrit.getEntityClass(), selectionCrit.getManagedType(), selectionCrit.getCentreDomainTreeMangerAndEnhancer().getFirstTick());
+            final Map<String, Object> parameters = buildParametersMap(selectionCrit.getManagedType(), paramMap); 
+            queryParams.putAll(parameters);
+            final Map<String, Object> critParams = selectionCrit.createQueryProperties().stream().collect(toMap(entry -> entry.getPropertyName(), entry -> entry));
+            queryParams.put(queryPropertyParamName("property1Crit"), critParams.get("property1"));
+            queryParams.put(queryPropertyParamName("property2Crit"), critParams.get("property1.property2"));
+            ...
+            return queryParams;
+        }
+```
+
+## Value matchers
+
+"Cascading" value matchers (i.e. value matchers, which depend on the values entered in other selection criteria) can now also take advantage of `critCondition` API. 
+
+In such cases the developer is required to override `fillParamsBasedOnContext()` and provide the params using one of the following ways:
+
+### Using @CritOnly properties
+
+```Java
+    @Override
+    protected Map<String, Object> fillParamsBasedOnContext(final CentreContext<Entity, ?> context) {
+        return getContext().getSelectionCrit().getParameters();
+    }
+```
+
+### Using regular properties
+```Java
+    @Override
+    protected Map<String, Object> fillParamsBasedOnContext(final CentreContext<Entity, ?> context) {
+        final EnhancedCentreEntityQueryCriteria<?, ?> selectionCrit = context.getSelectionCrit();
+        final Map<String, Object> critParams = selectionCrit.createQueryProperties().stream().collect(toMap(entry -> entry.getPropertyName(), entry -> entry));
+
+        final Map<String, Object> queryParams = new HashMap<>();
+        queryParams.put(queryPropertyParamName("property1Crit"), critParams.get("property1"));
+        queryParams.put(queryPropertyParamName("property2Crit"), critParams.get("property1.property2"));
+        ...
+        return queryParams;
+    }
+```
