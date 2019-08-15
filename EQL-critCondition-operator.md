@@ -7,8 +7,8 @@ This wiki discusses how EQL operator `critCondition` (issue #947) can and should
 1. [Generated entities](#generated-entities)
 1. [Synthetic entities](#synthetic-entities)
    1. [With @CritOnly properties](#with-critonly-properties)
-      1. [In application to properties of the entity itself](#in-application-to-properties-of-the-entity-itself)
-      1. [In application to properties of One-2-Many associations (i.e. collectional properties)](#in-application-to-properties-of-one-2-many-associations-ie-collectional-properties)
+      1. [In application to non-collectional properties](#in-application-to-non-collectional-properties)
+      1. [In application to non-collectional properties for one-2-many associations](#in-application-to-non-collectional-properties-for-one-2-many-associations)
    1. [Without @CritOnly properties](#without-critonly-properties)
       1. [Using @CritOnly properties of master entity](#using-critonly-properties-of-master-entity)
       1. [Using regular properties of master entity](#using-regular-properties-of-master-entity)
@@ -60,27 +60,32 @@ This transformation is required to include parameters to capture mnemonics.
 
 ### With @CritOnly properties
 
-#### In application to properties of the entity itself
+#### In application to non-collectional properties
 
-It is believed that `@CritOnly` properties with mnemonics should not be necessary in application to properties of the entity itself, or at least there are no such known use cases. It is believed that such functionality is available out of the box, via mnemonics for regular properties.
+It is believed that `@CritOnly` properties are not applicable for non-collectional properties of an entity itself. Non-collectional properties include persistent and calculated properties, and also properties representing one-2-one associations.
 
-#### In application to properties of One-2-Many associations (i.e. collectional properties)
+Simply exposing non-collectional properties or their subproperties as selection criteria, automatically enables support for mnemonics.
 
-Where the model of the synthetic entity was previously using `@CritOnly` properties in the following manner
+#### In application to non-collectional properties for one-2-many associations
+
+In this case we're talking about `@CritOnly` properties that are used to introduce conditions in application to one-2-many (aka collectional) associations.
+
+Before `critCondition` we had to write something like that:
 ```Java
     begin().
         exists(select(KeyNumber.class).where().allOfIParams("waDetailCommentCrit").isNull().model()). 
-        or().
-        exists(select(WorkActivityDetail.class).where().prop("comment").iLike().anyOfIParams("waDetailCommentCrit").and().prop("workActivity").eq().extProp("id").model()).
+        or().exists(select(WorkActivityDetail.class).where().prop("comment").iLike().anyOfIParams("waDetailCommentCrit").and().prop("workActivity").eq().extProp("id").model()).
     end().
 ```
-with the new API, the developer would write
+The use of the first `exists` was to support the situation where no values for `waDetailsCommnetCrit` was entered (i.e. no need to any condition). Otherwise, the second `exists` would get evaluated to `false` for cases where there was no records in the one-2-many association, and the result would incorrectly exclude those master entities (`WorkAcivity` in this example) that had no such associations. Of course, mnemonics also were not supported.
+ 
+The new API enable to simply write:
 ```Java
     .critCondition(select(WorkActivityDetail.class).where().prop("workActivity").eq().extProp("id"), "comment", "waDetailCommentCrit")
 ```
-i.e. the developer is required to provide a start of the query to link the dependent collectional entity to the master entity.
+Developers are still required to provide a subquery to link entities from the `many` side to the master entity in the `one` side of the one-2-many association. But the rest is taken care of automatically, including support for mnemonics.
 
-A more complex case involves several dependent collections with the same condition being applied across all of the collections. I.e. where the model of the synthetic entity was previously using `@CritOnly` properties in the following manner
+More complex cases my involve several one-2-many associations with the same condition being applied across all of them. For example, where the model for a synthetic entity was previously using `@CritOnly` properties in the following manner:
 ```Java
     where().
     begin().
@@ -92,12 +97,12 @@ A more complex case involves several dependent collections with the same conditi
             select(DcPoServiceLine.class).where().prop("workActivity.key").iLike().anyOfIParams("workActivityCrit").and().prop("purchaseOrder").eq().extProp("id").model()). 
     end().
 ```
-with the new API, the developer would write
+With the new API, the developer would write
 ```Java
             where().
                     critCondition(makeUnifiedModel("workActivity", DcPoExpendableLine.class, DcPoPurchaseRotableLine.class, DcPoRepairRotableLine.class, DcPoServiceLine.class, PoFreightLine.class), "workActivity.key", "workActivityCrit").
 ```
-where`makeUnifiedModel()` is as follows:
+where `makeUnifiedModel()` is defined as:
 ```Java 
     private static ICompoundCondition0<EntityAggregates> makeUnifiedModel(final String propName, final Class<? extends AbstractPoLine<?, ?>>... lineTypes) {
         final List<AggregatedResultQueryModel> queryModels = new ArrayList<>();
@@ -167,7 +172,7 @@ In those cases the developer is required to construct model applying `critCondit
 
 ## Value matchers
 
-"Cascading" value matchers (i.e. value matchers, which depend on the values entered in other selection criteria) can now also take advantage of `critCondition` API. 
+"Cascading" value matchers (i.e. value matcher that depend on values entered in other selection criteria) can now also take advantage of `critCondition` API to automatically support mnemonics.
 
 In such cases the developer is required to override `fillParamsBasedOnContext()` and provide the params using one of the following ways:
 
