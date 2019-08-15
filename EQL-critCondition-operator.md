@@ -52,7 +52,7 @@ This operator applicable to `@CritOnly` properties of any Type (attribute `value
 EQL models that use operator `critCondition` should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
 
 ```Java
-    final Map<String, Object> queryParams = MiscUtilities.extractExactParams(params);
+    final Map<String, Object> queryParams = EntityQueryUtils.extractExactParams(params);
 ```
 This transformation is required to include parameters to capture mnemonics.
 
