@@ -1,5 +1,5 @@
 ## Abstract
-This wiki discusses how EQL operator `critCondition` (issue #947) can and should be used, where it is applicable and what advantages does it provide to developers and end users.
+This wiki discusses how EQL operator `critCondition` (issue #947) can and should be used, where is it applicable and what advantages does it provide to developers and end users.
 
 ## Table of contents
 
@@ -8,7 +8,7 @@ This wiki discusses how EQL operator `critCondition` (issue #947) can and should
 1. [Synthetic entities](#synthetic-entities)
    1. [With @CritOnly properties](#with-critonly-properties)
       1. [In application to properties of the entity itself](#in-application-to-properties-of-the-entity-itself)
-      1. [In application to properties of One-2-Many (i.e. collectional) dependencies](#in-application-to-properties-of-one-2-many-ie-collectional-dependencies)
+      1. [In application to properties of One-2-Many associations (i.e. collectional properties)](#in-application-to-properties-of-one-2-many-associations-ie-collectional-properties)
    1. [Without @CritOnly properties](#without-critonly-properties)
       1. [Using @CritOnly properties of master entity](#using-critonly-properties-of-master-entity)
       1. [Using regular properties of master entity](#using-regular-properties-of-master-entity)
@@ -21,7 +21,7 @@ This wiki discusses how EQL operator `critCondition` (issue #947) can and should
 Mnemonics were not previously supported for `@CritOnly` properties.
 However, following the implementation of #947 mnemonics are supported for `@CritOnly` properties and their sub-properties.
 
-By default, `RANGE` and `MULTI` `@CritOnly` properties have mnemonics enabled, while `SINGLE` - disabled.
+By default, `RANGE` and `MULTI` `@CritOnly` properties have mnemonics enabled, while `SINGLE` -- disabled.
 These defaults can be overridden using `mnemonics` attribute, e.g.
 
 ```Java
@@ -31,21 +31,24 @@ These defaults can be overridden using `mnemonics` attribute, e.g.
     private String searchWord;
 ```
 
-`WITH` / `WITHOUT` configuration also applies to the sub-properties of the `@CritOnly` properties.
+Attributes of `@CritOnly` are applied in cases where subproperties are of a `@CritOnly` property are used. This includes configurations `WITH` / `WITHOUT`. The use of subproperties can be very convenient for providing additional selection criteria without actually creating additional `@CritOnly` properties.
 
 ## Generated entities
 
-Where the generation logic was previously using `@CritOnly` properties in the following manner
+Entity generation logic was previously using `@CritOnly` properties in the following manner (very much the same as for synthetic entities):
 ```Java
     .where().prop("workActivity.waType.key").iLike().anyOfIParams("waTypeCrit")
 ```
-with the new API, the developer would write
+The new API enables developers to simply write:
 ```Java
     .where().critCondition("workActivity.waType.key", "waTypeCrit")
 ```
-This applies regardless whether `@CritOnly` property is `SINGLE`, `MULTI` or `RANGE` and whether it is `WITH` or `WITHOUT` mnemonics.
 
-It is important to note that the resultant query should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
+This new construct is responsible for expending the query automatically, taking into account values and mnemonics entered by users or specified by execution parameters programatically (see further below).
+
+Operator `critCondition` is applicable to `@CritOnly` properties of any Type (attribute `value`) -- `SINGLE`, `MULTI` and `RANGE`, and any Mnemonics (attribute `mnemonics`) -- `WITH` and `WITHOUT`.
+
+EQL models that use operator `critCondition` should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
 
 ```Java
     final Map<String, Object> queryParams = MiscUtilities.extractExactParams(params);
@@ -59,7 +62,7 @@ It is important to note that the resultant query should be executed `.with(query
 
 It is believed that `@CritOnly` properties with mnemonics should not be necessary in application to properties of the entity itself, or at least there are no such known use cases. It is believed that such functionality is available out of the box, via mnemonics for regular properties.
 
-#### In application to properties of One-2-Many (i.e. collectional) dependencies
+#### In application to properties of One-2-Many associations (i.e. collectional properties)
 
 Where the model of the synthetic entity was previously using `@CritOnly` properties in the following manner
 ```Java
