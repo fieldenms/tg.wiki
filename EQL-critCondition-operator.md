@@ -21,7 +21,7 @@ This wiki discusses how EQL operator `critCondition` (issue #947) can and should
 Mnemonics were not previously supported for `@CritOnly` properties.
 However, following the implementation of #947 mnemonics are supported for `@CritOnly` properties and their sub-properties.
 
-By default, `RANGE` and `MULTI` `@CritOnly` properties have mnemonics enabled, while `SINGLE` -- disabled.
+By default, `@CritOnly` properties of type `RANGE` and `MULTI` have mnemonics enabled, while `SINGLE` -- disabled.
 These defaults can be overridden using `mnemonics` attribute, e.g.
 
 ```Java
@@ -39,20 +39,22 @@ Entity generation logic was previously using `@CritOnly` properties in the follo
 ```Java
     .where().prop("workActivity.waType.key").iLike().anyOfIParams("waTypeCrit")
 ```
+This was an imperative approach that required developers to express condition explicitly and did not have the ability to take into account any mnemonics.
+
 The new API enables developers to simply write:
 ```Java
     .where().critCondition("workActivity.waType.key", "waTypeCrit")
 ```
+Operator `critCondition` is responsible for expanding the query automatically, taking into account values and mnemonics entered by users or specified by execution parameters programatically (see further below).
 
-This new construct is responsible for expending the query automatically, taking into account values and mnemonics entered by users or specified by execution parameters programatically (see further below).
-
-Operator `critCondition` is applicable to `@CritOnly` properties of any Type (attribute `value`) -- `SINGLE`, `MULTI` and `RANGE`, and any Mnemonics (attribute `mnemonics`) -- `WITH` and `WITHOUT`.
+This operator applicable to `@CritOnly` properties of any Type (attribute `value`) -- `SINGLE`, `MULTI` and `RANGE`, any Mnemonics (attribute `mnemonics`) -- `WITH` and `WITHOUT`, and any property type.
 
 EQL models that use operator `critCondition` should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
 
 ```Java
     final Map<String, Object> queryParams = MiscUtilities.extractExactParams(params);
 ```
+This transformation is required to include parameters to capture mnemonics.
 
 ## Synthetic entities
 
