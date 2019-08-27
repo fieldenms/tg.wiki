@@ -35,7 +35,7 @@ Install them by running `npm install -g rollup`, `npm install -g rollup-plugin-r
 
 ### Running vulcaniser
 In order to run vulcanise, two environment variables need to be specified as parameters to the Java process:
-1. `NODE_PATH` -- for Ubuntu this could be `/usr/local/lib/nodejs/node-v10.15.0/lib/node_modules`, for macOS this could be `/usr/local/lib/node_modules`, for Windows this could be `unknown`.
+1. `NODE_PATH` -- for Ubuntu this could be `/usr/local/lib/nodejs/node-v10.15.0/lib/node_modules`, for macOS this could be `/usr/local/lib/node_modules`, for Windows this could be `C:\Users\<user>\AppData\Roaming\npm\node_modules`.
 
 2. `NODE_OPTIONS` -- vulcanisation is memory hangry; need to specify this variable as `--max-old-space-size=3072`.
 
@@ -44,3 +44,8 @@ Please refer two screen captures below as an example for configuring a runner in
 ![Run Configuration->Main](https://github.com/fieldenms/tg/blob/3d085c7779d1578f8600916a19147ae5a79fec54/platform-doc/screencaptures/01-eclipse-run-vulcaniser.png)
 
 ![Run Configuration->Arguments](https://github.com/fieldenms/tg/blob/19f02f922f2dacb75669c68b3207244cef7e3962/platform-doc/screencaptures/02-eclipse-run-vulcaniser.png)
+
+The following program arguments worked under Windows:
+```
+application.properties C:\Progra~1\nodejs;C:\Users\<user>\AppData\Roaming\npm NODE_PATH=C:\Users\<user>\AppData\Roaming\npm\node_modules NODE_OPTIONS="--max-old-space-size=3072"
+```
