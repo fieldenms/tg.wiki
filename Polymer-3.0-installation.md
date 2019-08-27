@@ -33,11 +33,6 @@ In order to install or update Polymer and its components to use them in TG appli
 Three node components are required: `rollup`, `rollup-plugin-root-import` and `terser`. 
 Install them by running `npm install -g rollup`, `npm install -g rollup-plugin-root-import` and `npm install -g terser`.
 
-Also in some cases (first thy without it) the following environment variable is needed in `.profile` (Ubuntu) to resolve `rollup-plugin-root-import` during `rollup` vulcanisation:
-`export NODE_PATH=/usr/local/lib/nodejs/node-v10.15.0/lib/node_modules`.
-
-Under macOS node modules are located in `/usr/local/lib/node_modules`.
-
 ### Running vulcaniser
 In order to run vulcanise, two environment variables need to be specified as parameters to the Java process:
 1. `NODE_PATH` -- for Ubuntu this could be `/usr/local/lib/nodejs/node-v10.15.0/lib/node_modules`, for macOS this could be `/usr/local/lib/node_modules`, for Windows this could be `unknown`.
