@@ -46,3 +46,6 @@ In order to run vulcanise, two environment variables need to be specified as par
 
 Please refer two screen captures below as an example for configuring a runner in Eclipse.
 
+![Run Configuration->Main](https://github.com/fieldenms/tg/blob/3d085c7779d1578f8600916a19147ae5a79fec54/platform-doc/screencaptures/01-eclipse-run-vulcaniser.png)
+
+![Run Configuration->Arguments](https://github.com/fieldenms/tg/blob/3d085c7779d1578f8600916a19147ae5a79fec54/platform-doc/screencaptures/02-eclipse-run-vulcaniser.png)
