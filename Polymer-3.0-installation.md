@@ -43,4 +43,4 @@ Please refer two screen captures below as an example for configuring a runner in
 
 ![Run Configuration->Main](https://github.com/fieldenms/tg/blob/3d085c7779d1578f8600916a19147ae5a79fec54/platform-doc/screencaptures/01-eclipse-run-vulcaniser.png)
 
-![Run Configuration->Arguments](https://github.com/fieldenms/tg/blob/3d085c7779d1578f8600916a19147ae5a79fec54/platform-doc/screencaptures/02-eclipse-run-vulcaniser.png)
+![Run Configuration->Arguments](https://github.com/fieldenms/tg/blob/19f02f922f2dacb75669c68b3207244cef7e3962/platform-doc/screencaptures/02-eclipse-run-vulcaniser.png)
