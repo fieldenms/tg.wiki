@@ -1,5 +1,5 @@
 ## Abstract
-This wiki discusses how EQL operator `critCondition` (issue #947) can and should be used, where is it applicable and what advantages does it provide to developers and end users.
+This wiki discusses how EQL operator `critCondition` (issue [#947](https://github.com/fieldenms/tg/issues/947)) can and should be used, where is it applicable and what advantages does it provide to developers and end users.
 
 ## Table of contents
 
