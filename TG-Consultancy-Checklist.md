@@ -592,7 +592,7 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. Update the pull request to set yourself as the reviewer (*not* the assignee), and add the "in progress" label.
 
-         [[TG-Consultancy-Checklist_images/reviewer_ell.png]]
+   [[TG-Consultancy-Checklist_images/reviewer_ell.png]]
 
 1. Update the feature branch from the develop branch (even if there are no conflicts).
 
