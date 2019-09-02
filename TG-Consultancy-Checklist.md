@@ -590,6 +590,10 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 _If any of the steps undergo upgrade, report to the author of the pull request and request rectification._
 
+1. Update the pull request to set yourself as the reviewer (*not* the assignee), and add the "in progress" label.
+
+         [[TG-Consultancy-Checklist_images/reviewer_ell.png]]
+
 1. Update the feature branch from the develop branch (even if there are no conflicts).
 
 1. Perform, variously, a mvn build/compile/install for all dependencies and affected repositories - ensure everything succeeds.
@@ -629,6 +633,10 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 1. Scroll down the pull request details page in GitHub and locate where the `user started a review` text appears.
 
 1. Under the preamble comment text field are radio buttons to simply add a comment, approve the pull request, or request changes (seen in the above image).  Select the appropriate radio button and click the `Submit review` button.
+
+1. Update the pull request and remove the "in progress" label.
+
+1. Update the original issue and remove the "pull request" label.
 
 -----------------------------------------------------------------------------
 
