@@ -6,11 +6,13 @@ As part of issues [#916](https://github.com/fieldenms/tg/issues/916) and [#1078]
    2. Cancel -- refreshes item and closes dialog
 
 2. Persistent
-   1. New
-      1. Modified
-         1. Close -- user is warned to press Save or Cancel.
-         2. Cancel -- refreshes item and closes dialog
-      2. Unmodified 
+   1. New (modified or not)
+      1. Close -- user is warned to press Save or Cancel.
+      2. Cancel -- refreshes item and closes dialog
    2. Persisted
       1. Modified
+         1. Close -- user is warned to press Save or Cancel.
+         2. Cancel -- refreshes item
       2. Unmodified  
+         1. Close -- closes dialog
+         2. Cancel -- refreshes item
