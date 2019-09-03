@@ -16,3 +16,8 @@ As part of issues [#916](https://github.com/fieldenms/tg/issues/916) and [#1078]
       2. Unmodified  
          1. Close -- closes dialog
          2. Cancel -- refreshes item
+
+## Cascading windows
+As part of issue [#638](https://github.com/fieldenms/tg/issues/638) we have defined standard rules to closing cascading dialogs.
+
+df
