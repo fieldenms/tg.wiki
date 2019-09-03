@@ -30,7 +30,7 @@ For sequential edit (only Persistent and Persisted are applicable, both modified
  2. Edit (leave open by default, aka `EntityNavigationMaster` [#1055](https://github.com/fieldenms/tg/issues/1055) and sequential edit)
     Leaves dialog open.
 
-Exception for rule 1.1.: `Customise columns dialog`.
+Exception for rule 1.i.: `Customise columns dialog`.
 
 Exception for rule 2.: other edit actions except `EntityNavigationMaster`.
 
