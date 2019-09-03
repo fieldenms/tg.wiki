@@ -20,4 +20,11 @@ As part of issues [#916](https://github.com/fieldenms/tg/issues/916) and [#1078]
 ## Cascading windows
 As part of issue [#638](https://github.com/fieldenms/tg/issues/638) we have defined standard rules to closing cascading dialogs.
 
-df
+`Close dialog` = 
+ 1. Perform `Close dialog` on child
+ 2. If child was not able to close, then
+    1. Restore minimised one
+    2. Center it
+    3. Focus first input, if it has no children
+ 3. Repeat until all children will be processed
+ 4. Close dialog iff all children have been closed.
