@@ -1,5 +1,5 @@
 ## Closing masters
-As part of issues [#916](https://github.com/fieldenms/tg/issues/916) and [#1078](https://github.com/fieldenms/tg/issues/1078) we have defined standard rules to closing dialogs. Here we have short wiki page to test these rules. These rules should be tested for both simple masters and compound master's main views.
+As part of issues [#916](https://github.com/fieldenms/tg/issues/916) and [#1078](https://github.com/fieldenms/tg/issues/1078) we have defined standard rules to closing dialogs. Here we have short wiki page to test these rules. These rules should be tested for both simple masters and compound master's main views and for standard edit action.
 
 1. Not persistent
    1. Close -- closes dialog
@@ -16,6 +16,10 @@ As part of issues [#916](https://github.com/fieldenms/tg/issues/916) and [#1078]
       2. Unmodified  
          1. Close -- closes dialog
          2. Cancel -- refreshes item
+
+For sequential edit (only Persistent and Persisted are applicable, both modified and unmodified):
+1. Next -- goes to next item without any warning
+2. Cancel -- refreshes item and closes dialog
 
 ## Cascading windows
 As part of issue [#638](https://github.com/fieldenms/tg/issues/638) we have defined standard rules to closing cascading dialogs.
