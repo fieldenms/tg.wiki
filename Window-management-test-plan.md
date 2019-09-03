@@ -31,6 +31,7 @@ For sequential edit (only Persistent and Persisted are applicable, both modified
     Leaves dialog open.
 
 Exception for rule 1.1.: `Customise columns dialog`.
+
 Exception for rule 2.: other edit actions except `EntityNavigationMaster`.
 
 ## Cascading windows
