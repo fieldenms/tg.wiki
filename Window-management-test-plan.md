@@ -32,6 +32,8 @@ For sequential edit (only Persistent and Persisted are applicable, both modified
 
 Exception for rule 1.i.: `Customise columns dialog`.
 
+Exception for rule 1.ii.: compound master's main view.
+
 Exception for rule 2.: other edit actions except `EntityNavigationMaster`.
 
 ## Cascading windows
