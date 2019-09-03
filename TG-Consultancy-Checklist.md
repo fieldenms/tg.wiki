@@ -202,6 +202,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that data population is not being saved to a script, or used from a previously saved script.
 
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that the `constants.setNow(prePopulatedNow);` approach is used to set datetime in unit tests.
+
    1. **Webui**
 
       1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.  The browser window should be reduced in size horizontally until the horizontal scroll bar just appears, and the column titles checked.
