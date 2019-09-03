@@ -26,5 +26,5 @@ As part of issue [#638](https://github.com/fieldenms/tg/issues/638) we have defi
     1. Restore minimised one
     2. Center it
     3. Focus first input, if it has no children
- 3. Repeat until all children will be processed
- 4. Close dialog iff all children have been closed.
+ 3. Repeat steps 1. and 2. until all children will be processed
+ 4. Close dialog if all children have been closed.
