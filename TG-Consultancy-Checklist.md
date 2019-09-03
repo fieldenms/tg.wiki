@@ -250,6 +250,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          _Note that this populates menu invisibility for all base users except those who have write access to the feature (see the section on security for determining who has write access)._
 
+      1. The following wiki page may be of some use in testing webui functionality: https://github.com/fieldenms/tg/wiki/Window-management-test-plan
+
    1. **Streaming**
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise use streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
