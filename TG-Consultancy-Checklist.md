@@ -250,7 +250,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          _Note that this populates menu invisibility for all base users except those who have write access to the feature (see the section on security for determining who has write access)._
 
-      1. The following wiki page may be of some use in testing webui functionality: https://github.com/fieldenms/tg/wiki/Window-management-test-plan
+      1. The following wiki page may be of some use in testing webui functionality: [Window management test plan](https://github.com/fieldenms/tg/wiki/Window-management-test-plan).
 
    1. **Streaming**
 
