@@ -27,7 +27,7 @@ For sequential edit (only Persistent and Persisted are applicable, both modified
     2. Persistent and persisted -- closes dialog
     3. Persistent, not persisted and continuation -- closes dialog
     4. Otherwise, aka "continuous creation" -- leaves dialog open
- 2. Edit (leave open by default, aka `EntityNavigationMaster` and sequential edit)
+ 2. Edit (leave open by default, aka `EntityNavigationMaster` [#1055](https://github.com/fieldenms/tg/issues/1055) and sequential edit)
     Leaves dialog open.
 
 Exception for rule 1.1.: `Customise columns dialog`.
