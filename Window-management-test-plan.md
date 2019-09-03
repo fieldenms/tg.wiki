@@ -21,6 +21,14 @@ For sequential edit (only Persistent and Persisted are applicable, both modified
 1. Next -- goes to next item without any warning
 2. Cancel -- refreshes item and closes dialog
 
+## Successful saving
+ 1. Not persistent -- closes dialog
+ 2. Persistent and persisted -- closes dialog
+ 3. Persistent, not persisted and continuation -- closes dialog
+ 4. Otherwise, aka "continuous creation" -- leaves dialog open
+
+Exception for rule 1.: `Customise columns dialog`.
+
 ## Cascading windows
 As part of issue [#638](https://github.com/fieldenms/tg/issues/638) we have defined standard rules to closing cascading dialogs.
 
