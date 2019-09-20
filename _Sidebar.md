@@ -16,6 +16,7 @@
 * [JavaScript: Testing with Maven](https://github.com/fieldenms/tg/wiki/JavaScript--testing-with-Maven)
 * [Java Application Profiling](https://github.com/fieldenms/tg/wiki/Application-Profiling-with-YourKit)
 * [TG Development Guidelines](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Guidelines)
+  * [TLS and HAProxy for development](https://github.com/fieldenms/tg/wiki/TLS-and-HAProxy-for-development)
   * [TG Development Checklist](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Checklist)
   * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-development-insights)
   * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
