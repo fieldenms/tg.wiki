@@ -188,3 +188,14 @@ Then execute the following commands:
 3. `certutil -d sql:$HOME/.pki/nssdb -L` — this is just to list what the resultant DB contains to make sure our certificate is present.
 
 This is it -- refresh the page in Chrome (may need to restart it) and the privacy exception should be no more.
+
+### Making certificate trusted in Windows
+
+First, export the .crt certificate file from the certificate dialog, which appears after clicking button "View site information" in the Chrome URL field. The "Copy to file" button is located in the tab "Details". Now you can make it trusted.
+
+1. Start the Microsoft Management Console by running `mmc` command in Powershell.
+2. Enter the File menu and select Add/Remove Snap In.
+3. Choose Certificates Snap-In and add it to the selected. Choose "Computer account" in the following wizard.
+
+4. Now you can  view your certificates in the MMC snap-in. Select `Console Root` in the left pane, then expand `Certificates (Local Computer)`. Under `Trusted Root Certification Authorities` you can import new certificate file (.crt).
+5. Now refresh the Chrome page using Ctrl+F5. Things should be fine.
