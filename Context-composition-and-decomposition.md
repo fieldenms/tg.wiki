@@ -22,9 +22,10 @@ These trivial examples show that action execution depends on some environment ar
 
 -----------------------------------------------------------------------------
 ## Simple functional actions on centres
-When creating new action's context configuration simply use `EntityCentreContextSelector.context` static method like this
+When creating new action's context configuration simply use `EntityCentreContextSelector.context` static method like this:
 
 ```java
+import static ua.com.fielden.platform.web.centre.api.actions.impl.EntityActionBuilder.action;
 import static ua.com.fielden.platform.web.centre.api.context.impl.EntityCentreContextSelector.context;
 
 ...
@@ -33,3 +34,4 @@ final EntityActionConfig closeWaAction = action(CloseWorkActivityAction.class)
         . ...
         .build();
 ```
+Composing of context configuration is done using chaining of `.with...()` calls that adds **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution.
