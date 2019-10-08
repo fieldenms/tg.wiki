@@ -3,6 +3,7 @@
 ## Contents
 
 1. [Context as execution environment](#context-as-execution-environment)
+2. [Simple functional actions on centres](#simple-functional-actions-on-centres)
 
 -----------------------------------------------------------------------------
 ## Context as execution environment
@@ -18,3 +19,17 @@ Creating work activity that do not depend on any other work activity (top action
 For the cases where actions are placed on top of `Work Activity` centre's EGI we might need selected EGI work activities to perform action against them. But, if none selected, we might need selection criteria parameters to be able to perform action against every instance matching selection criteria. The action to close work activities can be an example for this. Here both **selected entities** and **selection criteria** will be needed to compose the context of the action.
 
 These trivial examples show that action execution depends on some environment around it and we name it *execution context*. It is very important to understand how it can be defined and used properly. Let's start from simplest centre actions requiring context.
+
+-----------------------------------------------------------------------------
+## Simple functional actions on centres
+When creating new action's context configuration simply use `EntityCentreContextSelector.context` static method like this
+
+```java
+import static ua.com.fielden.platform.web.centre.api.context.impl.EntityCentreContextSelector.context;
+
+...
+final EntityActionConfig closeWaAction = action(CloseWorkActivityAction.class)
+        .withContext(context().withSelectionCrit().withSelectedEntities().build())
+        . ...
+        .build();
+```
