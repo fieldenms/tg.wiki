@@ -34,4 +34,4 @@ final EntityActionConfig closeWaAction = action(CloseWorkActivityAction.class)
         . ...
         .build();
 ```
-Composing of context configuration is done using chaining of `.with...()` calls that adds **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution.
+Composing of context configuration is done using chaining of `.with...()` calls that adds **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable (for example **selection criteria** on master's actions) or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution. In the end context configuration should be concluded with `.build()` call.
