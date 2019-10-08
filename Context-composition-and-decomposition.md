@@ -74,3 +74,40 @@ public class CloseWorkActivityAction extends AbstractFunctionalEntityWithCentreC
     private CentreContextHolder contextHolder;
     ...
 ```
+
+Functional entity is produced with the access to execution context. This is the first stage in entity lifecycle and it concludes with entity master appearing to user. We shall present the master with two mutually exclusive checkboxes `Close selected?` and `Close all?`. How do we define which checkbox to be selected?
+
+```java
+/**
+ * A producer for new instances of entity {@link CloseWorkActivityAction}.
+ *
+ * @author TG Air Team
+ *
+ */
+public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithContext<CloseWorkActivityAction> {
+
+    @Inject
+    public CloseWorkActivityActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
+        super(factory, CloseWorkActivityAction.class, coFinder);
+    }
+
+    @Override
+    protected CloseWorkActivityAction provideDefaultValues(final CloseWorkActivityAction entity) {
+        if (contextNotEmpty()) {            
+            // we are sure about presense of selection criteria -- no need to query it -- just take it and retrieve context holder
+entity.setCentreContextHolder(selectionCrit().centreContextHolder());
+            // store IDs of selected entities if there are any
+            if (selectedEntitiesNotEmpty()) {
+                entity.setSelectedEntityIds(selectedEntityIds());
+                // check `Close selected?` checkbox by default
+                entity.setCloseSelected(true);
+            } else {
+                // check `Close All?` checkbox by default
+                entity.setCloseAll(true);
+            }
+        }
+        // the context is not present only if Cancel button is being tapped on action master -- no properties should be initialised
+        return entity;
+    }
+}
+```
