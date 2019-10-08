@@ -51,22 +51,26 @@ public class CloseWorkActivityAction extends AbstractFunctionalEntityWithCentreC
 
     @IsProperty
     @Title(value = "Close all?", desc = "Close all work activities that match the selection criteria and appear in the centre?")
-    @BeforeChange(@Handler(CloseWorkActivityActionCloseAllValidator.class)) // this is to warn user if too many work activities is about to be closing
-    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class) // to uncheck 'closeSelected' after checking 'closeAll'
+    // warn user if too many work activities is about to be closing:
+    @BeforeChange(@Handler(CloseWorkActivityActionCloseAllValidator.class))
+    // uncheck 'closeSelected' after checking 'closeAll':
+    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class)
     private boolean closeAll = false;
 
     @IsProperty
     @Title(value = "Close selected?", desc = "Close only explicitly selected work activities?")
-    @BeforeChange(@Handler(CloseWorkActivityActionCloseSelectedValidator.class)) // this is to prohibit closing of selected WAs if there are no selected entities in EGI
-    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class) // to uncheck 'closeAll' after checking 'closeSelected'
+    // prohibit closing of selected WAs if there are no selected entities in EGI:
+    @BeforeChange(@Handler(CloseWorkActivityActionCloseSelectedValidator.class))
+    // uncheck 'closeAll' after checking 'closeSelected':
+    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class)
     private boolean closeSelected = false;
 
     @IsProperty(Long.class)
-    @Title("Selected Entity IDs")
+    @Title(value = "Selected Entity IDs", desc = "IDs of selected in EGI entities")
     private final Set<Long> selectedEntityIds = new HashSet<>();
 
     @IsProperty
-    @Title("Context Holder")
-    private CentreContextHolder centreContextHolder;
+    @Title(value = "Context Holder", desc = "Object for selection criteria entity restoration to run centre query")
+    private CentreContextHolder contextHolder;
     ...
 ```
