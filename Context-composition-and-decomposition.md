@@ -34,4 +34,39 @@ final EntityActionConfig closeWaAction = action(CloseWorkActivityAction.class)
         . ...
         .build();
 ```
-Composing of context configuration is done using chaining of `.with...()` calls that adds **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable (for example **selection criteria** on master's actions) or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution. In the end context configuration should be concluded with `.build()` call.
+Composing of context configuration is done using chaining of `.with...()` calls that adds **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable (e.g. **selection criteria** on master's actions) or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution. In the end context configuration should be concluded with `.build()` call.
+
+`CloseWorkActivityAction` requires both **selected entities** and **selection criteria** of the centre. The action closes those work activities that are selected in EGI if any. Otherwise all work activities matching **selection criteria** will be closed by the action. However, we give user the choice of whether `Close selected?` or `Close all?`, but automatically suggest `Close selected?` if there are at least one selected entity. Let's start by differentiating both situations in functional action definition.
+
+```java
+/**
+ * Action to close many work activities at once.
+ *
+ * @author Team
+ */
+@EntityTitle("Close Work Activities")
+@KeyType(NoKey.class)
+@CompanionObject(ICloseWorkActivityAction.class)
+public class CloseWorkActivityAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
+
+    @IsProperty
+    @Title(value = "Close all?", desc = "Close all work activities that match the selection criteria and appear in the centre?")
+    @BeforeChange(@Handler(CloseWorkActivityActionCloseAllValidator.class)) // this is to warn user if too many work activities is about to be closing
+    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class) // to uncheck 'closeSelected' after checking 'closeAll'
+    private boolean closeAll = false;
+
+    @IsProperty
+    @Title(value = "Close selected?", desc = "Close only explicitly selected work activities?")
+    @BeforeChange(@Handler(CloseWorkActivityActionCloseSelectedValidator.class)) // this is to prohibit closing of selected WAs if there are no selected entities in EGI
+    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class) // to uncheck 'closeAll' after checking 'closeSelected'
+    private boolean closeSelected = false;
+
+    @IsProperty(Long.class)
+    @Title("Selected Entity IDs")
+    private final Set<Long> selectedEntityIds = new HashSet<>();
+
+    @IsProperty
+    @Title("Context Holder")
+    private CentreContextHolder centreContextHolder;
+    ...
+```
