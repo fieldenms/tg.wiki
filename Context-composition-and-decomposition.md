@@ -94,8 +94,8 @@ public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithCo
     @Override
     protected CloseWorkActivityAction provideDefaultValues(final CloseWorkActivityAction entity) {
         if (contextNotEmpty()) {            
-            // we are sure about presense of selection criteria -- no need to query it -- just take it and retrieve context holder
-entity.setCentreContextHolder(selectionCrit().centreContextHolder());
+            // take selectionCrit's context holder and initialise functional entity's corresponding property
+            entity.setCentreContextHolder(selectionCrit().centreContextHolder());
             // we are sure about presense of selectedEntities -- no need to query it?
             // store IDs of selected entities if there are any
             if (selectedEntitiesNotEmpty()) {
