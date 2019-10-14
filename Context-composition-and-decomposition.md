@@ -231,11 +231,14 @@ Does the user need to change the description populated from work activity detail
 So, the new pattern we can use is *No-UI Actions*. We build the masters for them in a following way:
 
 ```java
+import static ua.com.fielden.platform.web.view.master.EntityMaster.noUiFunctionalMaster;
+...
+
     /**
      * Creates no-UI master for {@link ImportWorkDescAction}.
      */
     private EntityMaster<ImportWorkDescAction> createMaster(final Injector injector) {
-        return EntityMaster.noUiFunctionalMaster(ImportWorkDescAction.class, ImportWorkDescActionProducer.class, injector);
+        return noUiFunctionalMaster(ImportWorkDescAction.class, ImportWorkDescActionProducer.class, injector);
     }
 ```
 
