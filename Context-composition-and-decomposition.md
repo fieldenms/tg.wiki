@@ -4,6 +4,7 @@
 
 1. [Context as execution environment](#context-as-execution-environment)
 2. [Simple functional actions on centres](#simple-functional-actions-on-centres)
+3. [Simple functional actions on masters](#simple-functional-actions-on-masters)
 
 -----------------------------------------------------------------------------
 ## Context as execution environment
@@ -22,6 +23,7 @@ These trivial examples show that action execution depends on some environment ar
 
 -----------------------------------------------------------------------------
 ## Simple functional actions on centres
+
 When creating new action's context configuration simply use `EntityCentreContextSelector.context` static method like this:
 
 ```java
@@ -146,7 +148,7 @@ public class CloseWorkActivityActionDao extends CommonEntityDao<CloseWorkActivit
         final fetch<WorkActivity> waFetch = co$WorkActivity.getFetchProvider().fetchModel(); // fetch model 
         final WorkActivityStatus statusC = co(WorkActivityStatus.class).findByKey(FixedStatuses.C); // 'closed status'
         try (final Stream<WorkActivity> stream = co$WorkActivity.stream(from(query).with(waFetch).model())) {
-            stream.forEach(wa -> { // stream work activities not to blow heap for large numbers of entities
+            stream.forEach(wa -> { // stream work activities not to blow up heap for large numbers of entities
                 wa.setStatus(statusC);
                 if (wa.isValid().isSuccessful()) {
                     co$WorkActivity.save(wa);
@@ -158,3 +160,8 @@ public class CloseWorkActivityActionDao extends CommonEntityDao<CloseWorkActivit
 ```
 
 The pattern is simple -- use producer to initialise values in functional entity from its execution context. Then use captured values inside companion object's `save` method.
+
+-----------------------------------------------------------------------------
+## Simple functional actions on masters
+
+hello world
