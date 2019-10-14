@@ -131,22 +131,22 @@ public class CloseWorkActivityActionDao extends CommonEntityDao<CloseWorkActivit
     public CloseWorkActivityAction save(final CloseWorkActivityAction entity) {
         final EntityResultQueryModel<WorkActivity> query;
         if (entity.isCloseAll()) {
-            query = select(WorkActivity.class).where().prop("id").in()
+            query = select(WorkActivity.class).where().prop("id").in() // query based on selection crit
                     .model(
                         criteriaEntityRestorer.restoreCriteriaEntity(entity.getCentreContextHolder())
                         .createQuery().model()
                     ).model();
         } else {
-            query = select(WorkActivity.class).where().prop("id").in()
+            query = select(WorkActivity.class).where().prop("id").in() // query based on selected entities
                     .values(
                         entity.getSelectedEntityIds().toArray()
                     ).model();
         }
 
-        final fetch<WorkActivity> waFetch = co$WorkActivity.getFetchProvider().fetchModel();
-        final WorkActivityStatus statusC = co(WorkActivityStatus.class).findByKey(FixedStatuses.C);
+        final fetch<WorkActivity> waFetch = co$WorkActivity.getFetchProvider().fetchModel(); // fetch model 
+        final WorkActivityStatus statusC = co(WorkActivityStatus.class).findByKey(FixedStatuses.C); // 'closed status'
         try (final Stream<WorkActivity> stream = co$WorkActivity.stream(from(query).with(waFetch).model())) {
-            stream.forEach(wa -> {
+            stream.forEach(wa -> { // stream work activities not to blow heap for large numbers of entities
                 wa.setStatus(statusC);
                 if (wa.isValid().isSuccessful()) {
                     co$WorkActivity.save(wa);
@@ -156,3 +156,5 @@ public class CloseWorkActivityActionDao extends CommonEntityDao<CloseWorkActivit
         return super.save(entity);
    }
 ```
+
+The pattern is simple -- use producer to initialise values in functional entity from its execution context. Then use captured values inside companion object's `save` method.
