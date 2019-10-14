@@ -210,6 +210,8 @@ final IMaster<EscEntry> masterConfig = new SimpleMasterBuilder<EscEntry>().forEn
 Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Esc Entry` entity. The action is provided into `Esc Entry` master configuration by means of associating it to `Description of work` (`workDesc`) property.
 If we have `Esc Entry` then we can use its `Work Activity` property to find appropriate `Work Activity Detail` associations.
 
+It's worthwhile to explain the post-action: `self.setEditorValue4Property('workDesc', functionalEntity, 'workDesc');`. Basically it sets the value for `workDesc` property editor of `Esc Entry` master with the value from `workDesc` property of `ImportWorkDescAction` functional entity (without saving).
+
 Let's define `Description of work` (`workDesc`) property in the functional entity to store collected description.
 
 ```java
@@ -242,22 +244,16 @@ import static ua.com.fielden.platform.web.view.master.EntityMaster.noUiFunctiona
     }
 ```
 
-And then producer can contain all the necessary action logic and ...
+And then producer can contain all the necessary action logic ...
 
 ```java
-/**
- * A producer for new instances of entity {@link ImportWorkDescAction}.
- */
 public class ImportWorkDescActionProducer extends DefaultEntityProducerWithContext<ImportWorkDescAction> {
-    @Inject
-    public ImportWorkDescActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
-        super(factory, ImportWorkDescAction.class, coFinder);
-    }
+    ... /* standard constructor here */
 
     @Override
     protected ImportWorkDescAction provideDefaultValues(final ImportWorkDescAction entity) {
         if (contextNotEmpty()) {
-            final EscEntry masterEntity = masterEntity(EscEntry.class);
+            final EscEntry masterEntity = masterEntity(EscEntry.class); // we know exact type here
             final IWorkActivityDetail coWorkActivityDetail = co(WorkActivityDetail.class);
             entity.setWorkDesc(coWorkActivityDetail.collectComments(masterEntity.getWorkActivity().getId()));
         }
@@ -266,7 +262,7 @@ public class ImportWorkDescActionProducer extends DefaultEntityProducerWithConte
 }
 ```
 
-... companion object can be empty:
+... and companion object can be empty:
 
 ```java
 @EntityType(ImportWorkDescAction.class)
