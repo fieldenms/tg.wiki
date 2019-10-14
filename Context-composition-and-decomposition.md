@@ -5,6 +5,7 @@
 1. [Context as execution environment](#context-as-execution-environment)
 2. [Simple functional actions on centres](#simple-functional-actions-on-centres)
 3. [Simple functional actions on masters](#simple-functional-actions-on-masters)
+4. [Drill-down details (embedded centres with query enhancers)](#drill-down-details-embedded-centres-with-query-enhancers)
 
 -----------------------------------------------------------------------------
 ## Context as execution environment
@@ -230,7 +231,7 @@ public class ImportWorkDescAction extends AbstractFunctionalEntityWithCentreCont
 
 Does the user need to change the description populated from work activity details during action execution? In other words, is there a need to open special action master and directly change `Description of work`? Fortunately, no -- we can design the action just to replace the contents of `EscEntry.workDesc` property by new one and to make it modified. After the action completes, `EscEntry.workDesc` property can be directly changed after action execution.
 
-So, the new pattern we can use is *No-UI Actions*. We build the masters for them in a following way:
+So, we can use is *No-UI Action* pattern. We build *No-UI Action* master in a following way:
 
 ```java
 import static ua.com.fielden.platform.web.view.master.EntityMaster.noUiFunctionalMaster;
@@ -273,3 +274,10 @@ public class ImportWorkDescActionDao extends CommonEntityDao<ImportWorkDescActio
     }
 }
 ```
+
+We have used **master entity** part of the context for the action defined on entity master. This essential part can be combined with **chosen property** or **computation**. No other parts are applicable.
+
+-----------------------------------------------------------------------------
+## Drill-down details (embedded centres with query enhancers)
+
+hello world
