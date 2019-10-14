@@ -89,7 +89,6 @@ Functional entity is produced with the access to execution context. This is the 
  * A producer for new instances of entity {@link CloseWorkActivityAction}.
  */
 public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithContext<CloseWorkActivityAction> {
-
     @Inject
     public CloseWorkActivityActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
         super(factory, CloseWorkActivityAction.class, coFinder);
@@ -189,7 +188,6 @@ public class EscEntry extends AbstractPersistentEntity<DynamicEntityKey> impleme
     @MapTo
     @Title("Description of work")
     private String workDesc;
-
 ```
 
 We define the action to be placed on `Esc Entry` master near property `Description of work` like this:
@@ -207,4 +205,30 @@ final IMaster<EscEntry> masterConfig = new SimpleMasterBuilder<EscEntry>().forEn
         ...
         .addProp("workDesc").asMultilineText().withAction(importWorkDescAction).also()
         ...
+```
+
+Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Esc Entry` entity. The action is provided into `Esc Entry` master configuration by means of associating it to `Description of work` (`workDesc`) property.
+
+If we have `Esc Entry` then we can use its `Work Activity` property to find appropriate `Work Activity Detail` associations.
+
+```java
+/**
+ * A producer for new instances of entity {@link ImportWorkDescAction}.
+ */
+public class ImportWorkDescActionProducer extends DefaultEntityProducerWithContext<ImportWorkDescAction> {
+    @Inject
+    public ImportWorkDescActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
+        super(factory, ImportWorkDescAction.class, coFinder);
+    }
+
+    @Override
+    protected ImportWorkDescAction provideDefaultValues(final ImportWorkDescAction entity) {
+        if (contextNotEmpty()) {
+            final EscEntry masterEntity = masterEntity(EscEntry.class);
+            final IWorkActivityDetail coWorkActivityDetail = co(WorkActivityDetail.class);
+            entity.setWorkDesc(coWorkActivityDetail.collectComments(masterEntity.getWorkActivity().getId()));
+        }
+        return super.provideDefaultValues(entity);
+    }
+}
 ```
