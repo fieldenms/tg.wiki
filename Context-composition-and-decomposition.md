@@ -131,21 +131,25 @@ public class CloseWorkActivityActionDao extends CommonEntityDao<CloseWorkActivit
     public CloseWorkActivityAction save(final CloseWorkActivityAction entity) {
         final EntityResultQueryModel<WorkActivity> query;
         if (entity.isCloseAll()) {
-            query = select(WorkActivity.class).where().prop("id").in().model(criteriaEntityRestorer.restoreCriteriaEntity(entity.getCentreContextHolder()).createQuery().model()).model();
+            query = select(WorkActivity.class).where().prop("id").in()
+                    .model(
+                        criteriaEntityRestorer.restoreCriteriaEntity(entity.getCentreContextHolder())
+                        .createQuery().model()
+                    ).model();
         } else {
-            query = select(WorkActivity.class).where().prop("id").in().values(entity.getSelectedEntityIds().toArray()).model();
+            query = select(WorkActivity.class).where().prop("id").in()
+                    .values(
+                        entity.getSelectedEntityIds().toArray()
+                    ).model();
         }
 
+        final fetch<WorkActivity> waFetch = co$WorkActivity.getFetchProvider().fetchModel();
         final WorkActivityStatus statusC = co(WorkActivityStatus.class).findByKey(FixedStatuses.C);
         try (final Stream<WorkActivity> stream = co$WorkActivity.stream(from(query).with(waFetch).model())) {
             stream.forEach(wa -> {
                 wa.setStatus(statusC);
                 if (wa.isValid().isSuccessful()) {
-                    try {
-                        co$WorkActivity.save(wa);
-                    } catch (final Exception ex) {
-                        // Just move on - the user can always try closing WA through WA master to see what is actually preventing the closing
-                    }
+                    co$WorkActivity.save(wa);
                 }
             });
         });
