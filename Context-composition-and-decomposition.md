@@ -79,9 +79,6 @@ Functional entity is produced with the access to execution context. This is the 
 ```java
 /**
  * A producer for new instances of entity {@link CloseWorkActivityAction}.
- *
- * @author TG Air Team
- *
  */
 public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithContext<CloseWorkActivityAction> {
 
@@ -110,3 +107,7 @@ public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithCo
     }
 }
 ```
+
+We provide initial values for functional entity properties inside producer. Please note that producer is used not only when entity master opens, but also when `Cancel` button is being tapped -- this usually leads to functional entity master closing. In this case the context will be empty and there is no need to initialise any properties.
+
+We know that **selection criteria** and **selected entities** are included into context configuration. If **selected entities** are not empty, `Close selected?` checkbox gets selected and IDs get captured into functional entity. Otherwise `Close all?` checkbox gets selected. This choice however provides only a suggestion and can be changed by the user. For example, if there is at least one **selected entity** the user still can select `Close all?` checkbox to run centre query and close all matching work activities. That is why we set context holder (`entity.setCentreContextHolder(selectionCrit().centreContextHolder());`) to be able to restore selection criteria entity and run centre's query in companion's `save` method.
