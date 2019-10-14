@@ -185,6 +185,26 @@ public class EscEntry extends AbstractPersistentEntity<DynamicEntityKey> impleme
     private WorkActivity workActivity;
     
     ...
+    @IsProperty
+    @MapTo
+    @Title("Description of work")
+    private String workDesc;
+
 ```
 
-hello
+We define the action to be placed on `Esc Entry` master near property `Description of work` like this:
+
+```java
+...
+final EntityActionConfig importWorkDescAction = action(ImportWorkDescAction.class)
+        .withContext(context().withMasterEntity().build())
+        .postActionSuccess(() -> new JsCode("self.setEditorValue4Property('workDesc', functionalEntity, 'workDesc');"))
+        . ...
+        .build();
+
+...
+final IMaster<EscEntry> masterConfig = new SimpleMasterBuilder<EscEntry>().forEntity(EscEntry.class)
+        ...
+        .addProp("workDesc").asMultilineText().withAction(importWorkDescAction).also()
+        ...
+```
