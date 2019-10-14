@@ -1,4 +1,4 @@
-* [Web UI Design and Web API](https://github.com/fieldenms/tg/wiki/Web-API)
+* [Web UI Design and Web API](https://github.com/fieldenms/tg/wiki/Web-UI-API)
   * [Core Principles](https://github.com/fieldenms/tg/wiki/Web-UI-Design:-Core)
   * [Compound View and Menus](https://github.com/fieldenms/tg/wiki/Web-UI-Design:-Compound-Views-and-Menus)
   * [Entity Centres](https://github.com/fieldenms/tg/wiki/Web-UI-Design:-Entity-Centres)
