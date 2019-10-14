@@ -111,3 +111,44 @@ public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithCo
 We provide initial values for functional entity properties inside producer. Please note that producer is used not only when entity master opens, but also when `Cancel` button is being tapped -- this usually leads to functional entity master closing. In this case the context will be empty and there is no need to initialise any properties.
 
 We know that **selection criteria** and **selected entities** are included into context configuration. If **selected entities** are not empty, `Close selected?` checkbox gets selected and IDs get captured into functional entity. Otherwise `Close all?` checkbox gets selected. This choice however provides only a suggestion and can be changed by the user. For example, if there is at least one **selected entity** the user still can select `Close all?` checkbox to run centre query and close all matching work activities. That is why we set context holder (`entity.setCentreContextHolder(selectionCrit().centreContextHolder());`) to be able to restore selection criteria entity and run centre's query in companion's `save` method.
+
+```java
+/**
+ * DAO implementation for companion object {@link ICloseWorkActivityAction}.
+ */
+@EntityType(CloseWorkActivityAction.class)
+public class CloseWorkActivityActionDao extends CommonEntityDao<CloseWorkActivityAction> implements ICloseWorkActivityAction {
+    private final ICriteriaEntityRestorer criteriaEntityRestorer;
+
+    @Inject
+    public CloseWorkActivityActionDao(final IFilter filter, final ICriteriaEntityRestorer criteriaEntityRestorer) {
+        super(filter);
+        this.criteriaEntityRestorer = criteriaEntityRestorer;
+    }
+
+    @Override
+    @SessionRequired
+    public CloseWorkActivityAction save(final CloseWorkActivityAction entity) {
+        final EntityResultQueryModel<WorkActivity> query;
+        if (entity.isCloseAll()) {
+            query = select(WorkActivity.class).where().prop("id").in().model(criteriaEntityRestorer.restoreCriteriaEntity(entity.getCentreContextHolder()).createQuery().model()).model();
+        } else {
+            query = select(WorkActivity.class).where().prop("id").in().values(entity.getSelectedEntityIds().toArray()).model();
+        }
+
+        final WorkActivityStatus statusC = co(WorkActivityStatus.class).findByKey(FixedStatuses.C);
+        try (final Stream<WorkActivity> stream = co$WorkActivity.stream(from(query).with(waFetch).model())) {
+            stream.forEach(wa -> {
+                wa.setStatus(statusC);
+                if (wa.isValid().isSuccessful()) {
+                    try {
+                        co$WorkActivity.save(wa);
+                    } catch (final Exception ex) {
+                        // Just move on - the user can always try closing WA through WA master to see what is actually preventing the closing
+                    }
+                }
+            });
+        });
+        return super.save(entity);
+   }
+```
