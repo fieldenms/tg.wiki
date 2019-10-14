@@ -208,8 +208,38 @@ final IMaster<EscEntry> masterConfig = new SimpleMasterBuilder<EscEntry>().forEn
 ```
 
 Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Esc Entry` entity. The action is provided into `Esc Entry` master configuration by means of associating it to `Description of work` (`workDesc`) property.
-
 If we have `Esc Entry` then we can use its `Work Activity` property to find appropriate `Work Activity Detail` associations.
+
+Let's define `Description of work` (`workDesc`) property in the functional entity to store collected description.
+
+```java
+/**
+ * Action entity used to collect all related WorkActivityDetail descriptions and assign it to EscEntry.workDesc.
+ */
+@KeyType(NoKey.class)
+@CompanionObject(IImportWorkDescAction.class)
+public class ImportWorkDescAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
+
+    @IsProperty
+    @Title(value = "Work Desc", desc = "Collected Work Desc from related Work Activity details")
+    private String workDesc;
+    ...
+```
+
+Does the user need to change the description populated from work activity details during action execution? In other words, is there a need to open special action master and directly change `Description of work`? Fortunately, no -- we can design the action just to replace the contents of `EscEntry.workDesc` property by new one and to make it modified. After the action completes, `EscEntry.workDesc` property can be directly changed after action execution.
+
+So, the new pattern we can use is *No-UI Actions*. We build the masters for them in a following way:
+
+```java
+    /**
+     * Creates no-UI master for {@link ImportWorkDescAction}.
+     */
+    private EntityMaster<ImportWorkDescAction> createMaster(final Injector injector) {
+        return EntityMaster.noUiFunctionalMaster(ImportWorkDescAction.class, ImportWorkDescActionProducer.class, injector);
+    }
+```
+
+And then producer can contain all the necessary action logic and ...
 
 ```java
 /**
@@ -229,6 +259,18 @@ public class ImportWorkDescActionProducer extends DefaultEntityProducerWithConte
             entity.setWorkDesc(coWorkActivityDetail.collectComments(masterEntity.getWorkActivity().getId()));
         }
         return super.provideDefaultValues(entity);
+    }
+}
+```
+
+... companion object can be empty:
+
+```java
+@EntityType(ImportWorkDescAction.class)
+public class ImportWorkDescActionDao extends CommonEntityDao<ImportWorkDescAction> implements IImportWorkDescAction {
+    @Inject
+    public ImportWorkDescActionDao(final IFilter filter) {
+        super(filter);
     }
 }
 ```
