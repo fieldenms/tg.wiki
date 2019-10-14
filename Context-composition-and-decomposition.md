@@ -164,4 +164,21 @@ The pattern is simple -- use producer to initialise values in functional entity 
 -----------------------------------------------------------------------------
 ## Simple functional actions on masters
 
-hello world
+Consider another example of action that populates description of `Esc Entry` entity from its related `Work Activity` entity (or, to be more precise, from its `Work Activity Detail` associations). This is to automate ability to add WA-related description for `Esc Entry` in case if there is no specific description to be provided.
+
+`Esc Entry` represents `Electrical Safety Certificate` entry form. Every certificate entry relates to some concrete `Work Actity` for which the electrical certificate is required. This is directly expressed in `EscEntry` entity having `Work Activity`-typed property as a composite key member:
+
+```java
+public class EscEntry extends AbstractPersistentEntity<DynamicEntityKey> implements IEscEntry {
+    @IsProperty
+    @Title("Work Activity")
+    @MapTo
+    @CompositeKeyMember(1)
+    @Readonly
+    @Final
+    private WorkActivity workActivity;
+    
+    ...
+```
+
+hello
