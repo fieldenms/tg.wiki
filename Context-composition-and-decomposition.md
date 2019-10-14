@@ -25,6 +25,7 @@ These trivial examples show that action execution depends on some environment ar
 When creating new action's context configuration simply use `EntityCentreContextSelector.context` static method like this:
 
 ```java
+...
 import static ua.com.fielden.platform.web.centre.api.actions.impl.EntityActionBuilder.action;
 import static ua.com.fielden.platform.web.centre.api.context.impl.EntityCentreContextSelector.context;
 
@@ -41,8 +42,6 @@ Composing of context configuration is done using chaining of `.with...()` calls 
 ```java
 /**
  * Action to close many work activities at once.
- *
- * @author Team
  */
 @EntityTitle("Close Work Activities")
 @KeyType(NoKey.class)
@@ -53,7 +52,7 @@ public class CloseWorkActivityAction extends AbstractFunctionalEntityWithCentreC
     @Title(value = "Close all?", desc = "Close all work activities that match the selection criteria and appear in the centre?")
     // warn user if too many work activities is about to be closing:
     @BeforeChange(@Handler(CloseWorkActivityActionCloseAllValidator.class))
-    // uncheck 'closeSelected' after checking 'closeAll':
+    // toggle 'closeSelected' after toggling 'closeAll':
     @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class)
     private boolean closeAll = false;
 
@@ -61,7 +60,7 @@ public class CloseWorkActivityAction extends AbstractFunctionalEntityWithCentreC
     @Title(value = "Close selected?", desc = "Close only explicitly selected work activities?")
     // prohibit closing of selected WAs if there are no selected entities in EGI:
     @BeforeChange(@Handler(CloseWorkActivityActionCloseSelectedValidator.class))
-    // uncheck 'closeAll' after checking 'closeSelected':
+    // toggle 'closeAll' after toggling 'closeSelected':
     @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class)
     private boolean closeSelected = false;
 
@@ -96,9 +95,8 @@ public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithCo
         if (contextNotEmpty()) {            
             // take selectionCrit's context holder and initialise functional entity's corresponding property
             entity.setCentreContextHolder(selectionCrit().centreContextHolder());
-            // we are sure about presense of selectedEntities -- no need to query it?
-            // store IDs of selected entities if there are any
             if (selectedEntitiesNotEmpty()) {
+                // store IDs of selected entities if there are any
                 entity.setSelectedEntityIds(selectedEntityIds());
                 // check `Close selected?` checkbox by default
                 entity.setCloseSelected(true);
