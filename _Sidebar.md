@@ -7,7 +7,7 @@
   * [Layouting](https://github.com/fieldenms/tg/wiki/Web-UI:-Layout-API)
   * [In Place Editing and Embedded Masters](https://github.com/fieldenms/tg/wiki/In-Place-Editing-and-Embedded-Entity-Masters)
   * [Unit Testing](https://github.com/fieldenms/tg/wiki/Web-UI-Unit-Testing)
-  * [Unit Testing (with MsSqlServer)](https://github.com/fieldenms/tg/wiki/Unit-Testing-with-MsSql)
+  * [Unit Testing (with MsSqlServer)](https://github.com/fieldenms/tg/wiki/Unit-Testing-with-MS-SQL-Server-(based-on-TG-Air-project))
 * [Safe Communication and User Authentication](https://github.com/fieldenms/tg/wiki/Web-Security:-safe-communication-and-authentication)
   * [Resource Guarding and Login](https://github.com/fieldenms/tg/wiki/Web-UI:-Resource-Guarding-and-Login)
   * [User Authorisation](https://github.com/fieldenms/tg/wiki/Application-Authorisation)
