@@ -405,3 +405,5 @@ from centre's **master entity**
 Please also note how we get **chosen property**:
 
 `final String property = decompose(context).ofMasterEntity().chosenProperty();`
+
+We did not add **chosen property** into context configuration for `OpenRelatedWorkActivitiesAction` -- there is no such API. **Chosen property** data is so tiny that it is included in every context, but only where applicable: in *property actions* on masters and *property actions* on centres.
