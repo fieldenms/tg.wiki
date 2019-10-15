@@ -305,7 +305,7 @@ final IMaster<WorkActivity> masterConfig = new SimpleMasterBuilder<WorkActivity>
         ...
 ```
 
-The action will be empty as well as its producer and companion:
+The action will be empty as well as its companion. Please note that producer will be empty too, so there is no need create it at all.
 
 ```java
 /**
@@ -314,15 +314,6 @@ The action will be empty as well as its producer and companion:
 @KeyType(NoKey.class)
 @CompanionObject(IOpenRelatedWorkActivitiesAction.class)
 public class OpenRelatedWorkActivitiesAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
-}
-```
-
-```java
-public class OpenRelatedWorkActivitiesActionProducer extends DefaultEntityProducerWithContext<OpenRelatedWorkActivitiesAction> {
-    @Inject
-    public OpenRelatedWorkActivitiesActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
-        super(factory, OpenRelatedWorkActivitiesAction.class, coFinder);
-    }
 }
 ```
 
@@ -336,4 +327,37 @@ public class OpenRelatedWorkActivitiesActionDao extends CommonEntityDao<OpenRela
 }
 ```
 
-Hello
+So then we define *Action* master with *embedded centre* in a following way ...
+
+```java
+import ua.com.fielden.platform.web.view.master.api.with_centre.impl.MasterWithCentreBuilder;
+...
+
+    /**
+     * Creates master with embedded centre for {@link OpenRelatedWorkActivitiesAction}.
+     */
+    private EntityMaster<OpenRelatedWorkActivitiesAction> createMaster(final Injector injector) {
+        return new EntityMaster<OpenRelatedWorkActivitiesAction>(
+            OpenRelatedWorkActivitiesAction.class,
+            new MasterWithCentreBuilder<OpenRelatedWorkActivitiesAction>()
+                .forEntityWithSaveOnActivate(OpenRelatedWorkActivitiesAction.class)
+                .withCentre(createRelatedOpenWorkActivitiesCentre()).done(),
+            injector
+        );
+    }
+```
+
+... where `createRelatedOpenWorkActivitiesCentre` is defined like this: 
+
+```java
+    private EntityCentre<WorkActivity> createRelatedOpenWorkActivitiesCentre() {
+        ...
+        final EntityCentreConfig<WorkActivity> centreConfig = EntityCentreBuilder.centreFor(WorkActivity.class)
+            .runAutomatically()
+            . ...
+            .setQueryEnhancer(RelatedOpenWACentreQueryEnhancer.class, context().withMasterEntity().build())
+            .build();
+        return new EntityCentre<>(MiRelatedOpenWorkActivities.class, "MiRelatedOpenWorkActivities", centreConfig, injector, null);
+    }
+
+```
