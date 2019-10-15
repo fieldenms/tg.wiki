@@ -353,11 +353,18 @@ import ua.com.fielden.platform.web.view.master.api.with_centre.impl.MasterWithCe
     private EntityCentre<WorkActivity> createRelatedOpenWorkActivitiesCentre() {
         ...
         final EntityCentreConfig<WorkActivity> centreConfig = EntityCentreBuilder.centreFor(WorkActivity.class)
-            .runAutomatically()
+            .runAutomatically() // is needed to make the centre properly autorunnable
             . ...
             .setQueryEnhancer(RelatedOpenWACentreQueryEnhancer.class, context().withMasterEntity().build())
             .build();
         return new EntityCentre<>(MiRelatedOpenWorkActivities.class, "MiRelatedOpenWorkActivities", centreConfig, injector, null);
     }
+```
 
+And now we have `query enhancer` to define how the centre relates to its context. Note that we include **master entity** part for query enhancer context. What entity would it be? That's right! It will be `OpenRelatedWorkActivitiesAction` containing embedded centre! And if you recall what was the context for `OpenRelatedWorkActivitiesAction` entity itself, it indeed has its own **master entity** of type `Work Activity`. So we have defined our first nested context!
+
+Okay, but how can we get `Work Activity` from that nested context inside *query enhancer*? Let's have a look how we can do this:
+
+```java
+hello
 ```
