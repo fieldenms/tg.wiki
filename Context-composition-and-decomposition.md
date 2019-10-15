@@ -393,6 +393,13 @@ import static ua.com.fielden.platform.entity.IContextDecomposer.decompose;
 ```
 
 That was pretty straightforward. We started decomposing context with
-`decompose(context). ...`call and then have taken **master entity** of type `Work Activity` 
-(`... .masterEntity(WorkActivity.class)`) from centre's **master entity** 
-(`... .ofMasterEntity(). ...`).
+
+`decompose(context). ...`
+
+call and then have taken **master entity** of type `Work Activity`
+
+`... .masterEntity(WorkActivity.class)`
+
+from centre's **master entity**
+
+`... .ofMasterEntity(). ...`.
