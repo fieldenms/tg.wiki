@@ -280,7 +280,7 @@ We have used **master entity** part of the context for the action defined on ent
 -----------------------------------------------------------------------------
 ## Drill-down details (embedded centres with query enhancers)
 
-**Master entity** part of the context has been used in previous section to demonstrate how to build contextual dependent action on entity master. Let's now consider embedded centre which results depends on some intrinsic conditions outside of selection criteria scope.
+**Master entity** part of the context has been used in previous section to demonstrate how to build contextual dependent action on entity master. Let's now consider embedded centre which results depend on some intrinsic conditions outside of selection criteria scope.
 
 For example we can show `Work Activity Details` for some concrete `Work Activity` instance or its related `Work Activities` based on property `Rotable`. These situations are modelled through *embedded centre* pattern and let's define some:
 
