@@ -308,5 +308,32 @@ final IMaster<WorkActivity> masterConfig = new SimpleMasterBuilder<WorkActivity>
 The action will be empty as well as its producer and companion:
 
 ```java
-hello
+/**
+ * Action entity used to show list of all related open Work Activities with the same Location/Subsystem, Service, Rotable Part or Rotable as current WA.
+ */
+@KeyType(NoKey.class)
+@CompanionObject(IOpenRelatedWorkActivitiesAction.class)
+public class OpenRelatedWorkActivitiesAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
+}
 ```
+
+```java
+public class OpenRelatedWorkActivitiesActionProducer extends DefaultEntityProducerWithContext<OpenRelatedWorkActivitiesAction> {
+    @Inject
+    public OpenRelatedWorkActivitiesActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
+        super(factory, OpenRelatedWorkActivitiesAction.class, coFinder);
+    }
+}
+```
+
+```java
+@EntityType(OpenRelatedWorkActivitiesAction.class)
+public class OpenRelatedWorkActivitiesActionDao extends CommonEntityDao<OpenRelatedWorkActivitiesAction> implements IOpenRelatedWorkActivitiesAction {
+    @Inject
+    public OpenRelatedWorkActivitiesActionDao(final IFilter filter) {
+        super(filter);
+    }
+}
+```
+
+Hello
