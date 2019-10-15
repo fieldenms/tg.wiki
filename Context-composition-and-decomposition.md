@@ -366,5 +366,28 @@ And now we have `query enhancer` to define how the centre relates to its context
 Okay, but how can we get `Work Activity` from that nested context inside *query enhancer*? Let's have a look how we can do this:
 
 ```java
-hello
+import static ua.com.fielden.platform.entity.IContextDecomposer.decompose;
+...
+
+    private static class RelatedOpenWACentreQueryEnhancer implements IQueryEnhancer<WorkActivity> {
+        @Override
+        public ICompleted<WorkActivity> enhanceQuery(final IWhere0<WorkActivity> where, final Optional<CentreContext<WorkActivity, ?>> context) {
+            final WorkActivity workActivity = decompose(context).ofMasterEntity().masterEntity(WorkActivity.class);
+            final String property = decompose(context).ofMasterEntity().chosenProperty();
+            final IWhere0<WorkActivity> queryPart = where
+                .prop("active").eq().val(true).and()
+                .prop("status").in().model(IWorkActivityStatus.notCompletedOrCancelledStatuses).and();
+            if ("locationSubsystem".equals(property)) {
+                return queryPart.prop("locationSubsystem").eq().val(workActivity.getLocationSubsystem());
+            } else if ("service".equals(property)) {
+                return queryPart.prop("service").eq().val(workActivity.getService());
+            } else if ("rotable".equals(property)) {
+                return queryPart.prop("rotable").eq().val(workActivity.getRotable());
+            } else if ("rotablePart".equals(property)) {
+                return queryPart.prop("rotablePart").eq().val(workActivity.getRotablePart());
+            } else {
+                throw new WorkModuleException(format("Action to open related open work activities is not available [%s] property."));
+            }
+        }
+    }
 ```
