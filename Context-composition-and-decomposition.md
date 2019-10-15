@@ -280,7 +280,33 @@ We have used **master entity** part of the context for the action defined on ent
 -----------------------------------------------------------------------------
 ## Drill-down details (embedded centres with query enhancers)
 
-**Master entity** part of the context has been used in previous section to demonstrate how to build contextual dependent action on entity master. Let's now consider embedded centre which results depend on some intrinsic conditions outside of selection criteria scope.
+**Master entity** part of the context has been used in previous section to demonstrate how to build contextual dependent action on entity master. Let's now consider embedded centre with results that depend on some intrinsic conditions outside of selection criteria scope.
 
-For example we can show `Work Activity Details` for some concrete `Work Activity` instance or its related `Work Activities` based on property `Rotable`. These situations are modelled through *embedded centre* pattern and let's define some:
+For example we can show `Work Activity Details` for some concrete `Work Activity` instance or its related `Work Activities` based on some property (e.g. `Rotable`). These situations are modelled through *embedded centre* pattern. Let's define simple action and associate it with four properties on `Work Activity` master.
 
+```java
+...
+final EntityActionConfig displayRelatedOpenWa = action(OpenRelatedWorkActivitiesAction.class)
+        .withContext(context().withMasterEntity().build())
+        . ...
+        .build();
+
+...
+final IMaster<WorkActivity> masterConfig = new SimpleMasterBuilder<WorkActivity>().forEntity(WorkActivity.class)
+        ...
+        .addProp("service").asAutocompleter()
+                .withAction(displayRelatedOpenWa).also() 
+        .addProp("locationSubsystem").asAutocompleter()
+                .withAction(displayRelatedOpenWa).also()
+        .addProp("rotablePart").asAutocompleter()
+                .withAction(displayRelatedOpenWa).also()
+        .addProp("rotable").asAutocompleter()
+                .withAction(displayRelatedOpenWa).also()
+        ...
+```
+
+The action will be empty as well as its producer and companion:
+
+```java
+hello
+```
