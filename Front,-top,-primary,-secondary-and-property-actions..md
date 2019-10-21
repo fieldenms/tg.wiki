@@ -89,11 +89,13 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
 # Front Actions
 [[actions_wiki_images/front.png]]
 # Top Actions
-
+[[actions_wiki_images/top.png]]
 # Primary Actions
-
+[[actions_wiki_images/primary.png]]
 # Secondary Actions
-
+[[actions_wiki_images/secondary.png]]
 # Property Actions
-
+[[actions_wiki_images/property1.png]]
+[[actions_wiki_images/property2.png]]
 # Tile Actions
+[[actions_wiki_images/tile.png]]
