@@ -74,9 +74,9 @@ But, in the other hand, some parts, as like `.withContext` can not be skipped.
 In the example above, context contains selected entities, but, depends on action purpose, it can be different.
 For example
 * `.withSelectedEntities()` — for top actions which require selected entities;
-* `.withCurrentEntity()` — for primary or secondary actions, or if top action require exactly one selected entity;
-* `.withMasterEntity()` — for actions located in embedded centre or master;
-* `.withSelectionCrit()` — can be used for different action.
+* `.withCurrentEntity()` — for primary or secondary actions, or if top action requires exactly one selected entity;
+* `.withMasterEntity()` — for actions located in embedded centre/master;
+* `.withSelectionCrit()` — can be used for different actions to provide access to a centre selection criteria.
 
 If action requires computation it should be added through context as well, i.e.
 ```java
@@ -87,7 +87,7 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .build(); 
 ``` 
 # Front Actions
-
+[[actions_wiki_images/front.png]]
 # Top Actions
 
 # Primary Actions
