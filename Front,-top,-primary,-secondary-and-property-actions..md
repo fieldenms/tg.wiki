@@ -14,41 +14,78 @@ In TG-based application actions can have different locations and functions. Depe
 `StandardActions` can be used for different entities creation, editing, deletion or exporting. But they are relevant only for entities with simple master. For compound master entities exists utility class `Compound`. 
 
 ### Entity New Action
-There are a few cases of new entity creation.
+1. `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` This is the most simpler new action example. If needed, `mkAction` method here can be specified with computation or dimensions for master (or both). For new action by default is used circled plus icon. For icon customization it is recommended to use `mkActionWithIcon` method and for using specific preaction -- `mkActionWithPreAction`.
 
-1. `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` 
+2. `StandardActions.NEW_WITH_MASTER_ACTION.mkAction(EntityTypeName.class);` For creation new entities from embedded centre it is required to use new with master action. It can be customized similar to new action and there are also `mkActionWithIcon` and `mkActionWithPreAction` methods.
 
-    This is the most simpler new action example. If needed, `mkAction` method here can be specified with 
-    computation or dimensions for master (or both). For new action by default is used circled plus icon. For 
-    icon customization it is recommended to use `mkActionWithIcon` method and for using specific preaction -- 
-    `mkActionWithPreAction`.
+3. `Compound.openNew(OpenEntityTypeMasterAction.class, "icon-name", "Short desc", "Long desc", MASTER_DIM);` This is an example for creation new entity with compound master.
 
-2. `StandardActions.NEW_WITH_MASTER_ACTION.mkAction(EntityTypeName.class);`
-    
-    For creation new entities from embedded centre it is required to use new with master action. It can be 
-    customized similar to new action and there are also `mkActionWithIcon` and `mkActionWithPreAction` methods.
-
-3. `Compound.openNew(OpenEntityTypeMasterAction.class, "icon-name", "Short desc", "Long desc", MASTER_DIM);`
-
-    This is an example for creation new entity with compound master.
-
-4. `Compound.openNewWithMaster(OpenEntityTypeMasterAction.class, "icon-name","Short desc", "Long desc", MASTER_DIM);` 
-
-    And new entity with compound master from embedded centre.
+4. `Compound.openNewWithMaster(OpenEntityTypeMasterAction.class, "icon-name","Short desc", "Long desc", MASTER_DIM);` And new entity with compound master from embedded centre.
 
 ### Entity Edit Action
 
-Entity Edit Action is similar to New Action. And there are also few cases.
-1. `StandardActions.EDIT_ACTION.mkAction(EntityTypeName.class);`
+1. `StandardActions.EDIT_ACTION.mkAction(EntityTypeName.class);`For entities with simple master.
+2. `Compound.openEdit(OpenEntityTypeNameMasterAction.class, "Short desc", "Long desc", MASTER_DIM);` For entities with compound master.
+3. `StandardActions.SEQUENTIAL_EDIT_ACTION.mkAction(EntityTypeName.class);` For editing few entities with simple master. For edit action by default is used pencil icon, but it can be customized similarly to new action. 
 
-    For entities with simple master.
-2. `Compound.openEdit(OpenEntityTypeNameMasterAction.class, "Short desc", "Long desc", MASTER_DIM);`
+### Entity Delete Action 
+1. `StandardActions.DELETE_ACTION.mkAction(EntityTypeName.class);` This is the way to create the most common delete action, but `mkAction` method here can be specified with computation. There are also `mkActionWithIcon` and `mkActionWithPreAction` methods. For delete action by default is used circled minus icon.
 
-     For entities with compound master.
-3. `StandardActions.SEQUENTIAL_EDIT_ACTION.mkAction(EntityTypeName.class);`
 
-     For editing few entities with simple master.
-     For edit action by default is used pencil icon, but it can be customized similarly to new activation. 
+### Entity Export Action
+1. `StandardActions.EXPORT_ACTION.mkAction(EntityTypeName.class);` This action is for exporting entities from stand alone centres.
+2. `StandardActions.EXPORT_EMBEDDED_CENTRE_ACTION.mkAction(EntityTypeName.class);` This action is for exporting entities from embedded into compound master centres.
+In both cases additional customization is possible (i.e. computation, preaction, icon).
+
+### Custom Action
+For creation an action with different from described before functionality it is needed to have Functional Entity. Once it was created and required functionality implemented, `EntityActionBuilder` would be useful for creation the action.
+
+For example 
+ 
+```java
+final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityType.class)
+                .withContext(context().withSelectedEntities().build())
+                .icon("icons:icon")
+                .withStyle("color:#0288D4")
+                .shortDesc("Action Description")
+                .longDesc("More Specific Action Description")
+                .build(); 
+``` 
+The action above can be created with less or more parameters specified, i. e. we can omit `.withStyle` and `.longDesc` and simply write something like this
+
+```java
+final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityType.class)
+                .withContext(context().withSelectedEntities().build())
+                .icon("icons:icon")
+                .shortDesc("Action Description")
+                .build(); 
+``` 
+
+Or, for example, if we need a post action (in this case to clear selected items in centre after successful action execution> )
+```java
+final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityType.class)
+                .withContext(context().withSelectedEntities().build())
+                .postActionSuccess(() -> new JsCode("self.$.egi.clearPageSelection(); \n"))
+                .icon("icons:icon")
+                .shortDesc("Action Description")
+                .build(); 
+``` 
+But, in the other hand, some parts, as like `.withContext` can not be skipped.
+In the example above, context contains selected entities, but, depends on action purpose, it can be different.
+For example
+* `.withSelectedEntities()` — for top actions which require selected entities;
+* `.withCurrentEntity()` — for primary or secondary actions, or if top action require exactly one selected entity;
+* `.withMasterEntity()` — for actions located in embedded centre or master;
+* `.withSelectionCrit()` — can be used for different action.
+
+If action requires computation it should be added through context as well, i.e.
+```java
+final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityType.class)
+                .withContext(context().withSelectedEntities().withComputation((entity, context) -> CENTRE_COMPUTATION).build())
+                .icon("icons:icon")
+                .shortDesc("Action Description")
+                .build(); 
+``` 
 # Front Actions
 
 # Top Actions
