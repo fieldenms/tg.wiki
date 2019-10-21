@@ -87,7 +87,7 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .build(); 
 ``` 
 # Front Actions
-[[Actions_Wiki_images/front.png]]
+[[actions_wiki_images/front.png]]
 # Top Actions
 
 # Primary Actions
