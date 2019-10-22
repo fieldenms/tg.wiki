@@ -9,12 +9,12 @@ This page describes all actions what can be used in application: how to create, 
 7. [Tile Actions](#tile-actions)
 
 # Actions Overview
-In TG-based application actions can have different locations and functions. Depends on what some action should do, there are two ways for it creation: using `StandardActions` or implement custom entity action.
+In TG-based application actions can have different locations and functions. Depends on what some action should do, there are two ways for their creation: using `StandardActions` or implement custom entity action.
 
 `StandardActions` can be used for different entities creation, editing, deletion or exporting. But they are relevant only for entities with simple master. For compound master entities exists utility class `Compound`. 
 
 ### Entity New Action
-1. `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` This is the most simpler new action example. If needed, `mkAction` method here can be specified with computation or dimensions for master (or both). For new action by default is used circled plus icon. For icon customization it is recommended to use `mkActionWithIcon` method and for using specific preaction -- `mkActionWithPreAction`.
+1. `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` This is the most simpler new action example. If needed, `mkAction` method here can be specified with computation or dimensions for master (or both). For new action by default circled plus icon is used. For icon customization it is recommended to use `mkActionWithIcon` method and for using specific pre-action -- `mkActionWithPreAction`.
 
 2. `StandardActions.NEW_WITH_MASTER_ACTION.mkAction(EntityTypeName.class);` For creation new entities from embedded centre it is required to use new with master action. It can be customized similar to new action and there are also `mkActionWithIcon` and `mkActionWithPreAction` methods.
 
@@ -35,10 +35,10 @@ In TG-based application actions can have different locations and functions. Depe
 ### Entity Export Action
 1. `StandardActions.EXPORT_ACTION.mkAction(EntityTypeName.class);` This action is for exporting entities from stand alone centres.
 2. `StandardActions.EXPORT_EMBEDDED_CENTRE_ACTION.mkAction(EntityTypeName.class);` This action is for exporting entities from embedded into compound master centres.
-In both cases additional customization is possible (i.e. computation, preaction, icon).
+In both cases additional customization is possible (i.e. computation, pre-action, icon).
 
 ### Custom Action
-For creation an action with different from described before functionality it is needed to have Functional Entity. Once it was created and required functionality implemented, `EntityActionBuilder` would be useful for creation the action.
+For creation an action with different from described before functionality it is needed to have Functional Entity. Once it was created and required functionality implemented, `EntityActionBuilder` would be useful for creation an action.
 
 For example:
  
