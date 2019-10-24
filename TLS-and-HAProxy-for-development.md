@@ -220,8 +220,10 @@ First, export the `.crt` certificate file from the certificate dialog, which app
 
 4. Place `CA.der.crt` to Android `/sdcard` location or download file in iOS
 
-5a. iOS: `Settings` -> `General` -> `Profile` -> `localhost` -> install it
-         `Settings` -> `General` -> `Certificate Trust Settings` -> localhost -> enable full trust
+5. iOS: `Settings` -> `General` -> `Profile` -> `localhost` -> install it
 
-5b. Android: `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Install from storage`
-             check: `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Trusted Credentials` -> `User` -> localhost
+6. iOS: `Settings` -> `General` -> `Certificate Trust Settings` -> localhost -> enable full trust
+
+7. Android: `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Install from storage`
+
+8. Android (check): `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Trusted Credentials` -> `User` -> localhost
