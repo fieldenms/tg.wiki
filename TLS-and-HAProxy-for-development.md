@@ -204,3 +204,24 @@ First, export the `.crt` certificate file from the certificate dialog, which app
 ![Windows MMC Root CA certificate import](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/13-windows-add-to-trusted-root-CA.png)
 
 5. Now refresh the Chrome page using `Ctrl+F5`. Things should be fine.
+
+### Making certificate trusted in Android / iOS
+
+1. Generate certificate request from `localhost.pem` and `localhost.key`
+`openssl x509 -x509toreq -in localhost.pem -out localhost.csr -signkey localhost.key`
+
+2. Generate `CA.crt` from certificate request with special options
+`openssl x509 -req -days 1024 -in localhost.csr -signkey localhost.key -extfile ./android_options.txt -out CA.crt`
+
+ where `android_options.txt` has only one line: `basicConstraints=CA:true`
+
+3. Convert it to DER form
+`openssl x509 -inform PEM -outform DER -in CA.crt -out CA.der.crt`
+
+4. Place `CA.der.crt` to Android `/sdcard` location or download file in iOS
+
+5a. iOS: `Settings` -> `General` -> `Profile` -> `localhost` -> install it
+         `Settings` -> `General` -> `Certificate Trust Settings` -> localhost -> enable full trust
+
+5b. Android: `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Install from storage`
+             check: `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Trusted Credentials` -> `User` -> localhost
