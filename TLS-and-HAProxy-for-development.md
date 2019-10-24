@@ -208,14 +208,17 @@ First, export the `.crt` certificate file from the certificate dialog, which app
 ### Making certificate trusted in Android and iOS
 
 1. Generate certificate request from `localhost.pem` and `localhost.key`
+
 `openssl x509 -x509toreq -in localhost.pem -out localhost.csr -signkey localhost.key`
 
 2. Generate `CA.crt` from certificate request with special options
+
 `openssl x509 -req -days 1024 -in localhost.csr -signkey localhost.key -extfile ./android_options.txt -out CA.crt`
 
  where `android_options.txt` has only one line: `basicConstraints=CA:true`
 
 3. Convert it to DER form
+
 `openssl x509 -inform PEM -outform DER -in CA.crt -out CA.der.crt`
 
 4. Place `CA.der.crt` to Android `/sdcard` location or download file in iOS
