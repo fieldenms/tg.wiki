@@ -205,7 +205,7 @@ First, export the `.crt` certificate file from the certificate dialog, which app
 
 5. Now refresh the Chrome page using `Ctrl+F5`. Things should be fine.
 
-### Making certificate trusted in Android / iOS
+### Making certificate trusted in Android and iOS
 
 1. Generate certificate request from `localhost.pem` and `localhost.key`
 `openssl x509 -x509toreq -in localhost.pem -out localhost.csr -signkey localhost.key`
