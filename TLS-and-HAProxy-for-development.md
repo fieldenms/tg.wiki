@@ -5,7 +5,7 @@ HAProxy is an excellent reverse proxy server as well as load balancer. The use o
 * _HTTP/2 front-end_ -- provides a simple way to take advantage of HTTP/2 multiplexing.
 * _Load balancing_ -- can be used for application load balancing.
 
-Running TG applications behind HAProxy in production makes it also extremely desirable, if not required, to do the same in development. This article discusses how HAProxy and self-signed certificates can be established for the local development purposes.
+Running TG applications behind HAProxy in production makes it also extremely desirable, if not required, to do the same in development. This article discusses how HAProxy and self-signed certificates can be established for local development purposes.
 
 Some assumptions/prerequisites:
 * macOS or Ubuntu is the OS of choice.
@@ -64,7 +64,7 @@ The two generated files need to be concatenated into file `haproxy.pem`, which i
 cat ./localhost.pem localhost.key > haproxy.pem
 ```
 
-All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-mics/local-cert-gen-scripts/genkey.sh).
+All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh).
 
 ## Installing and configuring HAProxy
 HAProxy version 1.9.8 is assumed. Installing HAProxy with Docker is a breeze by running:
@@ -74,8 +74,8 @@ docker pull haproxy:1.9.8
 For convenience, it is best to create a separate directory to contain HAProxy configuration files and a startup script to start/restart it. Let's say this directory is `/Users/username/haproxy` (macOS) or `/home/username/haproxy` (Ubuntu).
 This folder should contain three files:
 1. `haproxy.pem`, which was generated in the previous step.
-2. `haproxy.cfg`, which a configuration file for HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-mics/haproxy/haproxy.cfg); requires some changes for local use.
-3. `start_haproxy.sh`, which is a script to start/restart HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-mics/haproxy/start_haproxy.sh); requires some changes for local use.
+2. `haproxy.cfg`, which a configuration file for HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/haproxy.cfg); requires some changes for local use.
+3. `start_haproxy.sh`, which is a script to start/restart HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/start_haproxy.sh); requires some changes for local use.
 
 #### Adjusting `haproxy.cfg`
 As mentioned earlier, it is assumed that domain `tgdev.com` is used for running TG applications locally.
