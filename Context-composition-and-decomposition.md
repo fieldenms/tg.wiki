@@ -354,7 +354,7 @@ import ua.com.fielden.platform.web.view.master.api.with_centre.impl.MasterWithCe
 
 And now we have `query enhancer` to define how the centre relates to its context. Note that we include **master entity** part for query enhancer context. What entity would it be? That's right! It will be `OpenRelatedAssetsAction` containing embedded centre! And if you recall what was the context for `OpenRelatedAssetsAction` entity itself, it indeed has its own **master entity** of type `Asset`. So we have defined our first nested context!
 
-Okay, but how can we get `Work Activity` from that nested context inside *query enhancer*? Let's have a look how we can do this:
+Okay, but how can we get `Asset` from that nested context inside *query enhancer*? Let's have a look how we can do this:
 
 ```java
 import static ua.com.fielden.platform.entity.IContextDecomposer.decompose;
