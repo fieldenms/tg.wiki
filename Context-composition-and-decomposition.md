@@ -118,46 +118,46 @@ public class DisposeAssetActionProducer extends DefaultEntityProducerWithContext
 
 We provide initial values for functional entity properties inside producer. Please note that producer is used not only when entity master opens, but also when `Cancel` button is being tapped -- this usually leads to functional entity master closing. In this case the context will be empty and there is no need to initialise any properties.
 
-We know that **selection criteria** and **selected entities** are included into context configuration. If **selected entities** are not empty, `Close selected?` checkbox gets selected and IDs get captured into functional entity. Otherwise `Close all?` checkbox gets selected. This choice however provides only a suggestion and can be changed by the user. For example, if there is at least one **selected entity** the user still can select `Close all?` checkbox to run centre query and close all matching work activities. That is why we set context holder (`entity.setCentreContextHolder(selectionCrit().centreContextHolder());`) to be able to restore selection criteria entity and run centre's query in companion's `save` method.
+We know that **selection criteria** and **selected entities** are included into context configuration. If **selected entities** are not empty, `Dispose selected?` checkbox gets selected and IDs get captured into functional entity. Otherwise `Dispose all?` checkbox gets selected. This choice however provides only a suggestion and can be changed by the user. For example, if there is at least one **selected entity** the user still can select `Dispose all?` checkbox to run centre query and dispose all matching assets. That is why we set context holder (`entity.setCentreContextHolder(selectionCrit().centreContextHolder());`) to be able to restore selection criteria entity and run centre's query in companion's `save` method.
 
 ```java
 /**
- * DAO implementation for companion object {@link ICloseWorkActivityAction}.
+ * DAO implementation for companion object {@link IDisposeAssetAction}.
  */
-@EntityType(CloseWorkActivityAction.class)
-public class CloseWorkActivityActionDao extends CommonEntityDao<CloseWorkActivityAction> implements ICloseWorkActivityAction {
+@EntityType(DisposeAssetAction.class)
+public class DisposeAssetActionDao extends CommonEntityDao<DisposeAssetAction> implements IDisposeAssetAction {
     private final ICriteriaEntityRestorer criteriaEntityRestorer;
 
     @Inject
-    public CloseWorkActivityActionDao(final IFilter filter, final ICriteriaEntityRestorer criteriaEntityRestorer) {
+    public DisposeAssetActionDao(final IFilter filter, final ICriteriaEntityRestorer criteriaEntityRestorer) {
         super(filter);
         this.criteriaEntityRestorer = criteriaEntityRestorer;
     }
 
     @Override
     @SessionRequired
-    public CloseWorkActivityAction save(final CloseWorkActivityAction entity) {
-        final EntityResultQueryModel<WorkActivity> query;
-        if (entity.isCloseAll()) {
-            query = select(WorkActivity.class).where().prop("id").in() // query based on selection crit
+    public DisposeAssetAction save(final DisposeAssetAction entity) {
+        final EntityResultQueryModel<Asset> query;
+        if (entity.isDisposeAll()) {
+            query = select(Asset.class).where().prop("id").in() // query based on selection crit
                     .model(
                         criteriaEntityRestorer.restoreCriteriaEntity(entity.getCentreContextHolder())
                         .createQuery().model()
                     ).model();
         } else {
-            query = select(WorkActivity.class).where().prop("id").in() // query based on selected entities
+            query = select(Asset.class).where().prop("id").in() // query based on selected entities
                     .values(
                         entity.getSelectedEntityIds().toArray()
                     ).model();
         }
 
-        final fetch<WorkActivity> waFetch = co$WorkActivity.getFetchProvider().fetchModel(); // fetch model 
-        final WorkActivityStatus statusC = co(WorkActivityStatus.class).findByKey(FixedStatuses.C); // 'closed status'
-        try (final Stream<WorkActivity> stream = co$WorkActivity.stream(from(query).with(waFetch).model())) {
-            stream.forEach(wa -> { // stream work activities not to blow up heap for large numbers of entities
-                wa.setStatus(statusC);
-                if (wa.isValid().isSuccessful()) {
-                    co$WorkActivity.save(wa);
+        final fetch<Asset> assetFetch = co$(Asset.class).getFetchProvider().fetchModel(); // fetch model 
+        final AssetStatus statusX = co(AssetStatus.class).findByKey(FixedStatuses.X); // 'disposed status'
+        try (final Stream<Asset> stream = co$(Asset.class).stream(from(query).with(assetFetch).model())) {
+            stream.forEach(asset -> { // stream assets not to blow up heap for large numbers of entities
+                asset.setStatus(statusX);
+                if (asset.isValid().isSuccessful()) {
+                    co$(Asset.class).save(asset);
                 }
             });
         });
