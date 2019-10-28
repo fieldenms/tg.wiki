@@ -175,6 +175,7 @@ Consider another example of action that populates description of `Asset Certific
 Every `Asset Certification` relates to some concrete `Asset` for which the certification is required. This is directly expressed in `AssetCertification` entity having `Asset`-typed property as a composite key member:
 
 ```java
+@DescTitle("Description")
 public class AssetCertification extends AbstractPersistentEntity<DynamicEntityKey> implements IAssetCertification {
     @IsProperty
     @Title("Asset")
@@ -185,51 +186,44 @@ public class AssetCertification extends AbstractPersistentEntity<DynamicEntityKe
     private Asset asset;
     
     ...
-    @IsProperty
-    @MapTo
-    @Title("Description of work")
-    private String workDesc;
 ```
 
-We define the action to be placed on `Asset Certification` master near property `Description of work` like this:
+We define the action to be placed on `Asset Certification` master near property `Description` like this:
 
 ```java
 ...
-final EntityActionConfig importWorkDescAction = action(ImportWorkDescAction.class)
+final EntityActionConfig importDescAction = action(ImportDescAction.class)
         .withContext(context().withMasterEntity().build())
-        .postActionSuccess(() -> new JsCode("self.setEditorValue4Property('workDesc', functionalEntity, 'workDesc');"))
+        .postActionSuccess(() -> new JsCode("self.setEditorValue4Property('desc', functionalEntity, 'desc');"))
         . ...
         .build();
 
 ...
 final IMaster<AssetCertification> masterConfig = new SimpleMasterBuilder<AssetCertification>().forEntity(AssetCertification.class)
         ...
-        .addProp("workDesc").asMultilineText().withAction(importWorkDescAction).also()
+        .addProp("desc").asMultilineText().withAction(importDescAction).also()
         ...
 ```
 
-Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Asset Certification` entity. The action is provided into `Asset Certification` master configuration by means of associating it to `Description of work` (`workDesc`) property.
+Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Asset Certification` entity. The action is provided into `Asset Certification` master configuration by means of associating it to `Description` (`desc`) property.
 If we have `Asset Certification` then we can use its `Asset` property to appropriate description.
 
-It's worthwhile to explain the post-action: `self.setEditorValue4Property('workDesc', functionalEntity, 'workDesc');`. Basically it sets the value for `workDesc` property editor of `Asset Certification` master with the value from `workDesc` property of `ImportWorkDescAction` functional entity (without saving).
+It's worthwhile to explain the post-action: `self.setEditorValue4Property('desc', functionalEntity, 'desc');`. Basically it sets the value for `desc` property editor of `Asset Certification` master with the value from `desc` property of `ImportDescAction` functional entity (without saving).
 
-Let's define `Description of work` (`workDesc`) property in the functional entity to store collected description.
+Let's define `Description` (`desc`) property in the functional entity to store collected description.
 
 ```java
 /**
- * Action entity used to populate description to AssetCertification.workDesc.
+ * Action entity used to populate description to AssetCertification.desc.
  */
 @KeyType(NoKey.class)
-@CompanionObject(IImportWorkDescAction.class)
-public class ImportWorkDescAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
-
-    @IsProperty
-    @Title(value = "Work Desc", desc = "Collected Work Desc from related Asset")
-    private String workDesc;
+@CompanionObject(IImportDescAction.class)
+@DescTitle(value = "Description", desc = "Collected Desc from related Asset")
+public class ImportDescAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
     ...
 ```
 
-Does the user need to change the description populated from asset during action execution? In other words, is there a need to open special action master and directly change `Description of work`? Fortunately, no -- we can design the action just to replace the contents of `AssetCertification.workDesc` property by new one and to make it modified. After the action completes, `AssetCertification.workDesc` property can be directly changed after action execution.
+Does the user need to change the description populated from asset during action execution? In other words, is there a need to open special action master and directly change `Description`? Fortunately, no -- we can design the action just to replace the contents of `AssetCertification.desc` property by new one and to make it modified. After the action completes, `AssetCertification.desc` property can be directly changed after action execution.
 
 So, we can use is *No-UI Action* pattern. We build *No-UI Action* master in a following way:
 
@@ -238,24 +232,24 @@ import static ua.com.fielden.platform.web.view.master.EntityMaster.noUiFunctiona
 ...
 
     /**
-     * Creates no-UI master for {@link ImportWorkDescAction}.
+     * Creates no-UI master for {@link ImportDescAction}.
      */
-    private EntityMaster<ImportWorkDescAction> createMaster(final Injector injector) {
-        return noUiFunctionalMaster(ImportWorkDescAction.class, ImportWorkDescActionProducer.class, injector);
+    private EntityMaster<ImportDescAction> createMaster(final Injector injector) {
+        return noUiFunctionalMaster(ImportDescAction.class, ImportDescActionProducer.class, injector);
     }
 ```
 
 And then producer can contain all the necessary action logic ...
 
 ```java
-public class ImportWorkDescActionProducer extends DefaultEntityProducerWithContext<ImportWorkDescAction> {
+public class ImportDescActionProducer extends DefaultEntityProducerWithContext<ImportDescAction> {
     ... /* standard constructor here */
 
     @Override
-    protected ImportWorkDescAction provideDefaultValues(final ImportWorkDescAction entity) {
+    protected ImportDescAction provideDefaultValues(final ImportDescAction entity) {
         if (contextNotEmpty()) {
             final AssetCertification masterEntity = masterEntity(AssetCertification.class); // we know exact type here
-            entity.setWorkDesc(masterEntity.getWorkActivity().getDesc());
+            entity.setDesc(masterEntity.getAsset().getDesc());
         }
         return super.provideDefaultValues(entity);
     }
@@ -265,10 +259,10 @@ public class ImportWorkDescActionProducer extends DefaultEntityProducerWithConte
 ... and companion object can be empty:
 
 ```java
-@EntityType(ImportWorkDescAction.class)
-public class ImportWorkDescActionDao extends CommonEntityDao<ImportWorkDescAction> implements IImportWorkDescAction {
+@EntityType(ImportDescAction.class)
+public class ImportDescActionDao extends CommonEntityDao<ImportDescAction> implements IImportDescAction {
     @Inject
-    public ImportWorkDescActionDao(final IFilter filter) {
+    public ImportDescActionDao(final IFilter filter) {
         super(filter);
     }
 }
