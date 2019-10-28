@@ -14,11 +14,11 @@ Context represents environment in which action executes. Let's take a look at so
 
 Consider an open master for entity `Asset` (number `AA0116634111`) with properties `Parent` (`AADME`) and `Peer` (`AA012A72558`). Let's define simple action on that master that shows all related assets. We can relate assets through `Asset`'s `Parent`. That means that we show all assets that have the same `Parent` as the `Asset` on which the action has been performed (in our case `AADME`). In this case the context would be represented as a pair of `Asset` `AA0116634111` (**master entity**) itself and its `Parent` `AADME` property (**chosen property**). Also we can relate assets through `Asset`'s `Peer` `AA012A72558` using the same action and the context will consist of `Asset` `AA0116634111` itself and its `Peer` `AA012A72558` property in particular.
 
-And what about the action that creates child work activity? This action just open a dialog to create new `Work Activity` and fills in `Parent Work Activity` property with the value `280998`. The context of such action will be represented as the `Work Activity` `280998` (**master entity**) from which child work activity should be created.
+And what about the action that creates child asset? This action just open a dialog to create new `Asset` and fills in `Parent` property with the value `AA0116634111`. The context of such action will be represented as the `Asset` `AA0116634111` (**master entity**) from which child asset should be created.
 
-Creating work activity that do not depend on any other work activity (top action in `Work Activity` centre)? This action wouldn't have any context needed - it will be empty.
+Creating asset that do not depend on any other asset (top action in `Asset` centre)? This action wouldn't have any context needed - it will be empty.
 
-For the cases where actions are placed on top of `Work Activity` centre's EGI we might need selected EGI work activities to perform action against them. But, if none selected, we might need selection criteria parameters to be able to perform action against every instance matching selection criteria. The action to close work activities can be an example for this. Here both **selected entities** and **selection criteria** will be needed to compose the context of the action.
+For the cases where actions are placed on top of `Asset` centre's EGI we might need selected EGI assets to perform action against them. But, if none selected, we might need selection criteria parameters to be able to perform action against every instance matching selection criteria. The action to dispose assets can be an example for this. Here both **selected entities** and **selection criteria** will be needed to compose the context of the action.
 
 These trivial examples show that action execution depends on some environment around it and we name it *execution context*. It is very important to understand how it can be defined and used properly. Let's start from simplest centre actions requiring context.
 
@@ -33,20 +33,20 @@ import static ua.com.fielden.platform.web.centre.api.actions.impl.EntityActionBu
 import static ua.com.fielden.platform.web.centre.api.context.impl.EntityCentreContextSelector.context;
 
 ...
-final EntityActionConfig closeWaAction = action(CloseWorkActivityAction.class)
+final EntityActionConfig disposeAssetAction = action(DisposeAssetAction.class)
         .withContext(context().withSelectionCrit().withSelectedEntities().build())
         . ...
         .build();
 
 ...
-final EntityCentreConfig<WorkActivity> centreConfig = EntityCentreBuilder.centreFor(WorkActivity.class)
+final EntityCentreConfig<Asset> centreConfig = EntityCentreBuilder.centreFor(Asset.class)
         ...
-        .addTopAction(closeWaAction).also()
+        .addTopAction(disposeAssetAction).also()
         ...
 ```
 Composing of context configuration is done using chaining of `.with...()` calls that adds **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable (e.g. **selection criteria** on master's actions) or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution. In the end context configuration should be concluded with `.build()` call.
 
-`CloseWorkActivityAction` requires both **selected entities** and **selection criteria** of the centre. The action closes those work activities that are selected in EGI if any. Otherwise all work activities matching **selection criteria** will be closed by the action. However, we give user the choice of whether `Close selected?` or `Close all?`, but automatically suggest `Close selected?` if there are at least one selected entity. Let's start by differentiating both situations in functional action definition.
+`DisposeAssetAction` requires both **selected entities** and **selection criteria** of the centre. The action disposes those assets that are selected in EGI if any. Otherwise all assets matching **selection criteria** will be disposed by the action. However, we give user the choice of whether `Dispose selected?` or `Dispose all?`, but automatically suggest `Dispose selected?` if there are at least one selected entity. Let's start by differentiating both situations in functional action definition.
 
 ```java
 /**
