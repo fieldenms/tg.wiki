@@ -50,28 +50,28 @@ Composing of context configuration is done using chaining of `.with...()` calls 
 
 ```java
 /**
- * Action to close many work activities at once.
+ * Action to dispose many assets at once.
  */
-@EntityTitle("Close Work Activities")
+@EntityTitle("Dispose Assets")
 @KeyType(NoKey.class)
-@CompanionObject(ICloseWorkActivityAction.class)
-public class CloseWorkActivityAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
+@CompanionObject(IDisposeAssetAction.class)
+public class DisposeAssetAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
 
     @IsProperty
-    @Title(value = "Close all?", desc = "Close all work activities that match the selection criteria and appear in the centre?")
-    // warn user if too many work activities is about to be closing:
-    @BeforeChange(@Handler(CloseWorkActivityActionCloseAllValidator.class))
-    // toggle 'closeSelected' after toggling 'closeAll':
-    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class)
-    private boolean closeAll = false;
+    @Title(value = "Dispose all?", desc = "Dispose all assets that match the selection criteria and appear in the centre?")
+    // warn user if too many assets is about to be disposing:
+    @BeforeChange(@Handler(DisposeAssetActionDisposeAllValidator.class))
+    // toggle 'disposeSelected' after toggling 'disposeAll':
+    @AfterChange(DisposeAssetActionDisposeAllSelectedDefiner.class)
+    private boolean disposeAll = false;
 
     @IsProperty
-    @Title(value = "Close selected?", desc = "Close only explicitly selected work activities?")
-    // prohibit closing of selected WAs if there are no selected entities in EGI:
-    @BeforeChange(@Handler(CloseWorkActivityActionCloseSelectedValidator.class))
-    // toggle 'closeAll' after toggling 'closeSelected':
-    @AfterChange(CloseWorkActivityActionCloseAllSelectedDefiner.class)
-    private boolean closeSelected = false;
+    @Title(value = "Dispose selected?", desc = "Dispose only explicitly selected assets?")
+    // prohibit disposing of selected assets if there are no selected entities in EGI:
+    @BeforeChange(@Handler(DisposeAssetActionDisposeSelectedValidator.class))
+    // toggle 'disposeAll' after toggling 'disposeSelected':
+    @AfterChange(DisposeAssetActionDisposeAllSelectedDefiner.class)
+    private boolean disposeSelected = false;
 
     @IsProperty(Long.class)
     @Title(value = "Selected Entity IDs", desc = "IDs of selected in EGI entities")
@@ -83,31 +83,31 @@ public class CloseWorkActivityAction extends AbstractFunctionalEntityWithCentreC
     ...
 ```
 
-Functional entity is produced with the access to execution context. This is the first stage in entity lifecycle and it concludes with entity master appearing to user. We shall present the master with two mutually exclusive checkboxes `Close selected?` and `Close all?`. How do we define which checkbox to be selected?
+Functional entity is produced with the access to execution context. This is the first stage in entity lifecycle and it concludes with entity master appearing to user. We shall present the master with two mutually exclusive checkboxes `Dispose selected?` and `Dispose all?`. How do we define which checkbox to be selected?
 
 ```java
 /**
- * A producer for new instances of entity {@link CloseWorkActivityAction}.
+ * A producer for new instances of entity {@link DisposeAssetAction}.
  */
-public class CloseWorkActivityActionProducer extends DefaultEntityProducerWithContext<CloseWorkActivityAction> {
+public class DisposeAssetActionProducer extends DefaultEntityProducerWithContext<DisposeAssetAction> {
     @Inject
-    public CloseWorkActivityActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
-        super(factory, CloseWorkActivityAction.class, coFinder);
+    public DisposeAssetActionProducer(final EntityFactory factory, final ICompanionObjectFinder coFinder) {
+        super(factory, DisposeAssetAction.class, coFinder);
     }
 
     @Override
-    protected CloseWorkActivityAction provideDefaultValues(final CloseWorkActivityAction entity) {
+    protected DisposeAssetAction provideDefaultValues(final DisposeAssetAction entity) {
         if (contextNotEmpty()) {            
             // take selectionCrit's context holder and initialise functional entity's corresponding property
             entity.setCentreContextHolder(selectionCrit().centreContextHolder());
             if (selectedEntitiesNotEmpty()) {
                 // store IDs of selected entities if there are any
                 entity.setSelectedEntityIds(selectedEntityIds());
-                // check `Close selected?` checkbox by default
-                entity.setCloseSelected(true);
+                // check `Dispose selected?` checkbox by default
+                entity.setDisposeSelected(true);
             } else {
-                // check `Close All?` checkbox by default
-                entity.setCloseAll(true);
+                // check `Dispose All?` checkbox by default
+                entity.setDisposeAll(true);
             }
         }
         // the context is not present only if Cancel button is being tapped on action master -- no properties should be initialised
