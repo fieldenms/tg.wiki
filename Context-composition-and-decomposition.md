@@ -170,19 +170,19 @@ The pattern is simple -- use producer to initialise values in functional entity 
 -----------------------------------------------------------------------------
 ## Simple functional actions on masters
 
-Consider another example of action that populates description of `Esc Entry` entity from its related `Work Activity` entity (or, to be more precise, from its `Work Activity Detail` associations). This is to automate ability to add WA-related description for `Esc Entry` in case if there is no specific description to be provided.
+Consider another example of action that populates description of `Asset Certification` entity from its related `Asset` entity. This is to automate ability to add Asset-related description for `Asset Certification` in case if there is no specific description to be provided.
 
-`Esc Entry` represents `Electrical Safety Certificate` entry form. Every certificate entry relates to some concrete `Work Actity` for which the electrical certificate is required. This is directly expressed in `EscEntry` entity having `Work Activity`-typed property as a composite key member:
+Every `Asset Certification` relates to some concrete `Asset` for which the certification is required. This is directly expressed in `AssetCertification` entity having `Asset`-typed property as a composite key member:
 
 ```java
-public class EscEntry extends AbstractPersistentEntity<DynamicEntityKey> implements IEscEntry {
+public class AssetCertification extends AbstractPersistentEntity<DynamicEntityKey> implements IAssetCertification {
     @IsProperty
-    @Title("Work Activity")
+    @Title("Asset")
     @MapTo
     @CompositeKeyMember(1)
     @Readonly
     @Final
-    private WorkActivity workActivity;
+    private Asset asset;
     
     ...
     @IsProperty
@@ -191,7 +191,7 @@ public class EscEntry extends AbstractPersistentEntity<DynamicEntityKey> impleme
     private String workDesc;
 ```
 
-We define the action to be placed on `Esc Entry` master near property `Description of work` like this:
+We define the action to be placed on `Asset Certification` master near property `Description of work` like this:
 
 ```java
 ...
@@ -202,34 +202,34 @@ final EntityActionConfig importWorkDescAction = action(ImportWorkDescAction.clas
         .build();
 
 ...
-final IMaster<EscEntry> masterConfig = new SimpleMasterBuilder<EscEntry>().forEntity(EscEntry.class)
+final IMaster<AssetCertification> masterConfig = new SimpleMasterBuilder<AssetCertification>().forEntity(AssetCertification.class)
         ...
         .addProp("workDesc").asMultilineText().withAction(importWorkDescAction).also()
         ...
 ```
 
-Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Esc Entry` entity. The action is provided into `Esc Entry` master configuration by means of associating it to `Description of work` (`workDesc`) property.
-If we have `Esc Entry` then we can use its `Work Activity` property to find appropriate `Work Activity Detail` associations.
+Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Asset Certification` entity. The action is provided into `Asset Certification` master configuration by means of associating it to `Description of work` (`workDesc`) property.
+If we have `Asset Certification` then we can use its `Asset` property to appropriate description.
 
-It's worthwhile to explain the post-action: `self.setEditorValue4Property('workDesc', functionalEntity, 'workDesc');`. Basically it sets the value for `workDesc` property editor of `Esc Entry` master with the value from `workDesc` property of `ImportWorkDescAction` functional entity (without saving).
+It's worthwhile to explain the post-action: `self.setEditorValue4Property('workDesc', functionalEntity, 'workDesc');`. Basically it sets the value for `workDesc` property editor of `Asset Certification` master with the value from `workDesc` property of `ImportWorkDescAction` functional entity (without saving).
 
 Let's define `Description of work` (`workDesc`) property in the functional entity to store collected description.
 
 ```java
 /**
- * Action entity used to collect all related WorkActivityDetail descriptions and assign it to EscEntry.workDesc.
+ * Action entity used to populate description to AssetCertification.workDesc.
  */
 @KeyType(NoKey.class)
 @CompanionObject(IImportWorkDescAction.class)
 public class ImportWorkDescAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
 
     @IsProperty
-    @Title(value = "Work Desc", desc = "Collected Work Desc from related Work Activity details")
+    @Title(value = "Work Desc", desc = "Collected Work Desc from related Asset")
     private String workDesc;
     ...
 ```
 
-Does the user need to change the description populated from work activity details during action execution? In other words, is there a need to open special action master and directly change `Description of work`? Fortunately, no -- we can design the action just to replace the contents of `EscEntry.workDesc` property by new one and to make it modified. After the action completes, `EscEntry.workDesc` property can be directly changed after action execution.
+Does the user need to change the description populated from asset during action execution? In other words, is there a need to open special action master and directly change `Description of work`? Fortunately, no -- we can design the action just to replace the contents of `AssetCertification.workDesc` property by new one and to make it modified. After the action completes, `AssetCertification.workDesc` property can be directly changed after action execution.
 
 So, we can use is *No-UI Action* pattern. We build *No-UI Action* master in a following way:
 
@@ -254,9 +254,8 @@ public class ImportWorkDescActionProducer extends DefaultEntityProducerWithConte
     @Override
     protected ImportWorkDescAction provideDefaultValues(final ImportWorkDescAction entity) {
         if (contextNotEmpty()) {
-            final EscEntry masterEntity = masterEntity(EscEntry.class); // we know exact type here
-            final IWorkActivityDetail coWorkActivityDetail = co(WorkActivityDetail.class);
-            entity.setWorkDesc(coWorkActivityDetail.collectComments(masterEntity.getWorkActivity().getId()));
+            final AssetCertification masterEntity = masterEntity(AssetCertification.class); // we know exact type here
+            entity.setWorkDesc(masterEntity.getWorkActivity().getDesc());
         }
         return super.provideDefaultValues(entity);
     }
