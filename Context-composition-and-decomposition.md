@@ -281,26 +281,24 @@ We have used **master entity** part of the context for the action defined on ent
 
 **Master entity** part of the context has been used in previous section to demonstrate how to build contextual dependent action on entity master. Let's now consider embedded centre with results that depend on some intrinsic conditions outside of selection criteria scope.
 
-For example we can show `Work Activity Details` for some concrete `Work Activity` instance or its related `Work Activities` based on some property (e.g. `Rotable`). These situations are modelled through *embedded centre* pattern. Let's define simple action and associate it with four properties on `Work Activity` master.
+For example we can show `Asset Details` for some concrete `Asset` instance or its related `Assets` based on some property (e.g. `Parent`). These situations are modelled through *embedded centre* pattern. Let's define simple action and associate it with four properties on `Asset` master.
 
 ```java
 ...
-final EntityActionConfig displayRelatedOpenWa = action(OpenRelatedWorkActivitiesAction.class)
+final EntityActionConfig displayRelatedOpenAssets = action(OpenRelatedAssetsAction.class)
         .withContext(context().withMasterEntity().build())
         . ...
         .build();
 
 ...
-final IMaster<WorkActivity> masterConfig = new SimpleMasterBuilder<WorkActivity>().forEntity(WorkActivity.class)
+final IMaster<Asset> masterConfig = new SimpleMasterBuilder<Asset>().forEntity(Asset.class)
         ...
-        .addProp("service").asAutocompleter()
-                .withAction(displayRelatedOpenWa).also() 
-        .addProp("locationSubsystem").asAutocompleter()
-                .withAction(displayRelatedOpenWa).also()
-        .addProp("rotablePart").asAutocompleter()
-                .withAction(displayRelatedOpenWa).also()
-        .addProp("rotable").asAutocompleter()
-                .withAction(displayRelatedOpenWa).also()
+        .addProp("parent").asAutocompleter()
+                .withAction(displayRelatedOpenAssets).also() 
+        .addProp("peer").asAutocompleter()
+                .withAction(displayRelatedOpenAssets).also()
+        .addProp("capitalProject").asAutocompleter()
+                .withAction(displayRelatedOpenAssets).also()
         ...
 ```
 
@@ -308,19 +306,19 @@ The action will be empty as well as its companion. Please note that producer wil
 
 ```java
 /**
- * Action entity used to show list of all related open Work Activities with the same Location/Subsystem, Service, Rotable Part or Rotable as current WA.
+ * Action entity used to show list of all related open assets with the same Parent, Peer or Capital Project as current Asset.
  */
 @KeyType(NoKey.class)
-@CompanionObject(IOpenRelatedWorkActivitiesAction.class)
-public class OpenRelatedWorkActivitiesAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
+@CompanionObject(IOpenRelatedAssetsAction.class)
+public class OpenRelatedAssetsAction extends AbstractFunctionalEntityWithCentreContext<NoKey> {
 }
 ```
 
 ```java
-@EntityType(OpenRelatedWorkActivitiesAction.class)
-public class OpenRelatedWorkActivitiesActionDao extends CommonEntityDao<OpenRelatedWorkActivitiesAction> implements IOpenRelatedWorkActivitiesAction {
+@EntityType(OpenRelatedAssetsAction.class)
+public class OpenRelatedAssetsActionDao extends CommonEntityDao<OpenRelatedAssetsAction> implements IOpenRelatedAssetsAction {
     @Inject
-    public OpenRelatedWorkActivitiesActionDao(final IFilter filter) {
+    public OpenRelatedAssetsActionDao(final IFilter filter) {
         super(filter);
     }
 }
@@ -333,34 +331,34 @@ import ua.com.fielden.platform.web.view.master.api.with_centre.impl.MasterWithCe
 ...
 
     /**
-     * Creates master with embedded centre for {@link OpenRelatedWorkActivitiesAction}.
+     * Creates master with embedded centre for {@link OpenRelatedAssetsAction}.
      */
-    private EntityMaster<OpenRelatedWorkActivitiesAction> createMaster(final Injector injector) {
-        return new EntityMaster<OpenRelatedWorkActivitiesAction>(
-            OpenRelatedWorkActivitiesAction.class,
-            new MasterWithCentreBuilder<OpenRelatedWorkActivitiesAction>()
-                .forEntityWithSaveOnActivate(OpenRelatedWorkActivitiesAction.class)
-                .withCentre(createRelatedOpenWorkActivitiesCentre()).done(),
+    private EntityMaster<OpenRelatedAssetsAction> createMaster(final Injector injector) {
+        return new EntityMaster<OpenRelatedAssetsAction>(
+            OpenRelatedAssetsAction.class,
+            new MasterWithCentreBuilder<OpenRelatedAssetsAction>()
+                .forEntityWithSaveOnActivate(OpenRelatedAssetsAction.class)
+                .withCentre(createRelatedOpenAssetsCentre()).done(),
             injector
         );
     }
 ```
 
-... where `createRelatedOpenWorkActivitiesCentre` is defined like this: 
+... where `createRelatedOpenAssetsCentre` is defined like this: 
 
 ```java
-    private EntityCentre<WorkActivity> createRelatedOpenWorkActivitiesCentre() {
+    private EntityCentre<Asset> createRelatedOpenAssetsCentre() {
         ...
-        final EntityCentreConfig<WorkActivity> centreConfig = EntityCentreBuilder.centreFor(WorkActivity.class)
+        final EntityCentreConfig<Asset> centreConfig = EntityCentreBuilder.centreFor(Asset.class)
             .runAutomatically() // is needed to make the centre properly autorunnable
             . ...
-            .setQueryEnhancer(RelatedOpenWACentreQueryEnhancer.class, context().withMasterEntity().build())
+            .setQueryEnhancer(RelatedOpenAssetsCentreQueryEnhancer.class, context().withMasterEntity().build())
             .build();
-        return new EntityCentre<>(MiRelatedOpenWorkActivities.class, "MiRelatedOpenWorkActivities", centreConfig, injector, null);
+        return new EntityCentre<>(MiRelatedOpenAssets.class, "MiRelatedOpenAssets", centreConfig, injector, null);
     }
 ```
 
-And now we have `query enhancer` to define how the centre relates to its context. Note that we include **master entity** part for query enhancer context. What entity would it be? That's right! It will be `OpenRelatedWorkActivitiesAction` containing embedded centre! And if you recall what was the context for `OpenRelatedWorkActivitiesAction` entity itself, it indeed has its own **master entity** of type `Work Activity`. So we have defined our first nested context!
+And now we have `query enhancer` to define how the centre relates to its context. Note that we include **master entity** part for query enhancer context. What entity would it be? That's right! It will be `OpenRelatedAssetsAction` containing embedded centre! And if you recall what was the context for `OpenRelatedAssetsAction` entity itself, it indeed has its own **master entity** of type `Asset`. So we have defined our first nested context!
 
 Okay, but how can we get `Work Activity` from that nested context inside *query enhancer*? Let's have a look how we can do this:
 
@@ -368,24 +366,22 @@ Okay, but how can we get `Work Activity` from that nested context inside *query 
 import static ua.com.fielden.platform.entity.IContextDecomposer.decompose;
 ...
 
-    private static class RelatedOpenWACentreQueryEnhancer implements IQueryEnhancer<WorkActivity> {
+    private static class RelatedOpenAssetsCentreQueryEnhancer implements IQueryEnhancer<Asset> {
         @Override
-        public ICompleted<WorkActivity> enhanceQuery(final IWhere0<WorkActivity> where, final Optional<CentreContext<WorkActivity, ?>> context) {
-            final WorkActivity workActivity = decompose(context).ofMasterEntity().masterEntity(WorkActivity.class);
+        public ICompleted<Asset> enhanceQuery(final IWhere0<Asset> where, final Optional<CentreContext<Asset, ?>> context) {
+            final Asset asset = decompose(context).ofMasterEntity().masterEntity(Asset.class);
             final String property = decompose(context).ofMasterEntity().chosenProperty();
-            final IWhere0<WorkActivity> queryPart = where
+            final IWhere0<Asset> queryPart = where
                 .prop("active").eq().val(true).and()
-                .prop("status").in().model(IWorkActivityStatus.notCompletedOrCancelledStatuses).and();
-            if ("locationSubsystem".equals(property)) {
-                return queryPart.prop("locationSubsystem").eq().val(workActivity.getLocationSubsystem());
-            } else if ("service".equals(property)) {
-                return queryPart.prop("service").eq().val(workActivity.getService());
-            } else if ("rotable".equals(property)) {
-                return queryPart.prop("rotable").eq().val(workActivity.getRotable());
-            } else if ("rotablePart".equals(property)) {
-                return queryPart.prop("rotablePart").eq().val(workActivity.getRotablePart());
+                .prop("status").in().model(IAssetStatus.notDisposedOrCompletedStatuses).and();
+            if ("parent".equals(property)) {
+                return queryPart.prop("parent").eq().val(asset.getParent());
+            } else if ("peer".equals(property)) {
+                return queryPart.prop("peer").eq().val(asset.getPeer());
+            } else if ("capitalProject".equals(property)) {
+                return queryPart.prop("capitalProject").eq().val(asset.getCapitalProject());
             } else {
-                throw new WorkModuleException(format("Action to open related open work activities is not available [%s] property."));
+                throw new AssetModuleException(format("Action to open related open assets is not available for [%s] property."));
             }
         }
     }
@@ -394,9 +390,9 @@ import static ua.com.fielden.platform.entity.IContextDecomposer.decompose;
 That was pretty straightforward. We started decomposing context with
 
 `decompose(context). ...`
-call and then have taken **master entity** of type `Work Activity`
+call and then have taken **master entity** of type `Asset`
 
-`... .masterEntity(WorkActivity.class)`
+`... .masterEntity(Asset.class)`
 from centre's **master entity**
 
 `... .ofMasterEntity(). ...`.
@@ -405,4 +401,4 @@ Please also note how we get **chosen property**:
 
 `final String property = decompose(context).ofMasterEntity().chosenProperty();`
 
-We did not add **chosen property** into context configuration for `OpenRelatedWorkActivitiesAction` -- there is no such API. **Chosen property** data is so tiny that it is included in every context, but only where applicable: in *property actions* on masters and *property actions* on centres.
+We did not add **chosen property** into context configuration for `OpenRelatedAssetsAction` -- there is no such API. **Chosen property** data is so tiny that it is included in every context, but only where applicable: in *property actions* on masters and *property actions* on centres.
