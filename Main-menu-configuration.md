@@ -33,7 +33,7 @@ This is an overview how to create and customize main menu for TG-based applicati
 
         ...
 ```
- In the beginning it is required to register specific `WebUiConfig` for all types. In the example above, it is shown how to do that in two ways: ```final PersonWebUiConfig personWebUiConfig = PersonWebUiConfig.register(injector(), builder);``` —  here all centres and masters what were created in `PersonWebUiConfig` are registered in one line. In case with `UserWebUiConfig` and `UserRoleWebUiConfig`, firstly they were created and than registered separately all centres and masters.
+ In the beginning it is required to register specific `WebUiConfig` for all types to be able to use their centres or masters during menu configuration. In the example above, it is shown how to do that in two ways: ```final PersonWebUiConfig personWebUiConfig = PersonWebUiConfig.register(injector(), builder);``` —  here all centres and masters what were created in `PersonWebUiConfig` are registered in one line. In case with `UserWebUiConfig` and `UserRoleWebUiConfig`, firstly they were created and than registered separately all centres and masters.
 
 Next step is to add modules and menu items.
 
