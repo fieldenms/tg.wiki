@@ -99,7 +99,7 @@ public class DisposeAssetActionProducer extends DefaultEntityProducerWithContext
     protected DisposeAssetAction provideDefaultValues(final DisposeAssetAction entity) {
         if (contextNotEmpty()) {            
             // take selectionCrit's context holder and initialise functional entity's corresponding property
-            entity.setCentreContextHolder(selectionCrit().centreContextHolder());
+            entity.setContextHolder(selectionCrit().centreContextHolder());
             if (selectedEntitiesNotEmpty()) {
                 // store IDs of selected entities if there are any
                 entity.setSelectedEntityIds(selectedEntityIds());
@@ -118,7 +118,7 @@ public class DisposeAssetActionProducer extends DefaultEntityProducerWithContext
 
 We provide initial values for functional entity properties inside producer. Please note that producer is used not only when entity master opens, but also when `Cancel` button is being tapped -- this usually leads to functional entity master closing. In this case the context will be empty and there is no need to initialise any properties.
 
-We know that **selection criteria** and **selected entities** are included into context configuration. If **selected entities** are not empty, `Dispose selected?` checkbox gets selected and IDs get captured into functional entity. Otherwise `Dispose all?` checkbox gets selected. This choice however provides only a suggestion and can be changed by the user. For example, if there is at least one **selected entity** the user still can select `Dispose all?` checkbox to run centre query and dispose all matching assets. That is why we set context holder (`entity.setCentreContextHolder(selectionCrit().centreContextHolder());`) to be able to restore selection criteria entity and run centre's query in companion's `save` method.
+We know that **selection criteria** and **selected entities** are included into context configuration. If **selected entities** are not empty, `Dispose selected?` checkbox gets selected and IDs get captured into functional entity. Otherwise `Dispose all?` checkbox gets selected. This choice however provides only a suggestion and can be changed by the user. For example, if there is at least one **selected entity** the user still can select `Dispose all?` checkbox to run centre query and dispose all matching assets. That is why we set context holder (`entity.setContextHolder(selectionCrit().centreContextHolder());`) to be able to restore selection criteria entity and run centre's query in companion's `save` method.
 
 ```java
 /**
@@ -141,7 +141,7 @@ public class DisposeAssetActionDao extends CommonEntityDao<DisposeAssetAction> i
         if (entity.isDisposeAll()) {
             query = select(Asset.class).where().prop("id").in() // query based on selection crit
                     .model(
-                        criteriaEntityRestorer.restoreCriteriaEntity(entity.getCentreContextHolder())
+                        criteriaEntityRestorer.restoreCriteriaEntity(entity.getContextHolder())
                         .createQuery().model()
                     ).model();
         } else {
@@ -152,7 +152,7 @@ public class DisposeAssetActionDao extends CommonEntityDao<DisposeAssetAction> i
         }
 
         final fetch<Asset> assetFetch = co$(Asset.class).getFetchProvider().fetchModel(); // fetch model 
-        final AssetStatus statusX = co(AssetStatus.class).findByKey(FixedStatuses.X); // 'disposed status'
+        final AssetStatus statusX = co(AssetStatus.class).findByKey("X"); // 'disposed status'
         try (final Stream<Asset> stream = co$(Asset.class).stream(from(query).with(assetFetch).model())) {
             stream.forEach(asset -> { // stream assets not to blow up heap for large numbers of entities
                 asset.setStatus(statusX);
