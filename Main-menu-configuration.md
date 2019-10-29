@@ -1,6 +1,6 @@
 This is an overview how to create and customize main menu for TG-based application.
 
-`WebUiConfig` is the only place what take responsibility of creation main menu view, adding new modules as well as custom centres and masers for each of them. In the early beginning of any project, generated using Archetype, there is only one User / Personnel module with few items. `WebUiConfig.initConfiguration` is the exact place where all magic happens. Let's have a look on it.
+`WebUiConfig` is the place where the main menu is configured by specifying modules, custom centres and masers. In the early beginning of any project, generated using Archetype, there is only one User / Personnel module with few items. `WebUiConfig.initConfiguration` is the exact place where all magic happens. Let's have a look on it.
 
 ``` java
  @Override
