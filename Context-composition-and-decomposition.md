@@ -296,7 +296,7 @@ final IMaster<Asset> masterConfig = new SimpleMasterBuilder<Asset>().forEntity(A
         ...
 ```
 
-The action will be empty as well as its companion. Please note that producer will be empty too, so there is no need create it at all.
+The action will be empty as well as its companion. Please note that producer will be empty too, so there is no need to create it at all.
 
 ```java
 /**
