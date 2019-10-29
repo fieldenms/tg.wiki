@@ -82,3 +82,16 @@ Let`s review  layout configuration when there are four modules. If we simply wan
 ``` 
 And here is the result:
 [[menu_wiki_images/1.png]]
+
+Let's try some other modules allocation, for example:
+``` java
+        ...
+       
+        .setLayoutFor(Device.DESKTOP, null, "[[[{\"rowspan\": 2,\"colspan\": 2}], [{\"colspan\": 2}]],[[], []]]")
+        .setLayoutFor(Device.TABLET, null, "[[[], []], [[], []]]")
+        .setLayoutFor(Device.MOBILE, null, "[[[]], [[]], [[]], [[]]]")
+    }
+``` 
+
+And the result looks like that:
+[[menu_wiki_images/2.png]]
