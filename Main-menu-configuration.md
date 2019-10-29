@@ -71,7 +71,7 @@ In the end, when all modules and menu items were added it is required to specify
         .minCellWidth(100).minCellHeight(148).done();
     }
 ```
-Let`s review  layout configuration when there are four modules. If we simply want to have two rows and two column we can configure menu like that. 
+Let's review  layout configuration when there are four modules. If we simply want to have two rows and two column we can configure menu like that. 
 ``` java
         ...
        
