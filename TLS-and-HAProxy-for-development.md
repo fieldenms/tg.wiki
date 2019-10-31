@@ -49,6 +49,8 @@ The three critical options to generate `subjectAltName` are:
 
 Having both values `DNS:localhost`and `DNS:tgdev.com` for `subjectAltName` ensures that accessing either `https://localhost` or `https://tgdev.com` should correctly identify domain names by Chrome. Naturally, value `DNS:tgdev.com` can be changed to any other appropriate domain name that you may use for local development. However, remember to use that consistently throughout in all places where `tgdev.com` is referenced in this article.
 
+> **_NOTE:_**  Need to test Android / iOs devices on local network? The easiest way to do this is to use your local static IP address for certificate generation by adding `IP:192.168.1.40` to the script (this results to `printf "\n[SAN]\nsubjectAltName=DNS:localhost,DNS:tgdev.com,IP:192.168.1.40"`). After that use that IP address consistently throughout in all places where `tgdev.com` is referenced in this article. Also, the following command can be very usefull when you go to other network infrastructure, perhaps even with other domain: `sudo ip address add 192.168.1.40/24 dev wlp1s0` -- this creates IP address alias on wifi interface `wlp1s0` (linux and macOs). Change `wlp1s0` to whatever interface you are using there.
+
 There should be two files generated as the result of running the above command -- `localhost.key` and `localhost.pem`. It is a good idea to verify that certificate contains the `subjectAltName`. This can be done by running the following command:
 
 ```
