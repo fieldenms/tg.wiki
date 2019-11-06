@@ -8,7 +8,9 @@ TG Flex Layout -- it is a layout manager (similar to layout managers in Swing li
 
 ## Element placement
 
-TG Flex Layout uses a concept of `cell` to specify the placement of each element on the form. `cell` in terms of TG Flex Layout it is a container that contains other cells or a placeholder for specific element. The order of elements to be placed on the form should be the same as the order of placeholders in the layout specification, unless `select` layout element is specified (`select` layout element will be discussed later).
+TG Flex Layout uses a concept of `cell` to specify the placement of each element on the form. `cell` in terms of TG Flex Layout it is a container that contains other cells or a placeholder for specific element. The order of elements to be placed on the form should be the same as the order of placeholders in the layout specification, unless `select` layout element is specified (`select` layout element will be discussed later). Lets see master layout on the next screenshot.
+
+
 
  
 
