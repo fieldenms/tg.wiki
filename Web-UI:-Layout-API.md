@@ -40,6 +40,16 @@ Below is an image that explains the whole idea of brackets in TG Flex Layout:
 
 [[layout_api/explained_specification.png]]
 
+Another group of mutually exclusive attributes are: `start-justified`, `justified`, `end-justified`, `around-justified`. All these four attributes define how elements are aligned along orientation axis.
+
+`start-justified` - put the elements on the start of the orientation axis.
+
+`justified` - distributes elements evenly along orientation axis. First element is on the start and the last element is on the end of orientation axis.
+
+`end-justified` - put the elements on the end of orientation axis.
+
+`around-justified` - distributes elements evenly along orientation axis with equal space around them. Hence the space between elements is twice bigger than space from the first or last element to the edge of container. See next images for better understanding. 
+
 ## How-Tos
 
 This section includes (or should include) a number of useful layout examples that can be used as is or be tweaked to achieve the desired result.
