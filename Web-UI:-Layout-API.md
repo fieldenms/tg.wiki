@@ -4,15 +4,11 @@ This page describes layouting technic for Web UI, which includes general concept
 
 ## TG Flex Layout
 
-TG Flex Layout -- it is a layout manager (similar to layout managers in Swing like Flow Layout, Mig Layout etc.). This layout manager is based on CSS Flex Box layout (more information here: [A Complete Guide to Flexbox](http://css-tricks.com/snippets/css/a-guide-to-flexbox/)) and polymer's layout classes. TG Flex Layout provides fluent java API to specify element placement and their styles.
-
-## Element placement
-
-TG Flex Layout uses a concept of `cell` to specify the placement of each element on the form. `cell` in terms of TG Flex Layout it is a container that contains other cells or a placeholder for specific element. The order of elements to be placed on the form should be the same as the order of placeholders in the layout specification, unless `select` layout element is specified (`select` layout element will be discussed later). Lets see master layout on the next screenshot.
-
-
-
+TG Flex Layout -- it is a layout manager (similar to layout managers in Swing like Flow Layout, Mig Layout etc.). This layout manager is based on CSS Flex Box layout (more information here: [A Complete Guide to Flexbox](http://css-tricks.com/snippets/css/a-guide-to-flexbox/)) and polymer's layout classes. TG Flex Layout also provides fluent java API to specify element placement and their styles. The layout specification looks like this:
  
+`"['center', 'start-justified', ['margin-left:20px'],[]]"`.
+
+Next paragraphs explain what all this brackets and attributes means, also introduces java API that allows one to create layout specification using fluent interfaces without a need of remembering the order of brackets and attributes.
 
 ## Layout Specification
 
