@@ -1,4 +1,4 @@
-This page describes all actions what can be used in application: how to create, add and customize.
+This page describes some possible types of actions that can be perform. Here you will learn how to create, add and customize action in different places such as on the simple, embedded centre or tile on main menu. Learn how to created different types of actions: primary, secondary and property action. 
 
 1. [Actions Overview](#actions-overview)
 2. [Front Actions](#front-actions)
@@ -9,9 +9,15 @@ This page describes all actions what can be used in application: how to create, 
 7. [Tile Actions](#tile-actions)
 
 # Actions Overview
-In TG-based application actions can have different locations and functions. Depends on what some action should do, there are two ways for their creation: using `StandardActions` or implement custom entity action.
+In TG-based application actions can be located in different locations. They can have standard or custom functions.
 
-`StandardActions` can be used for different entities creation, editing, deletion or exporting. But they are relevant only for entities with simple master. For compound master entities exists utility class `Compound`. 
+**Standard functions** include: create new instance of entity, edit existing instance, delete existing instance, export.
+More complex functionality requires creation of the **custom functions**.
+For example, CopyWorkActivityAction - will create copy of work activity and also will link same documents and attachments is user chooses this options; JobPackAction - functional entity that will create for selected work activities a JobPack jasper reports,combine them into one PDF file and will open it for the user to review and print if necessary. 
+  
+Depends on what some action should do, there are two ways for their creation: using `StandardActions` or implement custom entity action.
+
+`StandardActions` can be used for different entities creation, editing, deletion or exporting. But they are relevant only for entities with simple master. For compound master entities exists utility class `Compound`.
 
 ### Entity New Action
 1. `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` This is the most simpler new action example. If needed, `mkAction` method here can be specified with computation or dimensions for master (or both). For new action by default circled plus icon is used. For icon customization it is recommended to use `mkActionWithIcon` method and for using specific pre-action -- `mkActionWithPreAction`.
@@ -26,9 +32,9 @@ In TG-based application actions can have different locations and functions. Depe
 
 1. `StandardActions.EDIT_ACTION.mkAction(EntityTypeName.class);`For entities with simple master.
 2. `Compound.openEdit(OpenEntityTypeNameMasterAction.class, "Short desc", "Long desc", MASTER_DIM);` For entities with compound master.
-3. `StandardActions.SEQUENTIAL_EDIT_ACTION.mkAction(EntityTypeName.class);` For editing few entities with simple master. For edit action by default is used pencil icon, but it can be customized similarly to new action. 
+3. `StandardActions.SEQUENTIAL_EDIT_ACTION.mkAction(EntityTypeName.class);` For editing few entities with simple master. For edit action by default is used pencil icon, but it can be customized similarly to new action.
 
-### Entity Delete Action 
+### Entity Delete Action
 1. `StandardActions.DELETE_ACTION.mkAction(EntityTypeName.class);` This is the way to create the most common delete action, but `mkAction` method here can be specified with computation. There are also `mkActionWithIcon` and `mkActionWithPreAction` methods. For delete action by default is used circled minus icon.
 
 
@@ -49,8 +55,8 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .withStyle("color:#0288D4")
                 .shortDesc("Action Description")
                 .longDesc("More Specific Action Description")
-                .build(); 
-``` 
+                .build();
+```
 The action above can be created with less or more parameters specified, i. e. we can omit `.withStyle` and `.longDesc` and simply write something like this:
 
 ```java
@@ -58,8 +64,8 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .withContext(context().withSelectedEntities().build())
                 .icon("icons:icon")
                 .shortDesc("Action Description")
-                .build(); 
-``` 
+                .build();
+```
 
 Or, for example, if we need a post action (in this case to clear selected items in centre after successful action execution).
 ```java
@@ -68,8 +74,8 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .postActionSuccess(() -> new JsCode("self.$.egi.clearPageSelection(); \n"))
                 .icon("icons:icon")
                 .shortDesc("Action Description")
-                .build(); 
-``` 
+                .build();
+```
 But, in the other hand, some parts, as like `.withContext` can not be skipped.
 In the example above, context contains selected entities, but, depends on action purpose, it can be different.
 For example:
@@ -84,8 +90,8 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .withContext(context().withSelectedEntities().withComputation((entity, context) -> CENTRE_COMPUTATION).build())
                 .icon("icons:icon")
                 .shortDesc("Action Description")
-                .build(); 
-``` 
+                .build();
+```
 # Front Actions
 [[actions_wiki_images/front.png]]
 
@@ -95,10 +101,10 @@ final EntityActionConfig standardNewAction = StandardActions.NEW_ACTION.mkAction
 
 final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(EntityTypeName.class)
                 .addFrontAction(standardNewAction)
-                
+               
                 ...
-              
-``` 
+             
+```
 # Top Actions
 [[actions_wiki_images/top.png]]
 
@@ -110,17 +116,17 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
                 .addFrontAction(standardNewAction)
                 .addTopAction(standardNewAction)
                 ...
-              
-``` 
-Or, in case if front actions were skipped 
+             
+```
+Or, in case if front actions were skipped
 ```java
 final EntityActionConfig standardNewAction = StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);
 
 final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(EntityTypeName.class)
                 .addTopAction(standardNewAction)
                 ...
-              
-``` 
+             
+```
 # Primary Actions
 [[actions_wiki_images/primary.png]]
 
@@ -141,7 +147,7 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
                 .build();
 
         return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
-``` 
+```
 # Secondary Actions
 [[actions_wiki_images/secondary.png]]
 
@@ -153,7 +159,7 @@ final EntityActionConfig customAction = EntityActionBuilder.action(FunctionalEnt
                 .withContext(context().withCurrentEntity().build())
                 .icon("icons:icon")
                 .shortDesc("Action Description")
-                .build(); 
+                .build();
 
 final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(EntityTypeName.class)
                 ...
@@ -162,8 +168,8 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
                 .build();
 
 return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
-``` 
-# Property Actions 
+```
+# Property Actions
 There are two different types of property actions, depends on their lactation: in master, near some editor (first image below) or on-click action in centre column (second image below).
 [[actions_wiki_images/property1.png]]
 
@@ -173,7 +179,7 @@ final EntityActionConfig customAction = EntityActionBuilder.action(FunctionalEnt
                 .withContext(context().withCurrentEntity().build())
                 .icon("icons:icon")
                 .shortDesc("Action Description")
-                .build(); 
+                .build();
 
 final IMaster<EntityTypeName> masterConfig = new SimpleMasterBuilder<EntityTypeName>().forEntity(EntityTypeName.class)
                 .addProp("key").asSinglelineText().withAction(customAction).also()
@@ -181,7 +187,7 @@ final IMaster<EntityTypeName> masterConfig = new SimpleMasterBuilder<EntityTypeN
                 .done();
 
 return new EntityMaster<>(EntityTypeName.class, masterConfig, injector);
-``` 
+```
 
 [[actions_wiki_images/property2.png]]
 
@@ -198,7 +204,7 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
                 .build();
 
         return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
-``` 
+```
 
 Or like an action supplier. It is an action to open entity master for specific entity instance (the one in the column which was clicked on). No need to create edit action in this case, but this master has to be registered before to be able to use it, for example:
 
@@ -211,7 +217,7 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
                 .build();
 
         return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
-``` 
+```
 
 # Tile Actions
 [[actions_wiki_images/tile.png]]
