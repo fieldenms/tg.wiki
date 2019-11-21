@@ -1,5 +1,5 @@
 This page describes some possible types of actions that can be perform and how to achieve them.
-Here you will learn how to create, add and customize action in different places such as on the simple, embedded centre or tile on main menu. Learn how to created different types of actions: primary, secondary and property action. 
+Here you will learn how to create, add and customize action in different places such as on the standalone or embedded centre, or as tile on main menu. Learn how to created different types of actions: primary, secondary and property action. 
 
 1. [Actions Overview](#actions-overview)
 2. [Front Actions](#front-actions)
@@ -10,16 +10,19 @@ Here you will learn how to create, add and customize action in different places 
 7. [Tile Actions](#tile-actions)
 
 # Actions Overview
-In TG-based application actions can be located in different locations. They can be standard or custom.
+In TG-based application actions can be located in different locations. Actions can be standard or custom.
 
 **Standard functions** include: creation of new instance of entity, editing of existing instance, deletion of existing instance, export of selected entities.
 More complex functionality requires creation of the **Custom functions**.
 For example, CopyWorkActivityAction - will create copy of work activity and also will link same documents and attachments is user chooses this options; JobPackAction - functional entity that will create for selected work activities a JobPack jasper reports,combine them into one PDF file and will open it for the user to review and print if necessary. 
-  
-The different approach should be used when adding add and edit action depending on the place it is called from: standalone centre or embedded centre. `StandardActions` should be used in the first case and utility class `Compound`in the second.
+
 
 ### Entity New Action
-1. `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` This is the most simpler new action example. If needed, `mkAction` method here can be specified with computation or dimensions for master (or both). For new action by default circled plus icon is used. For icon customization it is recommended to use `mkActionWithIcon` method and for using specific pre-action -- `mkActionWithPreAction`.
+The different approach should be used when adding new or edit action depending on the place it is called from: standalone or embedded centre. `StandardActions` should be used in the first case and utility class `Compound`in the second.
+
+1. To add new entity from standalone centre use `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` 
+
+This is the most simpler new action example. If needed, `mkAction` method here can be specified with computation or dimensions for master (or both). For new action by default circled plus icon is used. For icon customization it is recommended to use `mkActionWithIcon` method and for using specific pre-action -- `mkActionWithPreAction`.
 
 2. `StandardActions.NEW_WITH_MASTER_ACTION.mkAction(EntityTypeName.class);` For creation new entities from embedded centre it is required to use new with master action. It can be customized similar to new action and there are also `mkActionWithIcon` and `mkActionWithPreAction` methods.
 
