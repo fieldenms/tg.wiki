@@ -48,7 +48,7 @@ The most common delete action is using `StandardActions.DELETE_ACTION.mkAction(E
 In both cases additional customization is possible (i.e. computation, pre-action, icon).
 
 ### Custom Action
-For creation an action with different from described before functionality it is needed to have Functional Entity. Once it was created and required functionality implemented, `EntityActionBuilder` would be useful for creation an action.
+To represent Functional Entity as action in TG based system `EntityActionBuilder` should be used.
 
 For example:
  
@@ -71,7 +71,7 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .build();
 ```
 
-Or, for example, if we need a post action (in this case to clear selected items in centre after successful action execution).
+Sometimes we need to make sure that some specific post action will take place after successful action execution. In the following case system will clear selected items in centre.
 ```java
 final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityType.class)
                 .withContext(context().withSelectedEntities().build())
@@ -80,15 +80,16 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .shortDesc("Action Description")
                 .build();
 ```
-But, in the other hand, some parts, as like `.withContext` can not be skipped.
-In the example above, context contains selected entities, but, depends on action purpose, it can be different.
-For example:
-* `.withSelectedEntities()` — for top actions which require selected entities;
-* `.withCurrentEntity()` — for primary or secondary actions, or if top action requires exactly one selected entity;
-* `.withMasterEntity()` — for actions located in embedded centre/master;
-* `.withSelectionCrit()` — can be used for different actions to provide access to a centre selection criteria.
+But, on the other hand, some parts, as like `.withContext` can not be skipped and are mandatory.
 
-If action requires computation it should be added through context as well, i.e.:
+Context can contains different information:
+
+* `.withSelectedEntities()` — selected entities will be included into the context. Usually used when developing top action that will perform some data manipulation on set of instances;
+* `.withCurrentEntity()` — used for primary or secondary actions, or top action that requires exactly one selected entity;
+* `.withMasterEntity()` — for actions located in embedded centre/master;
+* `.withSelectionCrit()` — can be used for actions that need to provide access to a centre selection criteria.
+
+If action requires computation it should do it through the context, i.e.:
 ```java
 final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityType.class)
                 .withContext(context().withSelectedEntities().withComputation((entity, context) -> CENTRE_COMPUTATION).build())
