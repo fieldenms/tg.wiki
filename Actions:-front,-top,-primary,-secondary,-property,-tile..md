@@ -102,7 +102,7 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
 # Front Actions
 [[actions_wiki_images/front.png]]
 
-Front actions are located on the left top corner of centre selection criteria, as it is shown on the image before. During centre creation they should be specified firs. Here is an example:
+Front actions are located in the left top corner of centre selection criteria, as per image above. They have to be specified during centre creation and added by using `addFrontAction()` method:
 ```java
 final EntityActionConfig standardNewAction = StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);
 
@@ -115,17 +115,8 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
 # Top Actions
 [[actions_wiki_images/top.png]]
 
-Top actions are located in the left top corner of the centre view. They can be specified exactly after front actions or first.
-```java
-final EntityActionConfig standardNewAction = StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);
+Top actions are located in the left top corner of the centre view. They have to be specified during centre creation and added by using `addTopAction()` method:
 
-final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(EntityTypeName.class)
-                .addFrontAction(standardNewAction)
-                .addTopAction(standardNewAction)
-                ...
-             
-```
-Or, in case if front actions were skipped
 ```java
 final EntityActionConfig standardNewAction = StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);
 
@@ -137,7 +128,8 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
 # Primary Actions
 [[actions_wiki_images/primary.png]]
 
-These actions are located in the beginning of an entity instance line in a centre view, after a checkbox. They should be specified almost in the end of centre creation, after adding criteria and properties. Primary actions can be skipped if not required. And here is an example:
+These actions are located at the start of an entity instance line in a centre view, pencil icon just after a checkbox.
+They have to be specified during centre creation and added by using `.addPrimaryAction()` method almost in the end of centre creation, after adding criteria and properties: 
 
 ```java
 final EntityActionConfig standardEditAction = StandardActions.EDIT_ACTION.mkAction(EntityTypeName.class);
@@ -155,10 +147,13 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
 
         return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
 ```
+Primary actions can be skipped if not required.
+
 # Secondary Actions
 [[actions_wiki_images/secondary.png]]
 
-Secondary actions take their place, similarly to primary actions, on an entity instance line in a centre view but at the end of. They can be added after primary (required in this case) or skipped, for example:
+These actions are located at the end of an entity instance line in a centre view.
+They should be added after primary action if present:
 
 ```java
 final EntityActionConfig standardEditAction = StandardActions.EDIT_ACTION.mkAction(EntityTypeName.class);
@@ -177,10 +172,12 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
 return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
 ```
 # Property Actions
-There are two different types of property actions, depends on their lactation: in master, near some editor (first image below) or on-click action in centre column (second image below).
+Property actions can be located on the master or centre.
+On the master they should be placed near some editor (first image below) or simulate on-click action on the column in the centre (second image below).
 [[actions_wiki_images/property1.png]]
 
-First one should be specified during adding some property editor to a master, for example:
+When adding property action on the master first specify it and than add it to the configuration by using `withAction(customAction)` method:
+
 ```java
 final EntityActionConfig customAction = EntityActionBuilder.action(FunctionalEntityType.class)
                 .withContext(context().withCurrentEntity().build())
@@ -198,7 +195,8 @@ return new EntityMaster<>(EntityTypeName.class, masterConfig, injector);
 
 [[actions_wiki_images/property2.png]]
 
-Property action in a centre should be specified during adding a new column, just like that:
+Property action in a centre should be specified first and than included when adding a new column by using `withAction(customAction)` method:
+
 ```java
 final EntityActionConfig standardEditAction = StandardActions.EDIT_ACTION.mkAction(EntityTypeName.class);
 
@@ -213,7 +211,8 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
         return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
 ```
 
-Or like an action supplier. It is an action to open entity master for specific entity instance (the one in the column which was clicked on). No need to create edit action in this case, but this master has to be registered before to be able to use it, for example:
+To open master with instance of the property derived from clicking on the property in EGI an action supplier should be used.
+This provides sort of drill down capability when clicking on the values in the grid. Master for this entity has to be already registered.
 
 ```java
 final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(EntityTypeName.class)
