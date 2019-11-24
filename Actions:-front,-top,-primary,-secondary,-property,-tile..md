@@ -13,6 +13,7 @@ Here you will learn how to create, add and customize action in different places 
 In TG-based application actions can be located in different places. Actions can be standard or custom.
 
 **Standard functions** include: creation of new instance of entity, editing of existing instance, deletion of existing instance, export of selected entities.
+
 More complex functionality requires creation of the **Custom functions**.
 For example, CopyWorkActivityAction - will create copy of work activity and also will link same documents and attachments if user chooses this options; JobPackAction - functional entity that will create for selected work activities a JobPack jasper reports, combine them into one PDF file and will open it for the user to review and print if necessary. 
 
@@ -22,7 +23,7 @@ The different approach should be used when adding new action depending on the pl
 
 1. To add new entity (that has simple master used for data population) from standalone centre `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` should be used. 
 
-This is the most basic new action example. `mkAction` method can be specified with computation or dimensions for master (or both). For new action by default circled plus icon is used. For icon customization it is recommended to use `mkActionWithIcon` method. Also specific pre-action - `mkActionWithPreAction` could be provided.
+This is the most basic new action example. Method `mkAction` can be specified with computation or dimensions for master (or both). For new action by default circled plus icon is used. For icon customization it is recommended to use `mkActionWithIcon` method. Also specific pre-action - `mkActionWithPreAction` could be provided.
 
 2. To add new entity (that has simple master used for data population) from  embedded centre `StandardActions.NEW_WITH_MASTER_ACTION.mkAction(EntityTypeName.class);` should be used.
 It also can be customized by using `mkActionWithIcon` and `mkActionWithPreAction` methods.
@@ -45,6 +46,7 @@ The most common delete action is using `StandardActions.DELETE_ACTION.mkAction(E
 ### Entity Export Action
 1. To provide export functionality for selected entities from standalone centre `StandardActions.EXPORT_ACTION.mkAction(EntityTypeName.class);` should be used.
 2. To provide export functionality for selected entities from embedded centre `StandardActions.EXPORT_EMBEDDED_CENTRE_ACTION.mkAction(EntityTypeName.class);` should be used.
+
 In both cases additional customization is possible (i.e. computation, pre-action, icon).
 
 ### Custom Action
