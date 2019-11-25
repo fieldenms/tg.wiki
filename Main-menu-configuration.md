@@ -1,6 +1,8 @@
 This is an overview how to create and customize main menu for TG-based application.
 
-`WebUiConfig` is the place where the main menu is configured by specifying modules, custom centres and masers. In the early beginning of any project, generated using Archetype, there is only one User / Personnel module with few items. `WebUiConfig.initConfiguration` is the exact place where all magic happens. Let's have a look on it.
+`WebUiConfig` is the place where the main menu is configured by specifying modules, providing their layout, customising module menu by registering centres and masters. 
+
+At the initial stage of any project, generated using Archetype, there is only one User / Personnel module with few items included. `WebUiConfig.initConfiguration` is the exact place where all magic happens. Let's have a closer look:
 
 ``` java
  @Override
@@ -33,9 +35,17 @@ This is an overview how to create and customize main menu for TG-based applicati
 
         ...
 ```
- In the beginning it is required to register specific `WebUiConfig` for all types to be able to use their centres or masters during menu configuration. In the example above, it is shown how to do that in two ways: ```final PersonWebUiConfig personWebUiConfig = PersonWebUiConfig.register(injector(), builder);``` —  here all centres and masters what were created in `PersonWebUiConfig` are registered in one line. In case with `UserWebUiConfig` and `UserRoleWebUiConfig`, firstly they were created and than registered separately all centres and masters.
+ As first step it is required to register specific `WebUiConfig` for every entity type to be able to call its centre/master during menu configuration. 
+There are two ways how to achieve this. 
+In the example above 
 
-Next step is to add modules and menu items.
+```final PersonWebUiConfig personWebUiConfig = PersonWebUiConfig.register(injector(), builder);``` 
+
+one line of code will register all centres and masters that were created in `PersonWebUiConfig`. 
+
+In case of `UserWebUiConfig` and `UserRoleWebUiConfig` different approach is used: first registration is taking place and after that  all masters and centres are added one by one.
+
+Next step is to configure application menu and specify all menu items:
 
 ``` java
         ...
@@ -59,9 +69,10 @@ Next step is to add modules and menu items.
         ...
     }
 ```
-After that we can add as many modules as it is required in the same way as above. 
+After that we can add all required modules in the similar way. 
 
-In the end, when all modules and menu items were added it is required to specify layouts. It this case is only one row and one column as there is only one module.
+When all modules and menu items are included it is required to specify layouts. 
+The following layout will have only one row and one column as there is only one module.
 ``` java
         ...
        
@@ -71,7 +82,7 @@ In the end, when all modules and menu items were added it is required to specify
         .minCellWidth(100).minCellHeight(148).done();
     }
 ```
-Let's review  layout configuration when there are four modules. If we simply want to have two rows and two column we can configure menu like that. 
+Let's create layout configuration for four modules. If we simply want to have two rows and two column we can configure menu as following:
 ``` java
         ...
        
@@ -80,10 +91,10 @@ Let's review  layout configuration when there are four modules. If we simply wan
         .setLayoutFor(Device.MOBILE, null, "[[[]], [[]], [[]], [[]]]")
     }
 ``` 
-And here is the result:
+This is how it will look:
 [[menu_wiki_images/1.png]]
 
-Let's try some other modules allocation, for example:
+Let's try some more complex layout, for example:
 ``` java
         ...
        
@@ -93,5 +104,5 @@ Let's try some other modules allocation, for example:
     }
 ``` 
 
-And the result looks like that:
+the result will look like this:
 [[menu_wiki_images/2.png]]
