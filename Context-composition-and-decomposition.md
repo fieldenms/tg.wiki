@@ -16,9 +16,9 @@ Consider adding new action to the master for entity `Asset` (number `AA011663411
 
 But what about the action that creates child asset? This action should open `Asset` master to create new `Asset` and pre-populate `Parent` property with the value `AA0116634111`. The context of such action will be represented as the `Asset` `AA0116634111` (**master entity**) from which child asset should be created.
 
-Creating asset that do not depend on any other asset (top action in `Asset` centre)? This action wouldn't have any context needed - it will be empty.
+When creating asset that does not depend on any other asset the top `Add New` action in `Asset` centre should be used. This action does not require any context, it will be empty in this case.
 
-For the cases where actions are placed on top of `Asset` centre's EGI we might need selected EGI assets to perform action against them. But, if none selected, we might need selection criteria parameters to be able to perform action against every instance matching selection criteria. The action to dispose assets can be an example for this. Here both **selected entities** and **selection criteria** will be needed to compose the context of the action.
+In cases where actions are located on the `Asset` centre's EGI we might need to know selected EGI assets to perform action against them. However, if none instances are selected, we might use selection criteria parameters to perform action against every instance matching selection criteria. The action to dispose assets can be an example for this. Here both **selected entities** and **selection criteria** will be needed to compose the context of the action.
 
 These trivial examples show that action execution depends on some environment around it and we name it *execution context*. It is very important to understand how it can be defined and used properly. Let's start from simplest centre actions requiring context.
 
