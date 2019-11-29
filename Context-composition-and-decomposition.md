@@ -120,7 +120,7 @@ public class DisposeAssetActionProducer extends DefaultEntityProducerWithContext
 }
 ```
 
-We provide initial values for functional entity properties inside producer. Please note that producer is used not only when entity master opens, but also when `Cancel` button is being tapped -- this usually leads to functional entity master closing. In this case the context will be empty and there is no need to initialise any properties.
+We provide initial values for functional entity properties inside producer. Please note that producer is used not only when entity master opens, but also when `Cancel` button is being tapped - this usually leads to functional entity master closing. In this case the context will be empty and there is no need to initialise any properties.
 
 We know that **selection criteria** and **selected entities** are included into context configuration. If **selected entities** are not empty, `Dispose selected?` checkbox gets selected and IDs get captured into functional entity. Otherwise `Dispose all?` checkbox gets selected. This choice however provides only a suggestion and can be changed by the user. For example, if there is at least one **selected entity** the user still can select `Dispose all?` checkbox to run centre query and dispose all matching assets. That is why we set context holder (`entity.setContextHolder(selectionCrit().centreContextHolder());`) to be able to restore selection criteria entity and run centre's query in companion's `save` method.
 
@@ -169,7 +169,7 @@ public class DisposeAssetActionDao extends CommonEntityDao<DisposeAssetAction> i
    }
 ```
 
-The pattern is simple -- use producer to initialise values in functional entity from its execution context. Then use captured values inside companion object's `save` method.
+The pattern is simple - use producer to initialise values in functional entity from its execution context. Then use captured values inside companion object's `save` method.
 
 -----------------------------------------------------------------------------
 ## Simple functional actions on masters
