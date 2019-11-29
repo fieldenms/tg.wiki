@@ -174,9 +174,9 @@ The pattern is simple - as first step in producer initialise values of functiona
 -----------------------------------------------------------------------------
 ## Simple functional actions on masters
 
-Consider another example of action that populates description of `Asset Certification` entity from its related `Asset` entity. This is to automate ability to add Asset-related description for `Asset Certification` in case if there is no specific description to be provided.
+Consider another example of action that will populat description of `Asset Certification` entity based on related `Asset` entity. This will provide ability to auto-populate description for `Asset Certification` in case is no specific description to be provided.
 
-Every `Asset Certification` relates to some concrete `Asset` for which the certification is required. This is directly expressed in `AssetCertification` entity having `Asset`-typed property as a composite key member:
+Every `Asset Certification` relates to some specific `Asset` for which the certification is required. This is directly expressed in `AssetCertification` entity having `Asset`-typed property as a composite key member:
 
 ```java
 @DescTitle("Description")
@@ -192,7 +192,7 @@ public class AssetCertification extends AbstractPersistentEntity<DynamicEntityKe
     ...
 ```
 
-We define the action to be placed on `Asset Certification` master near property `Description` like this:
+Lets define an property action that will be located on `Asset Certification` master near property `Description` like this:
 
 ```java
 ...
@@ -209,8 +209,8 @@ final IMaster<AssetCertification> masterConfig = new SimpleMasterBuilder<AssetCe
         ...
 ```
 
-Note **master entity** part of the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Asset Certification` entity. The action is provided into `Asset Certification` master configuration by means of associating it to `Description` (`desc`) property.
-If we have `Asset Certification` then we can use its `Asset` property to appropriate description.
+Note that **master entity** is included into the context configuration. This represents the master entity on which the action is placed (and actions upon) and in our case it is represented by `Asset Certification` entity. The action is provided into `Asset Certification` master configuration by means of associating it to `Description` (`desc`) property.
+If we have `Asset Certification` then we can use its `Asset` property to pre-populate description.
 
 It's worthwhile to explain the post-action: `self.setEditorValue4Property('desc', functionalEntity, 'desc');`. Basically it sets the value for `desc` property editor of `Asset Certification` master with the value from `desc` property of `ImportDescAction` functional entity (without saving).
 
