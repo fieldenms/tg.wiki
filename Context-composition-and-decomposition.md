@@ -14,7 +14,7 @@ Context represents environment in which action executes. Let's take a look at so
 
 Consider adding new action to the master for entity `Asset` (number `AA0116634111`) with properties `Parent` (`AADME`) and `Peer` (`AA012A72558`). Let's define simple action on `Asset` master that will show all related assets. We can relate assets through Asset's Parent. This means that we will show all assets that have the same `Parent` as the `Asset` on which the action has been performed (in our case `AADME`). In this case the context would be represented as a pair of `Asset` `AA0116634111` (**master entity**) itself and its `Parent` `AADME` property (**chosen property**). Also we can relate assets through Asset's Peer `AA012A72558` using the same action and the context will consist of `Asset` `AA0116634111` itself and its `Peer` `AA012A72558` property in particular.
 
-And what about the action that creates child asset? This action just open a dialog to create new `Asset` and fills in `Parent` property with the value `AA0116634111`. The context of such action will be represented as the `Asset` `AA0116634111` (**master entity**) from which child asset should be created.
+But what about the action that creates child asset? This action should open `Asset` master to create new `Asset` and pre-populate `Parent` property with the value `AA0116634111`. The context of such action will be represented as the `Asset` `AA0116634111` (**master entity**) from which child asset should be created.
 
 Creating asset that do not depend on any other asset (top action in `Asset` centre)? This action wouldn't have any context needed - it will be empty.
 
