@@ -214,7 +214,7 @@ If we have `Asset Certification` then we can use its `Asset` property to pre-pop
 
 It's worthwhile to explain the post-action: `self.setEditorValue4Property('desc', functionalEntity, 'desc');`. Basically it sets the value for `desc` property editor of `Asset Certification` master with the value from `desc` property of `ImportDescAction` functional entity (without saving).
 
-Let's define `ImportDescAction` functional entity with `Description` (`desc`) property that will to store retrieved Asset's description.
+Let's define `ImportDescAction` functional entity with `Description` (`desc`) property that will store retrieved Asset's description.
 
 ```java
 /**
