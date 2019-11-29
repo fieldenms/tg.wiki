@@ -228,7 +228,7 @@ public class ImportDescAction extends AbstractFunctionalEntityWithCentreContext<
 ```
 
 Do we expect any input from the user when pre-populating description from asset during action execution?
-In other words, is there a need to open special action master and directly ask user for the `Description`? Fortunately, no - we can design the action just to replace the contents of `AssetCertification.desc` property by new value. After the action is executed `AssetCertification.desc` property can be directly modified by user.
+In other words, is there a need to open special action master and directly ask user for the Description? Fortunately, no - we can design the action just to replace the contents of `AssetCertification.desc` property by new value. After the action is executed `AssetCertification.desc` property can be directly modified by user.
 
 In this case we will use *No-UI Action* pattern. We will build *No-UI Action* master in a following way:
 
@@ -244,7 +244,7 @@ import static ua.com.fielden.platform.web.view.master.EntityMaster.noUiFunctiona
     }
 ```
 
-And then producer will implement all necessary action logic by simply coping Assets Description in to the `AssetCertification.desc`:
+And then producer will implement all necessary action logic by simply coping Asset's Description in to the `AssetCertification.desc`:
 
 ```java
 public class ImportDescActionProducer extends DefaultEntityProducerWithContext<ImportDescAction> {
