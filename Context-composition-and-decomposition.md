@@ -25,7 +25,7 @@ These trivial examples show that action execution depends on some environment ar
 -----------------------------------------------------------------------------
 ## Adding simple functional actions on centre
 
-When creating new action's the following should be performed:
+When adding new action to the centre the following should be performed:
 - context configuration should be imported simply by using `EntityCentreContextSelector.context` static import
 - `EntityActionConfig` has to be created and added to the centre configuration
 
