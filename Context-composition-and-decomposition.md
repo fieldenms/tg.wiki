@@ -169,7 +169,7 @@ public class DisposeAssetActionDao extends CommonEntityDao<DisposeAssetAction> i
    }
 ```
 
-The pattern is simple - use producer to initialise values in functional entity from its execution context. Then use captured values inside companion object's `save` method.
+The pattern is simple - as first step in producer initialise values of functional entity from its execution context. Then use captured values inside companion object's `save` method.
 
 -----------------------------------------------------------------------------
 ## Simple functional actions on masters
