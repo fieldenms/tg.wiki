@@ -25,7 +25,10 @@ These trivial examples show that action execution depends on some environment ar
 -----------------------------------------------------------------------------
 ## Adding simple functional actions on centre
 
-When creating new action's context configuration simply use `EntityCentreContextSelector.context` static method like this:
+When creating new action's the following should be performed:
+- context configuration should be imported simply by using `EntityCentreContextSelector.context` static import
+- `EntityActionConfig` has to be created and added to the centre configuration
+
 
 ```java
 ...
@@ -44,9 +47,9 @@ final EntityCentreConfig<Asset> centreConfig = EntityCentreBuilder.centreFor(Ass
         .addTopAction(disposeAssetAction).also()
         ...
 ```
-Composing of context configuration is done using chaining of `.with...()` calls that adds **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable (e.g. **selection criteria** on master's actions) or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution. In the end context configuration should be concluded with `.build()` call.
+Composing of context for configuration is done using chaining of `.with...()` calls that can add **master entity**, **selected entities** / **current entity**, **selection criteria**, **chosen property** and / or **computation**. Note that we only add the necessary parts. All parts that are not applicable (e.g. **selection criteria** on master's actions) or just not required should not be added to context configuration. This is to reduce the data transmitted / marshalled during action execution. In the end context configuration should be concluded with `.build()` call.
 
-`DisposeAssetAction` requires both **selected entities** and **selection criteria** of the centre. The action disposes those assets that are selected in EGI if any. Otherwise all assets matching **selection criteria** will be disposed by the action. However, we give user the choice of whether `Dispose selected?` or `Dispose all?`, but automatically suggest `Dispose selected?` if there are at least one selected entity. Let's start by differentiating both situations in functional action definition.
+`DisposeAssetAction` requires both **selected entities** and **selection criteria** of the centre. The action should dispose all selected `Assets` in EGI in case some where marked by user. Otherwise all assets matching **selection criteria** will be disposed by the action. However, we give user the choice of whether `Dispose selected?` or `Dispose all?`, but automatically suggest `Dispose selected?` if there are at least one selected entity. Let's start by differentiating both situations in functional action definition.
 
 ```java
 /**
@@ -83,7 +86,8 @@ public class DisposeAssetAction extends AbstractFunctionalEntityWithCentreContex
     ...
 ```
 
-Functional entity is produced with the access to execution context. This is the first stage in entity lifecycle and it concludes with entity master appearing to user. We shall present the master with two mutually exclusive checkboxes `Dispose selected?` and `Dispose all?`. How do we define which checkbox to be selected?
+Functional entity is produced with the access to execution context. This is the first stage of entity lifecycle, which will concludes with entity master appearing to user. 
+We shall present the master with two mutually exclusive checkboxes `Dispose selected?` and `Dispose all?`. How do we define which checkbox to be selected by default?
 
 ```java
 /**
