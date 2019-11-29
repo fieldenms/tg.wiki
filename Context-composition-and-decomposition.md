@@ -23,7 +23,7 @@ In cases where actions are located on the `Asset` centre's EGI we might need to 
 These trivial examples show that action execution depends on some environment around it and we name it *execution context*. It is very important to understand how it can be defined and used properly. Let's start from simplest centre actions requiring context.
 
 -----------------------------------------------------------------------------
-## Simple functional actions on centres
+## Adding simple functional actions on centre
 
 When creating new action's context configuration simply use `EntityCentreContextSelector.context` static method like this:
 
