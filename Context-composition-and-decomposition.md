@@ -214,7 +214,7 @@ If we have `Asset Certification` then we can use its `Asset` property to pre-pop
 
 It's worthwhile to explain the post-action: `self.setEditorValue4Property('desc', functionalEntity, 'desc');`. Basically it sets the value for `desc` property editor of `Asset Certification` master with the value from `desc` property of `ImportDescAction` functional entity (without saving).
 
-Let's define `Description` (`desc`) property in the functional entity to store collected description.
+Let's define `ImportDescAction` functional entity with `Description` (`desc`) property that will to store retrieved Asset's description.
 
 ```java
 /**
@@ -227,9 +227,10 @@ public class ImportDescAction extends AbstractFunctionalEntityWithCentreContext<
     ...
 ```
 
-Does the user need to change the description populated from asset during action execution? In other words, is there a need to open special action master and directly change `Description`? Fortunately, no -- we can design the action just to replace the contents of `AssetCertification.desc` property by new one and to make it modified. After the action completes, `AssetCertification.desc` property can be directly changed after action execution.
+Do we expect any input from the user when pre-populating description from asset during action execution?
+In other words, is there a need to open special action master and directly ask user for the `Description`? Fortunately, no - we can design the action just to replace the contents of `AssetCertification.desc` property by new value. After the action is executed `AssetCertification.desc` property can be directly modified by user.
 
-So, we can use is *No-UI Action* pattern. We build *No-UI Action* master in a following way:
+In this case we will use *No-UI Action* pattern. We will build *No-UI Action* master in a following way:
 
 ```java
 import static ua.com.fielden.platform.web.view.master.EntityMaster.noUiFunctionalMaster;
@@ -243,7 +244,7 @@ import static ua.com.fielden.platform.web.view.master.EntityMaster.noUiFunctiona
     }
 ```
 
-And then producer can contain all the necessary action logic ...
+And then producer will implement all necessary action logic by simply coping Assets Description in to the `AssetCertification.desc`:
 
 ```java
 public class ImportDescActionProducer extends DefaultEntityProducerWithContext<ImportDescAction> {
@@ -272,7 +273,7 @@ public class ImportDescActionDao extends CommonEntityDao<ImportDescAction> imple
 }
 ```
 
-We have used **master entity** part of the context for the action defined on entity master. This essential part can be combined with **chosen property** or **computation**. No other parts are applicable.
+We have used **master entity** part of the context for the action defined on entity master. This essential part can be combined with **chosen property** or **computation**. No other parts are applicable when adding action to the master.
 
 -----------------------------------------------------------------------------
 ## Drill-down details (embedded centres with query enhancers)
