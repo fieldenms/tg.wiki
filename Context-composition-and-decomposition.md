@@ -174,7 +174,7 @@ The pattern is simple - as first step in producer initialise values of functiona
 -----------------------------------------------------------------------------
 ## Simple functional actions on masters
 
-Consider another example of action that will populat description of `Asset Certification` entity based on related `Asset` entity. This will provide ability to auto-populate description for `Asset Certification` in case is no specific description to be provided.
+Consider another example of action that will populate description of `Asset Certification` entity based on related `Asset` entity. This will provide ability to auto-populate description for `Asset Certification` in case is no specific description to be provided.
 
 Every `Asset Certification` relates to some specific `Asset` for which the certification is required. This is directly expressed in `AssetCertification` entity having `Asset`-typed property as a composite key member:
 
