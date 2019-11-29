@@ -176,7 +176,7 @@ The pattern is simple - as first step in producer initialise values of functiona
 
 Consider another example of action that will populate description of `Asset Certification` entity based on related `Asset` entity. This will provide ability to auto-populate description for `Asset Certification` in case no specific description to be provided.
 
-Every `Asset Certification` relates to some specific `Asset` for which the certification is required. This is directly expressed in `AssetCertification` entity having `Asset`-typed property as a composite key member:
+Every `Asset Certification` relates to some specific `Asset` for which the certification is required. This is directly expressed by `AssetCertification` entity having `Asset`-typed property as its composite key member:
 
 ```java
 @DescTitle("Description")
