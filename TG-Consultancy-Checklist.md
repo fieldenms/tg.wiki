@@ -194,7 +194,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Check that arguments to assertEquals() are in the correct order i.e. expected value first, actual value second.
 
-      1. Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `BigDecimal` values are not compared with `assertEquals()`. Instead use `assertTrue(EntityUtils.equalsEx(...))`. This way the scale of values won't affect the comparison result e.g. 0.000 == 0.
+
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `BigDecimal` values, when compared with `assertTrue(...)` (as above), are constructed with strings representing the value rather than digits e.g. `assertTrue(EntityUtils.equalsEx(new BigDecimal("12.34"), actualValue));`.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] @SuppressWarnings("unused") should be avoided, and all warnings suppressed.
 
@@ -203,6 +205,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that data population is not being saved to a script, or used from a previously saved script.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that the `constants.setNow(prePopulatedNow);` approach is used to set datetime in unit tests.
+
+      1. Endeavour not to populate fields in valuable (unit) test data that are populated as a result of execution of definers.  For example if `Entity.amount` is calculated by a definer as `Entity.hours * Entity.rate`, then by all means populate `Entity.hours` and `Entity.rate`, but do not populate `Entity.amount`.
 
    1. **Webui**
 
