@@ -92,7 +92,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. Ensure that all of the following points have been addressed in the changes you are committing:
 
-   1. **Naming conventions**
+   1. ### Naming conventions
+
+   **Naming conventions**
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that the word "ensure" is not used in unit test names.
 
