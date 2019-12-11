@@ -563,6 +563,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
 
+      1. Property bindings that have nothing to do with establishing a database connection should not be put into method `mkDbProps()` (in `H2DomainDrivenTestCaseRunner.java`). Instead they should be put into `DaoDomainDrivenTestCaseConfiguration.java`.
+
 1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
