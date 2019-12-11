@@ -8,6 +8,13 @@
 1. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
    1. [Naming conventions](#naming-conventions)
    1. [Titles](#titles)
+   1. [Fetchings](#fetchings)
+   1. [Unit tests](#unit-tests)
+   1. [Webui](#webui)
+   1. [Streaming](#streaming)
+   1. [Security](#security)
+   1. [Database changes](#database-changes)
+   1. [Other](#other)
 1. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
 1. [TODO](#todo)
 
@@ -156,7 +163,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Abbreviations GST, FX, PO, DC, etc have to be fully capitalised in both entity and property titles.
 
-   1. **Fetchings**
+   1. #### Fetchings
 
       1. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g.
 
@@ -188,7 +195,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
-   1. **Unit tests**
+   1. #### Unit tests
 
       1. Ensure that each decision path in the business rules is covered by a separate unit test.
 
@@ -210,7 +217,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Endeavour not to populate fields in valuable (unit) test data that are populated as a result of execution of definers.  For example if `Entity.amount` is calculated by a definer as `Entity.hours * Entity.rate`, then by all means populate `Entity.hours` and `Entity.rate`, but do not populate `Entity.amount`.
 
-   1. **Webui**
+   1. #### Webui
 
       1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.  The browser window should be reduced in size horizontally until the horizontal scroll bar just appears, and the column titles checked.
 
@@ -258,7 +265,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. The following wiki page may be of some use when testing webui functionality: [Window management test plan](https://github.com/fieldenms/tg/wiki/Window-management-test-plan).
 
-   1. **Streaming**
+   1. #### Streaming
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise use streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
@@ -297,7 +304,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
         try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
         try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
 
-   1. **Security**
+   1. #### Security
 
       _Please note that _security_ is not a dirty word._
 
@@ -392,7 +399,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
                  where key_ in ('ADMIN', 'SUPER_TI', 'SUPERUSE', 'TRIDENT')
          ```
 
-   1. **Database changes**
+   1. #### Database changes
 
       1. If a new entity is created, the corresponding database table must be created.
 
@@ -436,7 +443,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          GO
          ```
 
-   1. **Other**
+   1. #### Other
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
 
