@@ -6,6 +6,7 @@
 1. [What to do when starting consultancy](#what-to-do-when-starting-consultancy)
 1. [What to do while performing consultancy](#what-to-do-while-performing-consultancy)
 1. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
+   1. [Naming conventions](#naming-conventions)
 1. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
 1. [TODO](#todo)
 
