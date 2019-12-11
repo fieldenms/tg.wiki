@@ -7,6 +7,7 @@
 1. [What to do while performing consultancy](#what-to-do-while-performing-consultancy)
 1. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
    1. [Naming conventions](#naming-conventions)
+   1. [Titles](#titles)
 1. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
 1. [TODO](#todo)
 
@@ -94,8 +95,6 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. ### Naming conventions
 
-   **Naming conventions**
-
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that the word "ensure" is not used in unit test names.
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that all field (property) names start with a lowercase character.
@@ -104,7 +103,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Do not use a `Header` suffix for entity names (e.g. use `Invoice` instead of `InvoiceHeader`).  Avoid, where possible, other syntactically sugary suffixes like `No` (e.g. `System` instead of `SystemNo`).
 
-   1. **Titles**
+   1. ### Titles
 
       1. Check that any `@Title(value = "Actual Property Title", desc = "Desc")` have been normalised (i.e. the "desc =" bit removed).
 
