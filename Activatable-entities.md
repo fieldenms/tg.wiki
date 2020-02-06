@@ -26,7 +26,9 @@ Also good idea is to overrider its parent's method setActive() in the followin m
     }
 ``
 Sometimes user is in control and decides when entity becomes active/inactive (in case of PmRoutine and Person), but sometimes it is totally controlled by system and entity changes its state automatically (in case of Work Activity).
+
 For example, existing PmRoutine is replaced be newer version, as result it may become inactive at some point of time and system's manager is in charge of making this decision.
+
 When in case Work Activity it becomes inactive when its status progresses to the status F (finished) or C (Closed), and deactivation is happening automatically in the `WorkActivityStatusDefiner`
 ``
 public class WorkActivityStatusDefiner extends AbstractAfterChangeEventHandler<WorkActivityStatus> {
@@ -44,6 +46,7 @@ public class WorkActivityStatusDefiner extends AbstractAfterChangeEventHandler<W
 Therefore if activation/deactivation should be automatically controlled the bussiness rule have to be provided.
 
 **2. Properties `refCount` and `active` have to be included into the model.**
+
 If you are creating activatable entity in the new system you have to include two properties in the retriever: `refCount` and `active`.
 
 ``
@@ -63,7 +66,9 @@ public class PersonRetriever extends AbstractRetriever<Person> {
                 field("active", "COALESCE(CASE UPPER(LTRIM(RTRIM(CONTRACTOR))) WHEN 'Y' THEN 'Y' WHEN 'N' THEN 'Y' WHEN 
                 'EY' THEN 'N' WHEN 'EN' THEN 'N' ELSE NULL END, 'N')"),
 ``
+
 If you are modifying existing entity you have to provide SQL script that changes database structure by adding REFCOUNT_ and ACTIVE_ columns.
+
 ``ALTER TABLE MODIFICATION_ ADD REFCOUNT_ [int] NULL
   GO 
   ALTER TABLE MODIFICATION_ ADD ACTIVE_ [char](1) NOT NULL
