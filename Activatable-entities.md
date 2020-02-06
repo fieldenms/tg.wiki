@@ -74,3 +74,31 @@ If you are modifying existing entity you have to provide SQL script that changes
   ALTER TABLE MODIFICATION_ ADD ACTIVE_ [char](1) NOT NULL
   GO 
 ``
+**3. Activatable dependencies have to be concidered.**
+
+Sometimes activatable entity could be a property of another activatable entity.
+
+For example, activatable entity `PmTimeXref` has property `pmRoutine` that also happens to be activatable entity. We call such entities  `PmTimeXref` and `pmRoutine` activatable dependencies.
+
+In such case PmRoutine entity has to be be aware that existence of active PmTimeXref references to it will stop deactivation process.
+
+``
+@DeactivatableDependencies(PmTimeXref.class)
+public class PmRoutine extends ActivatableAbstractEntity<String> {
+``
+Also SQL script has to be provided to calculate such activatable dependencies.
+
+``
+UPDATE Modification_ SET REFCOUNT_ = 0;
+GO
+
+UPDATE Modification_ SET REFCOUNT_ = 
+ (SELECT COUNT(*) FROM WORKORDER_ AS DEPENDENT_ 
+     WHERE DEPENDENT_.ACTIVE_ = 'Y' AND 
+           DEPENDENT_.Modification_ = Modification_._ID
+    ) 
+ WHERE ACTIVE_ = 'Y'
+GO
+``
+
+Please note that method `main` in `ApplicationDomain` can be used to locate all activatable dependencies in the model domain for provided entity when providing script.
