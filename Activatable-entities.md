@@ -67,13 +67,9 @@ If you are modifying an existing entity you have to provide SQL script that chan
 ```
 **3. Activatable dependencies have to be considered.**
 
-Very often activatable entity could be a property of another entity.
-For example, activatable entity `Timesheet` has property `person` that is activatable entity. We call such entities (`Timesheet` and `Person`) activatable dependencies.
-In such case `Person` entity has to be aware of existence of the active `Timesheet` references for it to terminate deactivation process of person with active timesheet records.
+Very often activatable entity could be a property of another entity. For example, activatable entity `Timesheet` has property `person` that is activatable entity. We therefore refer to `Timesheet` as an *activatable dependency* of `Person`.
 
-Also activatable entities could not be deleted, if active dependencies exist.
-
-SQL script has to be provided to calculate such activatable dependencies.
+Activatable entities cannot be deactivated if active dependencies exist. Property `refCount` is used to keep track of active activatable dependencies. Therefore it is critical to provide an SQL script to calculate the number of active activatable dependencies.
 
 ```
 UPDATE Modification_ SET REFCOUNT_ = 0;
@@ -88,16 +84,16 @@ UPDATE Modification_ SET REFCOUNT_ =
 GO
 ```
 
-Please note that method `main` in `ApplicationDomain` can be used to locate all activatable dependencies in the model domain for provided entity. 
+Please note that method `main` in `ApplicationDomain` can be used to locate all activatable dependencies in the model domain for a given entity. 
 
 **4. Deactivatable dependencies.**
 
-Sometimes when activatable entity is made inactive it should automatically made other active entities automatically also inactive. 
-For example, activatable entity `PmTimeXref` has property `pmRoutine` that also happens to be activatable entity. And when 'PmRoutine' is made inactive, it's timeline also becomes inactive automatically.
+Sometimes when activatable entity is made inactive it should also automatically deactivate dependent active entities. 
+For example, activatable entity `PmRoutine` has an activatable dependency `PmTimeXref`. When 'PmRoutine' is made inactive, there is a requirement for all associated `PmTimeXref`s to also be made inactive.
 
-This why `@DeactivatableDependencies(...)` annotation should be provided.
+`@DeactivatableDependencies(...)` annotation is used to achieve this.
 
 ```
 @DeactivatableDependencies(PmTimeXref.class)
-public class PmRoutine extends ActivatableAbstractEntity<String> {
+public class PmRoutine extends ActivatableAbstractEntity<String>
 ```
