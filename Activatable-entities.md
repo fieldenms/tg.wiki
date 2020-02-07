@@ -26,17 +26,15 @@ For example, existing PM Routine is replaced be newer version, as result it may 
 
 When in case of Work Activity it becomes inactive when it's status progresses to the status F (finished) or C (Closed), and deactivation is happening automatically in the `WorkActivityStatusDefiner`:
 ```
-public class WorkActivityStatusDefiner extends AbstractAfterChangeEventHandler<WorkActivityStatus> {
-
     @Override
     public void handle(final MetaProperty<WorkActivityStatus> property, final WorkActivityStatus newStatus) {
-        final WorkActivity workActivity = (WorkActivity) property.getEntity();
+        final WorkActivity workActivity = property.getEntity();
 
         if (!workActivity.isInitialising()) {
-            // We should only manipulate other properties when not initialising
             // A user or some business logic has changed the status - set "active" flag accordingly.
             workActivity.setActive(newStatus.isActiveStatus());
         }
+    }
 ```
 
 Therefore if activation/deactivation should be automatically controlled the business rule have to be provided.
@@ -46,24 +44,20 @@ Therefore if activation/deactivation should be automatically controlled the busi
 If you are creating activatable entity in the new system you have to include two properties in the entity's retriever: `refCount` and `active`.
 
 ```
-public class PersonRetriever extends AbstractRetriever<Person> {
-
-    @Inject
-    public PersonRetriever(final IPerson dao) {
-        super(dao);
-    }
-
     @Override
     public SortedMap<String, String> resultFields() {
         return map(
-                field("refCount", "0"),
                 field("key", "LTRIM(RTRIM(CRAFT))"),
                 field("desc", "CRAFT_DESC"),
                 field("active", "COALESCE(CASE UPPER(LTRIM(RTRIM(CONTRACTOR))) WHEN 'Y' THEN 'Y' WHEN 'N' THEN 'Y' WHEN 
                 'EY' THEN 'N' WHEN 'EN' THEN 'N' ELSE NULL END, 'N')"),
+                field("refCount", "0"),
+                .....................
+                );
+    }
 ```
 
-If you are modifying existing entity you have to provide SQL script that changes database structure by adding `REFCOUNT_` and `ACTIVE_` columns.
+If you are modifying an existing entity you have to provide SQL script that changes database structure by adding `REFCOUNT_` and `ACTIVE_` columns.
 
 ```
   ALTER TABLE MODIFICATION_ ADD REFCOUNT_ [int] NULL
@@ -71,24 +65,15 @@ If you are modifying existing entity you have to provide SQL script that changes
   ALTER TABLE MODIFICATION_ ADD ACTIVE_ [char](1) NOT NULL
   GO 
 ```
-**3. Activatable dependencies have to be concidered.**
+**3. Activatable dependencies have to be considered.**
 
-Sometimes activatable entity could be a property of another activatable entity.
-
-For example, activatable entity `PmTimeXref` has property `pmRoutine` that also happens to be activatable entity. We call such entities (`PmTimeXref` and `pmRoutine`) activatable dependencies.
-
-In such case `PmRoutine` entity has to be aware of existence of the active `PmTimeXref` references for it to terminate deactivation process.
+Very often activatable entity could be a property of another entity.
+For example, activatable entity `Timesheet` has property `person` that is activatable entity. We call such entities (`Timesheet` and `Person`) activatable dependencies.
+In such case `Person` entity has to be aware of existence of the active `Timesheet` references for it to terminate deactivation process of person with active timesheet records.
 
 Also activatable entities could not be deleted, if active dependencies exist.
 
-This why `@DeactivatableDependencies(...)` annotation should be provided.
-
-
-```
-@DeactivatableDependencies(PmTimeXref.class)
-public class PmRoutine extends ActivatableAbstractEntity<String> {
-```
-Also SQL script has to be provided to calculate such activatable dependencies.
+SQL script has to be provided to calculate such activatable dependencies.
 
 ```
 UPDATE Modification_ SET REFCOUNT_ = 0;
@@ -104,3 +89,15 @@ GO
 ```
 
 Please note that method `main` in `ApplicationDomain` can be used to locate all activatable dependencies in the model domain for provided entity. 
+
+**4. Deactivatable dependencies.**
+
+Sometimes when activatable entity is made inactive it should automatically made other active entities automatically also inactive. 
+For example, activatable entity `PmTimeXref` has property `pmRoutine` that also happens to be activatable entity. And when 'PmRoutine' is made inactive, it's timeline also becomes inactive automatically.
+
+This why `@DeactivatableDependencies(...)` annotation should be provided.
+
+```
+@DeactivatableDependencies(PmTimeXref.class)
+public class PmRoutine extends ActivatableAbstractEntity<String> {
+```
