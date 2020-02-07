@@ -89,7 +89,7 @@ Please note that method `main` in `ApplicationDomain` can be used to locate all 
 **4. Deactivatable dependencies.**
 
 Sometimes when activatable entity is made inactive it should also automatically deactivate dependent active entities. 
-For example, activatable entity `PmRoutine` has an activatable dependency `PmTimeXref`. When 'PmRoutine' is made inactive, there is a requirement for all associated `PmTimeXref`s to also be made inactive.
+For example, activatable entity `PmRoutine` has an activatable dependency `PmTimeXref`. When `PmRoutine` is made inactive, there is a requirement for all associated `PmTimeXref`s to also be made inactive.
 
 `@DeactivatableDependencies(...)` annotation is used to achieve this.
 
