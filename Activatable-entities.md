@@ -60,7 +60,7 @@ If you are creating activatable entity in the new system you have to include two
 If you are modifying an existing entity you have to provide SQL script that changes database structure by adding `REFCOUNT_` and `ACTIVE_` columns.
 
 ```
-  ALTER TABLE MODIFICATION_ ADD REFCOUNT_ [int] NULL
+  ALTER TABLE MODIFICATION_ ADD REFCOUNT_ [int] NOT NULL
   GO 
   ALTER TABLE MODIFICATION_ ADD ACTIVE_ [char](1) NOT NULL
   GO 
