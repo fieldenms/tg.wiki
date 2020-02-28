@@ -50,7 +50,27 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
 
-1. Update TTGAMS to ensure all changes have arrived:
+1. Update the tg-libs source (if available):
+
+   1. ```$ git pull```
+
+   1. ```$ mvn clean```
+
+   1. ```$ mvn eclipse:clean```
+
+   1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+
+   1. ```$ mvn clean install```
+
+   1. In Eclipse select all tg-libs modules.
+
+   1. Refresh (press F5 or right-click and select Refresh from the popup menu).
+
+   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the relevant modules, click OK.
+
+   1. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
+
+1. Update TTGAMS or the relevant project to ensure all changes have arrived:
 
    1. ```$ git pull```
 
@@ -68,6 +88,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. [Checkout](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#switching-to-an-existing-branch) or [create](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#creating-a-new-branch) the feature branch in, which you will be working.
 
+1. Create a database against, which to perform consultancy.  This should be your own consultancy database, preferably not used by other consultants to avoid overwriting or altering someone else's carefully constructed data.  For some projects (e.g. TTGAMS) a copy of the latest production database is preferred.  For other projects (e.g. PostgreSQL) you can run PopulateDb to create a sample database.  You can either use the shared database server at your site, or create a local database with the server software either installed natively on your consultancy workstation, or running under Docker (the tgpsa project contains instructions and scripts to facilitate local Docker database deployment).
+
 1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
@@ -76,15 +98,15 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    * If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
-1. Run all unit tests for the project in, which you are working. This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+1. Run all unit tests for the project in, which you are working.  Ideally the unit tests should be run against the same database type as the production deployment (e.g. TTGAMS unit tests should be run against a MSSQL database; tgpsa unit tests should be run against a PostgreSQL database).  This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
    * If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
    * If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
-1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
+1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an electronic version is also suitable (and would allow for easier copy/paste).
 
-1. If schema changes are anticipated (e.g. a new entity or new property for an existing entity are to be created), obtain a copy of the relevant database schema.  This is of most use if a new property is to be added to an existing entity, or if an existing property will be altered, as you can compare the schema once changes are complete in order to construct an SQL script to include with the release.  Either use a database tool that can generate schema (such a DBeaver, or proprietary MSSQL tools) or run class GenDdl to take a snapshot of the schema prior to implementing any changes.
+1. If schema changes are anticipated (such as adding a new property to an entity, or adjusting an existing property), extract the relevant database schema.  This will allow comparing the original schema with a schema extracted once changes are complete in order to craft an SQL script to include with the relevant release.  Either use a database tool that can generate schema (such a DBeaver, or perhaps proprietary MSSQL tools) or run class GenDdl to take a snapshot of the schema prior to implementing any changes.
 
 1. Add the "in progress" GitHub issue label to the issue being addressed.
 
@@ -410,6 +432,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
             [[TG-Consultancy-Checklist_images/GenDdl_run_config_1.png]]
 
             [[TG-Consultancy-Checklist_images/GenDdl_run_config_2.png]]
+
+         1. Compare the new SQL text with that captured before consultancy commenced, and remove the bits that have not changed.  For example if you have added a new property to an existing entity, your final SQL script would simply be an `ALTER TABLE x ADD y` statement (and whatever else was added with it, such as an index or foreign key).
 
       1. If activatable dependencies have changed, i.e.:
 
