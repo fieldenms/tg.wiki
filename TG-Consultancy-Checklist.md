@@ -84,7 +84,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an alectronic version is also suitable (and would allow for easier copy/paste).
 
-1. If schema changes are anticipated, using MSSQL tools or PostgreSQL tools (or DBeaver, which is a cross-platform cross-database tool with useful schema comparison features) connect to the database against, which PopulateDb was just run, and extract the full schema.  This can be used later when constructing schema update SQL statements by comparing it with the latest schema from a working consultancy database.  _Note that since some time before 16-Jul-2019 PopulateDb is deprecated (and even broken) in favour of using a copy of the production database._
+1. If schema changes are anticipated (e.g. a new entity or new property for an existing entity are to be created), obtain a copy of the relevant database schema.  This is of most use if a new property is to be added to an existing entity, or if an existing property will be altered, as you can compare the schema once changes are complete in order to construct an SQL script to include with the release.  Either use a database tool that can generate schema (such a DBeaver, or proprietary MSSQL tools) or run class GenDdl to take a snapshot of the schema prior to implementing any changes.
 
 1. Add the "in progress" GitHub issue label to the issue being addressed.
 
@@ -401,21 +401,15 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. #### Database changes
 
-      1. If a new entity is created, the corresponding database table must be created.
+      1. If a new entity is created, or if a new property is added to an existing entity or an existing property is altered, the corresponding database changes must be reflected in an SQL script to be included in the relevant release.
 
          1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
 
-         1. (Not TTGAMS) Run PopulateDb on, say, a consultancy database.
+         1. Either use a database tool (e.g. DBeaver) or the GenDdl class to extract the relevant schema.  GenDdl.java can be modified to connect to the appropriate database by passing a suitable application.properties file to it in the run configuration, and should have the relevant entity added to the `.generateDatabaseDdl()` call near the bottom of the ghoti.  A sample run configuration is as follows:
 
-            _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+            [[TG-Consultancy-Checklist_images/GenDdl_run_config_1.png]]
 
-         1. Connect to the consultancy database with MSSQL tools (or PostgreSQL tools, as appropriate), locate the database and table and select "Script - Create Table" to generate an SQL script to create the table.  For convenience it can be sent immediately to the clipboard (one of the popup menu options) and pasted into the newly created SQL script.
-
-         1. Remove the "USE" statement at the top of the script.
-
-      1. If an entity is altered e.g. a new property is added, the above steps for a new entity should be followed, but the "CREATE TABLE" statement should be changed to "ALTER TABLE" and only the changes reflected in the script.
-
-      1. Create a copy of the most recent production database and run any SQL scripts against it to ensure correct functionality.
+            [[TG-Consultancy-Checklist_images/GenDdl_run_config_2.png]]
 
       1. If activatable dependencies have changed, i.e.:
 
