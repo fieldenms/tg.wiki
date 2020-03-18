@@ -583,7 +583,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Property bindings that have nothing to do with establishing a database connection should not be put into method `mkDbProps()` (in `H2DomainDrivenTestCaseRunner.java`). Instead they should be put into `DaoDomainDrivenTestCaseConfiguration.java`.
 
-      1. When implementing complex logic as part of EntityDao.save(), especially if it involves modifying other entities, please consider starting with making sure that the entity to be saved is valid before you do anything else:
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] When implementing complex logic as part of EntityDao.save(), especially if it involves modifying other entities, please consider starting with making sure that the entity to be saved is valid before you do anything else:
 
          ```
          // Make sure that the entity to be saved is valid before we do anything else
