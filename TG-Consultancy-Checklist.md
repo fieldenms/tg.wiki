@@ -583,6 +583,13 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Property bindings that have nothing to do with establishing a database connection should not be put into method `mkDbProps()` (in `H2DomainDrivenTestCaseRunner.java`). Instead they should be put into `DaoDomainDrivenTestCaseConfiguration.java`.
 
+      1. When implementing complex logic as part of EntityDao.save(), especially if it involves modifying other entities, please consider starting with making sure that the entity to be saved is valid before you do anything else:
+
+         ```
+         // Make sure that the entity to be saved is valid before we do anything else
+         entity.isValid().ifFailure(Result::throwRuntime);
+         ```
+
 1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
