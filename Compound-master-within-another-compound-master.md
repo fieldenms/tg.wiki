@@ -1,18 +1,20 @@
-How to provide integration of one compound master with another compound master
+## How to provide integration of one compound master with another compound master
 
-At the moment TG plugin generates code that calls simple master upon editing of the entity from embedded entity centre within compound master, regardless the fact that this entity should be presented with compound master.
+At the moment **TG plugin** generates code that calls simple master upon editing of the entity from embedded entity centre within compound master, regardless the fact that this entity should be presented with compound master.
 
-Good example of this scenario are two items from Organisational structure: Division and Sector.  Both entities are complex entities that have compound masters developed for their representation.
+Good example of this scenario are two items from Organisational structure: `Division` and `Sector`.  Both entities are complex entities that have compound masters developed for their representation.
 
 Division contains various Sectors, which are then divided into different Zones and have also list of Workshops linked to each particular Sector.
 
-While TG plugin is not enhanced yet to provide the correct call as illustrated above, some manual adjustments have to be performed.
+[[compound_master_within_another_compound_master_images/SectorCompoundMasterIsCalledFromDivisionCompoundMaster.jpg]]
 
-Step 1.
+While **TG plugin** is not enhanced yet to provide the correct call as illustrated above, some manual adjustments have to be performed.
+
+### Step 1.
 
 Locate code that creates embedded centre for the entity that should be represented with compound master. In this case it is method `private EntityCentre<Sector> createSectorCentre()`.
 
-TG plugin  auto-generated calls for `standartNewAction` and  `standartEditAction` to provide ability to create/edit instances of Sectors within Division master.
+**TG plugin**  auto-generated calls for `standartNewAction` and  `standartEditAction` to provide ability to create/edit instances of Sectors within Division master.
 
 ```
 final EntityActionConfig standardNewAction = StandardActions.NEW_WITH_MASTER_ACTION.mkAction(Sector.class);
@@ -26,7 +28,7 @@ final EntityActionConfig newSectorActionWithMaster = Compound.openNewWithMaster(
 final EntityActionConfig editSectorAction = Compound.openEdit(OpenSectorMasterAction.class, Sector.ENTITY_TITLE, actionEditDesc(Sector.ENTITY_TITLE), SECTOR_DIMS);
 ```
 
-Step 2.
+### Step 2.
 
 `IOpenSectorMasterAction` has to be extended to include division into the fetch provider and should look like this:
 
@@ -37,7 +39,7 @@ Step 2.
             .with("key.division");
 ```
 
-Step 3.
+### Step 3.
 
 `OpenSectorMasterActionProducer`  has to be improved to handle situations when sector is created from Sector embedded centre on Division compound master.
 
