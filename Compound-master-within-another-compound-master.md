@@ -1,4 +1,4 @@
-## How to provide integration of one compound master with another compound master
+Here you will learn how to provide integration of one compound master with another compound master.
 
 At the moment **TG plugin** generates code that calls simple master upon editing of the entity from embedded entity centre within compound master, regardless the fact that this entity should be presented with compound master.
 
