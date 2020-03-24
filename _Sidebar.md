@@ -28,6 +28,7 @@
   * [Synthetic entities](https://github.com/fieldenms/tg/wiki/Synthetic-entities)
   * [Activatable entities](https://github.com/fieldenms/tg/wiki/Activatable-entities)
   * [Jasper Reports](https://github.com/fieldenms/tg/wiki/Jasper-reports)
+  * [Compound master within another compound master](https://github.com/fieldenms/tg/wiki/Compound-master-within-another-compound-master)
   * [Window management test plan](https://github.com/fieldenms/tg/wiki/Window-management-test-plan)
 * [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
