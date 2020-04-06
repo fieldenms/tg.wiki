@@ -14,6 +14,7 @@
    1. [Streaming](#streaming)
    1. [Security](#security)
    1. [Database changes](#database-changes)
+   1. [Validators](#validators)
    1. [Other](#other)
 1. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
 1. [TODO](#todo)
