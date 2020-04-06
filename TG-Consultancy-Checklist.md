@@ -461,6 +461,12 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          GO
          ```
 
+   1. #### Validators
+
+      1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
+
+      1. Validators should `return failure(ERR_MESSAGE);` rather than `throw failure(ERR_MESSAGE);`.  This is partly because in general, if there are validators on a persistent entity, throwing a result from a validator would put that entity into an inconsistent state.
+
    1. #### Other
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
@@ -578,8 +584,6 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods, which are `private` - the methods must be at least `protected` or `public`.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that `@SessionRequired` annotations are not applied to methods of classes, which do not implement `ISessionEnabled` interface.
-
-      1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
 
       1. Property bindings that have nothing to do with establishing a database connection should not be put into method `mkDbProps()` (in `H2DomainDrivenTestCaseRunner.java`). Instead they should be put into `DaoDomainDrivenTestCaseConfiguration.java`.
 
