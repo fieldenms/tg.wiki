@@ -595,7 +595,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          entity.isValid().ifFailure(Result::throwRuntime);
          ```
 
-      1. Unless you really know what you are doing, custom matchers should extend `FallbackValueMatcherWith[Centre]Context`.  Typically, they should be overriding `makeSearchCriteriaModel()` and ocassinonally other methods.  Only in special cases custom matchers should be extending `AbstractSearchEntityByKeyWith[Centre]Context` - in such cases you should really know why you are doing this and not extending `FallbackValueMatcherWith[Centre]Context`.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Unless you really know what you are doing, custom matchers should extend `FallbackValueMatcherWith[Centre]Context`.  Typically, they should be overriding `makeSearchCriteriaModel()` and ocassinonally other methods.  Only in special cases custom matchers should be extending `AbstractSearchEntityByKeyWith[Centre]Context` - in such cases you should really know why you are doing this and not extending `FallbackValueMatcherWith[Centre]Context`.
 
 1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
