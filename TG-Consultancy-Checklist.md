@@ -462,6 +462,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          GO
          ```
 
+         The creation of such SQL scripts can be facilitated by the use of the `main()` function in `ApplicationDomain`.  The function should be modified to include the class for, which dependencies are sought.  Then simply run it.  Messages will be displayed if there are no (activatable) dependencies, otherwise a list of such dependencies will be displayed.  The list can be considered authoratative as it is generated from the model itself.
+
    1. #### Validators
 
       1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
