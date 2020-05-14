@@ -324,9 +324,6 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          }
          ```
 
-        try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
-        try (final Stream<StocktakeDetail> stream = co$(StocktakeDetail.class).stream(qem)) {
-
    1. #### Security
 
       _Please note that _security_ is not a dirty word._
