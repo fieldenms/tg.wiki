@@ -1,6 +1,6 @@
 **Under review**
 
-_The core principles for authorisation based on authorisation tokens and execution scoping function as per the original specification. However, the Web UI side is different. Instead of the original intent it now follows the same authorisation model as the domain model (i.e. authorisation tokens and execution scoping) in combination with menu visibility controls._
+_The core principles for authorisation based on authorisation tokens and execution scoping, function as per the original specification. However, the Web UI side is different. Instead of the original intent, it now follows the same authorisation model as the domain model (i.e. authorisation tokens and execution scoping) in combination with menu visibility controls._
 
 _Our work on the model-driven Web API (GraphQL) requires further enhancement to the authorisation model in order to allow property-based read control (property-based write control is supported) and the control of the data fetch depth (i.e. how deep a query should reach into the sub-properties of a root entity type)._
 
