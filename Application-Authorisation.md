@@ -99,21 +99,4 @@ public WorkOrder save(final WorkOrder wo) {
 
 So, what should happen? Should the restricted invocation to `VehicleCo.save` fail or succeed? 
 
-This is where dynamic authorisation scoping comes to play. The platform follows a very simple, yet very logical rule -- the top most authorisation scope wins. In the above case, there to scopes. The top most is demarcated by `@Authorise(WorkOrderSave.class)`, and the nested scope demarcated by `@Authorise(VehicleSave.class)`. Due to the fact that workshop users are authorised to enter the top most scope they're automatically allowed to enter any nested scope without any restrictions. This ensures correct execution of the method in question.
-
-### UI Authorisation Scopes
-
-Although, the developed authorisation mechanism can declaratively define authorisation scopes on the business model, it is often desired to have the user authorisation be associated with UI entry points. As always, first it is best to clarify what does it mean "UI entry point" as it may mean different things to different people.
-
-For the purpose of this discussion, a UI entry point is a UI element such as a menu item, link or a button that can be actioned by users, resulting in showing a new view. This is an important distinction -- "showing a new view". For example, there could be other buttons, but only those that lead to showing new views are considered to be "UI entry points".
-
-From the authorisation perspective, UI entry points do not represent demarcations for authorisation scopes. Instead, the views such as Entity Centres and Entity Masters that those UI entry points lead to, represent the resources, access to which should potentially require authorisation. Thus, the views can directly serve as authorisation scope demarcators by associating security tokens with them.
-
-There are two implementation aspects pertaining to UI authorisation scoping. One aspect has to do with the API for defining Web UI views, which now requires to support assignment of a security token.
-
-Another aspect has to do with the actual authorisation check of user requests against the defined authorisation scopes. Firstly, it is important to emphasise that unlike authorisation of method execution, UI scoping does not have a concept of nesting. For example, the user may be able to access work order module, which has its authorisation scope, but should not be able to access some of the sub-views via its menu. Those sub-view may have their own authorisation scopes. The absence of scoping actually simplifies the implementation.
-
-Secondly, each view in Web UI is a component that needs to be requested for by and loaded to the browser. The best implementation option is were upon making a request for loading a view, an associated with that view web resource would perform request authorisation before returning the requested view. If the request is not authorised then instead of returning an actual view, a stub-view with appropriate message advising user of the denied access should be returned. This way there would be no difference from the Web UI client perspective when accessing UI resources with or without an authorisation scope.
-
-_Note: loading of views as web components mostly happens automatically, and so if some view has been already loaded and registered, there is currently no way to unregister it without refreshing the whole client. For example, if a view with access denied message would be loaded in place of some Entity Master and access would be subsequently granted, the user would need to refresh their application in the browser._
-
+This is where dynamic authorisation scoping comes to play. The platform follows a very simple, yet very logical rule -- the top most authorisation scope wins. In the above case, there are two scopes. The top most is demarcated by `@Authorise(WorkOrderSave.class)` and the nested scope demarcated by `@Authorise(VehicleSave.class)`. Due to the fact that workshop users are authorised to enter the top most scope, they're automatically allowed to enter any nested scope without any restrictions. This ensures correct execution of the method in question.
