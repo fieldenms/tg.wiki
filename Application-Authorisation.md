@@ -1,6 +1,11 @@
+**Under review**
+The core principles for authorisation based on authorisation tokens and execution scoping function as per the original specification. However, the Web UI side is different. Instead of the original intent it now follows the same authorisation model as the domain model (i.e. authorisation tokens and execution scoping) in combination with menu visibility controls.
+
+Our work on the model-driven Web API (GraphQL) requires further enhancement to the authorisation model in order to allow property-based read control (property-based write control is supported) and the control of the data fetch depth (i.e. how deep a query should reach into the sub-properties of a root entity type).
+
 ## User Authorisation
 
-An application user -- a entity that could represent a human or some other information system, which has been identified an authentic, and all associated with such user requests are considered to be authenticated. All requests to the systems (with rare exception) are required to be authenticated. Most authenticated requests require to be authorised.
+An application user -- an entity that could represent a human or some other information system, which has been identified an authentic, and all associated with such user requests are considered to be authenticated. All requests to the systems (with rare exception) are required to be authenticated. Most authenticated requests require to be authorised.
 
 Due to the fact that any authenticated request is always associated with a user, any request authorisation boils down to ensuring that the associated with that request user is authorised to perform the requested function of the system.
 
@@ -21,7 +26,7 @@ The developed in TG authorisation model revolves around the idea of an authorisa
 
 TG security model consists of the  following elements and principles:
  * Security token -- this is analogous to a security string, but instead of a string, TG utilises types (classes) implementing interface `ISecurityToken`; this way there can be no mistake of using an non-existing "security string" -- the compiler would complain in case the specified token does not exist.
- * Authorisation model -- a model providing the logic for checking user's permission to invoke methods that are in scope of a certain security tokens; this model is instantiated at the application start up time via IoC and may vary depending of specific requirements; for example, there can be a model supporting database driven authorisation such as in T32 where all permissions are stored in the database, or it could be some LDAP-based mechanism.
+ * Authorisation model -- a model providing the logic for checking user's permission to invoke methods that are in scope of a certain security tokens; this model is instantiated at the application start up time via IoC and may vary depending on specific requirements; for example, there can be a model supporting database driven authorisation such as in T32 where all permissions are stored in the database, or it could be some LDAP-based mechanism.
  * Declarative security -- the developer declares a need for a method call to be authorised by annotating that method with annotation `Authorise`, which takes a security token class as its default parameter; the system automatically takes care of performing the actual authorisation upon method invocation based on the specified security token and the application specific authorisation model; the same security token can be used for annotating multiple methods effectively putting them into the same security zone.
  * Authorisation result caching -- if user authorisation of any particular security token was evaluated at least once, the authorisation result can be cached for making all subsequent authorisations of the same token a very fast process; such caching should have an eviction strategy in order not to prevent dynamic modification of permissions (e.g. a time based eviction strategy could be a good default option). 
 
