@@ -38,3 +38,8 @@ if (currentEntityInstanceOf(HierarchyEntry.class)) {
     entity.setKey(fetchById(currentEntity(HierarchyEntry.class).getId(), KEY));
 ...
 ```
+Other cases require fetching by keys that are known (`fetchByKey(property, keyValues)`):
+```java
+entity.setKey(fetchByKey(KEY, currentEntity(SynDocumentSheetModification.class).getDocument().getKey()));
+```
+Please note that `keyValues` parameter is last (swapped with `property` parameter).
