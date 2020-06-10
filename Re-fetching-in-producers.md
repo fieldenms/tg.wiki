@@ -20,3 +20,13 @@ But what happens when context contains persisted entity? This is where things ge
 Someone would argue that if properties graph is known then it is easier to not re-fetch instance if the graph is sufficient. Or even graph can be altered to make it sufficient. But that is not very reliable approach. The problem is that actions are added all over the place inside application and upper fetch models differ in each place. Also these models evolve and that could brake producer logic.
 
 Standartisation is very reasonable here and our answer to that is: *re-fetch everywhere*.
+
+## Utilities
+
+Lets define `entity` as the entity being produced. If there is a need to initialise `"document"` property in it from `ofMasterEntity().keyOfMasterEntity(Document.class)` then it should be made like this:
+
+```java
+entity.setDocument(refetch(ofMasterEntity().keyOfMasterEntity(Document.class), "document"));
+```
+
+`refetch` method will take care of getting the reader, taking appropriate fetch model for `"document"` property, and will correctly apply filtering. If for some reason the entity does not exist (which could be filtered out or deleted previously) it will throw an error and the toast will appear to the user preventing the entity to show in master.
