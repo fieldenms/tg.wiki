@@ -29,4 +29,12 @@ Lets define `entity` as the entity being produced. If there is a need to initial
 entity.setDocument(refetch(ofMasterEntity().keyOfMasterEntity(Document.class), "document"));
 ```
 
-`refetch` method will take care of getting the reader, taking appropriate fetch model for `"document"` property, and will correctly apply filtering. If for some reason the entity does not exist (which could be filtered out or deleted previously) it will throw an error and the toast will appear to the user preventing the entity to show in master.
+`refetch(instance, property)` method will take care of getting the reader, taking appropriate fetch model for `"document"` property, and will correctly apply filtering. If for some reason the entity does not exist (which could be filtered out or deleted previously) it will throw an error and the toast will appear to the user preventing the entity to show in master.
+
+There are cases where we know only ID. In these cases we use `fetchById(id, property)` method with similar signature:
+
+```java
+if (currentEntityInstanceOf(HierarchyEntry.class)) {
+    entity.setKey(fetchById(currentEntity(HierarchyEntry.class).getId(), KEY));
+...
+```
