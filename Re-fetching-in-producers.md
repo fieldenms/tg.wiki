@@ -1,3 +1,5 @@
+## Introduction
+
 There are several utilities in default producer to facilitate re-fetching / fetching of entity-typed values. They serve the following purposes:
 
 * Abstract out the need to get specific reader.
@@ -8,3 +10,13 @@ There are several utilities in default producer to facilitate re-fetching / fetc
 All these aspects can be handled as part of end-application code. This however leads to greater code base and less intuitive / comprehensible code. Also, since https://github.com/fieldenms/tg/issues/1107 every entity with known ID can be opened in master using URI. This requires end-application developer to carefully add filtering inside producers.
 
 It is recommended to use these utilities to abstract out these important aspects and thus simplify the code.
+
+## Why re-fetching is even important?
+
+Producer context contains some entity in itself. Imagine situation where this entity is not [yet] persisted. In this case re-fetching is not needed and subproperties of this entity [or the entity itself] can be used for constructing new entity backed by the producer.
+
+But what happens when context contains persisted entity? This is where things get complicated. It is not easy to know properties graph for this entity that are fetched (or otherwise proxied). In this case we can re-fetch the instance to know for sure that all the necessary information is present inside it.
+
+Someone would argue that if properties graph is known then it is easier to not re-fetch instance if the graph is sufficient. Or even graph can be altered to make it sufficient. But that is not very reliable approach. The problem is that actions are added all over the place inside application and upper fetch models differ in each place. Also these models evolve and that could brake producer logic.
+
+Standartisation is very reasonable here and our answer to that is: *re-fetch everywhere*.
