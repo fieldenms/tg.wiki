@@ -23,6 +23,8 @@ Standartisation is very reasonable here and our answer to that is: *re-fetch eve
 
 ## Utilities
 
+### Fetching of producer entity's properties
+
 Lets define `entity` as the entity being produced. If there is a need to initialise `"document"` property in it from `ofMasterEntity().keyOfMasterEntity(Document.class)` then it should be made like this:
 
 ```java
@@ -43,3 +45,23 @@ Other cases require fetching by keys that are known (`fetchByKey(property, keyVa
 entity.setKey(fetchByKey(KEY, currentEntity(SynDocumentSheetModification.class).getDocument().getKey()));
 ```
 Please note that `keyValues` parameter is last (swapped with `property` parameter).
+
+### Fetching of custom data for validation or other purposes
+
+There is utility method with custom fetch model for that (`fetchById(id, fetchModel)`):
+
+```java
+final WorkActivityExpendable workActivityExpendable = fetchById(masterEntity.getNextExpendableId(), fetch(WorkActivityExpendable.class).with("inventoryPart", "quantityRequired", "quantityExpended").fetchModel());
+... // workActivityExpendable to be used in terms of the above very specific fetch model
+```
+
+### Properties fetching for new entity that is carying in producer entity
+
+Frequently we use producer entity as a carrier for new instance we produce. For example `OpenWorkActivityMasterAction` carries new `WorkActivity` instance in its `"key"` property. In that case we cannot use `refetch(instance, property)` -- `OpenWorkActivityMasterAction.property` fetch model will be used, but we need `WorkActivity.property` fetch model instead. For that reason `refetch(instance, property, entityType)` was added:
+
+```java
+final WorkActivity newWa = new_(WorkActivity.class);
+newWa.setWaType(refetch(masterEntity.getWaType(), "waType", WorkActivity.class));
+...
+entity.setKey(newWa);
+```
