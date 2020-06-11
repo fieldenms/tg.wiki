@@ -1,25 +1,25 @@
 ## Introduction
 
-There are several utilities in default producer to facilitate re-fetching / fetching of entity-typed values. They serve the following purposes:
+There are several utilities in default producer to facilitate fetching / re-fetching of entity-typed values. They serve to following purposes:
 
 * Abstract out the need to get specific reader.
-* Abstract out the need to get property's fetch model.
+* Abstract out the need to get fetch model.
 * Automate handling of not-found entity instances (throw error result).
 * Employ filtering.
 
-All these aspects can be handled as part of end-application code. This however leads to greater code base and less intuitive / comprehensible code. Also, since https://github.com/fieldenms/tg/issues/1107 every entity with known ID can be opened in master using URI. This requires end-application developer to carefully add filtering inside producers.
+All these aspects can be handled as part of end-application code. This however leads to greater code base and less intuitive / comprehensible code. Also, since https://github.com/fieldenms/tg/issues/1107 every entity with known ID can be opened in entity master using URI. This requires end-application developer to carefully turn on domain-driven filtering inside producers.
 
 It is recommended to use these utilities to abstract out these important aspects and thus simplify the code.
 
 ## Why re-fetching is even important?
 
-Producer context contains some entity in itself. Imagine situation where this entity is not [yet] persisted. In this case re-fetching is not needed and subproperties of this entity [or the entity itself] can be used for constructing new entity backed by the producer.
+Lets say producer context contains some entity inside. Imagine situation where this entity is not [yet] persisted. In this case re-fetching is not needed and subproperties of this entity [or the entity itself] can be used for constructing new entity backed by the producer. This case is rare.
 
-But what happens when context contains persisted entity? This is where things get complicated. It is not easy to know properties graph for this entity that are fetched (or otherwise proxied). In this case we can re-fetch the instance to know for sure that all the necessary information is present inside it.
+But what happens when context contains persisted entity? This is where things get complicated. It is not easy to know _fetched properties'_ graph for this entity (all other properties are _proxied_). In this case we can re-fetch the instance to know for sure that all necessary information is present.
 
-Someone would argue that if properties graph is known then it is easier to not re-fetch instance if the graph is sufficient. Or even graph can be altered to make it sufficient. But that is not very reliable approach. The problem is that actions are added all over the place inside application and upper fetch models differ in each place. Also these models evolve and that could brake producer logic.
+Someone would argue that if _fetched properties'_ graph is known then it is easier not to re-fetch instance if the graph is sufficient. Or even graph can be altered to make it sufficient. But that is not very reliable approach. The problem is that actions are added all over the place inside end-application and upper fetch models differ in each place. Also these models evolve and that could break producer logic.
 
-Standartisation is very reasonable here and our answer to that is: *re-fetch everywhere*.
+Standartisation is very reasonable here and our answer to that is: **re-fetch everywhere**.
 
 ## Utilities
 
