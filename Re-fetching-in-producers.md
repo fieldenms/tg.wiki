@@ -25,13 +25,13 @@ Standartisation is very reasonable here and our answer to that is: **re-fetch ev
 
 ### Fetching of producer entity's properties
 
-Lets define `entity` as the entity being produced. If there is a need to initialise `"document"` property in it from `ofMasterEntity().keyOfMasterEntity(Document.class)` then it should be made like this:
+Lets define `entity` as the entity being produced. If there is a need to initialise `"document"` property in it from `masterEntity(Document.class)` then it should be made like this:
 
 ```java
-entity.setDocument(refetch(ofMasterEntity().keyOfMasterEntity(Document.class), "document"));
+entity.setDocument(refetch(masterEntity(Document.class), "document"));
 ```
 
-`refetch(instance, property)` method will take care of getting the reader, taking appropriate fetch model for `"document"` property, and will correctly apply filtering. If for some reason the entity does not exist (which could be filtered out or deleted previously) it will throw an error and the toast will appear to the user preventing the entity to show in master.
+`refetch(instance, property)` method will take care of getting the reader, taking appropriate fetch model for `"document"` property, and will correctly apply filtering. If for some reason the entity does not exist (filtered out or deleted previously) it will throw an error and the toast will appear to the user also preventing the entity to show in entity master.
 
 There are cases where we know only ID. In these cases we use `fetchById(id, property)` method with similar signature:
 
@@ -40,22 +40,22 @@ if (currentEntityInstanceOf(HierarchyEntry.class)) {
     entity.setKey(fetchById(currentEntity(HierarchyEntry.class).getId(), KEY));
 ...
 ```
-Other cases require fetching by keys that are known (`fetchByKey(property, keyValues)`):
+Other cases require fetching by known `keyValues` (`fetchByKey(property, ...keyValues)`):
 ```java
 entity.setKey(fetchByKey(KEY, currentEntity(SynDocumentSheetModification.class).getDocument().getKey()));
 ```
-Please note that `keyValues` parameter is last (swapped with `property` parameter).
+Please note that `keyValues` argument is last (swapped with `property` parameter) -- that's because it supports variable number of values.
 
 ### Fetching of producer entity itself (one-to-one association)
 
 `refetchInstrumentedEntityById(id)` fetches the producer entity itself. This is useful for one-to-one associations under compound master's secondary menu item:
 
 ```java
-    protected WaCostDetails provideDefaultValues(final WaCostDetails entityIn) {
-        if (keyOfMasterEntityInstanceOf(WorkActivity.class)) {
-            return refetchInstrumentedEntityById(keyOfMasterEntity(WorkActivity.class).getId());
-        } else {
-...
+protected WaCostDetails provideDefaultValues(final WaCostDetails entityIn) {
+    if (keyOfMasterEntityInstanceOf(WorkActivity.class)) {
+        return refetchInstrumentedEntityById(keyOfMasterEntity(WorkActivity.class).getId());
+    } else {
+    ...
 ```
 
 ### Fetching of custom data for validation or other purposes
@@ -78,7 +78,7 @@ newWa.setWaType(refetch(masterEntity.getWaType(), "waType", WorkActivity.class))
 entity.setKey(newWa);
 ```
 
-`fetchByKey(property, entityType, keyValues)` variant also exists and proven to be useful:
+`fetchByKey(property, entityType, ...keyValues)` variant also exists and proven to be useful:
 ```java
 final WorkActivity newWa = new_(WorkActivity.class);
 ...
