@@ -46,6 +46,18 @@ entity.setKey(fetchByKey(KEY, currentEntity(SynDocumentSheetModification.class).
 ```
 Please note that `keyValues` parameter is last (swapped with `property` parameter).
 
+### Fetching of producer entity itself (one-to-one association)
+
+`refetchInstrumentedEntityById(id)` fetches the producer entity itself. This is useful for one-to-one associations under compound master's secondary menu item:
+
+```java
+    protected WaCostDetails provideDefaultValues(final WaCostDetails entityIn) {
+        if (keyOfMasterEntityInstanceOf(WorkActivity.class)) {
+            return refetchInstrumentedEntityById(keyOfMasterEntity(WorkActivity.class).getId());
+        } else {
+...
+```
+
 ### Fetching of custom data for validation or other purposes
 
 There is utility method with custom fetch model for that (`fetchById(id, fetchModel)`):
@@ -55,7 +67,7 @@ final WorkActivityExpendable workActivityExpendable = fetchById(masterEntity.get
 ... // workActivityExpendable to be used in terms of the above very specific fetch model
 ```
 
-### Properties fetching for new entity that is carying in producer entity
+### Properties fetching for new entity that is carrying in producer entity
 
 Frequently we use producer entity as a carrier for new instance we produce. For example `OpenWorkActivityMasterAction` carries new `WorkActivity` instance in its `"key"` property. In that case we cannot use `refetch(instance, property)` -- `OpenWorkActivityMasterAction.property` fetch model will be used, but we need `WorkActivity.property` fetch model instead. For that reason `refetch(instance, property, entityType)` was added:
 
@@ -73,3 +85,23 @@ final WorkActivity newWa = new_(WorkActivity.class);
 newWa.setLocationSubsystem(fetchByKey("locationSubsystem", WorkActivity.class, masterEntity.getLocation(), masterEntity.getSubsystem()));
 entity.setKey(newWa);
 ```
+
+Even greater attempt was made to simplify major cases for creating new instance and setting one / two properties into it. Consider following example:
+
+```java
+...
+        } else if (keyOfMasterEntityInstanceOf(Equipment.class)) {
+            // '+' action on Equipment embedded centre on Equipment compound master
+            entity.setKey(create(new_(Equipment.class)).apply("major", keyOfMasterEntity(Equipment.class)));
+            return entity;
+        } else if (keyOfMasterEntityInstanceOf(LocationSubsystem.class)) {
+            // '+' action on Equipment embedded centre on LocationSubsystem compound master
+            entity.setKey(create(new_(Equipment.class)).apply("locationSubsystem", keyOfMasterEntity(LocationSubsystem.class)));
+...
+```
+Here `new_(Equipment.class)` is the same as `co(Equipment.class).new_()` (just a little bit shorter). And `create(newEntity)` method gives ability to "apply" some raw (not re-fetched) value from the context. The method does three things:
+* re-fetches the value internally and sets it into `newEntity`;
+* throws validation error on property (if any);
+* makes property not-editable.
+
+There is also `create2(newEntity)` variant to be able to chain two `.apply(..., ...)` invocations.
