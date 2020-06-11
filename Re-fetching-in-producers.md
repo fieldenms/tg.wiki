@@ -65,3 +65,11 @@ newWa.setWaType(refetch(masterEntity.getWaType(), "waType", WorkActivity.class))
 ...
 entity.setKey(newWa);
 ```
+
+`fetchByKey(property, entityType, keyValues)` variant also exists and proven to be useful:
+```java
+final WorkActivity newWa = new_(WorkActivity.class);
+...
+newWa.setLocationSubsystem(fetchByKey("locationSubsystem", WorkActivity.class, masterEntity.getLocation(), masterEntity.getSubsystem()));
+entity.setKey(newWa);
+```
