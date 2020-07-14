@@ -1,4 +1,4 @@
-### Master / Selection Criteria:
+### Master / Selection Criteria
 * `setEditorValue4PropertyFromConcreteValue(propName, value)` -- converts `value` to editor representation (full value => binding value => string value) and sets it into corresponding editor with subsequent validation request initiation.
 
 _Examples:_ `TimesheetWebUiCommons.createCentre, StandardActions.mkAddNewAndAssignPropAction (DeliveryLocationWebUiConfig.createMaster, SupplierWebUiConfig.createSupplierMaster)`
@@ -12,3 +12,6 @@ _Examples:_ `AttachmentCommons.mkUploadAttachmentPropertyActionOnMaster, ImportW
 ### Editor
 * `assignConcreteValue`
 * `assignValue`
+
+### Action
+* `modifyFunctionalEntity` -- stub desc
