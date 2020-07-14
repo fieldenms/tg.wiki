@@ -1,1 +1,2 @@
-`setEditorValue4PropertyFromConcreteValue`
+Master / Selection Criteria:
+`setEditorValue4PropertyFromConcreteValue(propName, value)` -- converts `value` to binding representation and sets into corresponding editor with validation request initiation.
