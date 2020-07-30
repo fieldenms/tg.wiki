@@ -12,5 +12,5 @@ _Examples:_ `AttachmentCommons.mkUploadAttachmentPropertyActionOnMaster, ImportW
 * `assignValue`
 
 ### Action (tg-ui-action)
-* `modifyFunctionalEntity(actionMaster._currBindingEntity, actionMaster, action)` -- custom side-effectful callback to employ changing of functional binding entity (set it into `action` in `IPreAction` implementations); most likely to be used in conjunction with:
+* `modifyFunctionalEntity(actionMaster._currBindingEntity, actionMaster, action)` -- custom side-effectful callback to employ changing of functional binding entity after retrieval but before saving; set it into `action` in `IPreAction` implementations; most likely to be used in conjunction with:
 * `entity.setAndRegisterPropertyTouch` -- sets property value and registers it in ordered list of entity changes
