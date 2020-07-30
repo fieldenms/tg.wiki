@@ -21,7 +21,7 @@ The following steps are required:
 3. Register the certificate as trusted with the operating system.
 
 ## Generate public/private keys and a self-signed certificate
-This step involves the use of `openssl`, which needs to be installed if it isn't to proceed with this step.
+This step involves the use of `openssl`, which needs to be installed if it isn't to proceed with this step. For Windows OS `openssl` can be downloaded from [here](https://slproweb.com/products/Win32OpenSSL.html), there is also available version for `Win64`.
 
 In the past Chrome was looking at "commonName" of the certificate to match the domain name and the certificate in use. Since some version (58?) this has changed to look at the certificate's extension "subjectAltName", but the fact of that change is not properly disseminated. Therefore, certificate generation needs to take this into account.
 
