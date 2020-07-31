@@ -108,7 +108,7 @@ This folder should contain three files:
 
 #### Adjusting `haproxy.cfg`
 As mentioned earlier, it is assumed that domain `tgdev.com` is used for running TG applications locally.
-This means that file `application.propeties` for TG applications has entry `web.domain=tgdev.com` and file `/etc/hosts` contains a mapping between this domain name and the local IP address (e.g. `192.168.1.43	tgdev.com`).
+This means that file `application.propeties` for TG applications has entry `web.domain=tgdev.com` and file `/etc/hosts` contains a mapping between this domain name and the local IP address (e.g. `192.168.1.43	tgdev.com`). In case of Windows PC and docker toolbox `/etc/hosts` entry for `tgdev.com` should look like this: `192.168.99.100	tgdev.com`, where `192.168.99.100` is a default ip for Linux VM on which docker toolbox runs docker.
 Let's also assume that file `application.propeties` has ports specified as `8091`:
 ```
 port.listen=8091
