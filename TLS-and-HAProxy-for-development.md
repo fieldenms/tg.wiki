@@ -87,6 +87,14 @@ type localhost.pem localhost.key >> haproxy.pem
 
 All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh).
 
+## Installing docker for windows
+
+There are two available options to install docker for windows:
+
+* Install Docker Toolbox. This is the only option for older windows versions. Installing docker toolbox will require slightly different `etc/host` configuration that is discussed in **Adjusting `haproxy.cfg`**. Please follow [this](https://docs.docker.com/toolbox/toolbox_install_windows/) instruction to install it.
+* Install Docker Desktop. This is an option for `Windows 10 64-bit: Pro, Enterprise, or Education (Build 16299 or later)`. This option might have some issues running applications on 80 port, this will be discussed in **Adjusting `start_haproxy.sh`** section. Please follow [this](https://docs.docker.com/docker-for-windows/install/) instructions to install Docker Desktop for windows
+
+
 ## Installing and configuring HAProxy
 HAProxy version 1.9.8 is assumed. Installing HAProxy with Docker is a breeze by running:
 ```
