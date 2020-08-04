@@ -85,7 +85,7 @@ And for Windows PC:
 type localhost.pem localhost.key >> haproxy.pem
 ```
 
-All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh) for UNIX-based operating systems and [this](https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/local-cert-gen-scripts/genkey.bat) for Windows machines.
+All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh) for UNIX-based operating systems and [this](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.bat) for Windows machines.
 
 ## Installing docker for windows
 
@@ -105,7 +105,7 @@ This folder should contain three files:
 1. `haproxy.pem`, which was generated in the previous step.
 2. `haproxy.cfg`, which a configuration file for HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/haproxy.cfg); requires some changes for local use.
 3. `start_haproxy.sh`, which is a script to start/restart HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/start_haproxy.sh); requires some changes for local use.
-4. `start_haproxy.bat`, which is a script to start/restart HAProxy on Windows PC and can be downloaded from [here](https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/haproxy/start_haproxy.bat); requires some changes for local use.
+4. `start_haproxy.bat`, which is a script to start/restart HAProxy on Windows PC and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/start_haproxy.bat); requires some changes for local use.
 
 #### Adjusting `haproxy.cfg`
 As mentioned earlier, it is assumed that domain `tgdev.com` is used for running TG applications locally.
@@ -161,7 +161,7 @@ docker run -d ^
            -v /c/Users/username/haproxy:/usr/local/etc/haproxy:ro^
            haproxy:1.9.8
 ```
-Also separate `start_haproxy.bat` file is provided [here](https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/haproxy/start_haproxy.bat)
+Also separate `start_haproxy.bat` file is provided [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/start_haproxy.bat)
 
 Please note also the use of option `--restart=always`. It means that HAProxy will be started automatically upon crashes and Docker or computer restarts. Remove this option if it is preferred to start/stop HAProxy manually. For more details refer Docker [documentation](https://docs.docker.com/config/containers/start-containers-automatically/).
 
@@ -171,7 +171,7 @@ And as the last step, make the script executable by running `chmod +x start_hapr
 
 When running haproxy via Docker Desktop the error might happen. The error is in the screenshot in the red rectangle.
 
-![Port bind Error](https://github.com/fieldenms/tg/blob/Issue-%231580/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/14-cmd_fail.png)
+![Port bind Error](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/14-cmd_fail.png)
 
 There are two possible solutions:
 
@@ -188,7 +188,7 @@ There are two possible solutions:
 
 When first time running `haproxy` you should share it with Docker Desktop. After that you can stop, start or restart it using GUI like on the picture below
 
-![Docker Desktop](https://github.com/fieldenms/tg/blob/Issue-%231580/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/15-docker_desktop.png).
+![Docker Desktop](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/15-docker_desktop.png).
 
 `--restart=always` option will start `haproxy` when docker starts. Docker Desktop will be added to autostart by default. For Docker Toolbox it is required to provide additional configurations to make it start on PC startup. The next batch commands should be added to autostart folder:
 
@@ -202,7 +202,7 @@ docker run -d ^
             haproxy:1.9.8
 ```
 
-The batch file is [here](https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/haproxy/autostart_haproxy.bat)
+The batch file is [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/autostart_haproxy.bat)
 
 ## Register the certificate as trusted with the operating system
 
