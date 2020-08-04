@@ -105,6 +105,7 @@ This folder should contain three files:
 1. `haproxy.pem`, which was generated in the previous step.
 2. `haproxy.cfg`, which a configuration file for HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/haproxy.cfg); requires some changes for local use.
 3. `start_haproxy.sh`, which is a script to start/restart HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/start_haproxy.sh); requires some changes for local use.
+4. `start_haproxy.bat`, which is a script to start/restart HAProxy on Windows PC and can be downloaded from [here](https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/haproxy/start_haproxy.bat); requires some changes for local use.
 
 #### Adjusting `haproxy.cfg`
 As mentioned earlier, it is assumed that domain `tgdev.com` is used for running TG applications locally.
