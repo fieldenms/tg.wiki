@@ -85,7 +85,7 @@ And for Windows PC:
 type localhost.pem localhost.key >> haproxy.pem
 ```
 
-All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh).
+All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh) for UNIX-based operating systems and [this]([]) for Windows machines.
 
 ## Installing docker for windows
 
@@ -132,6 +132,16 @@ docker run -d \
            -v <local haproxy config directory>:/usr/local/etc/haproxy:ro \
            haproxy:1.9.8
 ```
+And for windows:
+
+```
+docker run -d ^
+           -p 80:80 -p 443:443 -p 9000:9000^
+           --restart=always^
+           --name haproxy^
+           -v <local haproxy config directory>:/usr/local/etc/haproxy:ro^
+           haproxy:1.9.8
+```
 Line `-v <local haproxy config directory>:/usr/local/etc/haproxy:ro \` is of interest. Its part `<local haproxy config directory>` needs to be changed to the path where all three of the files mentioned above are located. Let's say this is directory `/home/username/haproxy`, and so `start_haproxy.sh` should be changed to reflect this:
 ```
 docker run -d \
@@ -141,9 +151,37 @@ docker run -d \
            -v /home/username/haproxy:/usr/local/etc/haproxy:ro \
            haproxy:1.9.8
 ```
+Docker toolbox or Docker desktop will run `haproxy` on separate VM in that case the question might rise: "What value should be for`<local haproxy config directory>`. Let's assume that the directory for `haproxy` config file was created in `C:\Users\username\haproxy\` in that case `<local haproxy config directory>` will be `/c/Users/username/haproxy`, so the previous script for windows should look like this:
+```
+docker run -d ^
+           -p 80:80 -p 443:443 -p 9000:9000^
+           --restart=always^
+           --name haproxy^
+           -v /c/Users/username/haproxy:/usr/local/etc/haproxy:ro^
+           haproxy:1.9.8
+```
+Also separate `start_haproxy.bat` file is provided [here]([])
+
 Please note also the use of option `--restart=always`. It means that HAProxy will be started automatically upon crashes and Docker or computer restarts. Remove this option if it is preferred to start/stop HAProxy manually. For more details refer Docker [documentation](https://docs.docker.com/config/containers/start-containers-automatically/).
 
 And as the last step, make the script executable by running `chmod +x start_haproxy.sh`.
+
+#Note on running `haproxy` with Docker Desktop
+
+When running haproxy via Docker Desktop the error might happen. The error is in the screenshot in the red rectangle.
+![Port bind Error](https://github.com/fieldenms/tg/blob/develop/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/cmd_fail.png)
+There are two possible solutions:
+
+* As it can be seen from screenshot the problem is port `80` which for some reasons can not be accessed. In that case the this port can be changed run script should look like this:
+ ```
+ docker run -d ^
+            -p 8080:80 -p 443:443 -p 9000:9000^
+            --restart=always^
+            --name haproxy^
+            -v /c/Users/username/haproxy:/usr/local/etc/haproxy:ro^
+            haproxy:1.9.8
+ ```
+* The another solution requires to find the other application that listens port `80` which makes it inaccessible for Docker. It might be another web server or IIS etc. `netstat -aon |find ":80"` will help to find `PID` of application that does it. It could be a case when `PID` of application is `4` which is the `SYSTEM`.  
 
 ## Register the certificate as trusted with the operating system
 
