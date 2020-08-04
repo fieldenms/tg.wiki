@@ -92,7 +92,7 @@ All of these steps have been organised as a [single script](https://github.com/f
 There are two available options to install docker for windows:
 
 * Install Docker Toolbox. This is the only option for older windows versions. Installing docker toolbox will require slightly different `etc/host` configuration that is discussed in **Adjusting `haproxy.cfg`**. Please follow [this](https://docs.docker.com/toolbox/toolbox_install_windows/) instruction to install it.
-* Install Docker Desktop. This is an option for `Windows 10 64-bit: Pro, Enterprise, or Education (Build 16299 or later)`. This option might have some issues running applications on 80 port, this will be discussed in **Adjusting `start_haproxy.sh`** section. Please follow [this](https://docs.docker.com/docker-for-windows/install/) instructions to install Docker Desktop for windows
+* Install Docker Desktop. This is an option for `Windows 10 64-bit: Pro, Enterprise, or Education (Build 16299 or later)`. This option might have some issues running applications on 80 port, this will be discussed in **Adjusting `start_haproxy.sh` or `start_haproxy.bat`** section. Please follow [this](https://docs.docker.com/docker-for-windows/install/) instructions to install Docker Desktop for windows
 
 
 ## Installing and configuring HAProxy
@@ -100,7 +100,7 @@ HAProxy version 1.9.8 is assumed. Installing HAProxy with Docker is a breeze by 
 ```
 docker pull haproxy:1.9.8
 ```
-For convenience, it is best to create a separate directory to contain HAProxy configuration files and a startup script to start/restart it. Let's say this directory is `/Users/username/haproxy` (macOS) or `/home/username/haproxy` (Ubuntu).
+For convenience, it is best to create a separate directory to contain HAProxy configuration files and a startup script to start/restart it. Let's say this directory is `/Users/username/haproxy` (macOS) or `/home/username/haproxy` (Ubuntu) or `C:\Users\username\haproxy` (Windows).
 This folder should contain three files:
 1. `haproxy.pem`, which was generated in the previous step.
 2. `haproxy.cfg`, which a configuration file for HAProxy and can be downloaded from [here](https://github.com/fieldenms/tg/blob/develop/dev-misc/haproxy/haproxy.cfg); requires some changes for local use.
@@ -121,7 +121,7 @@ The port as well as the local IP address need to be specified on line 104 of `ha
 
 This is pretty much all that needs to be adjusted in `haproxy.cfg`.
 
-### Adjusting `start_haproxy.sh`
+### Adjusting `start_haproxy.sh` or `start_haproxy.bat`
 
 The startup script contains the command to run HAProxy, which needs to include a mapping between the directory where HAProxy configuration lives locally and inside the running Docker container. Here is an excerpt from the referenced shell script:
 
@@ -161,19 +161,21 @@ docker run -d ^
            -v /c/Users/username/haproxy:/usr/local/etc/haproxy:ro^
            haproxy:1.9.8
 ```
-Also separate `start_haproxy.bat` file is provided [here]([])
+Also separate `start_haproxy.bat` file is provided [here](https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/haproxy/start_haproxy.bat)
 
 Please note also the use of option `--restart=always`. It means that HAProxy will be started automatically upon crashes and Docker or computer restarts. Remove this option if it is preferred to start/stop HAProxy manually. For more details refer Docker [documentation](https://docs.docker.com/config/containers/start-containers-automatically/).
 
 And as the last step, make the script executable by running `chmod +x start_haproxy.sh`.
 
-#Note on running `haproxy` with Docker Desktop
+### Note on running `haproxy` with Docker Desktop
 
 When running haproxy via Docker Desktop the error might happen. The error is in the screenshot in the red rectangle.
+
 ![Port bind Error](https://github.com/fieldenms/tg/blob/Issue-%231580/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/14-cmd_fail.png)
+
 There are two possible solutions:
 
-* As it can be seen from screenshot the problem is port `80` which for some reasons can not be accessed. In that case the this port can be changed run script should look like this:
+* As it can be seen from screenshot the problem is port `80` which for some reasons can not be accessed. In that case this port can be changed and `haproxy` run script should look like this:
  ```
  docker run -d ^
             -p 8080:80 -p 443:443 -p 9000:9000^
@@ -182,13 +184,13 @@ There are two possible solutions:
             -v /c/Users/username/haproxy:/usr/local/etc/haproxy:ro^
             haproxy:1.9.8
  ```
-* The another solution requires to find the other application that listens port `80` which makes it inaccessible for Docker. It might be another web server or IIS etc. `netstat -aon |find ":80"` will help to find `PID` of application that does it. It could be a case when `PID` of application is `4` which is the `SYSTEM`, then you may turn it off [this post](https://superuser.com/questions/352017/pid4-using-port-80) will tell you how to do  that. But it might be a bit dangerous as it requires to edit register.
+* The another solution requires to find the application that listens port `80` which makes it inaccessible for Docker. It might be another web server or IIS etc. `netstat -aon |find ":80"` will help to find `PID` of application that does it. It could be a case when `PID` of application is `4` which is the `SYSTEM`, then you may turn it off [this post](https://superuser.com/questions/352017/pid4-using-port-80) describes how to do that. But it might be a bit dangerous as it requires to edit register.
 
-When first time running haproxy you should share it with Docker Desktop. After that you can stop, start or restart it using GUI like on the picture below
+When first time running `haproxy` you should share it with Docker Desktop. After that you can stop, start or restart it using GUI like on the picture below
 
 ![Docker Desktop](https://github.com/fieldenms/tg/blob/Issue-%231580/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/15-docker_desktop.png).
 
-`--restart=always` option will start when docker starts. Docker Desktop will be added to autostart by default. For Docker Toolbox it is required to provide additional configurations to make it start on startup. The next batch commands should be added to autostart folder:
+`--restart=always` option will start `haproxy` when docker starts. Docker Desktop will be added to autostart by default. For Docker Toolbox it is required to provide additional configurations to make it start on PC startup. The next batch commands should be added to autostart folder:
 
 ```
 docker-machine start default
@@ -200,7 +202,7 @@ docker run -d ^
             haproxy:1.9.8
 ```
 
-The batch file is [here]([])
+The batch file is [here](https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/haproxy/autostart_haproxy.bat)
 
 ## Register the certificate as trusted with the operating system
 
