@@ -169,7 +169,7 @@ And as the last step, make the script executable by running `chmod +x start_hapr
 #Note on running `haproxy` with Docker Desktop
 
 When running haproxy via Docker Desktop the error might happen. The error is in the screenshot in the red rectangle.
-![Port bind Error](https://github.com/fieldenms/tg/blob/Issue-#1580/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/cmd_fail.png)
+![Port bind Error](https://github.com/fieldenms/tg/blob/Issue-%231580/platform-doc/images-for-wikis/TLS%20and%20HAProxy%20for%20development/cmd_fail.png)
 There are two possible solutions:
 
 * As it can be seen from screenshot the problem is port `80` which for some reasons can not be accessed. In that case the this port can be changed run script should look like this:
