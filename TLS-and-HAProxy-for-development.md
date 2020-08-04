@@ -85,7 +85,7 @@ And for Windows PC:
 type localhost.pem localhost.key >> haproxy.pem
 ```
 
-All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh) for UNIX-based operating systems and [this]([]) for Windows machines.
+All of these steps have been organised as a [single script](https://github.com/fieldenms/tg/blob/develop/dev-misc/local-cert-gen-scripts/genkey.sh) for UNIX-based operating systems and [this]([https://github.com/fieldenms/tg/blob/Issue-%231580/dev-misc/local-cert-gen-scripts/genkey.bat]) for Windows machines.
 
 ## Installing docker for windows
 
