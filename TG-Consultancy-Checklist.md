@@ -99,7 +99,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    * If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
 
-1. Run all unit tests for the project in, which you are working.  Ideally the unit tests should be run against the same database type as the production deployment (e.g. TTGAMS unit tests should be run against a MSSQL database; tgpsa unit tests should be run against a PostgreSQL database).  This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+1. (Not TTGAMS) Run all unit tests for the project in, which you are working.  Ideally the unit tests should be run against the same database type as the production deployment (e.g. TTGAMS unit tests should be run against a MSSQL database; tgpsa unit tests should be run against a PostgreSQL database).  This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+
+   * Note that TTGAMS tests have been recorded as taking about 1.5 hours to run.  In general it has been advised to let Jenkins' auto-running of tests when your branch is merged into `develop` take care of testing, unless you are going to perform changes likely to break a number of tests (or perhaps have a second workstation where tests can be run in parallel).
 
    * If there are any unexpected errors and you have not already done so, try merging changes from the develop (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
@@ -600,7 +602,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
-1. Run all unit tests for the project in, which you are working. **Ensure they all pass.**
+1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests for the project in, which you are working. **Ensure they all pass.**
 
    _At this stage it should be the case that the work you have done is successful in and of itself._
 
@@ -618,7 +620,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    * Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
-1. Run all unit tests again. **Ensure they all pass.**
+1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests again. **Ensure they all pass.**
 
    * If any do not pass, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
@@ -652,7 +654,7 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
-1. Run all unit tests for the project (e.g. `mvn clean test`) - ensure all tests pass.
+1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests for the project (e.g. `mvn clean test`) - ensure all tests pass.
 
 1. Run the application and check, front end, whether it seems that the fundamental requirements in the issue have been addressed.
 
