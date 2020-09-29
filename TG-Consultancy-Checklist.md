@@ -139,7 +139,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Check that any `@Title(value = "Actual Property Title", desc = "Desc")` have been normalised (i.e. the "desc =" bit removed).
 
-      1. `@EntityTitle` is *not* necessary in the following situations:
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@EntityTitle` is *not* necessary in the following situations:
 
          ```java
          @EntityTitle("Supplier")
@@ -159,7 +159,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          public class GlTransaction extends ...
          ```
 
-      1. `@Title` is *not* necessary in the following situations:
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@Title` is *not* necessary in the following situations:
 
          ```java
          @IsProperty
