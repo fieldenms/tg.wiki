@@ -1,5 +1,5 @@
-This page describes some possible types of actions that can be perform and how to achieve them.
-Here you will learn how to create, add and customize action in different places such as on the standalone or embedded centre, or as tile on main menu. Learn how to created different types of actions: primary, secondary and property action. 
+This page describes some possible types of actions that can be performed and how to achieve them.
+Here you will learn how to create, add and customize action in different places such as on the standalone or embedded centre, or as a tile on the main menu. Learn how to create different types of actions: primary, secondary and property action. 
 
 1. [Actions Overview](#actions-overview)
 2. [Front Actions](#front-actions)
@@ -12,14 +12,14 @@ Here you will learn how to create, add and customize action in different places 
 # Actions Overview
 In TG-based application actions can be located in different places. Actions can be standard or custom.
 
-**Standard functions** include: creation of new instance of entity, editing of existing instance, deletion of existing instance, export of selected entities.
+**Standard functions** include: creation of a new instance of an entity, editing of an existing instance, deletion of an existing instance, export of selected entities.
 
-More complex functionality requires creation of the **Custom functions**.
-For example, CopyWorkActivityAction - will create copy of work activity and also will link same documents and attachments if user chooses this options; JobPackAction - functional entity that will create for selected work activities a JobPack jasper reports, combine them into one PDF file and will open it for the user to review and print if necessary. 
+More complex functionality requires the creation of **Custom functions**.
+For example, CopyWorkActivityAction - will create a copy of work activity and also will link same documents and attachments if a user chooses this options; JobPackAction - functional entity that will create for selected work activities a JobPack jasper reports, combine them into one PDF file and will open it for the user to review and print if necessary. 
 
 
 ### Entity New Action
-The different approach should be used when adding new action depending on the place it is called from: standalone or embedded centre and what entity master would be evoked: simple or compound. `StandardActions` should be used if action is placed on the standalone centre and utility class `Compound` for embedded centre.
+The different approach should be used when adding new action depending on the place it is called from: standalone or embedded centre and what entity master would be evoked: simple or compound. `StandardActions` should be used if action is placed on the standalone centre and utility class `Compound` for the embedded centre.
 
 1. To add new entity (that has simple master used for data population) from standalone centre `StandardActions.NEW_ACTION.mkAction(EntityTypeName.class);` should be used. 
 
@@ -34,10 +34,10 @@ It also can be customized by using `mkActionWithIcon` and `mkActionWithPreAction
 4. To add new entity (that has compound master used for data population) from embedded centre `Compound.openNewWithMaster(OpenEntityTypeMasterAction.class, "icon-name","Short desc", "Long desc", MASTER_DIM);` should be used.
 
 ### Entity Edit Action
-Similar approach should be used when adding edit action.
+A similar approach should be used when adding edit action.
 1. `StandardActions.EDIT_ACTION.mkAction(EntityTypeName.class);` should be used for entities with simple master.
 2. `Compound.openEdit(OpenEntityTypeNameMasterAction.class, "Short desc", "Long desc", MASTER_DIM);` should be used for entities with compound master.
-3. For sequential editing of few entities with simple master `StandardActions.SEQUENTIAL_EDIT_ACTION.mkAction(EntityTypeName.class);` should be used. Default icon for editing is represented as pencil icon, but this can be customized.
+3. For sequential editing of few entities with simple master `StandardActions.SEQUENTIAL_EDIT_ACTION.mkAction(EntityTypeName.class);` should be used. The default icon for editing is represented as a pencil icon, but this can be customized.
 
 ### Entity Delete Action
 The most common delete action is using `StandardActions.DELETE_ACTION.mkAction(EntityTypeName.class);` However, `mkAction` method can be specified with computation. There are also `mkActionWithIcon` and `mkActionWithPreAction` methods that provide more flexibility. Circled minus icon is used as default for delete action.
@@ -47,7 +47,7 @@ The most common delete action is using `StandardActions.DELETE_ACTION.mkAction(E
 1. To provide export functionality for selected entities from standalone centre `StandardActions.EXPORT_ACTION.mkAction(EntityTypeName.class);` should be used.
 2. To provide export functionality for selected entities from embedded centre `StandardActions.EXPORT_EMBEDDED_CENTRE_ACTION.mkAction(EntityTypeName.class);` should be used.
 
-In both cases additional customization is possible (i.e. computation, pre-action, icon).
+In both cases, additional customization is possible (i.e. computation, pre-action, icon).
 
 ### Custom Action
 To represent Functional Entity as action in TG based system `EntityActionBuilder` should be used.
@@ -82,11 +82,11 @@ final EntityActionConfig action = EntityActionBuilder.action(FunctionalEntityTyp
                 .shortDesc("Action Description")
                 .build();
 ```
-But, on the other hand, some parts, as like `.withContext` can not be skipped and are mandatory.
+But, on the other hand, some parts, like `.withContext`, cannot be skipped and are mandatory.
 
-Context can contains different information:
+Context can contain different information:
 
-* `.withSelectedEntities()` — selected entities will be included into the context. Usually used when developing top action that will perform some data manipulation on set of instances;
+* `.withSelectedEntities()` — selected entities will be included into the context. Usually used when developing top action that will perform some data manipulation on a set of instances;
 * `.withCurrentEntity()` — used for primary or secondary actions, or top action that requires exactly one selected entity;
 * `.withMasterEntity()` — for actions located in embedded centre/master;
 * `.withSelectionCrit()` — can be used for actions that need to provide access to a centre selection criteria.
@@ -215,7 +215,7 @@ The default behaviour for EGI is to associate the "open master" action with all 
 
 A typical example would be an entity with a composite key, where key members are entities themselves - e.g. `LocationSusbsystem` or `Rotable`. Such entities usually have their key members added separately to the EGI, but upon clicking either of these members, the master for the composite entity should open.
 
-An action supplier should be used in such cases. As usual, master for this entity has to be already registered.
+An action supplier should be used in such cases. As usual, the master for this entity has to be already registered.
 
 ```java
                 ...
