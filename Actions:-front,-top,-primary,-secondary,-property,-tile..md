@@ -211,18 +211,19 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
         return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
 ```
 
-To open master with instance of the property derived from clicking on the property in EGI an action supplier should be used.
-This provides sort of drill down capability when clicking on the values in the grid. Master for this entity has to be already registered.
+The default behaviour for EGI is to associate the "open master" action with all entity-typed properties. However, in some cases the developer may wish to override this default behaviour. 
+
+A typical example would be an entity with a composite key, where key members are entities themselves - e.g. `LocationSusbsystem` or `Rotable`. Such entities usually have their key members added separately to the EGI, but upon clicking either of these members, the master for the composite entity should open.
+
+An action supplier should be used in such cases. As usual, master for this entity has to be already registered.
 
 ```java
-final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(EntityTypeName.class)
-                .addProp("this").order(1).desc().width(92)
-                    .withSummary("total_count_", "COUNT(SELF)", "Count:The total number of matching ETs").also()
-                .addProp("status").minWidth(110) .withActionSupplier(builder.getOpenMasterAction(StatusEntity.class)).also()
                 ...
-                .build();
-
-        return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
+                .addProp("locationSubsystem.location").width(60)
+                    .withActionSupplier(builder.getOpenMasterAction(LocationSubsystem.class)).also()
+                .addProp("locationSubsystem.subsystem").width(80)
+                    .withActionSupplier(builder.getOpenMasterAction(LocationSubsystem.class)).also()
+                ...
 ```
 
 # Tile Actions
