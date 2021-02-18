@@ -148,6 +148,7 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
         return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
 ```
 Primary actions can be skipped if not required.
+[Multi-actions](https://github.com/fieldenms/tg/wiki/Multi-action:-context-dependent-actions) can be used as primary actions.
 
 # Secondary Actions
 [[actions_wiki_images/secondary.png]]
@@ -171,6 +172,10 @@ final EntityCentreConfig<EntityTypeName> ecc = EntityCentreBuilder.centreFor(Ent
 
 return new EntityCentre<>(MiEntityTypeName.class, EntityTypeName.class.getSimpleName(), ecc, injector, null);
 ```
+Secondary actions can be skipped if not required.
+[Multi-actions](https://github.com/fieldenms/tg/wiki/Multi-action:-context-dependent-actions) can be used as secondary actions.
+
+
 # Property Actions
 Property actions can be located on the master or centre.
 On the master they should be placed near some editor (first image below) or simulate on-click action on the column in the centre (second image below).
