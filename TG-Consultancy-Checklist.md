@@ -117,6 +117,10 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 ## What to do while performing consultancy
 
+1. Do not commit any secrets - password, tokens, certificates, credentials, etc. - especially in `.properties` files.
+   Once committed, such information becomes part of the repository's history even if it is removed in a subsequent commit.
+   Although most of FMS's repositories are private, `tg` is not, and in some cases other people may be granted access to private repositories.
+
 1. Make detailed notes regarding any significant refactoring that is carried out in order to be able to fully justify the refactoring when responding to criticism at a later date.
 
 -----------------------------------------------------------------------------
@@ -331,6 +335,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
       _Please note that _security_ is not a dirty word._
 
       Now that bulk of the security tokens have been created and mapped, each issue has to take care of its own.
+
+      1. Ensure that you are not committing any secrets - password, tokens, certificates, credentials, etc. - especially in `.properties` files.
 
       1. In the dao, ensure that the save() method is overridden and has the appropriate CanSave token, e.g.:
 
