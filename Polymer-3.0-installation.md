@@ -49,3 +49,5 @@ The following program arguments worked under Windows:
 ```
 application.properties C:\Progra~1\nodejs;C:\Users\<user>\AppData\Roaming\npm NODE_PATH=C:\Users\<user>\AppData\Roaming\npm\node_modules NODE_OPTIONS="--max-old-space-size=3072"
 ```
+
+In addition, if an application is intended to be run in the "time-zone independent" mode, vulcanisation must be performed with the same time-zone as intended for deployment. A time-zone should be specified as a JVM parameters. For example, `-Duser.timezone=America/New_York`. The time-zone value gets encoded into the vulcanised resource.
