@@ -268,7 +268,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Do not include unused icons in the iconsets.
 
-      1. For menu invisibility, create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql and add a line like (for MSSQL):
+      1. Access to entities with only simple masters is still primarily controlled via web menu invisibility.  For menu invisibility, create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql and add a line like (for MSSQL):
 
          ```sql
          INSERT INTO WEBMENUITEMINVISIBILITY_(_ID, _VERSION, OWNER_, MENUITEMURI_, CREATEDDATE_)
@@ -291,6 +291,16 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          _The value for MENUITEMURI (sic) is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
 
          _Note that this populates menu invisibility for all base users except those who have write access to the feature (see the section on security for determining who has write access)._
+
+         Another example for TTGAMS/MSSQL, basing a new webui's invisibility on that of an existing webui (rather than based on user), is as follows:
+
+         ```
+         INSERT INTO WEBMENUITEMINVISIBILITY_([_ID] ,[_VERSION] ,[OWNER_] ,[MENUITEMURI_] ,[CREATEDBY_] ,[CREATEDDATE_] ,[CREATEDTRANSACTIONGUID_])
+         SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, OWNER_, 'Equipment/Administration/Equipment%20Part%2FInventory%20Part', CREATEDBY_, GETDATE(), CREATEDTRANSACTIONGUID_
+         FROM WEBMENUITEMINVISIBILITY_
+         WHERE MENUITEMURI_ = 'Equipment/Administration/Rotable%20Part%2FInventory%20Part'
+         GO
+         ```
 
       1. The following wiki page may be of some use when testing webui functionality: [Window management test plan](https://github.com/fieldenms/tg/wiki/Window-management-test-plan).
 
