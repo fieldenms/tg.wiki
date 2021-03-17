@@ -16,7 +16,7 @@
    1. [Database changes](#database-changes)
    1. [Validators](#validators)
    1. [Other](#other)
-1. [What to do when criticising a pull request](#what-to-do-when-criticising-a-pull-request)
+1. [What to do when reviewing a pull request](#what-to-do-when-reviewing-a-pull-request)
 1. [TODO](#todo)
 
 -----------------------------------------------------------------------------
@@ -654,7 +654,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 -----------------------------------------------------------------------------
 
-## What to do when criticising a pull request
+## What to do when reviewing a pull request
 
 _If any of the steps undergo upgrade, report to the author of the pull request and request rectification._
 
@@ -669,6 +669,8 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 1. (Not TTGAMS) Run PopulateDb for the project - ensure it succeeds.
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+
+1. If not running PopulateDb (see above), then apply to the appropriate database any SQL scripts implemented as part of the change being reviewed.
 
 1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests for the project (e.g. `mvn clean test`) - ensure all tests pass.
 
