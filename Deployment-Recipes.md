@@ -1,13 +1,15 @@
 ### Deployment recipes, initially focussed on the TridentFleet pilot.
 
+_Note that much of this is now irrelevant since deployment under Docker has become more widespread._
+
 ## Contents
 
 1. [Abstract](#abstract)
-2. [Linux server configuration - firewall](#linux-server-configuration---firewall)
-3. [Linux server configuration - systemd](#linux-server-configuration---systemd)
-4. [Deployment to Linux](#deployment-to-linux)
-5. [References](#references)
-6. [TODO](#todo)
+1. [Linux server configuration - firewall](#linux-server-configuration---firewall)
+1. [Linux server configuration - systemd](#linux-server-configuration---systemd)
+1. [Deployment to Linux](#deployment-to-linux)
+1. [References](#references)
+1. [TODO](#todo)
 
 -----------------------------------------------------------------------------
 
@@ -29,7 +31,7 @@ _This only needs to be done once per server - provided the changes are made perm
    $ su -
    ```
 
-2. Identify the active firewall zones:
+1. Identify the active firewall zones:
 
    ```
    # firewall-cmd --get-active-zones
@@ -43,7 +45,7 @@ _This only needs to be done once per server - provided the changes are made perm
      interfaces: eth0
    ```
 
-3. Determine if the port is already open:
+1. Determine if the port is already open:
 
    ```
    # firewall-cmd --zone=public --query-port=<port>/<protocol>
@@ -64,7 +66,7 @@ _This only needs to be done once per server - provided the changes are made perm
    no
    ```
 
-4. Add the specific port:
+1. Add the specific port:
 
    ```
    # firewall-cmd --permanent --zone=public --add-port=<port>/<protocol>
@@ -76,7 +78,7 @@ _This only needs to be done once per server - provided the changes are made perm
    # firewall-cmd --permanent --zone=public --add-service=<service>
    ```
 
-5. Reload the firewall to take effect:
+1. Reload the firewall to take effect:
 
    ```
    # firewall-cmd --reload
@@ -96,7 +98,7 @@ _This only needs to be done once per server - provided the service is appropriat
    $ su -
    ```
 
-2. Create a user &lt;username&gt;, which will be used to run the service:
+1. Create a user &lt;username&gt;, which will be used to run the service:
 
    ```
    # useradd -m <username>
@@ -108,7 +110,7 @@ _This only needs to be done once per server - provided the service is appropriat
    # useradd -d /path/to/dir <username>
    ```
 
-3. Create the file /etc/systemd/system/&lt;name&gt;.service with content like:
+1. Create the file /etc/systemd/system/&lt;name&gt;.service with content like:
 
    ```
    [Unit]
@@ -135,19 +137,19 @@ _This only needs to be done once per server - provided the service is appropriat
 
    `WantedBy=multi-user.target` - starts the service when the system boots into multi-user mode (i.e. boots normally).
 
-4. Configure the service to start at boot:
+1. Configure the service to start at boot:
 
    ```
    # systemctl enable <name>
    ```
 
-5. Start the service immediately:
+1. Start the service immediately:
 
    ```
    # systemctl start <name>
    ```
 
-6. Allow the service sufficient time to start, and check its status:
+1. Allow the service sufficient time to start, and check its status:
 
    ```
    # systemctl status <name>
@@ -161,28 +163,28 @@ _This is suitable for CentOS 7.1._
 
 1. Receive a zip file for deployment.
 
-2. Transfer the zip file to the server.
+1. Transfer the zip file to the server.
 
-3. As root, stop the service:
+1. As root, stop the service:
 
    ```
    # systemctl stop <name>
    ```
 
-4. Rename or archive the old version.
+1. Rename or archive the old version.
 
-5. Extract the new version into the same directory or, if extracted into a different directory, ensure that the startup script is altered accordingly.
+1. Extract the new version into the same directory or, if extracted into a different directory, ensure that the startup script is altered accordingly.
 
    _This document does not cover changing the systemd service configuration to cater for placement of the startup script in a different location._
 
-6. As root, start the service:
+1. As root, start the service:
 
 
    ```
    # systemctl start <name>
    ```
 
-7. Allow the service sufficient time to start, and check its status:
+1. Allow the service sufficient time to start, and check its status:
 
    ```
    # systemctl status <name>
