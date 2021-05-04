@@ -1,6 +1,6 @@
 # Description
 
-`AbstractEntity` has a hint `preferred property`, which can be set by calling `setPreferredProperty(propertyName)`. This hint is used to focus and select contents of "preferred" property editor based on some bussiness logic.
+`AbstractEntity` has a hint `preferred property`, which can be set by calling `setPreferredProperty(propertyName)` (refs [#985](https://github.com/fieldenms/tg/issues/985)). This hint is used to focus and select contents of "preferred" property editor based on some bussiness logic.
 
 # How it can be defined?
 
