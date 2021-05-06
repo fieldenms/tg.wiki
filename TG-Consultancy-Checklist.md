@@ -585,6 +585,10 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          }
          ```
 
+         Note, however, that the default (platform) implementation invokes `findByKeyAndFetch()` to determine if a suitable instance exists.
+         In some cases `findByKeyAndFetch()` might be overridden, for example TTGAMS `BinDao`, to either retrieve and return the existing instance or create a new instance if one does not exist.
+         In those cases `entityWithKeyExists()` will always return `true`, which is unlikely to be the desired outcome.
+
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of `if (predicate() == false)` use `if (!predicate())` (and positive equivalent).
 
       1. Instead of `if (expression) return false else return true` use `return !expression` (and positive equivalent).
