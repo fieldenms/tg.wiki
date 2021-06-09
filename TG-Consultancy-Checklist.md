@@ -304,6 +304,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. The following wiki page may be of some use when testing webui functionality: [Window management test plan](https://github.com/fieldenms/tg/wiki/Window-management-test-plan).
 
+      1. When testing mobile functionality, narrowing the browser window should trigger use of the mobile layout.  However in order to test properly, and to ensure that all icons (in the popout sidebar menu of compound masters) are present, select mobile device emulation in a desktop browser (or test on an actual mobile device if available).  Testing in both portrait and landscape modes should be considered.
+
    1. #### Streaming
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise use streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
