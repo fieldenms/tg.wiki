@@ -7,6 +7,7 @@
 1. [What to do while performing consultancy](#what-to-do-while-performing-consultancy)
 1. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
    1. [Naming conventions](#naming-conventions)
+   1. [Properties](#properties)
    1. [Titles](#titles)
    1. [Fetchings](#fetchings)
    1. [Unit tests](#unit-tests)
@@ -138,6 +139,17 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
        1. Ensure that all method names start with a lowercase character.
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Do not use a `Header` suffix for entity names (e.g. use `Invoice` instead of `InvoiceHeader`).  Avoid, where possible, other syntactically sugary suffixes like `No` (e.g. `System` instead of `SystemNo`).
+
+   1. #### Properties
+
+       1. New `String` properties should be created including:
+
+          ```
+          @IsProperty(length = [positive integer])
+          @BeforeChange(@Handler(MaxLengthValidator.class))
+          ```
+
+       1. Existing `String` properties should be updated to include the above length-related annotations, using the current column length in the database as a reference.
 
    1. #### Titles
 
