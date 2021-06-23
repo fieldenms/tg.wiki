@@ -142,14 +142,14 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. #### Properties
 
-       1. New `String` properties should be created including:
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] New `String` properties should be created including:
 
           ```
           @IsProperty(length = [positive integer])
           @BeforeChange(@Handler(MaxLengthValidator.class))
           ```
 
-       1. Existing `String` properties should be updated to include the above length-related annotations, using the current column length in the database as a reference.
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Existing `String` properties should be updated to include the above length-related annotations, using the current column length in the database as a reference.
 
    1. #### Titles
 
