@@ -236,6 +236,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `fetchAll()` should generally be avoided, unless you know a reason why it should be used.
+
    1. #### Unit tests
 
       1. Ensure that each decision path in the business rules is covered by a separate unit test.
