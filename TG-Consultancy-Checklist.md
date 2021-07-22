@@ -726,7 +726,19 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. Update the pull request and remove the "in progress" label.
 
-1. Update the original issue and remove the "pull request" label.
+1. Advise the pull request submitter that feedback on the pull request has been provided.  They will need to:
+
+   1. If changes were requested, address the suggestions and resubmit the pull request.
+
+   1. If the pull request was approved:
+
+      1. Merge the pull request.
+
+      1. Delete the branch.
+
+      1. Remove the "pull request" label from the original issue.
+
+      1. Close the issue (typically only if the feature branch was merged into a non-default branch and the issue was not automatically closed).
 
 -----------------------------------------------------------------------------
 
