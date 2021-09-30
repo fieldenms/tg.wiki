@@ -94,3 +94,9 @@ Another observation has to do with the order of BCE handlers. Should `NameExclus
     private String name;
 ```
 Please note that `@Required` was also moved above `@BeforeChange`. The only reason for this is to improve code comprehension – to reflect in the structure that requiredness is checked before BCE handlers.
+
+#### @Unique
+
+The uniqueness constraint is only applicable to persistent entities and has the lowest precedence – it is checked only after all other property constraints are satisfied. The same constraint could be expressed as a custom domain-specific validator, but having a standard annotation like `@Unique` is more generic and more pronounced (i.e. it is easy to spot the presence of `@Unique`).
+
+Another thing worth noting about `@Unique` is that `null` values never violate this constraint. In other words, there can be multiple entity instances persisted with `null` values for properties defined as `@Unique`.
