@@ -100,3 +100,19 @@ Please note that `@Required` was also moved above `@BeforeChange`. The only reas
 The uniqueness constraint is only applicable to persistent entities and has the lowest precedence – it is checked only after all other property constraints are satisfied. The same constraint could be expressed as a custom domain-specific validator, but having a standard annotation like `@Unique` is more generic and more pronounced (i.e. it is easy to spot the presence of `@Unique`).
 
 Another thing worth noting about `@Unique` is that `null` values never violate this constraint. In other words, there can be multiple entity instances persisted with `null` values for properties defined as `@Unique`.
+
+### Combining implicit and explicit constraints (example)
+
+Let's now consider an entity-typed property `Person.station` defined as:
+```Java
+    @IsProperty
+    @Title(value = "Station", desc = "A station where the person works.")
+    @Required
+    @BeforeChange(@Handler(NoMoreThan10PersonsPerStation.class))
+    @MapTo
+    private Station station;
+```
+It has 2 explicit integrity constraints expressed with `@Required` and `@BeforeChange(@Handler(NoMoreThan10PersonsPerStation.class))`. But due to the fact that this is an entity-typed property, it also has an implicit constraint "entity exists". Based on what we should know by now, the precedence of these constraints are:
+  1. Requiredness - if an attempt to set `null` is made, this constraint fails and the next constraint is not checked.
+  2. Entity existence - if an attempted station is not persisted or modified, this constraint fails and the next constraint is not checked.
+  3. Restriction on the number of people per station - if an attempted station already has more than 10 people, this constraint fails and values is not assigned to the property; otherwise, the value is assigned.
