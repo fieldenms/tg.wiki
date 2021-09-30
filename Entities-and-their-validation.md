@@ -29,9 +29,15 @@ The "not passing" means that the attempted value will not be assigned to a prope
 
 The implicit `EntityExistValidator` can be controlled and even completely switched off by means of annotation `@SkipEntityExistsValidation`. There are valid and powerful uses for this, which would need to be addressed separately.
 
-For entity-typed properties, `EntityExistValidator` has the priority above all integrity constraints, with the only exception being the requiredness integrity constraint, if it is present.
+For entity-typed properties, `EntityExistValidator` has the 3rd highest precedence – only "requiredness" and "final" (discussed further) integrity constraint are above, if present.
 
 ### Explicit validation
+
+Explicit integrity constraints can be expressed with specialised annotations for properties (and in some cases for setters, but this approach is being phased out). In the order of their precedence, these annotations are : `@Required`, `@Final`, `@BeforeChange`, and `@Unique`.
+
+Annotations `@Required`, `@Final`, `@Unique` stand for very specific integrity constraints, which have only one meaning and cannot be changed. Annotation `@BeforeChange` exists as a way to define domain integrity constraints that implement domain-specific business logic. Let's review these integrity constraints and their uses. 
+
+#### @Required
 The simplest standard explicit integrity constraint for a property is the property requiredness. Unlike its implicit counterpart, this constraint needs to be expressed explicitly using annotation `@Required`. For example, we could redefine property `Person.station` as:
 ```Java
     @IsProperty
@@ -44,7 +50,14 @@ Explicitly defined requiredness cannot be turned off. If dynamic requiredness, w
 
 The requiredness integrity constraint always has the highest precedence over all other constraints.
 
-All other integrity constraints, standard or domain specific, are expressed as BCE handlers, which needs to be specified as part of a property definition using annotation `@BeforeChange`. This annotation can accept one or more BCE handlers using annotation `@Handler`. For example, consider the following definition for property `Person.name`:
+#### @Final
+The next in precedence is the "final" integrity constraint, which can be defined for a property with annotation `@Final`. The purpose of this constraint is not to permit property mutation after it was assigned a non null value and successfully persisted.
+
+Annotation `@Final` has parameter `persistentOnly`, defaulted to `true`. Defining a property as `@Final(persistentOnly = false)` would ensure that such property can ever have its value assigned just once, making it immutable. In practice, having `persistentOnly = true` is a more practical equivalent, where immutability is attained immediately after the value is persisted into the database.
+
+#### @BeforeChange
+
+Domain-specific integrity constraints are expressed as BCE handlers, which need to be specified as part of a property definition using annotation `@BeforeChange`. This annotation can accept one or more BCE handlers using annotation `@Handler`. For example, consider the following definition for property `Person.name`:
 
 ```Java
     @IsProperty(length = 32)
@@ -53,4 +66,31 @@ All other integrity constraints, standard or domain specific, are expressed as B
     @MapTo
     private String name;
 ```
-In this example, there is only one BCE handler `MaxLengthValidator`, which is one of the standard validators to ensure that the length of values assigned to `Person.name` is not longer than `32` characters defined in `@IsProperty(length = 32)`.
+In this example, there is only one BCE handler `MaxLengthValidator`, which is one of the standard validators to ensure that the length of values assigned to `Person.name` is not longer than `32` characters defined by `@IsProperty(length = 32)`.
+
+The precedence of BCE handlers is determined by their order in `@BeforeChange`. Here is another example, which demonstrates the use of several explicit validators and which also has a subtle deficiency that should be improved.
+```Java
+    @IsProperty(length = 32)
+    @Title(value = "Initials", desc = "Person's initials, must represent the person uniquely.")
+    @BeforeChange({@Handler(NameExclusionValidator.class),
+                   @Handler(MaxLengthValidator.class)})
+    @Required
+    @MapTo
+    private String name;
+```
+Let's analyse this definition. It has 3 explicit integrity constraints. In the order of their precedence, they are the "requiredness" (expressed with `@Required`), "special excluded names are not permitted" (expressed with `@Handler(NameExclusionValidator.class)` as the first BCE handler), and "max length is not greater than 32" (expressed with `@Handler(MaxLengthValidator.class)` as the second BCE handler).
+
+Two observations worth noting. First, the order in which `@Required` and `@BeforeChange` are defined for a property have no impact on the precedence of the integrity constraints they represent. Although `@Required` is defined after `@BeforeChange`, requiredness will be validated first.
+
+Another observation has to do with the order of BCE handlers. Should `NameExclusionValidator` be checked before `MaxLengthValidator`? Following the intuition, we established earlier, it would appear that `MaxLengthValidator` should take precedence over `NameExclusionValidator` as a more basic integrity constraint. If value exceeds the max length then it surely cannot be among the excluded names, and checking a value against excluded could be a relatively expensive operation that requires a database request, etc. By this reasoning, it would make sense to redefine property `Person.name` by specifying `@Handler(MaxLengthValidator.class)` first:
+
+```Java
+    @IsProperty(length = 32)
+    @Title(value = "Initials", desc = "Person's initials, must represent the person uniquely.")
+    @Required
+    @BeforeChange({@Handler(MaxLengthValidator.class),
+                   @Handler(NameExclusionValidator.class)})
+    @MapTo
+    private String name;
+```
+Please note that `@Required` was also moved above `@BeforeChange`. The only reason for this is to improve code comprehension – to reflect in the structure that requiredness is checked before BCE handlers.
