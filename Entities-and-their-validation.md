@@ -28,3 +28,16 @@ The "not passing" means that the attempted value will not be assigned to a prope
 The implicit `EntityExistValidator` can be controlled and even completely switched off by means of annotation `@SkipEntityExistsValidation`. There are valid and powerful uses for this, which would need to be addressed separately.
 
 For entity-typed properties, `EntityExistValidator` has the priority above all integrity constraints, with the only exception being the requiredness integrity constraint, if it is present.
+
+### Explicit validation
+The simplest standard explicit integrity constraint for a property is the property requiredness. Unlike its implicit counterpart, this constraint needs to be expressed explicitly using annotation `@Required`. For example, we could redefine property `Person.station` as:
+```Java
+    @IsProperty
+    @Title(value = "Station", desc = "A station where the person works.")
+    @Required
+    @MapTo
+    private Station station;
+```
+Explicitly defined requiredness cannot be turned off. If dynamic requiredness, which would be determined as part of some business logic, is needed then implicit requiredness is more suitable. More on that will be discussed further as part of the discussion on meta-properties.
+
+The requiredness integrity constraint always has the highest precedence over all other constraints. 
