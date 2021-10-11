@@ -153,56 +153,36 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. #### Titles
 
-      1. Check that any `@Title(value = "Actual Property Title", desc = "Desc")` have been normalised (i.e. the "desc =" bit removed).
+       1. `@EntityTitle` is necessary in most situations and should include a meaningful description:
 
-      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@EntityTitle` is *not* necessary in the following situations:
+          ```
+          @EntityTitle(value = "Work Order", desc = "Work Order is usually a job that can be scheduled or assigned to someone.")
+          public class WorkOrder extends ...
+          ```
 
-         ```java
-         @EntityTitle("Supplier")
-         public class Supplier extends ...
+       1. `@Title` is necessary in most situations and should include a meaningful description:
 
-         @EntityTitle("Cost Centre")
-         public class CostCentre extends ...
-         ```
+          ```
+          @IsProperty
+          @Title(value = "Quality Inspector", desc = "The person performing quality inspection of the work order.")
+          private Technician inspector;
+          ```
 
-      1. `@EntityTitle` *is* necessary in the following situations:
+       1. All entity and most property titles (with the exception of boolean, refer item 4 below) should follow capitalisation rules that are normally applied to titles of newspaper articles: http://grammar.yourdictionary.com/capitalization/rules-for-capitalization-in-titles.html
 
-         ```java
-         @EntityTitle("PM Routine")
-         public class PmRoutine extends ...
+          There is even a website, which does this automagically: https://capitalizemytitle.com/
 
-         @EntityTitle("GL Transaction")
-         public class GlTransaction extends ...
-         ```
+          Abbreviations GST, FX, PO, DC, etc. have to be fully capitalised in both entity and property titles.
 
-      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@Title` is *not* necessary in the following situations:
+       1. Titles for boolean properties should avoid excessive capitalisation.  Since they contain a question mark at the end, they need to be constructed in such a way that they can be read as a sentence.
 
-         ```java
-         @IsProperty
-         @Title("Cost Centre")
-         private CostCentre costCentre;
+          ```
+          @IsProperty
+          @Title(value = "Preferred System only?", desc = "Specifies whether all Systems or only those indicated as Preferred in Rotable Part/System cross-references are used when selecting Rotables based on From/To System.")
+          private boolean preferredSystemaOnly;
+          ```
 
-         @IsProperty
-         @Title("Supplier")
-         private Supplier supplier;
-         ```
-
-      1. `@Title` *is* necessary in the following situations:
-
-         ```java
-         @IsProperty
-         @Title("Credit Account")
-         private GlAccount crAccount;
-
-         @IsProperty
-         @Title("Quantity on Hand")
-         private Integer quantityOnHand;
-         ```
-
-      1. All entity and property titles should follow capitalisation rules that are normally applied to titles of newspaper articles - http://grammar.yourdictionary.com/capitalization/rules-for-capitalization-in-titles.html
-         There is even a website, which does this automagically - https://capitalizemytitle.com/
-
-      1. Abbreviations GST, FX, PO, DC, etc have to be fully capitalised in both entity and property titles.
+          Entities titles contained within such titles (i.e. `System`) should still be capitalised.
 
    1. #### Fetchings
 
