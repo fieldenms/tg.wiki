@@ -155,14 +155,14 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
        1. `@EntityTitle` is necessary in most situations and should include a meaningful description:
 
-          ```
+          ```java
           @EntityTitle(value = "Work Order", desc = "Work Order is usually a job that can be scheduled or assigned to someone.")
           public class WorkOrder extends ...
           ```
 
        1. `@Title` is necessary in most situations and should include a meaningful description:
 
-          ```
+          ```java
           @IsProperty
           @Title(value = "Quality Inspector", desc = "The person performing quality inspection of the work order.")
           private Technician inspector;
@@ -176,7 +176,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
        1. Titles for boolean properties should avoid excessive capitalisation.  Since they contain a question mark at the end, they need to be constructed in such a way that they can be read as a sentence.
 
-          ```
+          ```java
           @IsProperty
           @Title(value = "Preferred System only?", desc = "Specifies whether all Systems or only those indicated as Preferred in Rotable Part/System cross-references are used when selecting Rotables based on From/To System.")
           private boolean preferredSystemaOnly;
