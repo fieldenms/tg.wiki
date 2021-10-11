@@ -153,14 +153,14 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. #### Titles
 
-       1. `@EntityTitle` is necessary in most situations and should include a meaningful description:
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@EntityTitle` is necessary in most situations and should include a meaningful description:
 
           ```java
           @EntityTitle(value = "Work Order", desc = "Work Order is usually a job that can be scheduled or assigned to someone.")
           public class WorkOrder extends ...
           ```
 
-       1. `@Title` is necessary in most situations and should include a meaningful description:
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@Title` is necessary in most situations and should include a meaningful description:
 
           ```java
           @IsProperty
