@@ -168,7 +168,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
           private Technician inspector;
           ```
 
-       1. All entity and most property titles (with the exception of boolean, refer item 4 below) should follow capitalisation rules that are normally applied to titles of newspaper articles: http://grammar.yourdictionary.com/capitalization/rules-for-capitalization-in-titles.html
+       1. All entity and most property titles (with the exception of boolean, refer to the point below) should follow capitalisation rules that are normally applied to titles of newspaper articles: http://grammar.yourdictionary.com/capitalization/rules-for-capitalization-in-titles.html
 
           There is even a website, which does this automagically: https://capitalizemytitle.com/
 
