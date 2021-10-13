@@ -15,6 +15,7 @@
    1. [Streaming](#streaming)
    1. [Security](#security)
    1. [Database changes](#database-changes)
+   1. [Retrievers](#retrievers)
    1. [Validators](#validators)
    1. [Other](#other)
 1. [What to do when reviewing a pull request](#what-to-do-when-reviewing-a-pull-request)
@@ -474,6 +475,24 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          ```
 
          The creation of such SQL scripts can be facilitated by the use of the `main()` function in `ApplicationDomain`.  The function should be modified to include the class for, which dependencies are sought.  Then simply run it.  Messages will be displayed if there are no (activatable) dependencies, otherwise a list of such dependencies will be displayed.  The list can be considered authoratative as it is generated from the model itself.
+
+   1. #### Retrievers
+
+      1. Any `Money` properties that are the subject of database migration must be annotated with `.amount`.  For example, properties `actualCost` and `estimatedCost` are of type `Money` and thus annotated with `.amount`:
+
+      ```java
+      @Override
+      public SortedMap<String, String> resultFields() {
+          return map(
+                  field("workOrder.number", "T.WONO"),
+                  field("person.name", "T.CRAFT"),
+                  field("actualCost.amount", "COALESCE(T.COST, 0)"),
+                  field("actualHours", "COALESCE(T.HOURS_ACT, 0)"),
+                  field("estimatedHours", "COALESCE(T.HOURS, 0)"),
+                  field("estimatedCost.amount", "COALESCE(T.EST_COST, 0)")
+          );
+      }
+      ```
 
    1. #### Validators
 
