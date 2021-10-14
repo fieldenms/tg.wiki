@@ -500,6 +500,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Validators should `return failure(ERR_MESSAGE);` rather than `throw failure(ERR_MESSAGE);`.  This is partly because in general, if there are validators on a persistent entity, throwing a result from a validator would put that entity into an inconsistent state.
 
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ideally validators will check for error conditions before warning conditions.  I.e. any `return Result.failure(newValue, ...)` should occur before `return Result.warning(newValue, ...)`.
+
    1. #### Other
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
