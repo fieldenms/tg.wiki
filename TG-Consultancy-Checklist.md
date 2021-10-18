@@ -498,7 +498,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          This is required because of reliance of the cache to match values by indexes of their key members.
 
       1. Always provide a full field mapping in case of composite entities with a single key member, which effectively replaced `String`-based keys.
+
          For example, migration of entities with a property of type `Vehicle` should specify `vehicle.number` instead of just `vehicle` (because entity `Vehicle` has a `DynamicEntityKey` with one compposite key member - `number`).
+
          For another example, in the above ghoti extract can be seen references to `workOrder.number` and `person.name`.
 
    1. #### Validators
