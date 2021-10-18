@@ -494,6 +494,12 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
       }
       ```
 
+      1. Entities with optional composite key members must have all members specified in the retriever, with the optional members yielding null where applicable.
+         This is required because of reliance of the cache to match values by indexes of their key members.
+
+      1. Always provide a full field mapping in case of composite entities with a single key member, which effectively replaced `String`-based keys.
+         For example, migration of entities with a property of type `Vehicle` should specify `vehicle.number` instead of just `vehicle` (because entity `Vehicle` has a `DynamicEntityKey` with one compposite key member - `number`).
+
    1. #### Validators
 
       1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
