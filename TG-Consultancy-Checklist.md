@@ -480,25 +480,26 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Any `Money` properties that are the subject of database migration must be annotated with `.amount`.  For example, properties `actualCost` and `estimatedCost` are of type `Money` and thus annotated with `.amount`:
 
-      ```java
-      @Override
-      public SortedMap<String, String> resultFields() {
-          return map(
-                  field("workOrder.number", "T.WONO"),
-                  field("person.name", "T.CRAFT"),
-                  field("actualCost.amount", "COALESCE(T.COST, 0)"),
-                  field("actualHours", "COALESCE(T.HOURS_ACT, 0)"),
-                  field("estimatedHours", "COALESCE(T.HOURS, 0)"),
-                  field("estimatedCost.amount", "COALESCE(T.EST_COST, 0)")
-          );
-      }
-      ```
+         ```java
+         @Override
+         public SortedMap<String, String> resultFields() {
+             return map(
+                     field("workOrder.number", "T.WONO"),
+                     field("person.name", "T.CRAFT"),
+                     field("actualCost.amount", "COALESCE(T.COST, 0)"),
+                     field("actualHours", "COALESCE(T.HOURS_ACT, 0)"),
+                     field("estimatedHours", "COALESCE(T.HOURS, 0)"),
+                     field("estimatedCost.amount", "COALESCE(T.EST_COST, 0)")
+             );
+         }
+         ```
 
       1. Entities with optional composite key members must have all members specified in the retriever, with the optional members yielding null where applicable.
          This is required because of reliance of the cache to match values by indexes of their key members.
 
       1. Always provide a full field mapping in case of composite entities with a single key member, which effectively replaced `String`-based keys.
          For example, migration of entities with a property of type `Vehicle` should specify `vehicle.number` instead of just `vehicle` (because entity `Vehicle` has a `DynamicEntityKey` with one compposite key member - `number`).
+         For another example, in the above ghoti extract can be seen references to `workOrder.number` and `person.name`.
 
    1. #### Validators
 
