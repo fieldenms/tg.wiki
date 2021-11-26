@@ -91,11 +91,11 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. [Checkout](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#switching-to-an-existing-branch) or [create](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#creating-a-new-branch) the feature branch in, which you will be working.
 
-1. Create a database against, which to perform consultancy.  This should be your own consultancy database, preferably not used by other consultants to avoid overwriting or altering someone else's carefully constructed data.  For some projects (e.g. TTGAMS) a copy of the latest production database is preferred.  For other projects (e.g. tgpsa) you can run PopulateDb to create a sample database.  You can either use the shared database server at your site, or create a local database with the server software either installed natively on your consultancy workstation, or running in a VM or under Docker (the tgpsa project contains [instructions](https://github.com/fieldenms/tgpsa/wiki/Unit-testing-with-PostgreSQL) and [scripts](https://github.com/fieldenms/tgpsa/tree/develop/docker/postgresql) and scripts to facilitate local Docker database deployment).
+1. Create a database against, which to perform consultancy.  This should be your own consultancy database, preferably not used by other consultants to avoid overwriting or altering someone else's carefully constructed data.  For some projects (e.g. TTGAMS) a copy of the latest production database is preferred.  For other projects (e.g. tgpsa) you can run `PopulateDb` to create a sample database.  You can either use the shared database server at your site, or create a local database with the server software either installed natively on your consultancy workstation, or running in a VM or under Docker (the tgpsa project contains [instructions](https://github.com/fieldenms/tgpsa/wiki/Unit-testing-with-PostgreSQL) and [scripts](https://github.com/fieldenms/tgpsa/tree/develop/docker/postgresql) and scripts to facilitate local Docker database deployment).
 
-1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+1. (Not TTGAMS) Run `PopulateDb` for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
    * If there are any unexpected errors and you have not already done so, try merging changes from the `develop` (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
@@ -710,11 +710,11 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. Perform, variously, a mvn build/compile/install for all dependencies and affected repositories - ensure everything succeeds.
 
-1. (Not TTGAMS) Run PopulateDb for the project - ensure it succeeds.
+1. (Not TTGAMS) Run `PopulateDb` for the project - ensure it succeeds.
 
-   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
-1. If not running PopulateDb (see above), then apply to the appropriate database any SQL scripts implemented as part of the change being reviewed.
+1. If not running `PopulateDb` (see above), then apply to the appropriate database any SQL scripts implemented as part of the change being reviewed.
 
 1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests for the project (e.g. `mvn clean test`) - ensure all tests pass.
 
