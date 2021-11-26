@@ -644,9 +644,13 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Unless you really know what you are doing, custom matchers should extend `FallbackValueMatcherWith[Centre]Context`.  Typically, they should be overriding `makeSearchCriteriaModel()` and ocassinonally other methods.  Only in special cases custom matchers should be extending `AbstractSearchEntityByKeyWith[Centre]Context` - in such cases you should really know why you are doing this and not extending `FallbackValueMatcherWith[Centre]Context`.
 
-1. (Not TTGAMS) Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
+1. (If applicable) Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+
+1. (If applicable i.e. retriever/s were modified and the project is still in the legacy data migration phase) Run MigrateLegacyDb for the project in, which you are working. **Ensure it is successful.**
+
+   _Note that depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
 
 1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests for the project in, which you are working. **Ensure they all pass.**
 
@@ -656,7 +660,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    * Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
 
-1. (Not TTGAMS) Run PopulateDb again. **Ensure it is successful.**
+1. (If applicable) Run PopulateDb again. **Ensure it is successful.**
 
    _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
@@ -665,6 +669,10 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
    * Any errors you are pretty sure you did not cause should be brought to the attention of the project (mis-)manager.
 
    * Any errors you probably did cause will need to be enhanced before starting the commit process again.
+
+1. (If applicable) Run MigrateLegacyDb for the project in, which you are working. **Ensure it is successful.**
+
+   _Note that depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
 
 1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests again. **Ensure they all pass.**
 
@@ -676,11 +684,17 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. Perform front end testing - ensure it passes.
 
-1. Double-check that all changes have actually been committed and pushed upwind.
+   _Note: This is a good opportunity to review the issue requirements and ensure that all have been met._
 
-1. Create the pull request.  Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
+1. Double-check that all changes have actually been committed **and** pushed upwind.
+
+1. Create the pull request, carefully selecting the base branch (usually it will be `develop`, but perhaps not if your feature branch was created from some other branch).
+   Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
+   Nominate one or more reviewers for the pull request - those reviewers should receive an email or other notification advising of their nomination, and the pull request should appear in their list of [pending pull requests](https://github.com/pulls/review-requested).
 
 1. Remove the "in progress" GitHub issue label from the issue that was addressed and add the "pull request" label.
+
+1. Send a more direct message to the reviewer/s nominated above advising that their review of the pull request has been requested.
 
 -----------------------------------------------------------------------------
 
