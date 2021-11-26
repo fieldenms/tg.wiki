@@ -113,7 +113,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. If schema changes are anticipated (such as adding a new property to an entity, or adjusting an existing property), extract the relevant database schema.  This will allow comparing the original schema with a schema extracted once changes are complete in order to craft an SQL script to include with the relevant release.  Either use a database tool that can generate schema (such a DBeaver, or perhaps proprietary MSSQL tools) or run class GenDdl to take a snapshot of the schema prior to implementing any changes.
 
-1. Add the "in progress" GitHub issue label to the issue being addressed.
+1. Add the `in progress` GitHub issue label to the issue being addressed.
 
 -----------------------------------------------------------------------------
 
@@ -692,7 +692,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
    Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
    Nominate one or more reviewers for the pull request - those reviewers should receive an email or other notification advising of their nomination, and the pull request should appear in their list of [pending pull requests](https://github.com/pulls/review-requested).
 
-1. Remove the "in progress" GitHub issue label from the issue that was addressed and add the "pull request" label.
+1. Remove the `in progress` GitHub issue label from the issue that was addressed and add the `pull request` label.
 
 1. Send a more direct message to the reviewer/s nominated above advising that their review of the pull request has been requested.
 
@@ -702,7 +702,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 _If any of the steps undergo upgrade, report to the author of the pull request and request rectification._
 
-1. Update the pull request to set yourself as the reviewer (*not* the assignee), and add the "in progress" label.
+1. Update the pull request to set yourself as the reviewer (*not* the assignee), and add the `in progress` label.
 
    [[TG-Consultancy-Checklist_images/reviewer_ell.png]]
 
@@ -748,7 +748,7 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. Under the preamble comment text field are radio buttons to simply add a comment, approve the pull request, or request changes (seen in the above image).  Select the appropriate radio button and click the `Submit review` button.
 
-1. Update the pull request and remove the "in progress" label.
+1. Update the pull request and remove the `in progress` label.
 
 1. Advise the pull request submitter that feedback on the pull request has been provided.  They will need to:
 
@@ -760,7 +760,7 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
       1. Delete the branch.
 
-      1. Remove the "pull request" label from the original issue.
+      1. Remove the `pull request` label from the original issue.
 
       1. Close the issue (typically only if the feature branch was merged into a non-default branch and the issue was not automatically closed).
 
