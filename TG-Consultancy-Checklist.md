@@ -644,11 +644,11 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Unless you really know what you are doing, custom matchers should extend `FallbackValueMatcherWith[Centre]Context`.  Typically, they should be overriding `makeSearchCriteriaModel()` and ocassinonally other methods.  Only in special cases custom matchers should be extending `AbstractSearchEntityByKeyWith[Centre]Context` - in such cases you should really know why you are doing this and not extending `FallbackValueMatcherWith[Centre]Context`.
 
-1. (If applicable) Run PopulateDb for the project in, which you are working. **Ensure it is successful.**
+1. (If applicable) Run `PopulateDb` for the project in, which you are working. **Ensure it is successful.**
 
-   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
-1. (If applicable i.e. retriever/s were modified and the project is still in the legacy data migration phase) Run MigrateLegacyDb for the project in, which you are working. **Ensure it is successful.**
+1. (If applicable i.e. retriever/s were modified and the project is still in the legacy data migration phase) Run `MigrateLegacyDb` for the project in, which you are working. **Ensure it is successful.**
 
    _Note that depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
 
@@ -660,9 +660,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    * Note that it is recommended to recompile (Project - Clean) the project again to ensure that all changes have been recognised and compiled.
 
-1. (If applicable) Run PopulateDb again. **Ensure it is successful.**
+1. (If applicable) Run `PopulateDb` again. **Ensure it is successful.**
 
-   _Note that since some time before 16-Jul-2019 PopulateDb in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
    * If it is not successful, it could indicate that some errors were committed into the develop (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the develop branch.
 
@@ -670,7 +670,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    * Any errors you probably did cause will need to be enhanced before starting the commit process again.
 
-1. (If applicable) Run MigrateLegacyDb for the project in, which you are working. **Ensure it is successful.**
+1. (If applicable) Run `MigrateLegacyDb` for the project in, which you are working. **Ensure it is successful.**
 
    _Note that depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
 
