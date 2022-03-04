@@ -265,7 +265,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Access to entities with only simple masters is still primarily controlled via web menu invisibility.
 
-         Note that menu invisibility is per user, not per base used (since the implementation of https://github.com/fieldenms/tg/issues/1734).
+         Note that menu invisibility is per user, not per base user (since the implementation of https://github.com/fieldenms/tg/issues/1734).
 
          If the users who will NOT have access to the menu item are known, list them as shown below.  If the users who WILL have access to the menu item are known, make the condition below `AND KEY_ NOT IN ('USERNAME1', 'USERNAME2')`.
 
