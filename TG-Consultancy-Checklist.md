@@ -263,14 +263,20 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. Do not include unused icons in the iconsets.
 
-      1. Access to entities with only simple masters is still primarily controlled via web menu invisibility.  For menu invisibility, create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql and add a line like (for MSSQL):
+      1. Access to entities with only simple masters is still primarily controlled via web menu invisibility.
+
+         Note that menu invisibility is per user, not per base used (since the implementation of https://github.com/fieldenms/tg/issues/1734).
+
+         If the users who will NOT have access to the menu item are known, list them as shown below.  If the users who WILL have access to the menu item are known, make the condition below `AND KEY_ NOT IN ('USERNAME1', 'USERNAME2')`.
+
+         For any new menu entries, create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql and add a line like (for MSSQL):
 
          ```sql
          INSERT INTO WEBMENUITEMINVISIBILITY_(_ID, _VERSION, OWNER_, MENUITEMURI_, CREATEDDATE_)
             SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, _ID, 'Users%20%2F%20Personnel/Personnel/Person%20Replacement', GETDATE()
                FROM USER_
-               WHERE BASE_ = 'Y'
-               AND KEY_ NOT IN ('ADMIN_BASE', 'TRIDENT_BASE')
+               WHERE BASE_ = 'N'
+               AND KEY_ IN ('USERNAME1', 'USERNAME2')
          ```
 
          or (for PostgreSQL):
@@ -279,13 +285,13 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
          insert into webmenuiteminvisibility_(_id, _version, owner_, menuitemuri_, createddate_)
             select nextval('tg_entity_id_seq'), 0, _id, 'Users%20%2F%20Personnel/Personnel/Person%20Replacement', current_timestamp
                from user_
-               where base_ = 'Y'
-               and key_ not in ('ADMIN_BASE', 'TRIDENT_BASE')
+               where base_ = 'N'
+               and key_ in ('USERNAME1', 'USERNAME2')
          ```
 
          _The value for MENUITEMURI (sic) is determined from the full menu path (`Users / Personnel/Personnel/Person Replacement` in this example), with some special characters replaced with their hex ASCII codes._
 
-         _Note that this populates menu invisibility for all base users except those who have write access to the feature (see the section on security for determining who has write access)._
+         _Note that this populates menu invisibility for the specified users i.e. the named users will not be able to see the menu item._
 
          Another example for TTGAMS/MSSQL, basing a new webui's invisibility on that of an existing webui (rather than based on user), is as follows:
 
