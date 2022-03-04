@@ -295,11 +295,11 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          Another example for TTGAMS/MSSQL, basing a new webui's invisibility on that of an existing webui (rather than based on user), is as follows:
 
-         ```
-         INSERT INTO WEBMENUITEMINVISIBILITY_([_ID] ,[_VERSION] ,[OWNER_] ,[MENUITEMURI_] ,[CREATEDBY_] ,[CREATEDDATE_] ,[CREATEDTRANSACTIONGUID_])
-         SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, OWNER_, 'Equipment/Administration/Equipment%20Part%2FInventory%20Part', CREATEDBY_, GETDATE(), CREATEDTRANSACTIONGUID_
-         FROM WEBMENUITEMINVISIBILITY_
-         WHERE MENUITEMURI_ = 'Equipment/Administration/Rotable%20Part%2FInventory%20Part'
+         ```sql
+         INSERT INTO WEBMENUITEMINVISIBILITY_(_ID, _VERSION, OWNER_, MENUITEMURI_, CREATEDBY_, CREATEDDATE_, CREATEDTRANSACTIONGUID_)
+           SELECT (NEXT VALUE FOR dbo.TG_ENTITY_ID_SEQ), 0, OWNER_, 'Equipment/Administration/Equipment%20Part%2FInventory%20Part', CREATEDBY_, GETDATE(), CREATEDTRANSACTIONGUID_
+             FROM WEBMENUITEMINVISIBILITY_
+             WHERE MENUITEMURI_ = 'Equipment/Administration/Rotable%20Part%2FInventory%20Part'
          GO
          ```
 
