@@ -47,6 +47,8 @@ The new API enables developers to simply write:
 ```
 Operator `critCondition` is responsible for expanding the query automatically, taking into account values and mnemonics entered by users or specified by execution parameters programatically (see further below).
 
+**N.B.** Please note that the use of `.key` is required to correctly generate and apply crit-conditions. It may represent a real or a virtual property `key`, which transforms key values to `String` for use in crit-conditions.
+
 This operator applicable to `@CritOnly` properties of any Type (attribute `value`) -- `SINGLE`, `MULTI` and `RANGE`, any Mnemonics (attribute `mnemonics`) -- `WITH` and `WITHOUT`, and any property type.
 
 EQL models that use operator `critCondition` should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
