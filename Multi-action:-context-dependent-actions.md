@@ -1,29 +1,36 @@
 There are situations where different actions need to be invoked in the same context depending on some conditions.
-A "multi-action" would be appropriate in such situations.
-This wiki describes how to implement such multi-action and handle the conditions for its invocation.
+Support for multi-action was developed specifically for this purpose (issue [#1607](https://github.com/fieldenms/tg/issues/1607)).
+This wiki describes how to use the multi-action support.
 
 1. [Multi-Action Overview](#multi-action-overview)
 2. [Action Selector](#action-selector)
 3. [Multi-Action Configuration](#multi-action-configuration)
 
 # Multi-Action Overview
-A multi-action would be appropriate for handling returns of expendable inventory parts issued to a `WorkActivity`. `WorkActivityExpendable` is an aggregating entity that summarises issues and returns of a certain expendable `InventoryPart` against a `WorkActivity`.
 
-In a generic case, when a user needs to return a certain `InventoryPart`, the complete list of issues and returns of that specific part against that specific Work Order should be displayed, allowing the user to choose, which specific issue should be returned - i.e. `ReturnWorkActivityExpendableAction`.
+Multi-action is a mechanism to represent several actions, designed as primary or secondary action for Entity Centres, as a single primary or secondary action. Each action would have its own configuration as per usual, including its functional entity type, its description, icon, etc. 
 
-However, in a narrow case when only one `InventoryIssue` has been performed, the usability can be improved and the process can be short-circuted to proceed directly to `ReturnInventoryIssueAction`.
+A key concept for multi-actions is the `action selector`. Action selectors are are responsible for selecting an appropriate action, based on a custom logic that decides what action should be invoked for a corresponding `current entity`. In a given Entity Centre with a primary or secondary multi-action, the actual actions could be different for different rows depending on the instances represented by those rows and the logic of a corresponding action selector. Having different icons for different action configurations would provide the necessary visual cues to differentiate the actions "selected" for different rows.
 
-The following instructions assume that individual actions `ReturnInventoryIssueAction` and `ReturnWorkActivityExpendableAction` have already been implemented, and focuses on tying them together in a multi-action.
+_It is very important to understand, that an action selector preforms selection based on the sate of the data at the time of an Entity Centre's run or refresh. This means that the current action, selected for some instance (i.e., row) may not be the one that should really be invoked, because the underlying data had already been changed. In other words, if the Entity Centre was refreshed, the action selector would present a different action. Realising this, it is important to ensure that each action used in a multi-action, works correctly even if the current entity passed to it is not suitable for that action._
 
-Although this wiki describes an example of a multi-action with 2 possible actions, there is no set limit on the number of possible actions - i.e. multi-actions with 3, 4 and more actions are supported.
+As a working example, let's consider returns of expendable inventory parts issued to a `WorkActivity`. `WorkActivityExpendable` is an aggregating entity that summarises issues and returns of a certain expendable `InventoryPart` against a `WorkActivity`.
+
+In a generic case, where a user needs to return a certain `InventoryPart`, a complete list of issues and returns of that specific part against that specific Work Order should be displayed, allowing the user to choose a specific issue that should be returned. Action `ReturnWorkActivityExpendableAction` is responsible for this.
+
+However, in a simpler case where only one `InventoryIssue` was performed, the usability can be improved and the process can be streamlined by processing that single issue directly without presenting users with a dialog to choose 1 issue out of 1 available. Action `ReturnInventoryIssueAction` could be responsible for that.
+
+So, there are 2 separate and completely independent actions – one is appropriate for returns for the case of multiple issues and one for the case on one issue. For the purpose of this wiki, let's assume that individual actions `ReturnInventoryIssueAction` and `ReturnWorkActivityExpendableAction` have already been implemented, and only the instructions of how to put these 2 actions into a single multi-action are provided.
+
+Although this wiki describes an example of a multi-action with 2 possible actions, there is no set limit on the number of possible actions. In other words, multi-actions may contain as many action as needed.
 
 ### Action Selector
-The first step in the implementation of a multi-action is the creation of an "action selector" - i.e. a class that implements `IEntityMultiActionSelector` contract. There is only one method to implement:
+The first step in the implementation of a multi-action is the creation of an action selector, which is a class that implements the `IEntityMultiActionSelector` contract. There is only one method to implement:
 
 ```Java
 int getActionFor(final AbstractEntity<?> entity);
 ```
-It should return the index of the action from the list of available multiple actions, starting with 0.
+It should return the index of the action from a list of available multiple actions, starting with 0.
 
 In the example being illustrated, action selector looks like this:
 
@@ -80,6 +87,8 @@ The next step is the creation of multi-action configuration, using the selector 
 
 Naturally, the order of actions in the multi-action configuration must correspond to the order of indexes returned by the selector.
 
+Please note that in this example the same icon `icons:undo` is used to represent both actions, because from the user perspective both actions represent a "return action". In other cases, it would be explicitly beneficial to have different icons to identify different actions making a multi-action.
+
 Multi-actions are constrained to Primary and Secondary Actions on Entity Centre, e.g.
 
 ```Java
@@ -94,7 +103,7 @@ Multi-actions are constrained to Primary and Secondary Actions on Entity Centre,
                 .addSecondaryAction(returnAction)
                 .build();
 
-        return new EntityCentre<>(MiWorkActivityExpendable.class, "MiWorkActivityExpendable", ecc, injector, null);
+        return new EntityCentre<>(MiWorkActivityExpendable.class, ecc, injector);
     }
 
 ```
