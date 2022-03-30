@@ -89,9 +89,9 @@ All of these steps have been organised as a [single script](https://github.com/f
 
 ## Installing docker for windows
 
-There are two available options to install docker for windows:
+There ~are two~ is one available option to install docker for windows:
 
-* Install Docker Toolbox. This is the only option for older windows versions. Installing docker toolbox will require slightly different `etc/host` configuration that is discussed in **Adjusting `haproxy.cfg`**. Please follow [this](https://docs.docker.com/toolbox/toolbox_install_windows/) instruction to install it.
+~ Install Docker Toolbox. This is the only option for older windows versions. Installing docker toolbox will require slightly different `etc/host` configuration that is discussed in **Adjusting `haproxy.cfg`**. Please follow [this](https://docs.docker.com/toolbox/toolbox_install_windows/) instruction to install it.~ Docker Toolbox has been deprecated and is no longer in active development. Please use Docker Desktop instead.
 * Install Docker Desktop. This is an option for `Windows 10 64-bit: Pro, Enterprise, or Education (Build 16299 or later)`. This option might have some issues running applications on 80 port, this will be discussed in **Adjusting `start_haproxy.sh` or `start_haproxy.bat`** section. Please follow [this](https://docs.docker.com/docker-for-windows/install/) instructions to install Docker Desktop for windows
 
 
