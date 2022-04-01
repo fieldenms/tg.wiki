@@ -11,8 +11,8 @@ const template = html`
         .custom-checkbox {
             background-image: url(/resources/images/icon.svg);
         }
-        ...
     </style>
+    ...
 `;
 ...
 ```
@@ -38,7 +38,7 @@ Vulcaniser then generates checksum for this resource and this checksum will be u
 
 _**IMPORTANT: please always retest application in deployment mode in case where some HTML / JS / CSS resources were changed / added / removed, even if it works in development mode.**_
 
-In summary, you need to:
+In summary:
 1. register all "external resources" in either `Vulcanize` (end-application) or `VulcanizingUtility` (platform)
 2. revulcanise (see https://github.com/fieldenms/tg/wiki/Polymer-3.0-installation#running-vulcaniser for more details)
 3. refresh end-application projects **and** TG projects in Eclipse
