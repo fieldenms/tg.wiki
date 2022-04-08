@@ -2,7 +2,7 @@ Lots of times during developing new application functionality some specific icon
 
 These steps allow to use newly created icons.
 
-1. All required icons should be optimized and putted into one folder. It is better to change every icon id to some meaningful name. For doing that, it is needed just to open icon in text editor and correct the id which is in the beginning.
+1. All required icons should be optimized (https://jakearchibald.github.io/svgomg/ + add id="iconname") and putted into one folder. It is better to change every icon id to some meaningful name. For doing that, it is needed just to open icon in text editor and correct the id which is in the beginning.
 2. Copy this folder into `src/main/resources` (*-web-ui project).
 3. Now we should combine all icons into one iconset. To do that  we should use `IronIconsetUtility`. 
 
