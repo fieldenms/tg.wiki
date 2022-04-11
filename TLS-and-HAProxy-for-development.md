@@ -274,6 +274,7 @@ Then execute the following commands:
 1. `sudo apt-get install libnss3-tools` — install utility `certutil`, which is needed to manage keys and certificates (you only need to install this once, the first time you want to import a certificate).
 2. `certutil -d sql:$HOME/.pki/nssdb -A -t "C,," -n localhost.crt -i localhost.crt` — import the certificate into the local database.
 3. `certutil -d sql:$HOME/.pki/nssdb -L` — this is just to list what the resultant DB contains to make sure our certificate is present.
+4. go to chrome://settings/certificates, find `org-Fielden` in `Authorities` tab, open, edit UNTRUSTED `localhost` to make it trusted
 
 This is it -- refresh the page in Chrome (may need to restart it) and the privacy exception should be no more.
 
