@@ -32,9 +32,9 @@ Using meta-models to represent properties allows auto-completion of property nam
 It is necessary to install the annotation processor jar file, and to perform an initial configuration of the project.
 It is envisaged that most of the necessary configuration changes would be committed to GitHub, and thus available to anyone who clones or pulls the project.
 
-1. Ensure that there are no uncommitted changes in the project - to ensure a clean start, the project will be freshly cloned from GitHub to avoid any side-effects that might linger from previous Eclipse operations.
+1. Ensure that there are no uncommitted changes in the target project (e.g. TG Fleet) - to ensure a clean start, the project will be freshly cloned from GitHub to avoid any side-effects that might linger from previous Eclipse operations.
 
-1. Open Eclipse and remove the TG Fleet modules, and then the respective working set (do this as two separate actions, as removing the working set first effectively hides the project modules).
+1. Open Eclipse and delete the TG Fleet modules, and then the respective working set (do this as two separate actions, as deleting the working set first effectively hides the project modules).
 
    You can elect to delete the files from disk now (tick the `Delete project contents on disk (cannot be undone)` checkbox), or do not, and archive/remove them manually (in case something goes wrong).
 
@@ -110,9 +110,11 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Click `Finish`.
 
-   _Note: Importing could take several minutes, and will include steps `Importing Maven projects` and `Download sources and javadoc`._
+   _Note: Importing could take several minutes, and will perform a number of steps, including `Importing Maven projects`, `Discoverr lifecycle mappings` and `Download sources and javadoc`._
 
    _Note: During import while preparing these notes, a "warning" about discovering m2e connectors was displayed with no actual error message.  Clicking `Finish` produced a warning that "projects will have build errors", and "see help for more information".  `OK` was clicked and the import finished successfully with no errors._
+
+   [[MetaModels-images/03_discover_m2e_connectors_shadow.png]]
 
    [[MetaModels-images/04_warning_shadow.png]]
 
