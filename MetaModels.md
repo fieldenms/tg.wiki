@@ -4,7 +4,7 @@
 
 This document provides a few notes on configuring a TG-based application to use annotation processing to generate meta-models in Eclipse.
 
-These examples will use TG Fleet - adjust as necessary for other projects.
+These examples will use TG Fleet - adjust as required for other projects.
 
 -----------------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ These examples will use TG Fleet - adjust as necessary for other projects.
 
 Entities are declared with properties, and those properties are referenced by way of strings elsewhere in the application.
 
-For example entity `Task` is declared with properties like `name`, `desc`, `detailingTask`, and the respective fetch model could be declared like:
+For example entity `Task` is declared with properties like `name`, `desc`, `detailingTask`, and the respective fetch provider could be declared like:
 
 ```
     static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
@@ -21,9 +21,9 @@ For example entity `Task` is declared with properties like `name`, `desc`, `deta
 
 Any changes to the model, for example renaming `detailingTask` to `detailersTask` would require the developer to manually search for references to `detaillingTask` and change them to `detailersTask`.  Using meta-models, any such change would immediately be highlighted as compilation errors, and no instances would be missed.
 
-Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.
+So instead of referring to property `detailingTask` with a string literal `"detailingTask"`, you would use a meta-model reference like `Task.detailingTask().toPath()`.  The `.toPath()` bit is not required in EQL, but currently is required elsewhere to convert the model to its string representation.
 
-So instead of referring to property `detailingTask` with a string literal `"detailingTask"`, you would use the meta-model like `Task.detailingTask().toPath()`.  The `.toPath()` is not required in EQL, but currently is required elsewhere to convert the model to its string representation.
+Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.  It also supports dot notation, and auto-completion with comprehensive javadoc.
 
 -----------------------------------------------------------------------------
 
@@ -32,11 +32,11 @@ So instead of referring to property `detailingTask` with a string literal `"deta
 It is necessary to install the annotation processor jar file, and to perform an initial configuration of the project.
 It is envisaged that most of the necessary configuration changes would be committed to GitHub, and thus available to anyone who clones or pulls the project.
 
-1. Ensure that there are no pending changes in the project - to ensure a clean start, the project will be freshly cloned from GitHub to avoid any side-effects that might linger from previous Eclipse operations.
+1. Ensure that there are no uncommitted changes in the project - to ensure a clean start, the project will be freshly cloned from GitHub to avoid any side-effects that might linger from previous Eclipse operations.
 
-1. Open Eclipse and remove the TG Fleet modules, and then the respective working set.
+1. Open Eclipse and remove the TG Fleet modules, and then the respective working set (do this as two separate actions, as removing the working set first effectively hides the project modules).
 
-   You can elect to delete the files from disk now (check the `Delete project contents on disk (cannot be undone)` checkbox), or do not, and archive/remove them manually (in case something goes wrong).
+   You can elect to delete the files from disk now (tick the `Delete project contents on disk (cannot be undone)` checkbox), or do not, and archive/remove them manually (in case something goes wrong).
 
 1. Quit Eclipse.
 
@@ -44,7 +44,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Perform `mvn clean install` on `tg` - this should install the annotation processor jar in your `.m2` directory.
 
-   Note that it has the same version number as the platform at the time of writing - `1.4.6-SNAPSHOT`.
+   _Note: At the time of writing, this has the same version number as the platform - `1.4.6-SNAPSHOT`._
 
 1. Clone a fresh copy of TG Fleet into your Eclipse workspace e.g. `git clone git@github.com:fieldenms/tgfleet.git`.
 
@@ -196,8 +196,8 @@ import ua.com.fielden.platform.utils.EntityUtils;
 public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachment> {
 
     /* Old version:
-    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task.name().toPath(), Task.desc().toPath(), "active", "estimatedManhours", "totalItems",
-            "mainTask", "inspectionTask", Task.detailingTask().toPath(), "numberOfAttachments");
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
+            "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
     */
     static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task.name().toPath(), Task.desc().toPath(), Task.active().toPath(), Task.estimatedManhours().toPath(), Task.totalItems().toPath(),
             Task.mainTask().toPath(), Task.inspectionTask().toPath(), Task.detailingTask().toPath(), Task.numberOfAttachments().toPath());
