@@ -1,0 +1,284 @@
+# Meta-Models, Annotation Processing and m2e
+
+## Abstract
+
+This document provides a few notes on configuring a TG-based application to use annotation processing to generate meta-models in Eclipse.
+
+These examples will use TG Fleet - adjust as necessary for other projects.
+
+-----------------------------------------------------------------------------
+
+## Background
+
+Entities are declared with properties, and those properties are referenced by way of strings elsewhere in the application.
+
+For example entity `Task` is declared with properties like `name`, `desc`, `detailingTask`, and the respective fetch model could be declared like:
+
+```
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
+            "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
+```
+
+Any changes to the model, for example renaming `detailingTask` to `detailersTask` would require the developer to manually search for references to `detaillingTask` and change them to `detailersTask`.  Using meta-models, any such change would immediately be highlighted as compilation errors, and no instances would be missed.
+
+Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.
+
+So instead of referring to property `detailingTask` with a string literal `"detailingTask"`, you would use the meta-model like `Task.detailingTask().toPath()`.  The `.toPath()` is not required in EQL, but currently is required elsewhere to convert the model to its string representation.
+
+-----------------------------------------------------------------------------
+
+## Initial setup
+
+It is necessary to install the annotation processor jar file, and to perform an initial configuration of the project.
+It is envisaged that most of the necessary configuration changes would be committed to GitHub, and thus available to anyone who clones or pulls the project.
+
+1. Ensure that there are no pending changes in the project - to ensure a clean start, the project will be freshly cloned from GitHub to avoid any side-effects that might linger from previous Eclipse operations.
+
+1. Open Eclipse and remove the TG Fleet modules, and then the respective working set.
+
+   You can elect to delete the files from disk now (check the `Delete project contents on disk (cannot be undone)` checkbox), or do not, and archive/remove them manually (in case something goes wrong).
+
+1. Quit Eclipse.
+
+1. Checkout or update `tg`.  At the time of writing, switch to branch `Issue-#849` (suitable for modern Java only).  Eventually the annotation processor should be merged into `develop` and the modern Java branches `migration-to-java-11` and `migration-to-java-11-with-EQL3`.
+
+1. Perform `mvn clean install` on `tg` - this should install the annotation processor jar in your `.m2` directory.
+
+   Note that it has the same version number as the platform at the time of writing - `1.4.6-SNAPSHOT`.
+
+1. Clone a fresh copy of TG Fleet into your Eclipse workspace e.g. `git clone git@github.com:fieldenms/tgfleet.git`.
+
+   Alternatively if you have cloned and worked in it already, remove all Eclipse-related artifacts.  `mvn clean eclipse:clean` might be a good place to start.
+
+1. Create file `fleet-pojo-bl/.factorypath` (if it does not already exist) with the following content:
+
+   ```
+   <factorypath>
+       <factorypathentry kind="VARJAR" id="M2_REPO/fielden/platform-annotation-processors/1.4.6-SNAPSHOT/platform-annotation-processors-1.4.6-SNAPSHOT.jar" enabled="true" runInBatchMode="false"/>
+   </factorypath>
+   ```
+
+   Note that this is pointing to the jar file installed in an earlier step.
+
+1. In `fleet-pojo-bl/pom.xml` add the following sections (if they are not already there):
+
+   1.1. In the `<dependencies>...</dependencies>` section, add:
+
+        ```
+        <dependency>
+            <groupId>fielden</groupId>
+            <artifactId>platform-annotation-processors</artifactId>
+            <version>1.4.6-SNAPSHOT</version>
+        </dependency>
+        ```
+
+   1.1. In the `<build>...</build>` section, add:
+
+        ```
+        <plugins>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
+                    <annotationProcessors>
+                        <annotationProcessor>
+                            ua.com.fielden.platform.processors.metamodel.MetaModelProcessor
+                        </annotationProcessor>
+                    </annotationProcessors>
+                </configuration>
+            </plugin>
+        </plugins>
+        ```
+
+1. Start Eclipse.
+
+1. From the menu select `File` - `Import...`.  In the import dialog expand `Maven` and select `Existing Maven Project`.  Click `Next >`.
+
+   [[MetaModels-images/01_import_shadow.png]]
+
+1. In the "Import Maven Projects" dialog browse to the `tgfleet/fleet` directory inside your Eclipse workspace (where the top-level `pom.xml` resides).
+
+   The dialog should show the top level `pom.xml`, and the `pom.xml` for each of the modules under it, including `fleet-pojo-bl` (like unto searching for nested projects when importing a Maven-generated Eclipse project file).
+
+   _Note: If the `pom.xml` appears in the list but is greyed out and nothing can be selected, it is likely that the TG Fleet modules still exist in Eclipse.  Cancel, view all projects and remove them, then try again._
+
+   _Note: The default working set name is the same as the directory name i.e. `fleet`.  You can change it to match the GitHub repository name `tgfleet` if you like._
+
+   [[MetaModels-images/02_import_maven_projects_shadow.png]]
+
+1. Click `Finish`.
+
+   _Note: Importing could take several minutes, and will include steps `Importing Maven projects` and `Download sources and javadoc`._
+
+   _Note: During import while preparing these notes, a "warning" about discovering m2e connectors was displayed with no actual error message.  Clicking `Finish` produced a warning that "projects will have build errors", and "see help for more information".  `OK` was clicked and the import finished successfully with no errors._
+
+   [[MetaModels-images/04_warning_shadow.png]]
+
+1. This should result in a top level working set `tgfleet` (or just `fleet` if you did not change the default), with the separate modules below, including the top-level `fleet`.
+
+   [[MetaModels-images/05_package_explorer_shadow.png]]
+
+1. Select the working set (`tgfleet` in this example), press `F5` to refresh, and select from the main menu `Project` - `Clean...`.  The "Clean" dialog will appear with all project modules (including the top-level one) selected.  Click `Clean`.
+
+   [[MetaModels-images/06_clean_shadow.png]]
+
+1. Select the `fleet-pojo-bl` module, right-click and select `Properties`.
+
+   1.1. Expand `Java Compiler` and select `Annotation Processing`.
+
+   1.1. Enable project specific settings (click the first checkbox).
+
+   1.1. Specify `Generated source directory` as `target/generated-sources`.
+
+   1.1. Specify `Generated test source directory` as `target/generated-test-sources`.
+
+   [[MetaModels-images/07_annotation_processing_properties_ell_shadow.png]]
+
+   1.1. Click `Apply and Close`.
+
+   1.1. A dialog `Annotation Processing Settings Changed` should appear - click `Yes` to rebuild the project.
+
+   [[MetaModels-images/08_annotation_processing_settings_changed_shadow.png]]
+
+1. If this all worked, you should be able to open type `MetaModels` - press your "open type" keyboard shortcut (Cmd-Shift-T on macOS), and filter by `MetaModels` - you should see a class in `fleet-pojo-bl/target/generated-sources` - select it and click `Open`.
+
+   [[MetaModels-images/09_open_type_shadow.png]]
+
+-----------------------------------------------------------------------------
+
+## Ongoing usage
+
+When working on a meta-model-enabled project, the following guidelines should be followed for project maintenance.
+
+1. Update the source, typically with a `git pull`.
+
+1. Open Eclipse.
+
+1. It is generally recommended to show working sets at the top level - click the button in the Package Explorer toolbar with three vertical dots and select `Top Level Elements` - `Working Sets`.
+
+   [[MetaModels-images/11_working_sets_ell_shadow.png]]
+
+1. Select the `tgfleet` (or just `fleet` if you did not change the default when importing the project) working set, right-click and select `Maven` - `Update Project...`.
+
+   [[MetaModels-images/12_mvn_update_project_shadow.png]]
+
+1. In the "Update Maven Project" window ensure that all modules are selected and the three checkboxes to the lower right are checked, as illustrated below, and click `OK`.
+
+   [[MetaModels-images/13_update_mvn_project_ell_shadow.png]]
+
+   This will go through the steps of updating the Maven project, downloading source, and then building.
+
+-----------------------------------------------------------------------------
+
+## Using meta-models
+
+Anywhere that a literal string is used to represent an entity's property, it should be replaced with the equivalent meta-model reference.
+
+For example `TaskCo.java` could be adjusted as follows:
+
+```java
+package fielden.work;
+
+import static metamodels.MetaModels.Task;
+
+import ua.com.fielden.platform.attachment.ICanAttach;
+import ua.com.fielden.platform.dao.IEntityDao;
+import ua.com.fielden.platform.entity.fetch.IFetchProvider;
+import ua.com.fielden.platform.utils.EntityUtils;
+
+/**
+ * Companion object for entity {@link Task}.
+ *
+ * @author TG Fleet Team
+ */
+public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachment> {
+
+    /* Old version:
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task.name().toPath(), Task.desc().toPath(), "active", "estimatedManhours", "totalItems",
+            "mainTask", "inspectionTask", Task.detailingTask().toPath(), "numberOfAttachments");
+    */
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task.name().toPath(), Task.desc().toPath(), Task.active().toPath(), Task.estimatedManhours().toPath(), Task.totalItems().toPath(),
+            Task.mainTask().toPath(), Task.inspectionTask().toPath(), Task.detailingTask().toPath(), Task.numberOfAttachments().toPath());
+
+}
+```
+
+The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer and, with the inclusion of `.toPath()`, somewhat more verbose, but only slightly so considering the advantages this offers.
+
+Suppose that the `detailingTask` property was to be renamed to `detailersTask()`.
+
+Pre-meta-model, you would edit `Task.java` and rename the property, then search through all source files to find references to `detailingTask` and change them to `detailersTask`, hoping that you had not missed any.
+
+Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task.detailingTask().toPath()` are immediately flagged as compile-time errors.
+
+In files where the entity type is already imported, such as the respective webui, the base class e.g. `Task` is already defined, and it is challenging to import `metamodels.MetaModels.Task` without causing problems.
+
+In those situations it is recommended to declare a local variable to point to the meta-model, and then reference the entity properties through it, for example:
+
+```java
+        final TaskMetaModel mmTask = MetaModels.Task;
+
+        final EntityCentreConfig<Task> ecc = EntityCentreBuilder.centreFor(Task.class)
+                .addFrontAction(newTaskAction).also()
+                .addFrontAction(locator)
+                .addTopAction(newTaskAction).also()
+                .addTopAction(standardDeleteAction).also()
+                .addTopAction(locator).also()
+                .addTopAction(standardSortAction).also()
+                .addTopAction(standardExportAction)
+                .addCrit(mmTask.toPath()).asMulti().autocompleter(Task.class).also()
+                .addCrit(mmTask.active().toPath()).asMulti().bool().setDefaultValue(multi().bool().setIsValue(true).setIsNotValue(false).value()).also()
+                .addCrit(mmTask.desc().toPath()).asMulti().text().also()
+                .addCrit(mmTask.estimatedManhours().toPath()).asRange().decimal().also()
+                .addCrit(mmTask.totalItems().toPath()).asRange().integer().also()
+                .addCrit(mmTask.numberOfAttachments().toPath()).asRange().integer().also()
+                .addCrit(mmTask.mainTask().toPath()).asMulti().bool().also()
+                .addCrit(mmTask.inspectionTask().toPath()).asMulti().bool().also()
+                .addCrit(mmTask.detailingTask().toPath()).asMulti().bool()
+                .setLayoutFor(Device.DESKTOP, Optional.empty(), layout)
+                .setLayoutFor(Device.TABLET, Optional.empty(), layout)
+                .setLayoutFor(Device.MOBILE, Optional.empty(), layout)
+                .withScrollingConfig(standardStandaloneScrollingConfig(0))
+                .addProp(mmTask.toPath()).order(1).asc().minWidth(100)
+                    .withSummary("total_count_", "COUNT(SELF)", format("Count:The total number of matching %ss.", Task.ENTITY_TITLE))
+                    .withAction(editTaskAction).also()
+                .addProp(mmTask.desc().toPath()).minWidth(200).also()
+                .addProp(mmTask.estimatedManhours().toPath()).minWidth(100).also()
+                .addProp(mmTask.totalItems().toPath()).minWidth(100).withAction(editTaskAction).also()
+                .addProp(mmTask.numberOfAttachments().toPath()).minWidth(100).withAction(editTaskAction).also()
+                .addProp(mmTask.mainTask().toPath()).minWidth(64).also()
+                .addProp(mmTask.inspectionTask().toPath()).minWidth(64).also()
+                .addProp(mmTask.detailingTask().toPath()).minWidth(64).also()
+                .addProp(mmTask.active().toPath()).minWidth(100)
+                .addPrimaryAction(editTaskAction)
+                .build();
+```
+
+Note the convention of using `mm` followed by the class name, as in `mmTask`.
+
+Note also that `mmTask.toPath()` is equivalent to `"this"`.
+
+Meta-models allow dot-notation, as well as providing javadoc describing the properties that are traversed.  For example in `WorkOrderWebUiConfig` the following image illustrates replacing `"station.zone.sector.division"` with the meta-model equivalent:
+
+[[MetaModels-images/14_work_order_webui_shadow.png]]
+
+At the point when the screen capture was taken, the user had typed `mmWorkOrder.station().zone().sector().d` and pressed Ctrl-space, and Eclipse displayed the available properties, including `division`, showing all of the essential properties from the entity definition.
+
+Selecting `division()` and finishing with `.toPath()` resulted in the line:
+
+```java
+                .addCrit(mmWorkOrder.station().zone().sector().division().toPath()).asMulti().autocompleter(Division.class).also()
+```
+
+Now a change to any one of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the application that need to be updated.
+
+Due to the scope of work, it is not envisaged that all string-based property references will be changed at once.  Instead it is proposed that anyone working in a particular file where string-based property names are used would take a few moments to update that file to use meta-models.  Over time, the entire application will gradually be transformed.
+
+-----------------------------------------------------------------------------
+
+## TODO
+
+- [X] Nothing much.
+
