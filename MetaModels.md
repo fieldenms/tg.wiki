@@ -122,11 +122,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    [[MetaModels-images/05_package_explorer_shadow.png]]
 
-1. Select the working set (`tgfleet` in this example), press `F5` to refresh, and select from the main menu `Project` - `Clean...`.  The "Clean" dialog will appear with all project modules (including the top-level one) selected.  Click `Clean`.
-
-   [[MetaModels-images/06_clean_shadow.png]]
-
-1. Select the `fleet-pojo-bl` module, right-click and select `Properties`.
+1. Select the `fleet-pojo-bl` module in the package Explorer, right-click and select `Properties`.
 
    1.1. Expand `Java Compiler` and select `Annotation Processing`.
 
