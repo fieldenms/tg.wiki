@@ -266,7 +266,7 @@ Meta-models allow dot-notation, as well as providing javadoc describing the prop
 
 [[MetaModels-images/14_work_order_webui_shadow.png]]
 
-At the point when the screen capture was taken, the user had typed `mmWorkOrder.station().zone().sector().d` and pressed Ctrl-space, and Eclipse displayed the available properties, including `division`, showing all of the essential properties from the entity definition.
+At the point when the screen capture was taken, the user had typed `mmWorkOrder.station().zone().sector().d` and pressed Ctrl-space, and Eclipse displayed the available properties.  This included `division`, along with javadoc describing all of the essential attributes from the property definition.
 
 Selecting `division()` and finishing with `.toPath()` resulted in the line:
 
@@ -274,7 +274,7 @@ Selecting `division()` and finishing with `.toPath()` resulted in the line:
                 .addCrit(mmWorkOrder.station().zone().sector().division().toPath()).asMulti().autocompleter(Division.class).also()
 ```
 
-Now a change to any one of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the application that need to be updated.
+Now a change to any one of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the application that would need to be updated.
 
 Due to the scope of work, it is not envisaged that all string-based property references will be changed at once.  Instead it is proposed that anyone working in a particular file where string-based property names are used would take a few moments to update that file to use meta-models.  Over time, the entire application will gradually be transformed.
 
