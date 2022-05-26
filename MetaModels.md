@@ -14,7 +14,7 @@ Entities are declared with properties, and those properties are referenced by wa
 
 For example entity `Task` is declared with properties like `name`, `desc`, `detailingTask`, and the respective fetch provider could be declared like:
 
-```
+```Java
     static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
             "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
 ```
@@ -44,7 +44,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Quit Eclipse.
 
-1. Checkout or update `tg`.  At the time of writing, switch to branch `Issue-#849` (suitable for modern Java only).  Eventually the annotation processor should be merged into `develop` and the modern Java branches `migration-to-java-11` and `migration-to-java-11-with-EQL3`.
+1. Checkout or update `tg`.  At the time of writing, switch to branch `Issue-#849` (suitable for modern Java only).  Eventually the annotation processor should be merged into the relevant modern Java branches.
 
 1. Perform `mvn clean install` on `tg` - this should install the annotation processor jar in your `.m2` directory.
 
@@ -56,7 +56,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Create file `fleet-pojo-bl/.factorypath` (if it does not already exist) with the following content:
 
-   ```
+   ```XML
    <factorypath>
        <factorypathentry kind="VARJAR" id="M2_REPO/fielden/platform-annotation-processors/1.4.6-SNAPSHOT/platform-annotation-processors-1.4.6-SNAPSHOT.jar" enabled="true" runInBatchMode="false"/>
    </factorypath>
@@ -68,17 +68,17 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    1.1. In the `<dependencies>...</dependencies>` section, add:
 
-        ```
+```XML
         <dependency>
             <groupId>fielden</groupId>
             <artifactId>platform-annotation-processors</artifactId>
             <version>1.4.6-SNAPSHOT</version>
         </dependency>
-        ```
+```
 
    1.1. In the `<build>...</build>` section, add:
 
-        ```
+```XML
         <plugins>
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -94,7 +94,7 @@ It is envisaged that most of the necessary configuration changes would be commit
                 </configuration>
             </plugin>
         </plugins>
-        ```
+```
 
 1. Start Eclipse.
 
