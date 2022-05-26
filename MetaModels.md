@@ -158,11 +158,13 @@ When working on a meta-model-enabled project, the following guidelines should be
 
 1. Open Eclipse.
 
-1. Select the `tgfleet` (or just `fleet` if you did not change the default when importing the project) working set, right-click and select `Maven` - `Update Project...`.
+1. Select the `tgfleet` working set (or just `fleet` if you did not change the default name when importing the project), press F5 to refresh, then right-click and select `Maven` - `Update Project...`.
 
    [[MetaModels-images/12_mvn_update_project_shadow.png]]
 
-1. In the "Update Maven Project" window ensure that all modules are selected and the three checkboxes to the lower right are checked, as illustrated below, and click `OK`.
+   _Note: A keyboard shortcut may be easier - on macOS the appropriate shortcut is Opt-F5, which follows on nicely from the F5 to refresh._
+
+1. In the "Update Maven Project" window ensure that all modules are selected and the three checkboxes to the lower left are checked, as illustrated below, then click `OK`.
 
    [[MetaModels-images/13_update_mvn_project_ell_shadow.png]]
 
@@ -172,7 +174,7 @@ When working on a meta-model-enabled project, the following guidelines should be
 
 ## Using meta-models
 
-Anywhere that a literal string is used to represent an entity's property, it should be replaced with the equivalent meta-model reference.
+Anywhere that a string literal is used to represent an entity's property, it should be replaced with the equivalent meta-model reference.
 
 For example `TaskCo.java` could be adjusted as follows:
 
@@ -203,7 +205,7 @@ public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachmen
 }
 ```
 
-The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer and, with the inclusion of `.toPath()`, somewhat more verbose, but only slightly so considering the advantages this offers.
+The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer and, with the inclusion of `.toPath()`, somewhat more verbose, but only slightly so considering the advantages this approach offers.
 
 Suppose that the `detailingTask` property was to be renamed to `detailersTask()`.
 
