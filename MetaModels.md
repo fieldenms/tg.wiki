@@ -102,7 +102,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    [[MetaModels-images/01_import_shadow.png]]
 
-1. In the "Import Maven Projects" dialog browse to the `tgfleet/fleet` directory inside your Eclipse workspace (where the top-level `pom.xml` resides).
+1. In the `Import Maven Projects` dialog browse to the `tgfleet/fleet` directory inside your Eclipse workspace (where the top-level `pom.xml` resides).
 
    The dialog should show the top level `pom.xml`, and the `pom.xml` for each of the modules under it, including `fleet-pojo-bl` (like unto searching for nested projects when importing a Maven-generated Eclipse project file).
 
@@ -158,13 +158,13 @@ When working on a meta-model-enabled project, the following guidelines should be
 
 1. Open Eclipse.
 
-1. Select the `tgfleet` working set (or just `fleet` if you did not change the default name when importing the project), press F5 to refresh, then right-click and select `Maven` - `Update Project...`.
+1. Select the `tgfleet` working set (or just `fleet` if you did not change the default name when importing the project), press `F5` to refresh, then right-click and select `Maven` - `Update Project...`.
 
    [[MetaModels-images/12_mvn_update_project_shadow.png]]
 
-   _Note: A keyboard shortcut may be easier - on macOS the appropriate shortcut is Opt-F5, which follows on nicely from the F5 to refresh._
+   _Note: A keyboard shortcut may be easier - on macOS the appropriate shortcut is `Opt-F5`, which follows on nicely from the `F5` to refresh._
 
-1. In the "Update Maven Project" window ensure that all modules are selected and the three checkboxes to the lower left are checked, as illustrated below, then click `OK`.
+1. In the `Update Maven Project` window ensure that all modules are selected and the three checkboxes to the lower left are checked, as illustrated below, then click `OK`.
 
    [[MetaModels-images/13_update_mvn_project_ell_shadow.png]]
 
