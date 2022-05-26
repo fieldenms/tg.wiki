@@ -205,6 +205,8 @@ public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachmen
 }
 ```
 
+Note the static import near the top of the file.
+
 The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer and, with the inclusion of `.toPath()`, somewhat more verbose, but only slightly so considering the advantages this approach offers.
 
 Suppose that the `detailingTask` property was to be renamed to `detailersTask()`.
@@ -213,7 +215,7 @@ Pre-meta-model, you would edit `Task.java` and rename the property, then search 
 
 Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task.detailingTask().toPath()` are immediately flagged as compile-time errors.
 
-In files where the entity type is already imported, such as the respective webui, the base class e.g. `Task` is already defined, and it is challenging to import `metamodels.MetaModels.Task` without causing problems.
+In files where the entity type is already imported, such as the respective webui, the entity class e.g. `fielden.work.Task` is already defined and it is challenging to import `metamodels.MetaModels.Task` without causing conflicts.
 
 In those situations it is recommended to declare a local variable to point to the meta-model, and then reference the entity properties through it, for example:
 
