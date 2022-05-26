@@ -144,7 +144,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    [[MetaModels-images/08_annotation_processing_settings_changed_shadow.png]]
 
-1. If this all worked, you should be able to open type `MetaModels` - press your "open type" keyboard shortcut (Cmd-Shift-T on macOS), and filter by `MetaModels` - you should see a class in `fleet-pojo-bl/target/generated-sources` - select it and click `Open`.
+1. If this all worked, you should be able to open type `MetaModels` - press your "open type" keyboard shortcut (⌘-⇧-T on macOS), and filter by `MetaModels` - you should see a class in `fleet-pojo-bl/target/generated-sources` - select it and click `Open`.
 
    [[MetaModels-images/09_open_type_shadow.png]]
 
@@ -162,7 +162,7 @@ When working on a meta-model-enabled project, the following guidelines should be
 
    [[MetaModels-images/12_mvn_update_project_shadow.png]]
 
-   _Note: A keyboard shortcut may be easier - on macOS the appropriate shortcut is `Opt-F5`, which follows on nicely from the `F5` to refresh._
+   _Note: A keyboard shortcut may be easier - on macOS the appropriate shortcut is `⌥-F5`, which follows on nicely from the `F5` to refresh._
 
 1. In the `Update Maven Project` window ensure that all modules are selected and the three checkboxes to the lower left are checked, as illustrated below, then click `OK`.
 
