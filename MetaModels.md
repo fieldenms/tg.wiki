@@ -68,26 +68,22 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. In `fleet-pojo-bl/pom.xml` add the following sections (if they are not already there):
 
-   In the `<dependencies>...</dependencies>` section:
-   ```XML
-        <dependency>
-            <groupId>fielden</groupId>
-            <artifactId>platform-annotation-processors</artifactId>
-            <version>${platform.version}</version>
-            <scope>provided</scope>
-        </dependency>
-   ```
-
    In the `<build>...</build>` section, add:
 
    ```XML
         <plugins>
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
                 <configuration>
                     <encoding>UTF-8</encoding>
                     <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
+                    <annotationProcessorPaths>
+                        <annotationProcessorPath>
+                            <groupId>fielden</groupId>
+                            <artifactId>platform-annotation-processors</artifactId>
+                            <version>${platform.version}</version>
+                        </annotationProcessorPath>
+                    </annotationProcessorPaths>
                     <annotationProcessors>
                         <annotationProcessor>
                             ua.com.fielden.platform.processors.metamodel.MetaModelProcessor
