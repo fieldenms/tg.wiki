@@ -70,7 +70,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    In the `<build>...</build>` section, add:
 
-```XML
+   ```XML
         <plugins>
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -86,7 +86,7 @@ It is envisaged that most of the necessary configuration changes would be commit
                 </configuration>
             </plugin>
         </plugins>
-```
+   ```
 
 1. Start Eclipse.
 
@@ -120,19 +120,19 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Select the `fleet-pojo-bl` module in the package Explorer, right-click and select `Properties`.
 
-   1.1. Expand `Java Compiler` and select `Annotation Processing`.
+   1. Expand `Java Compiler` and select `Annotation Processing`.
 
-   1.1. Enable project specific settings (click the first checkbox).
+   1. Enable project specific settings (click the first checkbox).
 
-   1.1. Specify `Generated source directory` as `target/generated-sources`.
+   1. Specify `Generated source directory` as `target/generated-sources`.
 
-   1.1. Specify `Generated test source directory` as `target/generated-test-sources`.
+   1. Specify `Generated test source directory` as `target/generated-test-sources`.
 
    [[MetaModels-images/07_annotation_processing_properties_ell_shadow.png]]
 
-   1.1. Click `Apply and Close`.
+   1. Click `Apply and Close`.
 
-   1.1. A dialog `Annotation Processing Settings Changed` should appear - click `Yes` to rebuild the project.
+   1. A dialog `Annotation Processing Settings Changed` should appear - click `Yes` to rebuild the project.
 
    [[MetaModels-images/08_annotation_processing_settings_changed_shadow.png]]
 
