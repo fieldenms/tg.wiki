@@ -138,7 +138,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    1. A dialog `Annotation Processing Settings Changed` should appear - click `Yes` to rebuild the project.
 
-   [[MetaModels-images/08_annotation_processing_settings_changed_shadow.png]]
+      [[MetaModels-images/08_annotation_processing_settings_changed_shadow.png]]
 
 1. If this all worked, you should be able to open type `MetaModels` - press your "open type" keyboard shortcut (⌘⇧T on macOS), and filter by `MetaModels` - you should see a class in `fleet-pojo-bl/target/generated-sources` - select it and click `Open`.
 
