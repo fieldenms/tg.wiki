@@ -32,6 +32,10 @@ Using meta-models to represent properties allows auto-completion of property nam
 It is necessary to install the annotation processor jar file, and to perform an initial configuration of the project.
 It is envisaged that most of the necessary configuration changes would be committed to GitHub, and thus available to anyone who clones or pulls the project.
 
+1. It is generally recommended to show working sets at the top level - click the button in the Package Explorer toolbar with three vertical dots and select `Top Level Elements` - `Working Sets`.
+
+   [[MetaModels-images/11_working_sets_ell_shadow.png]]
+
 1. Ensure that there are no uncommitted changes in the target project (e.g. TG Fleet) - to ensure a clean start, the project will be freshly cloned from GitHub to avoid any side-effects that might linger from previous Eclipse operations.
 
 1. Open Eclipse and delete the TG Fleet modules, and then the respective working set (do this as two separate actions, as deleting the working set first effectively hides the project modules).
@@ -153,10 +157,6 @@ When working on a meta-model-enabled project, the following guidelines should be
 1. Update the source, typically with a `git pull`.
 
 1. Open Eclipse.
-
-1. It is generally recommended to show working sets at the top level - click the button in the Package Explorer toolbar with three vertical dots and select `Top Level Elements` - `Working Sets`.
-
-   [[MetaModels-images/11_working_sets_ell_shadow.png]]
 
 1. Select the `tgfleet` (or just `fleet` if you did not change the default when importing the project) working set, right-click and select `Maven` - `Update Project...`.
 
