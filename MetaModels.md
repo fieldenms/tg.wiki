@@ -220,7 +220,7 @@ In files where the entity type is already imported, such as the respective webui
 In those situations it is recommended to declare a local variable to point to the meta-model, and then reference the entity properties through it, for example:
 
 ```java
-        final TaskMetaModel mmTask = MetaModels.Task;
+        final var mmTask = MetaModels.Task;
 
         final EntityCentreConfig<Task> ecc = EntityCentreBuilder.centreFor(Task.class)
                 .addFrontAction(newTaskAction).also()
@@ -258,7 +258,7 @@ In those situations it is recommended to declare a local variable to point to th
                 .build();
 ```
 
-Note the convention of using `mm` followed by the class name, as in `mmTask`.
+Note the convention of using `mm` (stands for "meta-model") followed by the class name, as in `mmTask`.
 
 Note also that `mmTask.toPath()` is equivalent to `"this"`.
 
