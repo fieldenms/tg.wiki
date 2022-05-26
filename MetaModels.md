@@ -6,7 +6,7 @@ This document provides a few notes on configuring a TG-based application to use 
 
 These examples will use TG Fleet - adjust as required for other projects.
 
-In order to simplify the management of application projects, which use domain meta-models, in Eclipse IDE, it highly recommended to embrace the `m2e` plugin instead of Maven to clean and generated Eclipse project files. Effectively, the use of `m2e` provides a way to retain some of the important configurations, which are required for generation of meta-models. This documentation shows the use of `m2e`.
+In order to simplify the management of application projects, which use domain meta-models in Eclipse IDE, it is highly recommended to embrace the `m2e` plugin instead of Maven to clean and generated Eclipse project files.  Effectively, the use of `m2e` provides a way to retain some of the important configurations, which are required for generation of meta-models.  This documentation shows the use of `m2e`.
 
 -----------------------------------------------------------------------------
 
@@ -66,9 +66,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    Note that this is pointing to the jar file installed in an earlier step.
 
-1. In `fleet-pojo-bl/pom.xml` add the following sections (if they are not already there):
-
-   In the `<build>...</build>` section, add:
+1. In `fleet-pojo-bl/pom.xml` add the following text to the `<build>...</build>` section (if it is not already there):
 
    ```XML
         <plugins>
@@ -96,7 +94,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Start Eclipse.
 
-1. From the menu select `File` - `Import...`.  In the import dialog expand `Maven` and select `Existing Maven Project`.  Click `Next >`.
+1. From the menu select `File` - `Import...`.  In the import dialog expand `Maven` and select `Existing Maven Projects`.  Click `Next >`.
 
    [[MetaModels-images/01_import_shadow.png]]
 
@@ -134,7 +132,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    1. Specify `Generated test source directory` as `target/generated-test-sources`.
 
-   [[MetaModels-images/07_annotation_processing_properties_ell_shadow.png]]
+      [[MetaModels-images/07_annotation_processing_properties_ell_shadow.png]]
 
    1. Click `Apply and Close`.
 
