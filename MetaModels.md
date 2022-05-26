@@ -6,7 +6,7 @@ This document provides a few notes on configuring a TG-based application to use 
 
 These examples will use TG Fleet - adjust as required for other projects.
 
-In order to simplify the management of application projects, which use domain meta-models, in Eclipse IDE, it highly recommended to embrace the `m2e` plugin instead of Maven to clean and generated Eclipse project files. This documentation shows the use of `m2e`.
+In order to simplify the management of application projects, which use domain meta-models, in Eclipse IDE, it highly recommended to embrace the `m2e` plugin instead of Maven to clean and generated Eclipse project files. Effectively, the use of `m2e` provides a way to retain some of the important configurations, which are required for generation of meta-models. This documentation shows the use of `m2e`.
 
 -----------------------------------------------------------------------------
 
