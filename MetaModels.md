@@ -68,17 +68,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. In `fleet-pojo-bl/pom.xml` add the following sections (if they are not already there):
 
-   1.1. In the `<dependencies>...</dependencies>` section, add:
-
-```XML
-        <dependency>
-            <groupId>fielden</groupId>
-            <artifactId>platform-annotation-processors</artifactId>
-            <version>1.4.6-SNAPSHOT</version>
-        </dependency>
-```
-
-   1.1. In the `<build>...</build>` section, add:
+   In the `<build>...</build>` section, add:
 
 ```XML
         <plugins>
