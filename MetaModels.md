@@ -1,5 +1,16 @@
 # Meta-Models, Annotation Processing and m2e
 
+## Contents
+
+1. [Abstract](#abstract)
+1. [Background](#background)
+1. [Initial setup](#initial-setup)
+1. [Ongoing usage](#ongoing-usage)
+1. [Using meta-models](#using-meta-models)
+1. [TODO](#todo)
+
+-----------------------------------------------------------------------------
+
 ## Abstract
 
 This document provides a few notes on configuring a TG-based application to use annotation processing to generate meta-models in Eclipse.
