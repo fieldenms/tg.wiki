@@ -20,7 +20,8 @@ This document provides a few notes on configuring a TG-based application to use 
 
 These examples will use TG Fleet - adjust as required for other projects.
 
-In order to simplify the management of application projects, which use domain meta-models in Eclipse IDE, it is highly recommended to embrace the `m2e` plugin instead of Maven to clean and generated Eclipse project files.  Effectively, the use of `m2e` provides a way to retain some of the important configurations, which are required for generation of meta-models.  This documentation shows the use of `m2e`.
+In order to simplify the management of application projects, which use domain meta-models in Eclipse IDE, it is highly recommended to embrace the `m2e` plugin instead of Maven to clean and generated Eclipse project files.
+Effectively, the use of `m2e` provides a way to retain some of the important configurations, which are required for generation of meta-models.  This documentation shows the use of `m2e`.
 
 -----------------------------------------------------------------------------
 
@@ -35,11 +36,15 @@ For example entity `Task` is declared with properties like `name`, `desc`, `deta
             "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
 ```
 
-Any changes to the model, for example renaming `detailingTask` to `detailersTask` would require the developer to manually search for references to `detaillingTask` and change them to `detailersTask`.  Using meta-models, any such change would immediately be highlighted as compilation errors, and no instances would be missed.
+Any changes to the model, for example renaming `detailingTask` to `detailersTask` would require the developer to manually search for references to `detaillingTask` and change them to `detailersTask`.
+Using meta-models, any such change would immediately be highlighted as compilation errors, and no instances would be missed.
 
-So instead of referring to property `detailingTask` with a string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()`.  The `.toPath()` bit is not required in EQL, but currently is required elsewhere to convert the model to its string representation.
+So instead of referring to property `detailingTask` with string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()`.
+The meta-model class name is the same as the base class, but with a underscore ("`_`") suffix.
+The `.toPath()` suffix (, which converts a property meta-model to a `String`) is not required in EQL, but currently is required elsewhere.
 
-Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.  It also supports dot notation, and auto-completion with comprehensive javadoc.
+Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.
+It also supports dot notation, and provides ready access to comprehensive javadoc describing the properties.
 
 -----------------------------------------------------------------------------
 
