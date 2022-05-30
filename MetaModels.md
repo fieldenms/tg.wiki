@@ -7,6 +7,9 @@
 1. [Initial setup](#initial-setup)
 1. [Ongoing usage](#ongoing-usage)
 1. [Using meta-models](#using-meta-models)
+   1. [Introduction](#introduction)
+   1. [Dot notation](#dot-notation)
+   1. [Non-persistent entities](#non-persistent-entities)
 1. [TODO](#todo)
 
 -----------------------------------------------------------------------------
@@ -34,7 +37,7 @@ For example entity `Task` is declared with properties like `name`, `desc`, `deta
 
 Any changes to the model, for example renaming `detailingTask` to `detailersTask` would require the developer to manually search for references to `detaillingTask` and change them to `detailersTask`.  Using meta-models, any such change would immediately be highlighted as compilation errors, and no instances would be missed.
 
-So instead of referring to property `detailingTask` with a string literal `"detailingTask"`, you would use a meta-model reference like `Task.detailingTask().toPath()`.  The `.toPath()` bit is not required in EQL, but currently is required elsewhere to convert the model to its string representation.
+So instead of referring to property `detailingTask` with a string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()`.  The `.toPath()` bit is not required in EQL, but currently is required elsewhere to convert the model to its string representation.
 
 Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.  It also supports dot notation, and auto-completion with comprehensive javadoc.
 
@@ -181,6 +184,8 @@ When working on a meta-model-enabled project, the following guidelines should be
 
 ## Using meta-models
 
+### Introduction
+
 Anywhere that a string literal is used to represent an entity's property, it should be replaced with the equivalent meta-model reference.
 
 For example `TaskCo.java` could be adjusted as follows:
@@ -188,7 +193,7 @@ For example `TaskCo.java` could be adjusted as follows:
 ```java
 package fielden.work;
 
-import static metamodels.MetaModels.Task;
+import static metamodels.MetaModels.Task_;
 
 import ua.com.fielden.platform.attachment.ICanAttach;
 import ua.com.fielden.platform.dao.IEntityDao;
@@ -206,8 +211,8 @@ public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachmen
     static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
             "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
     */
-    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task.name().toPath(), Task.desc().toPath(), Task.active().toPath(), Task.estimatedManhours().toPath(), Task.totalItems().toPath(),
-            Task.mainTask().toPath(), Task.inspectionTask().toPath(), Task.detailingTask().toPath(), Task.numberOfAttachments().toPath());
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task_.name().toPath(), Task_.desc().toPath(), Task_.active().toPath(), Task_.estimatedManhours().toPath(), Task_.totalItems().toPath(),
+            Task_.mainTask().toPath(), Task_.inspectionTask().toPath(), Task_.detailingTask().toPath(), Task_.numberOfAttachments().toPath());
 
 }
 ```
@@ -220,15 +225,13 @@ Suppose that the `detailingTask` property was to be renamed to `detailersTask()`
 
 Pre-meta-model, you would edit `Task.java` and rename the property, then search through all source files to find references to `detailingTask` and change them to `detailersTask`, hoping that you had not missed any.
 
-Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task.detailingTask().toPath()` are immediately flagged as compile-time errors.
+Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task_.detailingTask().toPath()` are immediately flagged as compile-time errors.
 
-In files where the entity type is already imported, such as the respective webui, the entity class e.g. `fielden.work.Task` is already defined and it is challenging to import `metamodels.MetaModels.Task` without causing conflicts.
+Note that the meta-model class names are the same as the class they represent with an underscore at the end.  So class `Task` would be represented by meta-model calss `Task_`.
 
-In those situations it is recommended to declare a local variable to point to the meta-model, and then reference the entity properties through it, for example:
+This allows reference to the meta-model using the static import method in classes where the base class is already imported, for example `TaskWebUiConfig` already import `Task`, but when augmented with an import for meta-model `Task_` can be refactored consistently, as follows:
 
 ```java
-        final var mmTask = MetaModels.Task;
-
         final EntityCentreConfig<Task> ecc = EntityCentreBuilder.centreFor(Task.class)
                 .addFrontAction(newTaskAction).also()
                 .addFrontAction(locator)
@@ -237,53 +240,68 @@ In those situations it is recommended to declare a local variable to point to th
                 .addTopAction(locator).also()
                 .addTopAction(standardSortAction).also()
                 .addTopAction(standardExportAction)
-                .addCrit(mmTask.toPath()).asMulti().autocompleter(Task.class).also()
-                .addCrit(mmTask.active().toPath()).asMulti().bool().setDefaultValue(multi().bool().setIsValue(true).setIsNotValue(false).value()).also()
-                .addCrit(mmTask.desc().toPath()).asMulti().text().also()
-                .addCrit(mmTask.estimatedManhours().toPath()).asRange().decimal().also()
-                .addCrit(mmTask.totalItems().toPath()).asRange().integer().also()
-                .addCrit(mmTask.numberOfAttachments().toPath()).asRange().integer().also()
-                .addCrit(mmTask.mainTask().toPath()).asMulti().bool().also()
-                .addCrit(mmTask.inspectionTask().toPath()).asMulti().bool().also()
-                .addCrit(mmTask.detailingTask().toPath()).asMulti().bool()
+                .addCrit(Task_.toPath()).asMulti().autocompleter(Task.class).also()
+                .addCrit(Task_.active().toPath()).asMulti().bool().setDefaultValue(multi().bool().setIsValue(true).setIsNotValue(false).value()).also()
+                .addCrit(Task_.desc().toPath()).asMulti().text().also()
+                .addCrit(Task_.estimatedManhours().toPath()).asRange().decimal().also()
+                .addCrit(Task_.totalItems().toPath()).asRange().integer().also()
+                .addCrit(Task_.numberOfAttachments().toPath()).asRange().integer().also()
+                .addCrit(Task_.mainTask().toPath()).asMulti().bool().also()
+                .addCrit(Task_.inspectionTask().toPath()).asMulti().bool().also()
+                .addCrit(Task_.detailingTask().toPath()).asMulti().bool()
                 .setLayoutFor(Device.DESKTOP, Optional.empty(), layout)
                 .setLayoutFor(Device.TABLET, Optional.empty(), layout)
                 .setLayoutFor(Device.MOBILE, Optional.empty(), layout)
                 .withScrollingConfig(standardStandaloneScrollingConfig(0))
-                .addProp(mmTask.toPath()).order(1).asc().minWidth(100)
+                .addProp(Task_.toPath()).order(1).asc().minWidth(100)
                     .withSummary("total_count_", "COUNT(SELF)", format("Count:The total number of matching %ss.", Task.ENTITY_TITLE))
                     .withAction(editTaskAction).also()
-                .addProp(mmTask.desc().toPath()).minWidth(200).also()
-                .addProp(mmTask.estimatedManhours().toPath()).minWidth(100).also()
-                .addProp(mmTask.totalItems().toPath()).minWidth(100).withAction(editTaskAction).also()
-                .addProp(mmTask.numberOfAttachments().toPath()).minWidth(100).withAction(editTaskAction).also()
-                .addProp(mmTask.mainTask().toPath()).minWidth(64).also()
-                .addProp(mmTask.inspectionTask().toPath()).minWidth(64).also()
-                .addProp(mmTask.detailingTask().toPath()).minWidth(64).also()
-                .addProp(mmTask.active().toPath()).minWidth(100)
+                .addProp(Task_.desc().toPath()).minWidth(200).also()
+                .addProp(Task_.estimatedManhours().toPath()).minWidth(100).also()
+                .addProp(Task_.totalItems().toPath()).minWidth(100).withAction(editTaskAction).also()
+                .addProp(Task_.numberOfAttachments().toPath()).minWidth(100).withAction(editTaskAction).also()
+                .addProp(Task_.mainTask().toPath()).minWidth(64).also()
+                .addProp(Task_.inspectionTask().toPath()).minWidth(64).also()
+                .addProp(Task_.detailingTask().toPath()).minWidth(64).also()
+                .addProp(Task_.active().toPath()).minWidth(100)
                 .addPrimaryAction(editTaskAction)
                 .build();
 ```
 
-Note the convention of using `mm` (stands for "meta-model") followed by the class name, as in `mmTask`.
+Note that `Task_.toPath()` is equivalent to `"this"`.
 
-Note also that `mmTask.toPath()` is equivalent to `"this"`.
+### Dot notation
 
 Meta-models allow dot-notation, as well as providing javadoc describing the properties that are traversed.  For example in `WorkOrderWebUiConfig` the following image illustrates replacing `"station.zone.sector.division"` with the meta-model equivalent:
 
 [[MetaModels-images/14_work_order_webui_shadow.png]]
 
-At the point when the screen capture was taken, the user had typed `mmWorkOrder.station().zone().sector().d` and pressed Ctrl-space, and Eclipse displayed the available properties.  This included `division`, along with javadoc describing all of the essential attributes from the property definition.
+At the point when the screen capture was taken, the user had typed `WorkOrder_.station().zone().sector().d` and pressed Ctrl-space, and Eclipse displayed the available properties.  This included `division`, along with javadoc describing all of the essential attributes from the property definition.
 
 Selecting `division()` and finishing with `.toPath()` resulted in the line:
 
 ```java
-                .addCrit(mmWorkOrder.station().zone().sector().division().toPath()).asMulti().autocompleter(Division.class).also()
+                .addCrit(WorkOrder_.station().zone().sector().division().toPath()).asMulti().autocompleter(Division.class).also()
 ```
 
 Now a change to any one of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the application that would need to be updated.
 
 Due to the scope of work, it is not envisaged that all string-based property references will be changed at once.  Instead it is proposed that anyone working in a particular file where string-based property names are used would take a few moments to update that file to use meta-models.  Over time, the entire application will gradually be transformed.
+
+### Non-persistent entities
+
+Meta-models are generated for all domain entities at the application level.
+However they are not generated for some domain entities, including synthetic and union entities.
+
+In order to generate meta-models for such entities, simply annotate them with `@DomainEntity` i.e. add the `@DomainEntity` annotation just above the top of the class definition, where other annotations like `@EntityTitle` are declared.
+
+Note that typing the annotation and saving the file should trigger automatic re-generation of the meta-models, now including the one just annotated.
+
+For entities defined at the platform level, such as `User` and `Attachment`, the use of `@DomainEntity` is required irrespective of whether the entities are persistent or not.
+This was a design decision due to existence of a large number of various “test” entities at the platform level that would otherwise pollute meta-models at the application level.
+
+Type `Money` is a special case that does not have a meta-model, but it might at times be required to access `.amount`.
+If the need or a benefit is identified for having a meta-model for `Money`, the annotation processor can always be enhanced to generate one.
 
 -----------------------------------------------------------------------------
 
