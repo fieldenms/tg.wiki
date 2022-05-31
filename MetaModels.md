@@ -121,7 +121,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    The dialog should show the top level `pom.xml`, and the `pom.xml` for each of the modules under it, including `fleet-pojo-bl` (like unto searching for nested projects when importing a Maven-generated Eclipse project file).
 
-   _Note: If the `pom.xml` appears in the list but is greyed out and nothing can be selected, it is likely that the TG Fleet modules still exist in Eclipse.  Cancel, view all projects and remove them, then try again._
+   _Note: If the `pom.xml` appears in the list but is greyed out and nothing can be selected, it is likely that the TG Fleet modules still exist in Eclipse.  Cancel the import, view all projects, remove those related to TG Fleet, then try again._
 
    _Note: The default working set name is the same as the directory name i.e. `fleet`.  You can change it to match the GitHub repository name `tgfleet` if you like._
 
@@ -129,7 +129,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Click `Finish`.
 
-   _Note: Importing could take several minutes, and will perform a number of steps, including `Importing Maven projects`, `Discoverr lifecycle mappings` and `Download sources and javadoc`._
+   _Note: Importing could take several minutes, and will perform a number of steps, including `Importing Maven projects`, `Discover lifecycle mappings` and `Download sources and javadoc`._
 
    _Note: During import while preparing these notes, a "warning" about discovering m2e connectors was displayed with no actual error message.  Clicking `Finish` produced a warning that "projects will have build errors", and "see help for more information".  `OK` was clicked and the import finished successfully with no errors._
 
@@ -183,7 +183,7 @@ When working on a meta-model-enabled project, the following guidelines should be
 
    [[MetaModels-images/13_update_mvn_project_ell_shadow.png]]
 
-   This will go through the steps of updating the Maven project, downloading source, and then building.
+   This will go through the steps of updating the Maven project, downloading source (if required), and then building.
 
 -----------------------------------------------------------------------------
 
@@ -229,6 +229,7 @@ The old version of the fetch provider, with string literals, is retained for com
 Suppose that the `detailingTask` property was to be renamed to `detailersTask()`.
 
 Pre-meta-model, you would edit `Task.java` and rename the property, then search through all source files to find references to `detailingTask` and change them to `detailersTask`, hoping that you had not missed any.
+Some would be detected at runtime (e.g. selection criteria and EGI properties in a webui), but others might not (e.g. an EQL query that is only executed under specific circumstances).
 
 Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task_.detailingTask().toPath()` are immediately flagged as compile-time errors.
 
