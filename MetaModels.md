@@ -59,7 +59,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Ensure that there are no uncommitted changes in the target project (e.g. TG Fleet) - to ensure a clean start, the project will be freshly cloned from GitHub to avoid any side-effects that might linger from previous Eclipse operations.
 
-1. Open Eclipse and delete the TG Fleet modules, and then the respective working set (do this as two separate actions, as deleting the working set first effectively hides the project modules).
+1. Open Eclipse and delete the TG Fleet modules, and then the respective working set (do this as two separate actions, as deleting the working set first effectively hides the project modules, preventing you from re-importing them).
 
    You can elect to delete the files from disk now (tick the `Delete project contents on disk (cannot be undone)` checkbox), or do not, and archive/remove them manually (in case something goes wrong).
 
@@ -73,7 +73,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Clone a fresh copy of TG Fleet into your Eclipse workspace e.g. `git clone git@github.com:fieldenms/tgfleet.git`.
 
-   Alternatively if you have cloned and worked in it already, remove all Eclipse-related artifacts.  `mvn clean eclipse:clean` might be a good place to start.
+   Alternatively if you have chosen not to delete your existing TG Fleet project, remove all Eclipse-related artifacts (`mvn clean eclipse:clean` might be a good place to start).
 
 1. Create file `fleet-pojo-bl/.factorypath` (if it does not already exist) with the following content:
 
