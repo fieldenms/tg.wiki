@@ -41,7 +41,7 @@ Using meta-models, any such change would immediately be highlighted as compilati
 
 So instead of referring to property `detailingTask` with string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()`.
 The meta-model class name is the same as the base class, but with a underscore ("`_`") suffix.
-The `.toPath()` suffix (, which converts a property meta-model to a `String`) is not required in EQL, but currently is required elsewhere.
+The `.toPath()` suffix (which converts a property meta-model to a `String`) is not required in EQL, but currently is required elsewhere.
 
 Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.
 It also supports dot notation, and provides ready access to comprehensive javadoc describing the properties.
