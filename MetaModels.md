@@ -9,6 +9,7 @@
 1. [Using meta-models](#using-meta-models)
    1. [Introduction](#introduction)
    1. [Dot notation](#dot-notation)
+   1. [Annotations](#annotations)
    1. [Non-persistent entities](#non-persistent-entities)
 1. [TODO](#todo)
 
@@ -293,6 +294,23 @@ Selecting `division()` and finishing with `.toPath()` resulted in the line:
 Now a change to any one of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the application that would need to be updated.
 
 Due to the scope of work, it is not envisaged that all string-based property references will be changed at once.  Instead it is proposed that anyone working in a particular file where string-based property names are used would take a few moments to update that file to use meta-models.  Over time, the entire application will gradually be transformed.
+
+### Annotations
+
+Up to a point, meta-models can be used in annotations in entity definitions, such as `@Dependent`, as these references are almost always a simple string property name in the same entity.
+
+Such meta-model property names are referenced statically via a meta-model class name rather than an instance name.
+
+For example in entity `OperationCheck` there is property `checkStartDate`, which has dependent property `checkFinishDate`, which could be declared like this:
+
+```java
+    @IsProperty
+    @MapTo
+    @DateOnly
+    @Dependent(OperationCheckMetaModel.checkFinishDate)
+    @Title(value = "Check Start Date", desc = "The date when the operation check started.")
+    private Date checkStartDate;
+```
 
 ### Non-persistent entities
 
