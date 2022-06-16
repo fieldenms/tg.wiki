@@ -307,7 +307,7 @@ For example in entity `OperationCheck` there is property `checkStartDate`, which
     @IsProperty
     @MapTo
     @DateOnly
-    @Dependent(OperationCheckMetaModel.checkFinishDate)
+    @Dependent(OperationCheckMetaModel.checkFinishDate_)
     @Title(value = "Check Start Date", desc = "The date when the operation check started.")
     private Date checkStartDate;
 ```
