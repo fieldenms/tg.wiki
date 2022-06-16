@@ -11,6 +11,7 @@
    1. [Dot notation](#dot-notation)
    1. [Annotations](#annotations)
    1. [Non-persistent entities](#non-persistent-entities)
+   1. [Viewing progress in Eclipse](#viewing-progress-in-eclipse)
 1. [TODO](#todo)
 
 -----------------------------------------------------------------------------
@@ -40,9 +41,9 @@ For example entity `Task` is declared with properties like `name`, `desc`, `deta
 Any changes to the model, for example renaming `detailingTask` to `detailersTask` would require the developer to manually search for references to `detaillingTask` and change them to `detailersTask`.
 Using meta-models, any such change would immediately be highlighted as compilation errors, and no instances would be missed.
 
-So instead of referring to property `detailingTask` with string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()`.
+So instead of referring to property `detailingTask` with string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()` or, in most cases, just `Task_.detailingTask()`.
 The meta-model class name is the same as the base class, but with a underscore ("`_`") suffix.
-The `.toPath()` suffix (which converts a property meta-model to a `String`) is not required in EQL, but currently is required elsewhere.
+The `.toPath()` suffix converts a property meta-model to a `String`, and is only required where a meta-model type is not accepted.
 
 Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.
 It also supports dot notation, and provides ready access to comprehensive javadoc describing the properties.
@@ -226,13 +227,15 @@ public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachmen
 Note the static import near the top of the file.
 
 The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer and, with the inclusion of `.toPath()`, somewhat more verbose, but only slightly so considering the advantages this approach offers.
+Alternatively the property references could be the static strings defined in the meta model for the entity (e.g. `TaskMetaModel.numberOfAttachments_`), which obviates the need to use `.toPath()`, but does not allow dot notation.
+As dot notation references are quite common in fetch models, it is suggested to stick to using the entity meta-model, the property meta-model, followed by `.toPath()`.
 
 Suppose that the `detailingTask` property was to be renamed to `detailersTask()`.
 
 Pre-meta-model, you would edit `Task.java` and rename the property, then search through all source files to find references to `detailingTask` and change them to `detailersTask`, hoping that you had not missed any.
 Some would be detected at runtime (e.g. selection criteria and EGI properties in a webui), but others might not (e.g. an EQL query that is only executed under specific circumstances).
 
-Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task_.detailingTask().toPath()` are immediately flagged as compile-time errors.
+Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task_.detailingTask().toPath()` or `TaskMetaModel.detailingTask_` are immediately flagged as compile-time errors.
 
 Note that the meta-model class names are the same as the class they represent with an underscore at the end.  So class `Task` would be represented by meta-model calss `Task_`.
 
@@ -326,6 +329,14 @@ This was a design decision due to existence of a large number of various “test
 
 Type `Money` is a special case that does not have a meta-model, but it might at times be required to access `.amount`.
 If the need or a benefit is identified for having a meta-model for `Money`, the annotation processor can always be enhanced to generate one.
+
+### Viewing progress in Eclipse
+
+It is possible to view the progress of annotation processing in Eclipse, although in testing it generally takes less than 1 second to process.
+
+From the Eclipse main menu, select Window - Show View - Error Log.
+
+[[MetaModels-images/15_EclipseErrorLog.png]]
 
 -----------------------------------------------------------------------------
 
