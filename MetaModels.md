@@ -43,7 +43,7 @@ Using meta-models, any such change would immediately be highlighted as compilati
 
 So instead of referring to property `detailingTask` with string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()` or, in most cases, just `Task_.detailingTask()`.
 The meta-model class name is the same as the base class, but with a underscore ("`_`") suffix.
-The `.toPath()` suffix converts a property meta-model to a `String`, and is only required where a meta-model type is not accepted.
+The `.toPath()` suffix converts a property meta-model (`IConvertableToPath`) to a `String`, and is only required where `IConvertableToPath` is not accepted.
 
 Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.
 It also supports dot notation, and provides ready access to comprehensive javadoc describing the properties.
@@ -218,17 +218,16 @@ public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachmen
     static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
             "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
     */
-    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task_.name().toPath(), Task_.desc().toPath(), Task_.active().toPath(), Task_.estimatedManhours().toPath(), Task_.totalItems().toPath(),
-            Task_.mainTask().toPath(), Task_.inspectionTask().toPath(), Task_.detailingTask().toPath(), Task_.numberOfAttachments().toPath());
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task_.name(), Task_.desc(), Task_.active(), Task_.estimatedManhours(), Task_.totalItems(),
+            Task_.mainTask(), Task_.inspectionTask(), Task_.detailingTask(), Task_.numberOfAttachments());
 
 }
 ```
 
 Note the static import near the top of the file.
 
-The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer and, with the inclusion of `.toPath()`, somewhat more verbose, but only slightly so considering the advantages this approach offers.
-Alternatively the property references could be the static strings defined in the meta model for the entity (e.g. `TaskMetaModel.numberOfAttachments_`), which obviates the need to use `.toPath()`, but does not allow dot notation.
-As dot notation references are quite common in fetch models, it is suggested to stick to using the entity meta-model, the property meta-model, followed by `.toPath()`.
+The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer, but only slightly so considering the advantages this approach offers.
+You might consider putting each property in the fetch model onto a separate line - it has been shown to improve readability a little, but may not be appropriate if there are a large number of properties.
 
 Suppose that the `detailingTask` property was to be renamed to `detailersTask()`.
 
@@ -250,35 +249,35 @@ This allows reference to the meta-model using the static import method in classe
                 .addTopAction(locator).also()
                 .addTopAction(standardSortAction).also()
                 .addTopAction(standardExportAction)
-                .addCrit(Task_.toPath()).asMulti().autocompleter(Task.class).also()
-                .addCrit(Task_.active().toPath()).asMulti().bool().setDefaultValue(multi().bool().setIsValue(true).setIsNotValue(false).value()).also()
-                .addCrit(Task_.desc().toPath()).asMulti().text().also()
-                .addCrit(Task_.estimatedManhours().toPath()).asRange().decimal().also()
-                .addCrit(Task_.totalItems().toPath()).asRange().integer().also()
-                .addCrit(Task_.numberOfAttachments().toPath()).asRange().integer().also()
-                .addCrit(Task_.mainTask().toPath()).asMulti().bool().also()
-                .addCrit(Task_.inspectionTask().toPath()).asMulti().bool().also()
-                .addCrit(Task_.detailingTask().toPath()).asMulti().bool()
+                .addCrit(Task_).asMulti().autocompleter(Task.class).also()
+                .addCrit(Task_.active()).asMulti().bool().setDefaultValue(multi().bool().setIsValue(true).setIsNotValue(false).value()).also()
+                .addCrit(Task_.desc()).asMulti().text().also()
+                .addCrit(Task_.estimatedManhours()).asRange().decimal().also()
+                .addCrit(Task_.totalItems()).asRange().integer().also()
+                .addCrit(Task_.numberOfAttachments()).asRange().integer().also()
+                .addCrit(Task_.mainTask()).asMulti().bool().also()
+                .addCrit(Task_.inspectionTask()).asMulti().bool().also()
+                .addCrit(Task_.detailingTask()).asMulti().bool()
                 .setLayoutFor(Device.DESKTOP, Optional.empty(), layout)
                 .setLayoutFor(Device.TABLET, Optional.empty(), layout)
                 .setLayoutFor(Device.MOBILE, Optional.empty(), layout)
                 .withScrollingConfig(standardStandaloneScrollingConfig(0))
-                .addProp(Task_.toPath()).order(1).asc().minWidth(100)
+                .addProp(Task_).order(1).asc().minWidth(100)
                     .withSummary("total_count_", "COUNT(SELF)", format("Count:The total number of matching %ss.", Task.ENTITY_TITLE))
                     .withAction(editTaskAction).also()
-                .addProp(Task_.desc().toPath()).minWidth(200).also()
-                .addProp(Task_.estimatedManhours().toPath()).minWidth(100).also()
-                .addProp(Task_.totalItems().toPath()).minWidth(100).withAction(editTaskAction).also()
-                .addProp(Task_.numberOfAttachments().toPath()).minWidth(100).withAction(editTaskAction).also()
-                .addProp(Task_.mainTask().toPath()).minWidth(64).also()
-                .addProp(Task_.inspectionTask().toPath()).minWidth(64).also()
-                .addProp(Task_.detailingTask().toPath()).minWidth(64).also()
-                .addProp(Task_.active().toPath()).minWidth(100)
+                .addProp(Task_.desc()).minWidth(200).also()
+                .addProp(Task_.estimatedManhours()).minWidth(100).also()
+                .addProp(Task_.totalItems()).minWidth(100).withAction(editTaskAction).also()
+                .addProp(Task_.numberOfAttachments()).minWidth(100).withAction(editTaskAction).also()
+                .addProp(Task_.mainTask()).minWidth(64).also()
+                .addProp(Task_.inspectionTask()).minWidth(64).also()
+                .addProp(Task_.detailingTask()).minWidth(64).also()
+                .addProp(Task_.active()).minWidth(100)
                 .addPrimaryAction(editTaskAction)
                 .build();
 ```
 
-Note that `Task_.toPath()` is equivalent to `"this"`.
+Note that `Task_` by itself is equivalent to `"this"`.
 
 ### Dot notation
 
@@ -288,10 +287,10 @@ Meta-models allow dot-notation, as well as providing javadoc describing the prop
 
 At the point when the screen capture was taken, the user had typed `WorkOrder_.station().zone().sector().d` and pressed Ctrl-space, and Eclipse displayed the available properties.  This included `division`, along with javadoc describing all of the essential attributes from the property definition.
 
-Selecting `division()` and finishing with `.toPath()` resulted in the line:
+Selecting `division()` resulted in the line:
 
 ```java
-                .addCrit(WorkOrder_.station().zone().sector().division().toPath()).asMulti().autocompleter(Division.class).also()
+                .addCrit(WorkOrder_.station().zone().sector().division()).asMulti().autocompleter(Division.class).also()
 ```
 
 Now a change to any one of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the application that would need to be updated.
@@ -307,20 +306,27 @@ Such meta-model property names are referenced statically via a meta-model class 
 For example in entity `OperationCheck` there is property `checkStartDate`, which has dependent property `checkFinishDate`, which could be declared like this:
 
 ```java
+import static fielden.fleet.meta.OperationCheckMetaModel.checkFinishDate_;
+
+    [...]
+
     @IsProperty
     @MapTo
     @DateOnly
-    @Dependent(OperationCheckMetaModel.checkFinishDate_)
+    @Dependent(checkFinishDate_)
     @Title(value = "Check Start Date", desc = "The date when the operation check started.")
     private Date checkStartDate;
 ```
+
+This is considered the only valid use of String-type meta-model property references - all other references should use the `IConvertableToPath` form e.g. `OperationCheck_.checkFInishDate()` (followed by `.toPath()` if absolutely necessary).
 
 ### Non-persistent entities
 
 Meta-models are generated for all domain entities at the application level.
 However they are not generated for some domain entities, including synthetic and union entities.
 
-In order to generate meta-models for such entities, simply annotate them with `@DomainEntity` i.e. add the `@DomainEntity` annotation just above the top of the class definition, where other annotations like `@EntityTitle` are declared.
+In order to generate meta-models for such entities, annotate them with `@DomainEntity` or `@WithMetaModel` i.e. add one of these annotations just above the top of the class definition, where other annotations like `@EntityTitle` are declared.
+`@DomainEntity` is intended for re- and syn- entities, which are more or less part of the domain.  Conversely `@WithMetaModel` should be used for non-domain entities, such as locators.
 
 Note that typing the annotation and saving the file should trigger automatic re-generation of the meta-models, now including the one just annotated.
 
