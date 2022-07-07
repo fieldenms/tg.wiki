@@ -67,7 +67,7 @@ It is envisaged that most of the necessary configuration changes would be commit
 
 1. Quit Eclipse.
 
-1. Checkout or update `tg`.  At the time of writing, switch to branch `Issue-#849` (suitable for modern Java only).  Eventually the annotation processor should be merged into the relevant modern Java branches.
+1. Checkout or update `tg`.  At the time of writing, switch to branch `migration-to-java-11-with-EQL3` (suitable for modern Java only).
 
 1. Perform `mvn clean install` on `tg` - this should install the annotation processor jar in your `.m2` directory.
 
