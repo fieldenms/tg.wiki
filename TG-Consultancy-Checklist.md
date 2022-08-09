@@ -17,6 +17,7 @@
    1. [Database changes](#database-changes)
    1. [Retrievers](#retrievers)
    1. [Validators](#validators)
+   1. [Grouping properties](#grouping-properties)
    1. [Other](#other)
 1. [What to do when reviewing a pull request](#what-to-do-when-reviewing-a-pull-request)
 1. [TODO](#todo)
@@ -516,6 +517,19 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Validators should `return failure(ERR_MESSAGE);` rather than `throw failure(ERR_MESSAGE);`.  This is partly because in general, if there are validators on a persistent entity, throwing a result from a validator would put that entity into an inconsistent state.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ideally validators will check for error conditions before warning conditions.  I.e. any `return Result.failure(newValue, ...)` should occur before `return Result.warning(newValue, ...)`.
+
+   1. #### Grouping Properties
+
+      Grouping properties are used to group the results of reports and analyses.
+      They are typically implemented as entities with an `enum` defining a fixed list of possible values, and displayed to the user as selection criteria in the respective centres.
+
+      Refer to commits https://github.com/fieldenms/tgfleet/commit/6bb024a3e2348773e960aa786c95fa6ac9b5004d and https://github.com/fieldenms/TTGAMS/commit/880408eb4fc9c53f16284f477cf4ef439c9ce692 for examples.
+
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] ISuch entities should be synthetic i.e. extend `AbstractEntity<String>`.
+
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] IThey should be annotated with `@SupportsEntityExistsValidation`.
+
+      1. The related matcher should always return all values (something like `private static final List<SomethingGroupingProperty> groupOptions = Stream.of(GroupingProperty.values()).map(GroupingProperty::asEntity).collect(toList());`.
 
    1. #### Other
 
