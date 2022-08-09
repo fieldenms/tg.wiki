@@ -529,7 +529,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] They should be annotated with `@SupportsEntityExistsValidation`.
 
-      1. The related matcher should always return all values (something like `private static final List<SomethingGroupingProperty> groupOptions = Stream.of(GroupingProperty.values()).map(GroupingProperty::asEntity).collect(toList());`.
+      1. The related matcher should always return all values.
 
    1. #### Other
 
