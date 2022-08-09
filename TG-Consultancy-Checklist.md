@@ -523,7 +523,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
       Grouping properties are used to group the results of reports and analyses.
       They are typically implemented as entities with an `enum` defining a fixed list of possible values, and displayed to the user as selection criteria in the respective centres.
 
-      Refer to commits https://github.com/fieldenms/tgfleet/commit/6bb024a3e2348773e960aa786c95fa6ac9b5004d and https://github.com/fieldenms/TTGAMS/commit/880408eb4fc9c53f16284f477cf4ef439c9ce692 for examples.
+      Refer to commits in [TG Fleet](https://github.com/fieldenms/tgfleet/commit/6bb024a3e2348773e960aa786c95fa6ac9b5004d) and [TTGAMS](https://github.com/fieldenms/TTGAMS/commit/880408eb4fc9c53f16284f477cf4ef439c9ce692) for examples.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] ISuch entities should be synthetic i.e. extend `AbstractEntity<String>`.
 
