@@ -188,34 +188,6 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. #### Fetchings
 
-      1. Ensure that fetchings undergo translation from the fetch provider of whatever it is undergoing examination e.g.
-
-         ```java
-         private final fetch<EscEntry> escEntryFetch = co(EscEntry.class).getFetchProvider().fetchModel();
-         ```
-
-         Or, for example, when working with work orders and a need arises to retrieve the project, instead of just:
-
-         ```java
-         final Project project10474 = co(Project.class).findByKey("10474");
-         ```
-
-         perhaps implement something like:
-
-         ```java
-         private Project fetchProjectUsingWaFetchProvider(final String key) {
-             final IFetchProvider<WorkActivity> waFetchProvider = co(WorkActivity.class).getFetchProvider();
-             final fetch<Project> projectFetch = waFetchProvider.<Project> fetchFor("project").fetchModel();
-             return co(Project.class).findByKeyAndFetch(projectFetch, key);
-         }
-         ```
-
-         and call it with something like:
-
-         ```java
-         final Project project10474 = fetchProjectUsingWaFetchProvider("10474");
-         ```
-
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `fetchAll()` should generally be avoided, unless you know a reason why it should be used.
