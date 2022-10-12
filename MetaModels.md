@@ -323,10 +323,10 @@ This is considered the only valid use of String-type meta-model property referen
 ### Non-persistent entities
 
 Meta-models are generated for all domain entities at the application level.
-However they are not generated for some domain entities, including synthetic and union entities.
+However, they are not generated for some kinds of entities, including synthetic and union entities.
 
-In order to generate meta-models for such entities, annotate them with `@DomainEntity` or `@WithMetaModel` i.e. add one of these annotations just above the top of the class definition, where other annotations like `@EntityTitle` are declared.
-`@DomainEntity` is intended for re- and syn- entities, which are more or less part of the domain.  Conversely `@WithMetaModel` should be used for non-domain entities, such as locators.
+In order to generate meta-models for such entities, annotate them with `@DomainEntity` or `@WithMetaModel`, i.e. add one of these annotations just above the top of the class definition, where other annotations like `@EntityTitle` are declared.
+`@DomainEntity` is intended for synthetic and union entities, which can be considered to be a part of the domain.  Conversely `@WithMetaModel` should be used for non-domain entities, such as locators or functional entities (aka actions).
 
 Note that typing the annotation and saving the file should trigger automatic re-generation of the meta-models, now including the one just annotated.
 
