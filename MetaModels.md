@@ -52,6 +52,17 @@ It also supports dot notation, and provides ready access to comprehensive javado
 
 ## Initial setup
 
+### Preparing Eclipse IDE
+Apart from a standard java compiler, Eclipse provides a "batch compiler" that is capable of processing source files in batches. 
+This batch mode is triggered whenever the number of input source files exceeds a certain limit (by default set to 2000).
+It is required to disable it by removing the limit, since there are known issues with annotation processing in batch mode.
+To do so, navigate to your local Eclipse installation and modify the `eclipse.ini` file by adding the following:
+```
+-DmaxCompiledUnitsAtOnce=0
+```
+Make sure that this line comes after `-vmargs`.
+
+### Project-specific settings
 It is necessary to install the annotation processor jar file, and to perform an initial configuration of the project.
 It is envisaged that most of the necessary configuration changes would be committed to GitHub, and thus available to anyone who clones or pulls the project.
 
