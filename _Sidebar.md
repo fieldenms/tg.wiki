@@ -33,3 +33,6 @@
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
   * [Docker](https://github.com/fieldenms/tg/wiki/Docker-deployment)
 * [JRebel Installation and Integration](https://github.com/fieldenms/tg/wiki/JRebel-installation-and-integration)
+* Compile-time mechanisms
+  * [Meta-models](https://github.com/fieldenms/tg/wiki/MetaModels)
+  * [Incremental compilation in Eclipse](https://github.com/fieldenms/tg/wiki/Incremental-compilation-in-Eclipse)
