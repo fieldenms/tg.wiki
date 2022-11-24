@@ -12,6 +12,7 @@
    1. [Annotations](#annotations)
    1. [Non-persistent entities](#non-persistent-entities)
    1. [Viewing progress in Eclipse](#viewing-progress-in-eclipse)
+1. [Further reading](#further-reading)
 1. [TODO](#todo)
 
 -----------------------------------------------------------------------------
@@ -354,6 +355,11 @@ It is possible to view the progress of annotation processing in Eclipse, althoug
 From the Eclipse main menu, select Window - Show View - Error Log.
 
 [[MetaModels-images/15_EclipseErrorLog.png]]
+
+-----------------------------------------------------------------------------
+
+## Further reading
+For insights into the process of meta-model generation with an incremental compiler see [this page](https://github.com/fieldenms/tg/wiki/Meta-model-generation-with-incremental-compiler).
 
 -----------------------------------------------------------------------------
 

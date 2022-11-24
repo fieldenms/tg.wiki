@@ -7,7 +7,7 @@ Whenever a type is structurally changed, the incremental compiler will perform a
 A source file is considered to be affected if it contains a definition of a type that references the structurally changed type.
 
 This reference is searched in the type's *dependency info*, which includes the following:
-- Imported types (even unused ones)
+- Imported types (even unused ones) (static imports count too)
 - Supertypes (the whole hierarchy)
 - Type parameters & type arguments
 - Declared types of its members (e.g. field types)
