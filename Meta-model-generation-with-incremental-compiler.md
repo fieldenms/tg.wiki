@@ -16,7 +16,7 @@ Each of them is described in turn by using the following language:
 * `TheEntity` - entity that was structurally modified and caused the compilation
 * `TheMetaModel` - meta-model of `TheEntity`
 * `MetaModels` - the meta-models collection class that is generated as an entry point to all meta-models
-* `LookupInput` - a list of sources that will be fed as input to the lookup algorithm of the incremental compiler in order to find and recompile sources that might be affected by the structural change
+* `LookupInput` - a list of sources that will be fed as input to the lookup algorithm of the incremental compiler in order to find and recompile sources that might be affected by the structural change. The lookup algorithm is described [here](https://github.com/fieldenms/tg/wiki/Affected-source-files-lookup-algorithm).
 
 ----------------------------------------
 
