@@ -20,10 +20,12 @@ Standard behaviour of APT, that is, with standard Java compiler, is to run steps
 Pseudocode of the whole APT run follows:
 ```
 function process(inputs) {
+    roundInputs = inputs
     do {
-        generated = doRound(inputs);
-        compile(inputs);
-    } while (generated not empty);
+        generated = doRound(roundInputs);
+        compile(roundInputs);
+        roundInputs = generated
+    } while (roundInputs not empty);
     
     // run last round with empty inputs
     doRound([]);
