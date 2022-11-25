@@ -58,7 +58,7 @@ Context:
 
 Affected sources of `a.Ref` include:
 - `a.Qual`, `a.Simple` // same package
-- `a.b.Ref` // unknown reason
+- `a.b.Ref` // has the same simple name
 - `a.b.Qual`, `a.b.Simple` // sub-package
 - `c.Qual` // different package branch
 
