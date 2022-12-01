@@ -716,11 +716,19 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests for the project (e.g. `mvn clean test`) - ensure all tests pass.
 
+   _Note: If specific tests were modified as part of the issue being reviewed, even for TTGAMS, ensure that those tests pass._
+
 1. Run the application and check, front end, whether it seems that the fundamental requirements in the issue have been addressed.
+
+   _Note: The `change overview` section of the issue description may be of assistance for Airways changes._
 
 1. Run through the [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request) checks and ensure that everything has been attended to.
 
 1. Perform spot check audits on the ghoti looking for consistency, simplicity, adherence to standards and practices etc.
+
+1. Sometimes it is simpler to implement small changes on the fly, rather than request them from the issue assignee, wait for them to be implemented, and then start the review again.
+
+   In these situations, particularly for Airways issues, if the changes you implemented affect the `change overview` section of the issue description, it is your responsibility to update the `change overview` accordingly.
 
 1. Add comments for consumption by the original comitter:
 
