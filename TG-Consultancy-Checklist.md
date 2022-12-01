@@ -96,7 +96,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. (Not TTGAMS) Run `PopulateDb` for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
 
-   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note: Since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
    * If there are any unexpected errors and you have not already done so, try merging changes from the `develop` (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
 
@@ -638,11 +638,11 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. (If applicable) Run `PopulateDb` for the project in, which you are working. **Ensure it is successful.**
 
-   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note: Since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
 1. (If applicable i.e. retriever/s were modified and the project is still in the legacy data migration phase) Run `MigrateLegacyDb` for the project in, which you are working. **Ensure it is successful.**
 
-   _Note that depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
+   _Note: Depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
 
 1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests for the project in, which you are working. **Ensure they all pass.**
 
@@ -654,7 +654,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. (If applicable) Run `PopulateDb` again. **Ensure it is successful.**
 
-   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note: Since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
    * If it is not successful, it could indicate that some errors were committed into the `develop` (or ancestor) branch, or that your changes are incompatible with other changes already committed/merged into the `develop` branch.
 
@@ -664,7 +664,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. (If applicable) Run `MigrateLegacyDb` for the project in, which you are working. **Ensure it is successful.**
 
-   _Note that depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
+   _Note: Depending on retriever dependencies, some long-running retrievers can be omitted to optimise the pre-pull request process._
 
 1. (Not TTGAMS - see note above about TTGAMS tests) Run all unit tests again. **Ensure they all pass.**
 
@@ -684,7 +684,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. (Mainly for Airways - TG Air) Write the `change overview` section of the issue description, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.
 
-   _Note that if the pull request review implements changes during their review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the change overview._
+   _Note: If the pull request review implements changes during their review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the change overview._
 
 1. Create the pull request, carefully selecting the base branch (usually it will be `develop`, but perhaps not if your feature branch was created from some other branch).
    Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
@@ -710,7 +710,7 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
 1. (Not TTGAMS) Run `PopulateDb` for the project - ensure it succeeds.
 
-   _Note that since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+   _Note: Since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
 
 1. If not running `PopulateDb` (see above), then apply to the appropriate database any SQL scripts implemented as part of the change being reviewed.
 
