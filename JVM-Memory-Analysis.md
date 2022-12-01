@@ -14,3 +14,5 @@ The `jcmd` utility can be used to capture the heap dump of a Java process: `jcmd
 For example, running `jcmd 7232 GC.heap_dump heap.hprof` would dump the heap of the Java process with PID `7232` to file `heap.hprof`.
 
 The captured heap dump can be conveniently analysed by the Eclipse Memory Analyser (MAT), which can be found at https://www.eclipse.org/mat/.
+
+And of course, one can use the Java Mission Control and Java Flight Recorder (https://github.com/openjdk/jmc).
