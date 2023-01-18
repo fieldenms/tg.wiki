@@ -117,6 +117,9 @@ It is envisaged that most of the necessary configuration changes would be commit
                     </annotationProcessorPaths>
                     <annotationProcessors>
                         <annotationProcessor>
+                            ua.com.fielden.platform.processors.verify.VerifyingProcessor
+                        </annotationProcessor>
+                        <annotationProcessor>
                             ua.com.fielden.platform.processors.metamodel.MetaModelProcessor
                         </annotationProcessor>
                     </annotationProcessors>
