@@ -162,17 +162,22 @@ It is envisaged that most of the necessary configuration changes would be commit
 
    1. Expand `Java Compiler` and select `Annotation Processing`.
 
-   1. Enable project specific settings (click the first checkbox).
+   2. Enable project specific settings (click the first checkbox).
 
-   1. Specify `Generated source directory` as `target/generated-sources`.
+   3. Specify `Generated source directory` as `target/generated-sources`.
 
-   1. Specify `Generated test source directory` as `target/generated-test-sources`.
+   4. Specify `Generated test source directory` as `target/generated-test-sources`.
 
       [[MetaModels-images/07_annotation_processing_properties_ell_shadow.png]]
+ 
+   5. The following processor options are supported:
+       1. `cacheStats` - setting `true` enables recording of cache statistics and reporting of additional messages. This might be useful for troubleshooting or measuring performance.
+       
+      When specifying options **do not** use prefix `-A` before the option name, as hinted by Eclipse.
 
-   1. Click `Apply and Close`.
+   6. Click `Apply and Close`.
 
-   1. A dialog `Annotation Processing Settings Changed` should appear - click `Yes` to rebuild the project.
+   7. A dialog `Annotation Processing Settings Changed` should appear - click `Yes` to rebuild the project.
 
       [[MetaModels-images/08_annotation_processing_settings_changed_shadow.png]]
 
