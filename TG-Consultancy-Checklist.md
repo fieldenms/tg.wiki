@@ -142,6 +142,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Do not use a `Header` suffix for entity names (e.g. use `Invoice` instead of `InvoiceHeader`).  Avoid, where possible, other syntactically sugary suffixes like `No` (e.g. `System` instead of `SystemNo`).
 
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Private static final String variable names used as constants for various messages should have uppercase names starting with `ERR_` (for errors), `WARN_` (for warnings) or `INFO_` (for informational/informative messages).  An older convention of using `MSG_` for informational/informative messages is deprecated, but historical variables named with `MSG_` are not required to be changed (see [link](https://fielden-software.slack.com/archives/CMTMR9GNN/p1676334134674069)).
+
    1. #### Properties
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] New `String` properties should be created including:
