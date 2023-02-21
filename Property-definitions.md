@@ -50,9 +50,8 @@ by the capitalised name of the property.
 
 A setter method must be declared with `public` or `protected` visibility.
 
-The return type of a setter method must always be the type of the entity that
-declares it. Therefore, all setter methods must end their body with the `return
-this` statement.
+It is recommended to match the return type of a setter with the type of its declaring entity type,
+in order to benefit from method chaining. This can be achieved by ending a setter's body with `return this`.
 
 All setter methods must be annotated with `@Observable` in order to enable interception.
 
