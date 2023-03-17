@@ -1,4 +1,4 @@
-# Compile time mechanisms
+# Compile-time mechanisms
 
 - [Model verification](Model-verification)
 - [Meta models](MetaModels)
