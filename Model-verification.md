@@ -10,7 +10,7 @@ analyses the source code, but with a greater focus on semantics.
 ## Initial setup
 The verifying processor is packaged together with the meta-model processor, so
 the inital setup steps are identical to those described in [MetaModels](MetaModels#initial-setup).
-To enable the verifying processor make sure to include it in your `pom.xml`:
+To enable the verifying processor make sure to configure the `maven-compiler-plugin` in the `pom.xml` of the respective `*-pojo-bl` project:
 ```xml
 <plugins>
     <plugin>
@@ -34,6 +34,15 @@ To enable the verifying processor make sure to include it in your `pom.xml`:
         </configuration>
     </plugin>
 </plugins>
+```
+
+To be able to use annotations that can control the verification (e.g., `@RelaxVerification` explained below), it is required to declare a dependency:
+```xml
+<dependency>
+    <groupId>fielden</groupId>
+    <artifactId>platform-annotation-processors</artifactId>
+    <version>${platform.version}</version>
+</dependency>
 ```
 
 ## Eclipse IDE setup
