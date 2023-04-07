@@ -49,6 +49,12 @@ To be able to use annotations that can control the processor (explained below), 
 </dependency>
 ```
 
+To make the transition from a manual `ApplicationDomain` seemless, the generated source must reside in the same package.
+So it's required to tell the processor about the project's top level package (i.e., the one which was specified during project generation with a maven archetype)
+by passing the `package` option to it. By default, value `fielden` is used, so the generated `ApplicationDomain` ends up in `fielden.config`.
+
+[[Application-Domain-generation-images/00-package-option.png]]
+
 ## Registration of 3rd-party entities
 3rd-party (external) entities are those that come from dependencies. Since an annotation processor sees only the source elements
 defined in the project, external entities to be registered need to be specified explicitly in a designated application-level class
