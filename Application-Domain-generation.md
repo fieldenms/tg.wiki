@@ -66,7 +66,7 @@ public class ApplicationDomainExtension { }
 An important thing to note is that there can be **at most one** such extension point. This requirement is necessary to guarantee
 correct incremental registration/unregistration of external entities.
 
-The name and location of such class is arbitrary, although it is preferable to establish a convention -- `fielden.config.ApplicationDomainExtension`.
+The name and location of such class is arbitrary, although it is preferable to establish a convention -- `${package}.config.ApplicationDomainExtension`.
 
 ## Skipping entity registration
 In some cases it might be desirable to forcibly prevent a domain entity type from being registered.
