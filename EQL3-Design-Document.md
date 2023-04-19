@@ -6,3 +6,10 @@ One of the internal core changes for the EQL3 engine is the development of an al
 ## AST
 
 http://astexplorer.net/
+
+## Semantic differences between `EQL3` and `EQL2`
+* different `joins` approach -- `EQL3` utilises `bushy join trees` to better reflect property requiredness within `entity` tree
+* `NULL` literal instead of passing `null` values as `JDBC` parameters (caused `CASTING` errors in `EQL2`)
+* literals for `boolean` (`Y`/`N`) and `Integer` values to reduce number of `JDBC` parameters (`Long` values are parameterised to gain performance with `PreparedStatement` in case of `findById(..)` method.)
+* auto-yield in `EQL2` always yielded all calculated properties (regardless of the actual need); auto-yield in `EQL3` doesn't yield calculated properties, but maintains their expressions as part of query source metadata
+* auto-yield in `EQL2` yielded all properties of all implicitly joined tables (as part of `where` properties resolution) and adjusted `group by` statement if present; auto-yield in `EQL3` no longer does this 
