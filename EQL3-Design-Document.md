@@ -28,4 +28,14 @@ http://astexplorer.net/
 * calculated properties expressions are validated (resolved) during startup (early errors detection)
 * `UDF` (User Data Filtering) API doesn't need query source alias (implemented at post-alias level) -- allows to avoid potential ambiguity errors
 * enabled usage of `correlated subqueries` within `select()` queries (select from nothing queries)
+
+## Core features
+* syntactical composition of `queries`/`condition`/`expression`/`ordering` models via Progressive (Fluent) Interfaces
+* dot.notation in `prop(..)` operator -- implicit generation of all missing SQL `joins`
+* calculated properties
+* auto-yield -- implicit generation of all yields based on the context and query type
+* condition auto-ignore with `iVal(..)`/`iParam(..)` operators
+* `UDF` (user data filtering) -- implicit adjusting of main query source criteria based on the current user
+
+
  
