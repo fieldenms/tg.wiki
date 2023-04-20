@@ -37,5 +37,8 @@ http://astexplorer.net/
 * condition auto-ignore with `iVal(..)`/`iParam(..)` operators
 * `UDF` (user data filtering) -- implicit adjusting of main query source criteria based on the current user
 
-
+## Outstanding issues
+* promote source property hibernate type via all transformation stages for correct properties values within `EntityAggregates` (e.g. UtcDateTimeType)
+* deduce requiredness from underlying query models instead of `SyntheticEntity` type properties annotations
+* skip 2-level subprops fetching in case query contains `grouping`
  
