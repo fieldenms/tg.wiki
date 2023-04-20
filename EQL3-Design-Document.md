@@ -40,5 +40,5 @@ http://astexplorer.net/
 ## Outstanding issues
 * promote source property hibernate type via all transformation stages for correct properties values within `EntityAggregates` (e.g. UtcDateTimeType)
 * deduce requiredness from underlying query models instead of `SyntheticEntity` type properties annotations
-* skip 2-level subprops fetching in case query contains `grouping`
+* within auto-yield skip 2-level subprops fetching in case that query contains `grouping`
  
