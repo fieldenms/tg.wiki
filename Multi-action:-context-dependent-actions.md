@@ -59,7 +59,7 @@ public class ReturnWorkActivityExpendableActionSelector implements IEntityMultiA
 
 ### Multi-Action Configuration
 
-The next step is the creation of multi-action configuration, using the selector created above, in some  `*WebUiConfig` class:
+The next step is the creation of multi-action configuration, using the selector created above, in some  `*WebUiConfig` class (use static factory method `EntityMultiActionConfigBuilder.multiAction`):
 
 ```Java
     public static EntityMultiActionConfig makeReturnWorkActivityExpendableActionConfig() {
