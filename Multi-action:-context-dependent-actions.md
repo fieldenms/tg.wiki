@@ -14,7 +14,7 @@ A key concept for multi-actions is the `action selector`. Action selectors are r
 
 _It is very important to understand, that an action selector preforms selection based on the sate of the data at the time of an Entity Centre's run or refresh. This means that the current action, selected for some instance (i.e., row) may not be the one that should really be invoked, because the underlying data had already been changed. In other words, if the Entity Centre was refreshed, the action selector would present a different action. Realising this, it is important to ensure that each action used in a multi-action, works correctly even if the current entity passed to it is not suitable for that action._
 
-The same applies to Entity Master property multi-action: the actual actions could be different for different entities for the same master and icon / tooltip can provide visual distinction. It is important to note, that Entity Master `entity` can even have unsaved changes and they may influence the selection of multi-action. Whether this is needed is developer responsibility to implement selector properly. If this is not needed, the `entity` may be re-fetched and only "saved" properties used for action selection.
+The same applies to Entity Master property multi-action: the actual actions could be different for different entities for the same Entity Master and icon / tooltip can provide visual distinction. It is important to note, that Entity Master `entity` can even have unsaved changes and they may influence the selection of multi-action. Whether this is needed is developer responsibility to implement selector properly. If this is not needed, the `entity` may be re-fetched and only "saved" properties used for action selection.
 
 As a working example, let's consider returns of expendable inventory parts issued to a `WorkActivity`. `WorkActivityExpendable` is an aggregating entity that summarises issues and returns of a certain expendable `InventoryPart` against a `WorkActivity`.
 
@@ -91,7 +91,7 @@ Naturally, the order of actions in the multi-action configuration must correspon
 
 Please note that in this example the same icon `icons:undo` is used to represent both actions, because from the user perspective both actions represent a "return action". In other cases, it would be explicitly beneficial to have different icons to identify different actions making a multi-action.
 
-Multi-actions are constrained to Primary and Secondary Actions on Entity Centre, e.g.
+Multi-actions can be added as Primary / Secondary / Property Actions on Entity Centre, e.g.
 
 ```Java
 
@@ -101,8 +101,24 @@ Multi-actions are constrained to Primary and Secondary Actions on Entity Centre,
 
         final EntityCentreConfig<WorkActivityExpendable> ecc = EntityCentreBuilder.centreFor(WorkActivityExpendable.class)
        ...
-                .addPrimaryAction(standardEditAction).also()
-                .addSecondaryAction(returnAction)
+                .addProp("inventoryPart.unitOfMeasure").width(96)
+                .withMultiAction(multiAction(PropertyActionSelector.class)
+                    .addAction(EDIT_ACTION.mkAction(UnitOfMeasure.class))
+                    .addAction(action(ChangeUnitOfMeasure.class).longDesc("Change unit of measure").withNoParentCentreRefresh().build())
+                    .build()
+                ).also()
+       ...
+                .addPrimaryAction(multiAction(PrimaryActionSelector.class)
+                    .addAction(EDIT_ACTION.mkActionWithIcon(WorkActivityExpendable.class, "editor:mode-edit", of("color:green")))
+                    .addAction(EDIT_ACTION.mkActionWithIcon(WorkActivityExpendable.class, "editor:mode-edit", of("color:orange")))
+                    .build()
+                ).also()
+                .addSecondaryAction(returnAction).also()
+                .addSecondaryAction(multiAction(SecondSecondaryActionSelector.class)
+                    .addAction(EDIT_ACTION.mkActionWithIcon(WorkActivityExpendable.class, "editor:mode-edit", of("color:green")))
+                    .addAction(EDIT_ACTION.mkActionWithIcon(WorkActivityExpendable.class, "editor:mode-edit", of("color:orange")))
+                    .build()
+                ).
                 .build();
 
         return new EntityCentre<>(MiWorkActivityExpendable.class, ecc, injector);
