@@ -1,5 +1,5 @@
 There are situations where different actions need to be invoked in the same context depending on some conditions.
-Support for multi-action was developed specifically for this purpose (issue [#1607](https://github.com/fieldenms/tg/issues/1607)).
+Support for multi-action was developed specifically for this purpose (issues [#1607](https://github.com/fieldenms/tg/issues/1607) and [#1964](https://github.com/fieldenms/tg/issues/1964)).
 This wiki describes how to use the multi-action support.
 
 1. [Multi-Action Overview](#multi-action-overview)
@@ -8,11 +8,13 @@ This wiki describes how to use the multi-action support.
 
 # Multi-Action Overview
 
-Multi-action is a mechanism to represent several actions, designed as primary or secondary action for Entity Centres, as a single primary or secondary action. Each action would have its own configuration as per usual, including its functional entity type, its description, icon, etc. 
+Multi-action is a mechanism to represent several actions, designed as primary / secondary / property action for Entity Centres (or property action for Entity Masters), as a single action. Each action would have its own configuration as per usual, including its functional entity type, its description, icon, etc. 
 
-A key concept for multi-actions is the `action selector`. Action selectors are are responsible for selecting an appropriate action, based on a custom logic that decides what action should be invoked for a corresponding `current entity`. In a given Entity Centre with a primary or secondary multi-action, the actual actions could be different for different rows depending on the instances represented by those rows and the logic of a corresponding action selector. Having different icons for different action configurations would provide the necessary visual cues to differentiate the actions "selected" for different rows.
+A key concept for multi-actions is the `action selector`. Action selectors are responsible for selecting an appropriate action, based on a custom logic that decides what action should be invoked for a corresponding `entity`. In a given Entity Centre with a primary, secondary or property multi-action, the actual actions could be different for different rows depending on the instances represented by those rows and the logic of a corresponding action selector. Having different icons for different action configurations (primary and secondary only) would provide the necessary visual cues to differentiate the actions "selected" for different rows. For property actions the difference may be observerved in a tooltip.
 
 _It is very important to understand, that an action selector preforms selection based on the sate of the data at the time of an Entity Centre's run or refresh. This means that the current action, selected for some instance (i.e., row) may not be the one that should really be invoked, because the underlying data had already been changed. In other words, if the Entity Centre was refreshed, the action selector would present a different action. Realising this, it is important to ensure that each action used in a multi-action, works correctly even if the current entity passed to it is not suitable for that action._
+
+The same applies to Entity Master property multi-action: the actual actions could be different for different entities for the same master and icon / tooltip can provide visual distinction. It is important to note, that Entity Master `entity` can even have unsaved changes and they may influence the selection of multi-action. Whether this is needed is developer responsibility to implement selector properly. If this is not needed, the `entity` may be re-fetched and only "saved" properties used for action selection.
 
 As a working example, let's consider returns of expendable inventory parts issued to a `WorkActivity`. `WorkActivityExpendable` is an aggregating entity that summarises issues and returns of a certain expendable `InventoryPart` against a `WorkActivity`.
 
