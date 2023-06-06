@@ -23,30 +23,34 @@ This document provides a few notes on configuring a TG-based application to use 
 
 These examples will use TG Fleet - adjust as required for other projects.
 
-In order to simplify the management of application projects, which use domain meta-models in Eclipse IDE, it is highly recommended to embrace the `m2e` plugin instead of Maven to clean and generated Eclipse project files.
+In order to simplify the management of application projects, which use meta-models in Eclipse IDE, it is highly recommended to embrace the `m2e` plugin instead of Maven to clean and generate Eclipse project files.
 Effectively, the use of `m2e` provides a way to retain some of the important configurations, which are required for generation of meta-models.  This documentation shows the use of `m2e`.
 
 -----------------------------------------------------------------------------
 
 ## Background
 
-Entities are declared with properties, and those properties are referenced by way of strings elsewhere in the application.
+Entities declare properties which are reified using `String` values for purposes such as definining a fetch model.
 
-For example entity `Task` is declared with properties like `name`, `desc`, `detailingTask`, and the respective fetch provider could be declared like:
-
-```Java
-    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
-            "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
+For example, entity `Task` is declared with properties `name`, `desc`, `detailingTask`, and the respective fetch provider could be declared like:
+```java
+static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "detailingTask", ...);
 ```
 
-Any changes to the model, for example renaming `detailingTask` to `detailersTask` would require the developer to manually search for references to `detaillingTask` and change them to `detailersTask`.
-Using meta-models, any such change would immediately be highlighted as compilation errors, and no instances would be missed.
+Any changes to the model, such as renaming of properties, would require the developer to manually adjust all `String`-typed property references, which tends to be highly error-prone.
+With the use of meta-models the job of finding references that need adjusting is delegated to the compiler, making this a simple process of following the compilation errors.
 
-So instead of referring to property `detailingTask` with string literal `"detailingTask"`, you would use a meta-model reference like `Task_.detailingTask().toPath()` or, in most cases, just `Task_.detailingTask()`.
-The meta-model class name is the same as the base class, but with a underscore ("`_`") suffix.
-The `.toPath()` suffix converts a property meta-model (`IConvertableToPath`) to a `String`, and is only required where `IConvertableToPath` is not accepted.
+Meta-models themselves are represented by Java classes which are generated at compile time. Property references can be constructed by chaining the respective method calls on meta-model objects.
+So instead of referring to property `detailingTask` with string literal `"detailingTask"`, you would use the `Task` meta-model: `Task_.detailingTask()`, which can be further converted to a `String` if needed: `Task_.detailingTask().toPath()`.
+The `.toPath()` method converts a meta-model (`IConvertableToPath`) to `String`, and is only required where `IConvertableToPath` is not accepted.
 
-Using meta-models to represent properties allows auto-completion of property names, and compile-time checks on property validity.
+A meta-model's class name is the same as its underlying entity, but with a `MetaModel` suffix. All meta-models are listed in the generated container class `MetaModels` which serves as an entry point to access them. Each meta-model can be accessed in 2 ways from `MetaModels`:
+1. Through a static field that's named after the underlying entity with a `_` suffix (e.g., `MetaModels.Task_` represents the `TaskMetaModel`).
+2. Through a static method that accepts an alias (e.g., `MetaModels.Task_("t")`). These are called aliased meta-models, and the paths they convert to are prefixed with the respective alias. For example, `MetaModels.Task_("t").desc()` converts to `"t.desc"`.
+
+Additionally, a bare meta-model reference, such as `Task_`, converts to `"this"`. A bare aliased meta-model reference, such as `Task_("t")`, converts to its alias (`"t"`).
+
+Using meta-models to reference properties enables auto-completion of property names and potentially compile-time checks on property validity (by leveraging the type system).
 It also supports dot notation, and provides ready access to comprehensive javadoc describing the properties.
 
 -----------------------------------------------------------------------------
@@ -54,7 +58,7 @@ It also supports dot notation, and provides ready access to comprehensive javado
 ## Initial setup
 
 ### Preparing Eclipse IDE
-Apart from a standard java compiler, Eclipse provides a "batch compiler" that is capable of processing source files in batches. 
+Apart from a standard Java compiler, Eclipse provides a "batch compiler" that is capable of processing source files in batches. 
 This batch mode is triggered whenever the number of input source files exceeds a certain limit (by default set to 2000).
 It is required to disable it by removing the limit, since there are known issues with annotation processing in batch mode.
 To do so, navigate to your local Eclipse installation and modify the `eclipse.ini` file by adding the following:
@@ -222,23 +226,15 @@ package fielden.work;
 
 import static metamodels.MetaModels.Task_;
 
-import ua.com.fielden.platform.attachment.ICanAttach;
-import ua.com.fielden.platform.dao.IEntityDao;
-import ua.com.fielden.platform.entity.fetch.IFetchProvider;
-import ua.com.fielden.platform.utils.EntityUtils;
-
-/**
- * Companion object for entity {@link Task}.
- *
- * @author TG Fleet Team
- */
 public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachment> {
 
     /* Old version:
-    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with("name", "desc", "active", "estimatedManhours", "totalItems",
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(
+            "name", "desc", "active", "estimatedManhours", "totalItems",
             "mainTask", "inspectionTask", "detailingTask", "numberOfAttachments");
     */
-    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(Task_.name(), Task_.desc(), Task_.active(), Task_.estimatedManhours(), Task_.totalItems(),
+    static final IFetchProvider<Task> FETCH_PROVIDER = EntityUtils.fetch(Task.class).with(
+            Task_.name(), Task_.desc(), Task_.active(), Task_.estimatedManhours(), Task_.totalItems(),
             Task_.mainTask(), Task_.inspectionTask(), Task_.detailingTask(), Task_.numberOfAttachments());
 
 }
@@ -246,74 +242,59 @@ public interface TaskCo extends IEntityDao<Task>, ICanAttach<Task, TaskAttachmen
 
 Note the static import near the top of the file.
 
-The old version of the fetch provider, with string literals, is retained for comparison purposes.  It can be seen that the meta-model version is longer, but only slightly so considering the advantages this approach offers.
+The old version of the fetch provider, with string literals, is retained for comparison purposes. It can be seen that the meta-model version is longer, but only slightly so considering the advantages this approach offers.
 You might consider putting each property in the fetch model onto a separate line - it has been shown to improve readability a little, but may not be appropriate if there are a large number of properties.
 
-Suppose that the `detailingTask` property was to be renamed to `detailersTask()`.
+Suppose that the `detailingTask` property was to be renamed to `detailersTask`.
 
 Pre-meta-model, you would edit `Task.java` and rename the property, then search through all source files to find references to `detailingTask` and change them to `detailersTask`, hoping that you had not missed any.
 Some would be detected at runtime (e.g. selection criteria and EGI properties in a webui), but others might not (e.g. an EQL query that is only executed under specific circumstances).
 
-Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task_.detailingTask().toPath()` or `TaskMetaModel.detailingTask_` are immediately flagged as compile-time errors.
+Post-meta-model, as soon as `Task.detailingTask` is refactored/renamed to `Task.detailersTask`, the meta-models are re-generated, and any existing references to `Task_.detailingTask()` are immediately flagged as compile-time errors.
 
-Note that the meta-model class names are the same as the class they represent with an underscore at the end.  So class `Task` would be represented by meta-model calss `Task_`.
+Note that `MetaModels` class fields that expose meta-models are named after the underlying entities they represent with an underscore at the end. So class `Task` would be represented by a meta-model in the field `Task_`.
 
-This allows reference to the meta-model using the static import method in classes where the base class is already imported, for example `TaskWebUiConfig` already import `Task`, but when augmented with an import for meta-model `Task_` can be refactored consistently, as follows:
-
+This prevents simple name conflicts in case where the underlying entity class is also imported. For example, `TaskWebUiConfig` imports both `Task` and its meta-model (`Task_` through a static import).
 ```java
-        final EntityCentreConfig<Task> ecc = EntityCentreBuilder.centreFor(Task.class)
-                .addFrontAction(newTaskAction).also()
-                .addFrontAction(locator)
-                .addTopAction(newTaskAction).also()
-                .addTopAction(standardDeleteAction).also()
-                .addTopAction(locator).also()
-                .addTopAction(standardSortAction).also()
-                .addTopAction(standardExportAction)
-                .addCrit(Task_).asMulti().autocompleter(Task.class).also()
-                .addCrit(Task_.active()).asMulti().bool().setDefaultValue(multi().bool().setIsValue(true).setIsNotValue(false).value()).also()
-                .addCrit(Task_.desc()).asMulti().text().also()
-                .addCrit(Task_.estimatedManhours()).asRange().decimal().also()
-                .addCrit(Task_.totalItems()).asRange().integer().also()
-                .addCrit(Task_.numberOfAttachments()).asRange().integer().also()
-                .addCrit(Task_.mainTask()).asMulti().bool().also()
-                .addCrit(Task_.inspectionTask()).asMulti().bool().also()
-                .addCrit(Task_.detailingTask()).asMulti().bool()
-                .setLayoutFor(Device.DESKTOP, Optional.empty(), layout)
-                .setLayoutFor(Device.TABLET, Optional.empty(), layout)
-                .setLayoutFor(Device.MOBILE, Optional.empty(), layout)
-                .withScrollingConfig(standardStandaloneScrollingConfig(0))
-                .addProp(Task_).order(1).asc().minWidth(100)
-                    .withSummary("total_count_", "COUNT(SELF)", format("Count:The total number of matching %ss.", Task.ENTITY_TITLE))
-                    .withAction(editTaskAction).also()
-                .addProp(Task_.desc()).minWidth(200).also()
-                .addProp(Task_.estimatedManhours()).minWidth(100).also()
-                .addProp(Task_.totalItems()).minWidth(100).withAction(editTaskAction).also()
-                .addProp(Task_.numberOfAttachments()).minWidth(100).withAction(editTaskAction).also()
-                .addProp(Task_.mainTask()).minWidth(64).also()
-                .addProp(Task_.inspectionTask()).minWidth(64).also()
-                .addProp(Task_.detailingTask()).minWidth(64).also()
-                .addProp(Task_.active()).minWidth(100)
-                .addPrimaryAction(editTaskAction)
-                .build();
-```
+import fielden.work.Task;
+import static metamodels.MetaModels.Task_;
 
-Note that `Task_` by itself is equivalent to `"this"`.
+final EntityCentreConfig<Task> ecc = EntityCentreBuilder.centreFor(Task.class)
+        ...
+        .addCrit(Task_).asMulti().autocompleter(Task.class).also()
+        .addCrit(Task_.active()).asMulti().bool().setDefaultValue(multi().bool().setIsValue(true).setIsNotValue(false).value()).also()
+        .addCrit(Task_.desc()).asMulti().text().also()
+        .addCrit(Task_.estimatedManhours()).asRange().decimal().also()
+        .addCrit(Task_.totalItems()).asRange().integer().also()
+        .addCrit(Task_.numberOfAttachments()).asRange().integer().also()
+        .addCrit(Task_.mainTask()).asMulti().bool().also()
+        .addCrit(Task_.inspectionTask()).asMulti().bool().also()
+        .addCrit(Task_.detailingTask()).asMulti().bool()
+        ...
+        .addProp(Task_).order(1).asc().minWidth(100)
+            .withSummary("total_count_", "COUNT(SELF)", format("Count:The total number of matching %ss.", Task.ENTITY_TITLE))
+            .withAction(editTaskAction).also()
+        .addProp(Task_.desc()).minWidth(200).also()
+        .addProp(Task_.estimatedManhours()).minWidth(100).also()
+        .addProp(Task_.totalItems()).minWidth(100).withAction(editTaskAction).also()
+        .addProp(Task_.numberOfAttachments()).minWidth(100).withAction(editTaskAction).also()
+        .addProp(Task_.mainTask()).minWidth(64).also()
+        .addProp(Task_.inspectionTask()).minWidth(64).also()
+        .addProp(Task_.detailingTask()).minWidth(64).also()
+        .addProp(Task_.active()).minWidth(100)
+        .addPrimaryAction(editTaskAction)
+        .build();
+```
 
 ### Dot notation
 
-Meta-models allow dot-notation, as well as providing javadoc describing the properties that are traversed.  For example in `WorkOrderWebUiConfig` the following image illustrates replacing `"station.zone.sector.division"` with the meta-model equivalent:
+Meta-models allow dot-notation, as well as providing javadoc describing the properties that are traversed.  For example, in `WorkOrderWebUiConfig` the following image illustrates replacing `"station.zone.sector.division"` with the meta-model equivalent:
 
 [[MetaModels-images/14_work_order_webui_shadow.png]]
 
 At the point when the screen capture was taken, the user had typed `WorkOrder_.station().zone().sector().d` and pressed Ctrl-space, and Eclipse displayed the available properties.  This included `division`, along with javadoc describing all of the essential attributes from the property definition.
 
-Selecting `division()` resulted in the line:
-
-```java
-                .addCrit(WorkOrder_.station().zone().sector().division()).asMulti().autocompleter(Division.class).also()
-```
-
-Now a change to any one of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the application that would need to be updated.
+Now any change to any of the entities or properties used here would immediately result in a compilation error, highlighting the affected areas of the reference that would need to be adjusted.
 
 Due to the scope of work, it is not envisaged that all string-based property references will be changed at once.  Instead it is proposed that anyone working in a particular file where string-based property names are used would take a few moments to update that file to use meta-models.  Over time, the entire application will gradually be transformed.
 
@@ -323,7 +304,7 @@ Up to a point, meta-models can be used in annotations in entity definitions, suc
 
 Such meta-model property names are referenced statically via a meta-model class name rather than an instance name.
 
-For example in entity `OperationCheck` there is property `checkStartDate`, which has dependent property `checkFinishDate`, which could be declared like this:
+For example, in entity `OperationCheck` there is property `checkStartDate`, which has dependent property `checkFinishDate`, which could be declared like this:
 
 ```java
 import static fielden.fleet.meta.OperationCheckMetaModel.checkFinishDate_;
@@ -333,12 +314,12 @@ import static fielden.fleet.meta.OperationCheckMetaModel.checkFinishDate_;
     @IsProperty
     @MapTo
     @DateOnly
-    @Dependent(checkFinishDate_)
+    @Dependent(checkFinishDate_) // compile-time constant value
     @Title(value = "Check Start Date", desc = "The date when the operation check started.")
     private Date checkStartDate;
 ```
 
-This is considered the only valid use of String-type meta-model property references - all other references should use the `IConvertableToPath` form e.g. `OperationCheck_.checkFInishDate()` (followed by `.toPath()` if absolutely necessary).
+This is considered the only valid use of String-type meta-model property references - all other references should use the `IConvertableToPath` form e.g. `OperationCheck_.checkFinishDate()` (followed by `.toPath()` if absolutely necessary).
 
 ### Non-persistent entities
 
@@ -346,21 +327,21 @@ Meta-models are generated for all domain entities at the application level.
 However, they are not generated for some kinds of entities, including synthetic and union entities.
 
 In order to generate meta-models for such entities, annotate them with `@DomainEntity` or `@WithMetaModel`, i.e. add one of these annotations just above the top of the class definition, where other annotations like `@EntityTitle` are declared.
-`@DomainEntity` is intended for synthetic and union entities, which can be considered to be a part of the domain.  Conversely `@WithMetaModel` should be used for non-domain entities, such as locators or functional entities (aka actions).
+`@DomainEntity` is intended for synthetic and union entities, which can be considered to be a part of the domain.  Conversely, `@WithMetaModel` should be used for non-domain entities, such as locators or functional entities (aka actions).
 
-Note that typing the annotation and saving the file should trigger automatic re-generation of the meta-models, now including the one just annotated.
+Note that typing the annotation and saving the file should trigger automatic re-generation of meta-models, now including the one just annotated.
 
 For entities defined at the platform level, such as `User` and `Attachment`, the use of `@DomainEntity` is required irrespective of whether the entities are persistent or not.
-This was a design decision due to existence of a large number of various “test” entities at the platform level that would otherwise pollute meta-models at the application level.
+This was a design decision due to existence of a large number of various "test" entities at the platform level that would otherwise pollute meta-models at the application level.
 
 Type `Money` is a special case that does not have a meta-model, but it might at times be required to access `.amount`.
 If the need or a benefit is identified for having a meta-model for `Money`, the annotation processor can always be enhanced to generate one.
 
 ### Viewing progress in Eclipse
 
-It is possible to view the progress of annotation processing in Eclipse, although in testing it generally takes less than 1 second to process.
+It is possible to view the progress of annotation processing in Eclipse, although it generally takes less than a second to complete.
 
-From the Eclipse main menu, select Window - Show View - Error Log.
+From the Eclipse main menu, select *Window - Show View - Error Log*.
 
 [[MetaModels-images/15_EclipseErrorLog.png]]
 
