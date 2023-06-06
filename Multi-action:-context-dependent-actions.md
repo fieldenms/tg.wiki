@@ -101,8 +101,7 @@ Multi-actions can be added as Primary / Secondary / Property Actions on Entity C
 
         final EntityCentreConfig<WorkActivityExpendable> ecc = EntityCentreBuilder.centreFor(WorkActivityExpendable.class)
        ...
-                .addProp("inventoryPart.unitOfMeasure").width(96)
-                .withMultiAction(multiAction(PropertyActionSelector.class)
+                .addProp("inventoryPart.unitOfMeasure").width(96).withMultiAction(multiAction(PropertyActionSelector.class)
                     .addAction(EDIT_ACTION.mkAction(UnitOfMeasure.class))
                     .addAction(action(ChangeUnitOfMeasure.class).longDesc("Change unit of measure").withNoParentCentreRefresh().build())
                     .build()
@@ -126,4 +125,16 @@ Multi-actions can be added as Primary / Secondary / Property Actions on Entity C
 
 ```
 
-Multi-actions are not yet supported as property actions on Entity Centre or Entity Master.  
+Multi-actions are supported as property actions on Entity Masters as well:
+```Java
+        ...
+        final IMaster<Vehicle> masterConfig = new SimpleMasterBuilder<Vehicle>().forEntity(Vehicle.class)
+            .addProp(Vehicle_.number()).asSinglelineText().withMultiAction(multiAction(InstallationChecklistActionSelector.class)
+                .addAction(installationChecklistCheckAction)
+                .addAction(installationChecklistAddAction)
+                .build()
+            ).also()
+            .addProp(Vehicle_.regNo()).asAutocompleter().also()
+            .addProp(Vehicle_.increaseToFleet()).asAutocompleter().also()
+        ...
+```
