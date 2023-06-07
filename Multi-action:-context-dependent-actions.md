@@ -8,7 +8,7 @@ This wiki describes how to use the multi-action support.
 
 # Multi-Action Overview
 
-Multi-action is a mechanism to represent several actions, designed as primary / secondary / property action for Entity Centres (or property action for Entity Masters), as a single action. Each action would have its own configuration as per usual, including its functional entity type, its description, icon, etc. 
+Multi-action is a mechanism to represent several actions, designed as primary / secondary / property action for Entity Centres (or property action for Entity Masters), as a single action. Each action would have its own configuration as per usual, including its action-entity type, its description, icon, etc. 
 
 A key concept for multi-actions is the `action selector`. Action selectors are responsible for selecting an appropriate action, based on a custom logic that decides what action should be invoked for a corresponding `entity`. In a given Entity Centre with a primary, secondary or property multi-action, the actual actions could be different for different rows depending on the instances represented by those rows and the logic of a corresponding action selector. Having different icons for different action configurations (primary and secondary only) would provide the necessary visual cues to differentiate the actions "selected" for different rows. For property actions the difference may be observerved in a tooltip.
 
