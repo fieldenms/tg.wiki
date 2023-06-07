@@ -10,24 +10,24 @@ This wiki describes how to use the multi-action support.
 
 Multi-action is a mechanism to represent several actions, designed as primary / secondary / property action for Entity Centres (or property action for Entity Masters), as a single action. Each action would have its own configuration as per usual, including its action-entity type, its description, icon, etc. 
 
-A key concept for multi-actions is the `action selector`. Action selectors are responsible for selecting an appropriate action, based on a custom logic that decides what action should be invoked for a corresponding `entity`. In a given Entity Centre with a primary, secondary or property multi-action, the actual actions could be different for different rows depending on the instances represented by those rows and the logic of a corresponding action selector. Having different icons for different action configurations (primary and secondary only) would provide the necessary visual cues to differentiate the actions "selected" for different rows. For property actions the difference may be observerved in a tooltip.
+A key concept for multi-actions is the `action selector`. Action selectors are responsible for selecting contextually-appropriate action, based on a custom logic that decides what action should be invoked for a corresponding `entity`. In an Entity Centre with a primary, secondary or property multi-action, the contextually-appropriate actions can be different for different rows depending on the instances represented by those rows and the logic of a corresponding action selector. Having different icons for different action configurations (applicable to primary and secondary actions) would provide the necessary visual cues to differentiate between contextually-appropriate actions "selected" for different rows. For property multi-actions, where no icon is displayed, the difference can be observed in a tooltip.
 
-_It is very important to understand, that an action selector preforms selection based on the sate of the data at the time of an Entity Centre's run or refresh. This means that the current action, selected for some instance (i.e., row) may not be the one that should really be invoked, because the underlying data had already been changed. In other words, if the Entity Centre was refreshed, the action selector would present a different action. Realising this, it is important to ensure that each action used in a multi-action, works correctly even if the current entity passed to it is not suitable for that action._
+_It is very important to understand, that an action selector performs selection based on the state of the data at the time of an Entity Centre's run or refresh (i.e., the latest known state). This means that the current action, selected for some entity instance (i.e., the one represented in a row) may not be the one that should really be invoked, if the underlying data had already changed. In other words, if the Entity Centre were refreshed, the action selector would present a different action. Realising this, it is important to ensure that each action used in a multi-action, works correctly even if the current entity passed to it is not suitable for that action._
 
-The same applies to Entity Master property multi-action: the actual actions could be different for different entities for the same Entity Master and icon / tooltip can provide visual distinction. It is important to note, that Entity Master `entity` can even have unsaved changes and they may influence the selection of multi-action. Whether this is needed is developer responsibility to implement selector properly. If this is not needed, the `entity` may be re-fetched and only "saved" properties used for action selection.
+The same applies to Entity Master property multi-action: a contextually-appropriate action could be different for different entities for the same Entity Master and icon / tooltip can provide visual cues. It is important to note, that Entity Master `entity` can even have unsaved changes and they may influence the multi-action selector logic. It is the developer's responsibility to implement selectors correctly. The `entity` can be re-fetched in the selector and only persisted data used for selecting the contextually-appropriate action.
 
 As a working example, let's consider returns of expendable inventory parts issued to a `WorkActivity`. `WorkActivityExpendable` is an aggregating entity that summarises issues and returns of a certain expendable `InventoryPart` against a `WorkActivity`.
 
-In a generic case, where a user needs to return a certain `InventoryPart`, a complete list of issues and returns of that specific part against that specific Work Order should be displayed, allowing the user to choose a specific issue that should be returned. Action `ReturnWorkActivityExpendableAction` is responsible for this.
+In a general case, where a user needs to return a certain `InventoryPart`, a complete list of issues and returns of that specific part against that specific Work Order would be displayed, allowing the user to choose a specific issue that should be returned. Action `ReturnWorkActivityExpendableAction` is responsible for performing returns.
 
 However, in a simpler case where only one `InventoryIssue` was performed, the usability can be improved and the process can be streamlined by processing that single issue directly without presenting users with a dialog to choose 1 issue out of 1 available. Action `ReturnInventoryIssueAction` could be responsible for that.
 
-So, there are 2 separate and completely independent actions – one is appropriate for returns for the case of multiple issues and one for the case on one issue. For the purpose of this wiki, let's assume that individual actions `ReturnInventoryIssueAction` and `ReturnWorkActivityExpendableAction` have already been implemented, and only the instructions of how to put these 2 actions into a single multi-action are provided.
+So, there are 2 separate and completely independent actions – one is appropriate for returns in case of multiple issues, and another in case on a single issue. For the purpose of this wiki, let's assume that individual actions `ReturnInventoryIssueAction` and `ReturnWorkActivityExpendableAction` have already been implemented, and only the instructions on how to create a single multi-action that would encompass these 2 actions, are provided.
 
-Although this wiki describes an example of a multi-action with 2 possible actions, there is no set limit on the number of possible actions. In other words, multi-actions may contain as many action as needed.
+This is only an illustrative example, and generally speaking, multi-actions can contain more than 2 actions.
 
 ### Action Selector
-The first step in the implementation of a multi-action is the creation of an action selector, which is a class that implements the `IEntityMultiActionSelector` contract. There is only one method to implement:
+The first step in the implementation of a multi-action is the creation of an action selector. This should be a class that implements contract `IEntityMultiActionSelector`, which has only one method:
 
 ```Java
 int getActionFor(final AbstractEntity<?> entity);
@@ -38,18 +38,18 @@ In the example being illustrated, action selector looks like this:
 
 ```Java
 public class ReturnWorkActivityExpendableActionSelector implements IEntityMultiActionSelector {
-    private final IWorkActivityExpendable waExpReader;
-    private final IInventoryIssue inventoryIssueReader;
+    private final WorkActivityExpendableCo coWaExp;
+    private final InventoryIssueCo coInventoryIssue;
 
     @Inject
     public ReturnWorkActivityExpendableActionSelector(final ICompanionObjectFinder coFinder) {
-        waExpReader = coFinder.findAsReader(WorkActivityExpendable.class, true);
-        inventoryIssueReader = coFinder.findAsReader(InventoryIssue.class, true);
+        this.coWaExp = coFinder.findAsReader(WorkActivityExpendable.class, true);
+        this.coInventoryIssue = coFinder.findAsReader(InventoryIssue.class, true);
     }
 
     @Override
     public int getActionFor(final AbstractEntity<?> entity) {
-        return inventoryIssueReader.returnActionTypeFor(entity.getId(), waExpReader) == ReturnWorkActivityExpendableAction.class
+        return coInventoryIssue.returnActionTypeFor(entity.getId(), coWaExp) == ReturnWorkActivityExpendableAction.class
             ? 0 /* ReturnWorkActivityExpendableAction */
             : 1 /* ReturnInventoryIssueAction */;
     }
@@ -59,7 +59,7 @@ public class ReturnWorkActivityExpendableActionSelector implements IEntityMultiA
 
 ### Multi-Action Configuration
 
-The next step is the creation of multi-action configuration, using the selector created above, in some  `*WebUiConfig` class (use static factory method `EntityMultiActionConfigBuilder.multiAction`):
+The next step is to create a multi-action configuration, using the selector created above in some  `*WebUiConfig` class (use static factory method `EntityMultiActionConfigBuilder.multiAction`):
 
 ```Java
     public static EntityMultiActionConfig makeReturnWorkActivityExpendableActionConfig() {
@@ -89,9 +89,9 @@ The next step is the creation of multi-action configuration, using the selector 
 
 Naturally, the order of actions in the multi-action configuration must correspond to the order of indexes returned by the selector.
 
-Please note that in this example the same icon `icons:undo` is used to represent both actions, because from the user perspective both actions represent a "return action". In other cases, it would be explicitly beneficial to have different icons to identify different actions making a multi-action.
+Please note that in this example the same icon `icons:undo` is used to represent both actions, because from the user's perspective both actions represent a "return action". In other cases, it could be beneficial to set different icons for different actions in a multi-action configuration in order to provide users with a visual cue.
 
-Multi-actions can be added as Primary / Secondary / Property Actions on Entity Centre, e.g.
+Multi-actions can be added as Primary / Secondary / Property Actions on Entity Centre. The following example illustrates the use of `makeReturnWorkActivityExpendableActionConfig`, created above, as well as an in-place multi-action configurations that start with `multiAction`.
 
 ```Java
 
@@ -125,7 +125,8 @@ Multi-actions can be added as Primary / Secondary / Property Actions on Entity C
 
 ```
 
-Multi-actions are supported as property actions on Entity Masters as well:
+Multi-actions are also supported as property actions in Entity Masters:
+
 ```Java
         ...
         final IMaster<Vehicle> masterConfig = new SimpleMasterBuilder<Vehicle>().forEntity(Vehicle.class)
