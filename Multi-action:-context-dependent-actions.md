@@ -91,7 +91,7 @@ Naturally, the order of actions in the multi-action configuration must correspon
 
 Please note that in this example the same icon `icons:undo` is used to represent both actions, because from the user's perspective both actions represent a "return action". In other cases, it could be beneficial to set different icons for different actions in a multi-action configuration in order to provide users with a visual cue.
 
-Multi-actions can be added as Primary / Secondary / Property Actions on Entity Centre. The following example illustrates the use of `makeReturnWorkActivityExpendableActionConfig`, created above, as well as an in-place multi-action configurations that start with `multiAction`.
+Multi-actions can be added as Primary / Secondary / Property Actions on Entity Centre. The following example illustrates the use of `makeReturnWorkActivityExpendableActionConfig`, created above, as well as in-place multi-action configurations that start with calls to `multiAction`.
 
 ```Java
 
