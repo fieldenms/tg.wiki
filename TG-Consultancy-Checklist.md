@@ -640,6 +640,12 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `string.replace()` is preferred instead of `string.replaceAll()` where no regular expression is involved - see [Micro optimisation: calls to String.replaceAll need to be replaced](https://github.com/fieldenms/tg/issues/1608) for details.
 
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `Modules.<MODULE>.newException(...)` is preferred over `new <ModuleException>(...)`.
+
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `"string".formatted(...)` is preferred over `format("string", ...)`.
+
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `CollectionUtil.setOf(...)` is preferred over creation of a `HashSet`` as a separate variable.
+
 1. (If applicable) Run `PopulateDb` for the project in, which you are working. **Ensure it is successful.**
 
    _Note: Since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
