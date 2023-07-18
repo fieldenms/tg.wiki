@@ -52,3 +52,23 @@ Therefore, there might be multiple "last rounds", seemingly confusing at first s
 Also, between calls to `process()` the annotation processor instance is never destroyed and is initialized only once - before calling `eclipseProcess()`.
 
 In the simplest case, where no structural changes were detected, `eclipseProcess()` is equivalent to `process()`.
+
+## File events handling
+The following describes the initial set of processing inputs given the occurence of an event applicable to a Java source file.
+
+Such events include the following:
+* Rename/Move - file was renamed or moved to another location.
+* Delete - file was deleted.
+* Content change - file was changed.
+* New - file was created.
+
+Language used:
+* `source` - the target source file to which the event applies.
+* `affected` - the set of sources affected by `source`.
+* `inputs` - the set of initial inputs of an annotation processor.
+
+Events and their handling:
+* Rename/Move - `inputs = source + affected`
+* Delete - `inputs = affected`
+* Content change - `inputs = source`
+* New - `inputs = source`
