@@ -507,7 +507,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. #### Other
 
-      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Instead of using `String.format()` it is preferred to `import static java.lang.String.format;` and then simply use `format()`.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `"string".formatted(...)` is preferred over `format("string", ...)`.
 
       1. Instead of inheriting a property (e.g. `active`) from an ancestor class in order to apply a default, the default can be provided in method `new_()` in the dao.
 
@@ -641,8 +641,6 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `string.replace()` is preferred instead of `string.replaceAll()` where no regular expression is involved - see [Micro optimisation: calls to String.replaceAll need to be replaced](https://github.com/fieldenms/tg/issues/1608) for details.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `Modules.<MODULE>.newException(...)` is preferred over `new <ModuleException>(...)`.
-
-      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `"string".formatted(...)` is preferred over `format("string", ...)`.
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `CollectionUtil.setOf(...)` is preferred over creation of a `HashSet`` as a separate variable.
 
