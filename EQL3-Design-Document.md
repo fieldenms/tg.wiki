@@ -38,8 +38,6 @@ http://astexplorer.net/
 * `UDF` (user data filtering) -- implicit adjusting of main query source criteria based on the current user
 
 ## Outstanding issues
-* promote source property hibernate type via all transformation stages for correct properties values within `EntityAggregates` (e.g. UtcDateTimeType)
-* deduce requiredness from underlying query models instead of `SyntheticEntity` type properties annotations (https://github.com/fieldenms/tg/issues/1976)
 * adjust `auto-yield` to skip some types of implicitly calculated properties (composite key, union property common subproperties)
 * in case of explicit yields remove those not contained within fetch model (as EQL2 does)
  
