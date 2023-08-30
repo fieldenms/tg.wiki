@@ -686,11 +686,11 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    _Note: This is a good opportunity to review the issue requirements and ensure that all have been met._
 
-   _Note: This is also a good opportunity to capture screenshots of essential parts of the functionality for the preparation of the change overview (TG Air in particular)._
+   _Note: This is also a good opportunity to capture screenshots of essential parts of the functionality for the preparation of the change overview (TG Air and TG Fleet in particular)._
 
 1. Double-check that all changes have actually been committed **and** pushed upwind.
 
-1. (Mainly for Airways - TG Air) Write the `change overview` section of the issue description, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.
+1. For Airways (TG Air) and SAAS (TG Fleet) - write the `change overview` section of the issue description, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.
 
    _Note: If the pull request review implements changes during their review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the change overview._
 
