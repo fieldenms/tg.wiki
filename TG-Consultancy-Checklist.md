@@ -492,6 +492,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ideally validators will check for error conditions before warning conditions.  I.e. any `return Result.failure(newValue, ...)` should occur before `return Result.warning(newValue, ...)`.
 
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] Validators return a `Result`, such as `successful()` or `warningEx()`.  These support the passing of an extra parameter - `instance`, however when returned from a validator parameter `instance` is not used and should be omitted.  Where a `Result` is returned from a non-validator, `instance` might be used and in such cases should be included, but otherwise should also be omitted.  See [here](https://fielden-software.slack.com/archives/CMTMR9GNN/p1693449713832749) for details.
+
    1. #### Grouping Properties
 
       Grouping properties are used to group the results of reports and analyses.
