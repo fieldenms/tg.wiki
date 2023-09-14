@@ -8,7 +8,7 @@ To avoid these potential warnings / errors we can use `BindSavedPropertyPostActi
 
 At first, add `certificationRevalidationToBind` property to `ApproveCertificationRevalidationAction` to hold the entity being saved.
 
-```
+```java
     @IsProperty
     @SkipEntityExistsValidation // only add this annotation iff newly created entity can be saved and immediately approved
     private CertificationRevalidation certificationRevalidationToBind;
@@ -17,16 +17,17 @@ Even though we added `certificationRevalidationToBind` property, this property w
 
 Then we need to populate `certificationRevalidationToBind` property. Definitely, we shouldn't execute action against invalid entity. Please, check its validity as early as possible. Also, please ask yourself whether user initiated changes should be saved as a whole with actual approval process. If not, please check the dirtiness of the entity and throw an error.
 
-```
+```java
     @Override
     @Authorise(ApproveCertificationRevalidationAction_CanExecute_Token.class)
     protected ApproveCertificationRevalidationAction provideDefaultValues(final ApproveCertificationRevalidationAction entity) {
-        if (contextNotEmpty() && masterEntityNotEmpty()) {
-            final CertificationRevalidation masterEntity = masterEntity(CertificationRevalidation.class); // this must be an instrumented instance from parent Entity Master
+        if (masterEntityInstanceOf(CertificationRevalidation.class)) {
+            // masterEntity() must be an instrumented instance from parent Entity Master
+            final CertificationRevalidation masterEntity = masterEntity(CertificationRevalidation.class);
             // make sure that masterEntity is valid before continuing
             masterEntity.isValid().ifFailure(Result::throwRuntime);
 
-            // If the master entity is dirty, we may need to encourage the user to save or cancel their changes (optional)
+            // [optional] if master entity is dirty, we may need to encourage the user to save or cancel their changes
             if (masterEntity.isDirty()) {
                  throw Result.failure("Please save or cancel changes before using this action.");
             }
