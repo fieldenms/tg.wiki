@@ -13,7 +13,7 @@ At first, add `certificationRevalidationToBind` property to `ApproveCertificatio
     @SkipEntityExistsValidation // only add this annotation iff newly created entity can be saved and immediately approved
     private CertificationRevalidation certificationRevalidationToBind;
 ```
-Even though we added `certificationRevalidationToBind` property, this property will not be used in `ApproveCertificationRevalidationAction` master (it is actually no-UI master). That's why no changes to `ApproveCertificationRevalidationActionCo.FETCH_PROVIDER` is needed.
+Even though we added `certificationRevalidationToBind` property, this property will not be used in `ApproveCertificationRevalidationAction` master (it is actually no-UI master). That's why no change to `ApproveCertificationRevalidationActionCo.FETCH_PROVIDER` is needed.
 
 Then we need to populate `certificationRevalidationToBind` property. Definitely, we shouldn't execute action against invalid entity. Please, check its validity as early as possible. Also, please ask yourself whether user initiated changes should be saved as a whole with actual approval process. If not, please check the dirtiness of the entity and throw an error.
 
