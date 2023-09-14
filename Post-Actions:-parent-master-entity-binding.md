@@ -63,3 +63,22 @@ The next step would be to do some manipulations with `certificationRevalidationT
         return super.save(action);
     }
 ```
+
+And, finally, need to specify which property will be used to get binding entity for parent master.
+
+```java
+    /**
+     * Creates ApproveCertificationRevalidationAction to be used on CertificationRevalidation master.
+     */
+    public static EntityActionConfig createApproveAction() {
+        return action(ApproveCertificationRevalidationAction.class)
+            .withContext(context().withMasterEntity().build())
+            // setting "certificationRevalidationToBind" in companion's `save` is required for successful binding:
+            .postActionSuccess(new BindSavedPropertyPostActionSuccess("certificationRevalidationToBind"))
+            // setting "certificationRevalidationToBind" in producer's `provideDefaultValues` is required for erroneous binding:
+            .postActionError(new BindSavedPropertyPostActionError("certificationRevalidationToBind"))
+            .shortDesc("Approve")
+            .longDesc(format("Approve %s", CertificationRevalidation.ENTITY_TITLE))
+            .build();
+    }
+```
