@@ -90,11 +90,21 @@ What about the case of action, that has its UI and shows master entity as one of
 Please note, that existence of UI master may require refetching of `vehicleToBind` property and validation for conflicts. This is because user may open an action and go for a walk / coffee without actually executing it.
 
 ```java
-        final Vehicle vehicleToBindRefetched = co$Vehicle.findByKeyAndFetch(VehicleCo.FETCH_MODEL, action.getVehicleToBind().getNumber());
-        // ... validate vehicleToBindRefetched / action.getVehicleToBind() for conflicts if necessary
-        vehicleToBindRefetched.setNumber(action.getNewNumber());
-        final Vehicle renumberedVehicle = co$Vehicle.save(vehicleToBindRefetched);
-        // it is important to set the same (in terms of equals()) entity with enforcement;
-        // otherwise previous unsaved version will be preserved and it would not be suitable for parent entity master binding
-        action.getProperty("vehicleToBind").setValue(renumberedVehicle, true);
+    final Vehicle vehicleToBindRefetched = co$Vehicle.findByKeyAndFetch(VehicleCo.FETCH_MODEL, action.getVehicleToBind().getNumber());
+    // ... validate vehicleToBindRefetched / action.getVehicleToBind() for conflicts if necessary
+    vehicleToBindRefetched.setNumber(action.getNewNumber());
+    final Vehicle renumberedVehicle = co$Vehicle.save(vehicleToBindRefetched);
+    // it is important to set the same (in terms of equals()) entity with enforcement;
+    // otherwise previous unsaved version will be preserved and it would not be suitable for parent entity master binding
+    action.getProperty("vehicleToBind").setValue(renumberedVehicle, true);
+```
+-----------------------------------
+Some another interesting example of parent master entity binding is where action is defined as `EntityNewAction` for some persistent entity. E.g. we add `PositionAllocation` as `+` action on `Vehicle.companyPosition` editor. Creation of `PositionAllocation` may affect `Vehicle` itself (e.g. its `usage` property). In this case we can remedy warnings on `usage/companyPosition` editors using the following approach (not ideal though):
+
+```java
+    .addProp(Vehicle_.companyPosition()).asAutocompleter().withAction(mkAddNewPropAction(PositionAllocation.class, format("""
+        if (functionalEntity.type().fullClassName() === '%s') { // only consider embedded PositionAllocation master successful save, not EntityNewAction master
+            self._currBindingEntity['version'] += 1; // Vehicle.usage may be changed on PositionAllocation save; increase client-side Vehicle version to avoid self-conflict checks in case if Vehicle.usage was indeed changed and Vehicle version indeed increased
+        }
+    """, PositionAllocation.class.getName()))).also()
 ```
