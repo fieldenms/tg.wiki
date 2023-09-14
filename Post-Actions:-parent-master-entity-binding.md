@@ -13,17 +13,26 @@ At first, add `certificationRevalidationToBind` property to `ApproveCertificatio
     @SkipEntityExistsValidation // only add this annotation iff newly created entity can be saved and immediately approved
     private CertificationRevalidation certificationRevalidationToBind;
 ```
-Even though we added `certificationRevalidationToBind` property, this property is not added to `ApproveCertificationRevalidationAction` master. That's why no changes to `ApproveCertificationRevalidationActionCo.FETCH_PROVIDER` is needed.
+Even though we added `certificationRevalidationToBind` property, this property will not be used in `ApproveCertificationRevalidationAction` master (it is actually no-UI master). That's why no changes to `ApproveCertificationRevalidationActionCo.FETCH_PROVIDER` is needed.
 
-Then we need to populate `certificationRevalidationToBind` property
+Then we need to populate `certificationRevalidationToBind` property. Definitely, we shouldn't execute action against invalid entity. Please, check its validity as early as possible. Also, please ask yourself whether user initiated changes should be saved as a whole with actual approval process. If not, please check the dirtiness of the entity and throw an error.
 
 ```
     @Override
     @Authorise(ApproveCertificationRevalidationAction_CanExecute_Token.class)
     protected ApproveCertificationRevalidationAction provideDefaultValues(final ApproveCertificationRevalidationAction entity) {
         if (contextNotEmpty() && masterEntityNotEmpty()) {
-            final CertificationRevalidation masterEntity = masterEntity(CertificationRevalidation.class);
-            // Make sure that masterEntity is valid before continuing
+            final CertificationRevalidation masterEntity = masterEntity(CertificationRevalidation.class); // this must be an instrumented instance from parent Entity Master
+            // make sure that masterEntity is valid before continuing
             masterEntity.isValid().ifFailure(Result::throwRuntime);
+
+            // If the master entity is dirty, we may need to encourage the user to save or cancel their changes (optional)
+            if (masterEntity.isDirty()) {
+                 throw Result.failure("Please save or cancel changes before using this action.");
+            }
+
             entity.setCertificationRevalidation(masterEntity);
+        }
+        return super.provideDefaultValues(entity);
+    }
 ```
