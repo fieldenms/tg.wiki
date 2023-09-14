@@ -32,8 +32,34 @@ Then we need to populate `certificationRevalidationToBind` property. Definitely,
                  throw Result.failure("Please save or cancel changes before using this action.");
             }
 
-            entity.setCertificationRevalidation(masterEntity);
+            entity.setCertificationRevalidationToBind(masterEntity);
         }
         return super.provideDefaultValues(entity);
+    }
+```
+
+The next step would be to do some manipulations with `certificationRevalidationToBind` property value (e.g. take care of `approveDate`) and actually save it.
+
+```java
+    @Override
+    @SessionRequired
+    @Authorise(ApproveCertificationRevalidationAction_CanExecute_Token.class)
+    public ApproveCertificationRevalidationAction save(final ApproveCertificationRevalidationAction action) {
+        final CertificationRevalidation masterEntity = action.getCertificationRevalidation();
+
+        // validate as early as possible to avoid unnecessary checks for already invalid instance;
+        // the same validation is done in producer, however that is UI logic and better to be sure to perform the same in model-driven code
+        masterEntity.isValid().ifFailure(Result::throwRuntime);
+
+        masterEntity.setApproveDate(now().toDate());
+        // ... other alterations
+
+        // actually save master entity
+        final CertificationRevalidation savedMasterEntity = co$(CertificationRevalidation.class).save(masterEntity);
+        // it is important to set the same (in terms of equals()) entity with enforcement;
+        // otherwise previous unsaved version will be preserved and it would not be suitable for parent entity master binding
+        action.getProperty("certificationRevalidationToBind").setValue(savedMasterEntity, true);
+
+        return super.save(action);
     }
 ```
