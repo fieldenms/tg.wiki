@@ -2,7 +2,7 @@ _Property_ / _Entity_ actions on Entity Master sometimes require automatic savin
 
 So, the entity being approved can have its own changes, initiated by the user, and changes from actual approval (e.g. `approveDate` populated). Both types of changes should be reflected on successful / erroneous action execution.
 
-Since appearance of _Title_ actions on Entity Master we have developed quite sofisticated refreshing mechanism of parent Entity Masters / Centres down to the very root of hierarchy. In case of successful approval the user would see `This property has been recently changed.` warning on `approveDate` property. This warning, however, does not add any value. Also, `Certification Revalidation` may even become not editable after approval and this triggers error `Certification Revalidation is approved - no changes allowed.` (see fieldenms/tg#1777 for more).
+Since appearance of _Title_ actions on Entity Master we have developed quite sofisticated refreshing mechanism of parent Entity Masters / Centres down to the very root of hierarchy. In case of successful approval the user would see `This property has been recently changed.` warning on `approveDate` property. This warning, however, does not add any value. Also, `Certification Revalidation` may even become not editable after approval and this triggers error `Certification Revalidation is approved - no changes allowed.` (see [#1777](https://github.com/fieldenms/tg/issues/1777) for more).
 
 To avoid these potential warnings / errors we can use `BindSavedPropertyPostActionSuccess/Error` post actions with the idea to capture master entity being saved in a producer of the action and then use that master entity for actual alteration and saving. So, how can this be implemented?
 
