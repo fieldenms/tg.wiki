@@ -32,6 +32,8 @@ Then we need to populate `certificationRevalidationToBind` property. Definitely,
                  throw Result.failure("Please save or cancel changes before using this action.");
             }
 
+            // set exact instance taken from parent master;
+            // this instance will be bound to parent master in case of action error on save
             entity.setCertificationRevalidationToBind(masterEntity);
         }
         return super.provideDefaultValues(entity);
@@ -81,4 +83,18 @@ And, finally, need to specify which property will be used to get binding entity 
             .longDesc(format("Approve %s", CertificationRevalidation.ENTITY_TITLE))
             .build();
     }
+```
+-----------------------------------
+What about the case of action, that has its UI and shows master entity as one of its properties? Consider example where `RenumberVehicleAction` should show parent `Vehicle` in `RenumberVehicleAction` master. In this case we want to have `vehicle` and `vehicleToBind` properties separate. `vehicle` property would need to be specified in `RenumberVehicleActionCo.FETCH_PROVIDER` as usually and added to master configuration. `vehicleToBind` property flow is to be exactly as described above (in `ApproveCertificationRevalidationAction` case).
+
+Please note, that existence of UI master may require refetching of `vehicleToBind` property and validation for conflicts. This is because user may open an action and go for a walk / coffee without actually executing it.
+
+```java
+        final Vehicle vehicleToBindRefetched = co$Vehicle.findByKeyAndFetch(VehicleCo.FETCH_MODEL, action.getVehicleToBind().getNumber());
+        // ... validate vehicleToBindRefetched / action.getVehicleToBind() for conflicts if necessary
+        vehicleToBindRefetched.setNumber(action.getNewNumber());
+        final Vehicle renumberedVehicle = co$Vehicle.save(vehicleToBindRefetched);
+        // it is important to set the same (in terms of equals()) entity with enforcement;
+        // otherwise previous unsaved version will be preserved and it would not be suitable for parent entity master binding
+        action.getProperty("vehicleToBind").setValue(renumberedVehicle, true);
 ```
