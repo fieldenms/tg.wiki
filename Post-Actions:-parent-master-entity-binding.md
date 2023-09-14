@@ -103,8 +103,12 @@ Some another interesting example of parent master entity binding is where action
 
 ```java
     .addProp(Vehicle_.companyPosition()).asAutocompleter().withAction(mkAddNewPropAction(PositionAllocation.class, format("""
-        if (functionalEntity.type().fullClassName() === '%s') { // only consider embedded PositionAllocation master successful save, not EntityNewAction master
-            self._currBindingEntity['version'] += 1; // Vehicle.usage may be changed on PositionAllocation save; increase client-side Vehicle version to avoid self-conflict checks in case if Vehicle.usage was indeed changed and Vehicle version indeed increased
+        // only consider embedded PositionAllocation master successful save, not EntityNewAction master
+        if (functionalEntity.type().fullClassName() === '%s') {
+            // Vehicle.usage may be changed on PositionAllocation save;
+            // increase client-side Vehicle version to avoid self-conflict checks in case
+            //   if Vehicle.usage was indeed changed and Vehicle version indeed increased
+            self._currBindingEntity['version'] += 1;
         }
     """, PositionAllocation.class.getName()))).also()
 ```
