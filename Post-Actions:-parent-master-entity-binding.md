@@ -99,7 +99,7 @@ Please note, that existence of UI master may require refetching of `vehicleToBin
     action.getProperty("vehicleToBind").setValue(renumberedVehicle, true);
 ```
 -----------------------------------
-Some another interesting example of parent master entity binding is where action is defined as `EntityNewAction` for some persistent entity. E.g. we add `PositionAllocation` as `+` action on `Vehicle.companyPosition` editor. Creation of `PositionAllocation` may affect `Vehicle` itself (e.g. its `usage` property). In this case we can remedy warnings on `usage/companyPosition` editors using the following approach (not ideal though):
+Some another interesting example of parent master entity binding is where action is defined as `EntityNewAction` for some persistent entity. For example, we add `PositionAllocation` as `+` action on `Vehicle.companyPosition` editor. Creation of `PositionAllocation` may affect `Vehicle` itself (e.g. its `usage` property). In this case `BindSavedPropertyPostActionSuccess/Error` can not be used, but we can remedy warnings on `usage/companyPosition` editors using the following approach (not ideal though):
 
 ```java
     .addProp(Vehicle_.companyPosition()).asAutocompleter().withAction(mkAddNewPropAction(PositionAllocation.class, format("""
