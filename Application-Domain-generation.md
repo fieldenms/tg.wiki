@@ -33,7 +33,7 @@ To enable the new processor make sure to include it in your `pom.xml`:
                 <annotationProcessor>
                   ua.com.fielden.platform.processors.appdomain.ApplicationDomainProcessor
                 </annotationProcessor>
-                <!-- ---------- YOUR OTHER PROCESSORS ---------- -->
+                <!-- YOUR OTHER PROCESSORS -->
             </annotationProcessors>
         </configuration>
     </plugin>
@@ -46,33 +46,27 @@ To be able to use annotations that can control the processor (explained below), 
     <groupId>fielden</groupId>
     <artifactId>platform-annotation-processors</artifactId>
     <version>${platform.version}</version>
+    <scope>compile</scope>
 </dependency>
 ```
 
-To make the transition from a manual `ApplicationDomain` seemless, the generated source must reside in the same package.
-So it's required to tell the processor about the project's top level package (i.e., the one which was specified during project generation with a maven archetype)
-by passing the `package` option to it. By default, value `fielden` is used, so the generated `ApplicationDomain` ends up in `fielden.config`.
-
-[[Application-Domain-generation-images/00-package-option.png]]
+To make the transition from a manual `ApplicationDomain` seemless, the generated one must reside in the same package.
+By default `ApplicationDomain` is generated in `fielden.config`, but this behaviour can be customised by specifying the `appDomainPkg` option.
 
 ## Registration of 3rd-party entities
-3rd-party (external) entities are those that come from dependencies. Since an annotation processor sees only the source elements
-defined in the project, external entities to be registered need to be specified explicitly in a designated application-level class
-that must be annotated with `@ExtendApplicationDomain`. This annotation, in turn, can be used to specify a list of external entity types
-that should be registered. An example follows.
+3rd-party (external) entities are those that come from dependencies. Since an annotation processor's primary inputs are Java sources defined in the project, register external entities to be registered need to be specified explicitly using a designated application-level class that must be annotated with `@ExtendApplicationDomain`. This annotation, in turn, can be used to specify a list of external entity types that should be registered.
 
 ```java
 @ExtendApplicationDomain(entities = {
     @RegisterEntity(JobEventKind.class),
     @RegisterEntity(SomeOtherEntity.class)
     })
-public class ApplicationDomainExtension { }
+public class ApplicationDomainExtension {}
 ```
 
-An important thing to note is that there can be **at most one** such extension point. This requirement is necessary to guarantee
-correct incremental registration/unregistration of external entities.
+An important thing to note is that there can be **at most one** such extension point. This requirement is necessary to guarantee correct incremental registration/unregistration of external entities.
 
-The name and location of such class is arbitrary, although it is preferable to establish a convention -- use the same package as for the `ApplicationDomain`.
+The name and location of such class is arbitrary, although it is preferable to establish a convention -- use the same package as for `ApplicationDomain`.
 
 ## Skipping entity registration
 In some cases it might be desirable to forcibly prevent a domain entity type from being registered.
@@ -84,6 +78,8 @@ To accomplish this, annotation `@SkipEntityRegistration` should be used. An exam
 @SkipEntityRegistration
 public class ExampleEntity extends AbstractEntity<String> { ... }
 ```
+
+If `ExampleEntity` had been registered prior to being annotated with `@SkipEntityRegistration`, then it will be unregistered upon being processed next time.
 
 ## Renaming entity types
 Renaming of java sources by means of the IDE's refactoring capabilites should automatically lead to the respective renaming in the generated `ApplicationDomain`.
