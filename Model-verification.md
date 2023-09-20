@@ -29,7 +29,7 @@ To enable the verifying processor make sure to configure the `maven-compiler-plu
                 <annotationProcessor>
                     ua.com.fielden.platform.processors.verify.VerifyingProcessor
                 </annotationProcessor>
-                <!-- ---------- YOUR OTHER PROCESSORS ---------- -->
+                <!-- YOUR OTHER PROCESSORS -->
             </annotationProcessors>
         </configuration>
     </plugin>
@@ -42,6 +42,7 @@ To be able to use annotations that can control the verification (e.g., `@RelaxVe
     <groupId>fielden</groupId>
     <artifactId>platform-annotation-processors</artifactId>
     <version>${platform.version}</version>
+    <scope>compile</scope>
 </dependency>
 ```
 
