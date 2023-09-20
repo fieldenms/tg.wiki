@@ -54,6 +54,8 @@ To make the transition from a manual `ApplicationDomain` seemless, the generated
 By default `ApplicationDomain` is generated in `fielden.config`, but this behaviour can be customised by specifying the `appDomainPkg` option.
 
 ## Registration of 3rd-party entities
+**NOTE**: it is unclear whether this mechanism is required as its usage may lead to unexpected consequences. Therefore, to avoid verification errors in rare cases when an unregistered entity type must be used as property type, use `@SkipVerification`.
+
 3rd-party (external) entities are those that come from dependencies. Since an annotation processor's primary inputs are Java sources defined in the project, register external entities to be registered need to be specified explicitly using a designated application-level class that must be annotated with `@ExtendApplicationDomain`. This annotation, in turn, can be used to specify a list of external entity types that should be registered.
 
 ```java
