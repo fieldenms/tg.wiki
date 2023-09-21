@@ -40,3 +40,13 @@ The order of processors, specified by the `<processor>` tag, matters significant
 3. `MetaModelProcessor` generates meta-models. However, if verification fails, the verifying processor can prevent any subsequent processing from taking place, hence the meta-model processor is placed after it.
 
     **NOTE**: Currently, the meta-model processor can't be prevented from running by the verifying processor. Therefore, even if verification fails, meta-model generation will nevertheless be attempted.
+
+To use annotations related to annotation processing, an additional compile-time dependency should be included in the same `pom.xml` file:
+```xml
+<dependency>
+  <groupId>fielden</groupId>
+  <artifactId>platform-annotation-processors</artifactId>
+  <version>${platform.version}</version>
+  <scope>compile</scope>
+</dependency>
+```
