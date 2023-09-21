@@ -37,5 +37,6 @@ Combined together, a typical TG application should be configured by adding the f
 The order of processors, specified by the `<processor>` tag, matters significantly.
 1. `ApplicationDomainProcessor` generates the `ApplicationDomain` class.
 2. `VerifyingProcessor` verifies entity definitions. It must be aware of the generated `ApplicationDomain`, hence is placed after it.
-3. `MetaModelProcessor` generates meta-models. However, if verification fails, the verifying processor can prevent any subsequent processing from taking place, hence is placed after it.
+3. `MetaModelProcessor` generates meta-models. However, if verification fails, the verifying processor can prevent any subsequent processing from taking place, hence the meta-model processor is placed after it.
+
     **NOTE**: Currently, the meta-model processor can't be prevented from running by the verifying processor. Therefore, even if verification fails, meta-models generation will nevertheless be attempted.
