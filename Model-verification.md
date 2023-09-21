@@ -17,6 +17,8 @@ To enable the verifying processor make sure to configure the `maven-compiler-plu
         <artifactId>maven-compiler-plugin</artifactId>
         <configuration>
             <encoding>UTF-8</encoding>
+            <!-- to enable output of annotation processors -->
+            <showWarnings>true</showWarnings>
             <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
             <annotationProcessorPaths>
                 <annotationProcessorPath>
