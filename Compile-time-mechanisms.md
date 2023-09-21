@@ -4,6 +4,7 @@
 - [Meta models](MetaModels)
 - [Model verification](Model-verification)
 - [Application Domain generation](Application-Domain-generation)
+- [Using annotation processors](Using-annotation-processors)
 
 ## Insights
 - [Meta model generation with incremental compiler](Meta-model-generation-with-incremental-compiler)
