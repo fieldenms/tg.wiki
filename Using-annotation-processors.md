@@ -8,7 +8,7 @@ Development of TG applications involves the following processors:
 
 Each processor page provides its own configuration instructions. 
 Combined together, a typical TG application should be configured by adding the following to `pom.xml` of a `*-pojo-bl` Maven module:
-```
+```xml
 <plugins>
     <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
