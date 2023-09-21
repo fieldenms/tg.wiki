@@ -21,6 +21,8 @@ To enable the new processor make sure to include it in your `pom.xml`:
         <artifactId>maven-compiler-plugin</artifactId>
         <configuration>
             <encoding>UTF-8</encoding>
+            <!-- to enable output of annotation processors -->
+            <showWarnings>true</showWarnings>
             <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
             <annotationProcessorPaths>
                 <annotationProcessorPath>
