@@ -111,6 +111,8 @@ It is envisaged that most of the necessary configuration changes would be commit
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
                     <encoding>UTF-8</encoding>
+                    <!-- to enable output of annotation processors -->
+                    <showWarnings>true</showWarnings>
                     <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
                     <annotationProcessorPaths>
                         <annotationProcessorPath>
