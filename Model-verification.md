@@ -38,16 +38,6 @@ To enable the verifying processor make sure to configure the `maven-compiler-plu
 </plugins>
 ```
 
-To be able to use annotations that can control the verification (e.g., `@RelaxVerification` explained below), it is required to declare a dependency:
-```xml
-<dependency>
-    <groupId>fielden</groupId>
-    <artifactId>platform-annotation-processors</artifactId>
-    <version>${platform.version}</version>
-    <scope>compile</scope>
-</dependency>
-```
-
 ## Eclipse IDE setup
 For convenience it is recommended to configure a separate *View* window for
 messages reported by the verifier.
