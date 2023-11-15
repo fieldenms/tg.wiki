@@ -510,7 +510,18 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
    1. #### Other
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `"string".formatted(...)` is preferred over `format("string", ...)`.
-         Beware of using formatted on concatenated strings.  For example `"Hello %s, " + "let's dance %s.".formatted("Friend", "together")` may not provide the expected result, and is better implemented as `("Hello %s, " + "let's dance %s.").formatted("Friend", "together")`.
+
+         Beware of using formatted on concatenated strings.  For example:
+
+         ```
+         final String suggestion = "Hello %s, " + "let's dance %s.".formatted("Friend", "together");
+         ```
+
+         may not provide the expected result, and is better implemented as:
+
+         ```
+         final String suggestion = ("Hello %s, " + "let's dance %s.").formatted("Friend", "together");
+         ```
 
       1. Instead of inheriting a property (e.g. `active`) from an ancestor class in order to apply a default, the default can be provided in method `new_()` in the dao.
 
