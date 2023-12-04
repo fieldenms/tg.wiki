@@ -88,5 +88,5 @@ If `ExampleEntity` had been registered prior to being annotated with `@SkipEntit
 **NOTE:** _Abstract entity types are skipped from verification automatically._
 
 ## Renaming entity types
-Renaming of java sources by means of the IDE's refactoring capabilites should automatically lead to the respective renaming in the generated `ApplicationDomain`.
+Renaming of java sources by means of the IDE's refactoring capabilities should automatically lead to the respective renaming in the generated `ApplicationDomain`.
 If, for some reason, automatic renaming is lacking, then full (clean) build should be performed to regenerate `ApplicationDomain` from scratch. 
