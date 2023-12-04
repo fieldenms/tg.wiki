@@ -70,6 +70,8 @@ public class ApplicationConfig {}
 
 The processor looks for a specific class, defined in option `appDomainExtension` to check for annotation `@ExtendApplicationDomain` and the entity types it registers. The default value for option `appDomainExtension` is `fielden.config.ApplicationConfig`, which is suitable for all TG-based applications developed by Fielden.
 
+**CAVEAT:** If you have used an external entity type for a property declaration before registering that type with `@ExtendApplicationDomain`, you would need to recompile that file after registering the type (simple edit and save would do the trick in any IDE). This is definitely required in Eclipse IDE as it cannot know that the file is somehow related to changes to the registered types. However, for IntelliJ IDEA, where we better control what files should be passed for annotation processing, re-processing after registering an external entity type should be happening automatically.
+
 ## Skipping entity registration
 In some cases it might be desirable to prevent a domain entity type from being registered.
 To accomplish this, annotation `@SkipEntityRegistration` should be used. An example follows:
