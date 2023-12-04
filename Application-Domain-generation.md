@@ -85,7 +85,7 @@ public class ExampleEntity extends AbstractEntity<String> { ... }
 
 If `ExampleEntity` had been registered prior to being annotated with `@SkipEntityRegistration`, then it will be unregistered upon being processed next time.
 
-**NOTE:** _Abstract entity types are skipped verification automatically._
+**NOTE:** _Abstract entity types are skipped from verification automatically._
 
 ## Renaming entity types
 Renaming of java sources by means of the IDE's refactoring capabilites should automatically lead to the respective renaming in the generated `ApplicationDomain`.
