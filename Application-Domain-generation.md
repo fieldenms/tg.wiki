@@ -4,16 +4,14 @@
 This document describes the configuration and usage of annotation processing for the generation of Application Domain.
 
 `ApplicationDomain` is an application-specific class used to register all domain entity types.
-In the past the maintenance of this class was partly automated by a TG Eclipse plugin that extended it
-with new domain types upon the creation of a new entity type. Modifications to existing entity types,
-however, required manual intervention, which is tedious and error-prone.
+In the past the maintenance of this class was partly automated by the TG Eclipse plugin that extended it
+with new domain types upon the creation of a new entity type. However, concurrent modification of this file by programmers on different feature branches causes conflicts. Also, creating entities manually (i.e., not with the help of the TG Eclipse plugin) would require manual changes to `ApplicationDomain`.
 
-The `ApplicationDomainProcessor` assists the developer by taking full responsibility for `ApplicationDomain`,
-generating and maintaining it either incrementally or *from scratch*.
+The `ApplicationDomainProcessor` assists programmers by fully automating creation of the `ApplicationDomain` class at compile time. Automated generation of `ApplicationDomain` also provided a way to enhance `VerifyingProcessor` (`EssentialPropertyVerifier` more specifically) for verifying entity-typed properties to make sure that only registered entity types can be used.
 
 ## Initial setup
 The processor is packaged alongside other processors in `platform-annotation-processors` project, so
-the inital setup steps are identical to those described in [MetaModels](MetaModels#initial-setup).
+the initial setup steps are identical to those described in [MetaModels](MetaModels#initial-setup).
 To enable the new processor make sure to include it in your `pom.xml`:
 ```xml
 <plugins>
