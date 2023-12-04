@@ -50,28 +50,28 @@ To be able to use annotations that can control the processor (explained below), 
 </dependency>
 ```
 
-To make the transition from a manual `ApplicationDomain` seemless, the generated one must reside in the same package.
-By default `ApplicationDomain` is generated in `fielden.config`, but this behaviour can be customised by specifying the `appDomainPkg` option.
+**WARNING: ** _Although documentation states that property `${platform.version}` should be used for both the configuration of the `maven-compiler-plugin` and as a dependency, for the time being it is required to use version `1.4.6.1-SNAPSHOT` to enable application domain generation. This is necessary to support TG-based applications that have not been yet converted to the automated `ApplicationDomain` generation._
+
+To make the transition from a manual `ApplicationDomain` seamless, the generated one must reside in the same package.
+For Fielden, the `ApplicationDomain` class is generated in package `fielden.config`, which is also assumed by the processor as the default. However, this is configurable through processor option `appDomainPkg`.
 
 ## Registration of 3rd-party entities
-**NOTE**: it is unclear whether this mechanism is required as its usage may lead to unexpected consequences. Therefore, to avoid verification errors in rare cases when an unregistered entity type must be used as property type, use [`@SkipVerification`](https://github.com/fieldenms/tg/wiki/Model-verification#skipping-verification).
+**NOTE**: it is unclear whether this mechanism is required as its usage may lead to unexpected consequences. Therefore, to avoid verification errors in rare cases when an unregistered entity type must be used as a property type, use [`@SkipVerification`](https://github.com/fieldenms/tg/wiki/Model-verification#skipping-verification).
 
-3rd-party (external) entities are those that come from dependencies. Since an annotation processor's primary inputs are Java sources defined in the project, register external entities to be registered need to be specified explicitly using a designated application-level class that must be annotated with `@ExtendApplicationDomain`. This annotation, in turn, can be used to specify a list of external entity types that should be registered.
+3rd-party (external) entities are those that come from dependencies. Since primary inputs into annotation processors are Java sources defined in the project, it is required to manually register external entities, so that `ApplicationDomainProcessor` would become aware of those external entities. This can be achieved with `@ExtendApplicationDomain`.
 
 ```java
-@ExtendApplicationDomain(entities = {
+@ExtendApplicationDomain({
     @RegisterEntity(JobEventKind.class),
     @RegisterEntity(SomeOtherEntity.class)
     })
-public class ApplicationDomainExtension {}
+public class ApplicationConfig {}
 ```
 
-An important thing to note is that there can be **at most one** such extension point. This requirement is necessary to guarantee correct incremental registration/unregistration of external entities.
-
-The name and location of such class is arbitrary, although it is preferable to establish a convention -- use the same package as for `ApplicationDomain`.
+The processor looks for a specific class, defined in option `appDomainExtension` to check for annotation `@ExtendApplicationDomain` and the entity types it registers. The default value for option `appDomainExtension` is `fielden.config.ApplicationConfig`, which is suitable for all TG-based applications developed by Fielden.
 
 ## Skipping entity registration
-In some cases it might be desirable to forcibly prevent a domain entity type from being registered.
+In some cases it might be desirable to prevent a domain entity type from being registered.
 To accomplish this, annotation `@SkipEntityRegistration` should be used. An example follows:
 
 ```java
