@@ -357,8 +357,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          public class GlTransactionType_CanSave_Token extends AdministrationModuleToken {
              private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(GlTransactionType.class).getKey();
-             public final static String TITLE = format(Template.SAVE.forTitle(), ENTITY_TITLE);
-             public final static String DESC = format(Template.SAVE.forDesc(), ENTITY_TITLE);
+             public final static String TITLE = Template.SAVE.forTitle().formatted(ENTITY_TITLE);
+             public final static String DESC = Template.SAVE.forDesc().formatted(ENTITY_TITLE);
          }
          ```
 
@@ -371,8 +371,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          public class Address_CanDelete_Token extends StoresAndPurchasingModuleToken {
              private final static String ENTITY_TITLE = TitlesDescsGetter.getEntityTitleAndDesc(Address.class).getKey();
-             public final static String TITLE = format(Template.DELETE.forTitle(), ENTITY_TITLE);
-             public final static String DESC = format(Template.DELETE.forDesc(), ENTITY_TITLE);
+             public final static String TITLE = Template.DELETE.forTitle().formatted(ENTITY_TITLE);
+             public final static String DESC = Template.DELETE.forDesc().formatted(ENTITY_TITLE);
          }
          ```
 
