@@ -155,6 +155,10 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Existing `String` properties should be updated to include the above length-related annotations, using the current column length in the database as a reference.
 
+       1. When adding a new property, check if it would impact any rendering customisers.  If so, enhance the rendering customiser/s.
+
+       1. When deleting a property, include an SQL script to delete any associated records from tables representing entities like `WaTypeDefault`, `WorkActivityStatusRequiredProperty` and `WorkActivityStatusNotApplicableProperty`.
+
    1. #### Titles
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@EntityTitle` is necessary in most situations and should include a meaningful description:
