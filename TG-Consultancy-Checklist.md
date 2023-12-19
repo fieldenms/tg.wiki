@@ -660,7 +660,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `Modules.<MODULE>.newException(...)` is preferred over `new <ModuleException>(...)`.
 
-      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `CollectionUtil.setOf(...)` is preferred over creation of a `HashSet`` as a separate variable.
+      1. [[TG-Consultancy-Checklist_images/eyes22.png]] `CollectionUtil.setOf(...)` is preferred over creation of a `HashSet` as a separate variable.
 
 1. (If applicable) Run `PopulateDb` for the project in, which you are working. **Ensure it is successful.**
 
