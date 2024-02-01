@@ -1,6 +1,6 @@
 **EQL** - Entity Query Language.
 
-Think of EQL as an internal DSL [1], i.e., a language inside another, *host* language. An internal
+Think of EQL as an internal DSL[1], i.e., a language inside another, *host* language. An internal
 language is written using the constructs of its host language, rather than text. Consequently, the
 act of writing "code" in an internal language is equivalent to building an AST for that code.
 Therefore, there is no need for parsing, unlike in *standalone* languages which are written in text.
