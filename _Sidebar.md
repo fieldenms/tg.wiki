@@ -19,6 +19,8 @@
   * [TLS and HAProxy for development](https://github.com/fieldenms/tg/wiki/TLS-and-HAProxy-for-development)
   * [TG Development Checklist](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Checklist)
   * [Property definitions](https://github.com/fieldenms/tg/wiki/Property-definitions)
+  * [EQL](https://github.com/fieldenms/tg/wiki/EQL)
+  * [EQL Internals](https://github.com/fieldenms/tg/wiki/EQL-Internals)
   * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-insights)
   * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
   * [EQL critCondition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator)
