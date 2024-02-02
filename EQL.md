@@ -14,7 +14,7 @@ correspond to method calls on a fluent interface. A query model is the equivalen
 *tokenizer* in a text-based language.
 
 Transformation happens in stages where the input is a query model and the result is composed of: 
-* an SQL expression corresponding to the input EQL expression
+* an SQL expression corresponding to the input EQL expression;
 * information required to transform the raw results of executing the SQL into meaningful results (entity instances).
 
 ---
