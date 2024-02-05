@@ -8,6 +8,7 @@
 ### II. Other refactorings and adjustments that have been postponed to past convergence stage.
 - [ ] 5. Entity Query Progressive Interfaces (aka fluent interfaces) + Stage 0 to 1 transformation creation patterns understanding/refactoring.
     - This is critical for efficient (shorter and more accurate time estimates) enhancing of EQL with new operations (adding TOP, HAVING, CTEs, window functions, usual functions) and fixing the existing defect (caseWhen with complex conditions).
+    - [ ] https://github.com/fieldenms/tg/issues/2173
 - [ ] 6. Adjust auto-yield to skip some types of implicitly calculated properties (composite key, union property common sub-properties) as in EQL2.
 - [ ] 7. In case of explicit yields remove those not contained within fetch model (as in EQL2).
 - [ ] 8. Remove duplicated logic within EqlEntityMetadataGenerator.getHibernateType  and HibernateTypeDeterminer.
