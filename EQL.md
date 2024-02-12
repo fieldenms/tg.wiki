@@ -20,3 +20,44 @@ Transformation happens in stages where the input is a query model and the result
 ---
 
 [1] [Martin Fowler](https://martinfowler.com/dsl.html): "Internal DSLs are particular ways of using a host language to give the host language the feel of a particular language".
+
+## Grammar
+
+A variant of Backus-Naur Form is employed with the following extensions:
+* `{ s1, ..., sn }` - grouping of symbols
+* `{ ... }?` - optional (none or one)
+* `{ ... }*` - repetition (none or more)
+* `{ ... }+` - one or more
+* `s(<Type1>, ..., <Typen>)` - parameterisation of a symbol; the corresponding Java method will declare `n` parameters with respective types
+* `s(..., <Typen>*)` - parameterisation of a symbol with variable arity in the last parameter
+
+```
+Query                    = Select;
+Select                   = select(<Class>) { Where }? Model;
+Where                    = where Condition;
+Condition                = begin Condition end | OrCondition;
+OrCondition              = AndCondition { or AndCondition }*;
+AndCondition             = Predicate { and AndCondition }*;
+Predicate                = Operand PredicateTail;
+PredicateTail            = UnaryComparisonOperator | BinaryComparisonOperator Operand;
+UnaryComparisonOperator  = isNull | isNotNull;
+BinaryComparisonOperator = eq | gt | lt | ge | le | like | iLike | notLike | notILike;
+Operand                  = SingleOperandOrExpr | MultiOperand;
+SingleOperandOrExpr      = SingleOperand | beginExpr ExprBody endExpr;
+ExprBody                 = SingleOperandOrExpr { ArithmeticalOperator SingleOperandOrExpr }*;
+ArithmeticalOperator     = add | sub | div | mult | mod;
+SingleOperand            = AnyProp | Val | Param | now | expr(<ExpressionModel>);
+AnyProp                  = Prop | ExtProp;
+Prop                     = prop(<String>) | prop(<IConvertableToPath>) | prop(<Enum>);
+ExtProp                  = extProp(<String>) | extProp(<IConvertableToPath>) | extProp(<Enum>);
+Val                      = val(<Object>) | iVal(<Object>);
+Param                    = param(<String>) | param(<Enum>) | iParam(<String>) | iParam(<Enum>);
+MultiOperand             = anyOfProps(<String>*) | anyOfProps(<IConvertableToPath>*) 
+                           | allOfProps(<String>*) | allOfProps(<IConvertableToPath>*)                            
+                           | anyOfValues(<Object>*) | allOfValues(<Object>*)                                      
+                           | anyOfParams(<String>*) | anyOfIParams(<String>*)                                     
+                           | allOfParams(<String>*) | allOfIParams(<String>*)                                     
+                           | anyOfModels(<PrimitiveResultQueryModel>*) | allOfModels(<PrimitiveResultQueryModel>*)
+                           | anyOfExpressions(<ExpressionModel>*) | allOfExpressions(<ExpressionModel>*);         
+Model                    = model(<Class>);
+```
