@@ -61,3 +61,8 @@ MultiOperand             = anyOfProps(<String>*) | anyOfProps(<IConvertableToPat
                            | anyOfExpressions(<ExpressionModel>*) | allOfExpressions(<ExpressionModel>*);         
 Model                    = model(<Class>);
 ```
+
+## Glossary of terms
+
+* _Subchaining_ -- a style of fluent API design that passes a chain to a method call in another chain as its argument. E.g., `select(X).where(prop("x").gt(5))`
+* _Non-subchaining_ -- style of fluent API design that is the opposite _subchaining_ -- all methods must be called sequentially. E.g., `select(X).where().prop("x").gt(5)`
