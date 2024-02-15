@@ -121,7 +121,7 @@ UnaryFunctionName = upperCase
 
 IfNull = ifNull SingleOperandOrExpr then SingleOperandOrExpr;
 
-DateDiffInterval = count DateDiffIntervalUnit between SingleOperandOrExpr;
+DateDiffInterval = count DateDiffIntervalUnit between SingleOperandOrExpr and SingleOperandOrExpr;
 
 DateDiffIntervalUnit = seconds
                      | minutes
