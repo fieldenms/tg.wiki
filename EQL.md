@@ -32,34 +32,73 @@ A variant of Backus-Naur Form is employed with the following extensions:
 * `s(..., <Typen>*)` - parameterisation of a symbol with variable arity in the last parameter
 
 ```
-Query                    = Select;
-Select                   = select(<Class>) { Where }? Model;
-Where                    = where Condition;
-Condition                = begin Condition end | OrCondition;
-OrCondition              = AndCondition { or AndCondition }*;
-AndCondition             = Predicate { and AndCondition }*;
-Predicate                = Operand PredicateTail;
-PredicateTail            = UnaryComparisonOperator | BinaryComparisonOperator Operand;
-UnaryComparisonOperator  = isNull | isNotNull;
-BinaryComparisonOperator = eq | gt | lt | ge | le | like | iLike | notLike | notILike;
-Operand                  = SingleOperandOrExpr | MultiOperand;
-SingleOperandOrExpr      = SingleOperand | beginExpr ExprBody endExpr;
-ExprBody                 = SingleOperandOrExpr { ArithmeticalOperator SingleOperandOrExpr }*;
-ArithmeticalOperator     = add | sub | div | mult | mod;
-SingleOperand            = AnyProp | Val | Param | now | expr(<ExpressionModel>);
-AnyProp                  = Prop | ExtProp;
-Prop                     = prop(<String>) | prop(<IConvertableToPath>) | prop(<Enum>);
-ExtProp                  = extProp(<String>) | extProp(<IConvertableToPath>) | extProp(<Enum>);
-Val                      = val(<Object>) | iVal(<Object>);
-Param                    = param(<String>) | param(<Enum>) | iParam(<String>) | iParam(<Enum>);
-MultiOperand             = anyOfProps(<String>*) | anyOfProps(<IConvertableToPath>*) 
-                           | allOfProps(<String>*) | allOfProps(<IConvertableToPath>*)                            
-                           | anyOfValues(<Object>*) | allOfValues(<Object>*)                                      
-                           | anyOfParams(<String>*) | anyOfIParams(<String>*)                                     
-                           | allOfParams(<String>*) | allOfIParams(<String>*)                                     
-                           | anyOfModels(<PrimitiveResultQueryModel>*) | allOfModels(<PrimitiveResultQueryModel>*)
-                           | anyOfExpressions(<ExpressionModel>*) | allOfExpressions(<ExpressionModel>*);         
-Model                    = model(<Class>);
+Query                        = Select | Expression;
+Select                       = select(<Class>) { as(<String>) }? { Join }? { Where }? { GroupBy }? FirstYield | select(<Class>) { as(<String>) }? { Join }? { Where }? { GroupBy }? Model;
+Where                        = where Condition;
+Condition                    = Predicate | Condition and Condition | Condition or Condition | begin Condition end;
+Predicate                    = Operand UnaryComparisonOperator 
+                             | Operand ComparisonOperator ComparisonOperand 
+                             | Operand QuantifiedComparisonOperator QuantifiedOperand 
+                             | Operand MembershipOperator MembershipOperand 
+                             | SingleConditionPredicate;
+UnaryComparisonOperator      = isNull | isNotNull;
+ComparisonOperator           = like | iLike | likeWithCast | iLikeWithCast | notLike | notLikeWithCast | notILikeWithCast | notILike;
+ComparisonOperand            = SingleOperand | Expr | MultiOperand;
+QuantifiedComparisonOperator = eq | gt | lt | ge | le | ne;
+QuantifiedOperand            = all(<SingleResultQueryModel>) | any(<SingleResultQueryModel>) | ComparisonOperand;
+Expr                         = beginExpr ExprBody endExpr;
+ExprBody                     = SingleOperandOrExpr { ArithmeticalOperator SingleOperandOrExpr }*;
+SingleOperandOrExpr          = SingleOperand | Expr;
+ArithmeticalOperator         = add | sub | div | mult | mod;
+SingleOperand                = AnyProp | Val | Param | expr(<ExpressionModel>) | model(<SingleResultQueryModel>) | UnaryFunction | IfNull | now | DateDiffInterval | DateAddInterval | Round | Concat | CaseWhen;
+UnaryFunction                = UnaryFunctionName SingleOperandOrExpr;
+UnaryFunctionName            = upperCase | lowerCase | secondOf | minuteOf | hourOf | dayOf | monthOf | yearOf | dayOfWeekOf | absOf | dateOf;
+IfNull                       = ifNull SingleOperandOrExpr then SingleOperandOrExpr;
+DateDiffInterval             = count DateDiffIntervalUnit between SingleOperandOrExpr;
+DateDiffIntervalUnit         = seconds | minutes | hours | days | months | years;
+DateAddInterval              = addTimeIntervalOf SingleOperandOrExpr DateAddIntervalUnit to SingleOperandOrExpr;
+DateAddIntervalUnit          = seconds | minutes | hours | days | months | years;
+Round                        = round SingleOperandOrExpr to(<Integer>);
+Concat                       = concat SingleOperandOrExpr { with SingleOperandOrExpr }* end;
+CaseWhen                     = caseWhen Condition then SingleOperandOrExpr { when Condition then SingleOperandOrExpr }* { otherwise SingleOperandOrExpr }? CaseWhenEnd;
+CaseWhenEnd                  = end | endAsInt | endAsBool | endAsStr(<Integer>) | endAsDecimal(<Integer>);
+AnyProp                      = Prop | ExtProp;
+Prop                         = prop(<String>) | prop(<IConvertableToPath>) | prop(<Enum>);
+ExtProp                      = extProp(<String>) | extProp(<IConvertableToPath>) | extProp(<Enum>);
+Val                          = val(<Object>) | iVal(<Object>);
+Param                        = param(<String>) | param(<Enum>) | iParam(<String>) | iParam(<Enum>);
+MultiOperand                 = anyOfProps(<String>*) | anyOfProps(<IConvertableToPath>*) 
+                             | allOfProps(<String>*) | allOfProps(<IConvertableToPath>*) 
+                             | anyOfValues(<Object>*) | allOfValues(<Object>*) 
+                             | anyOfParams(<String>*) | anyOfIParams(<String>*) 
+                             | allOfParams(<String>*) | allOfIParams(<String>*) 
+                             | anyOfModels(<PrimitiveResultQueryModel>*) 
+                             | allOfModels(<PrimitiveResultQueryModel>*) 
+                             | anyOfExpressions(<ExpressionModel>*) 
+                             | allOfExpressions(<ExpressionModel>*);
+MembershipOperator           = in | notIn;
+MembershipOperand            = values(<Object>*) | props(<String>*) | props(<IConvertableToPath>*) | params(<String>*) | iParams(<String>*) | model(<SingleResultQueryModel>);
+SingleConditionPredicate     = exists(<QueryModel>) | notExists(<QueryModel>) 
+                             | existsAnyOf(<QueryModel>*) | notExistsAnyOf(<QueryModel>*) 
+                             | existsAllOf(<QueryModel>*) | notExistsAllOf(<QueryModel>*) 
+                             | critCondition(<String>) | critCondition(<IConvertableToPath>) | critCondition(<ICompoundCondition0>) 
+                             | condition(<ConditionModel>) | negatedCondition(<ConditionModel>);
+Join                         = JoinOperator { as(<String>) }? JoinCondition { Join }*;
+JoinOperator                 = join(<Class>) | join(<EntityResultQueryModel>) | join(<AggregatedResultQueryModel>) 
+                             | leftJoin(<Class>) | leftJoin(<EntityResultQueryModel>) | leftJoin(<AggregatedResultQueryModel>);
+JoinCondition                = on Condition;
+GroupBy                      = groupBy SingleOperandOrExpr { GroupBy }?;
+FirstYield                   = yield YieldOperand modelAsEntity(<Class>) 
+                             | yield YieldOperand modelAsPrimitive 
+                             | yieldAll SubsequentYield 
+                             | yield YieldOperand YieldAlias SubsequentYield;
+YieldOperand                 = SingleOperandOrExpr | countAll | YieldOperandFunction;
+YieldOperandFunction         = YieldOperandFunctionName SingleOperandOrExpr;
+YieldOperandFunctionName     = maxOf | minOf | sumOf | countOf | avgOf | sumOfDistinct | countOfDistinct | avgOfDistinct;
+YieldAlias                   = as(<String>) | as(<Enum>) | as(<IConvertableToPath>) | asRequired(<String>) | asRequired(<Enum>) | asRequired(<IConvertableToPath>);
+SubsequentYield              = yield YieldOperand YieldAlias SubsequentYield | modelAsEntity(<Class>) | modelAsAggregate;
+Model                        = model | modelAsEntity(<Class>) | modelAsAggregate;
+Expression                   = expr model;
 ```
 
 ## Glossary of terms
