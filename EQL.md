@@ -31,6 +31,8 @@ A variant of Backus-Naur Form is employed with the following extensions:
 * `s(<Type1>, ..., <Typen>)` - parameterisation of a symbol; the corresponding Java method will declare `n` parameters with respective types
 * `s(..., <Typen>*)` - parameterisation of a symbol with variable arity in the last parameter
 
+Terminals start with a lowercase letter, non-terminals - with an uppercase.
+
 ```
 Query = Select
       | Expression;
