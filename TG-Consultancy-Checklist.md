@@ -112,7 +112,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an electronic version is also suitable (and would allow for easier copy/paste).
 
-1. If schema changes are anticipated (such as adding a new property to an entity, or adjusting an existing property), extract the relevant database schema.  This will allow comparing the original schema with a schema extracted once changes are complete in order to craft an SQL script to include with the relevant release.  Either use a database tool that can generate schema (such a DBeaver, or perhaps proprietary MSSQL tools) or run class GenDdl to take a snapshot of the schema prior to implementing any changes.
+1. If schema changes are anticipated (such as adding a new property to an entity, or adjusting an existing property), extract the relevant database schema.  This will allow comparing the original schema with a schema extracted once changes are complete in order to craft an SQL script to include with the relevant release.  Either use a database tool that can generate schema (such a DBeaver, or perhaps proprietary MSSQL tools) or run class `GenDdl` to take a snapshot of the schema prior to implementing any changes.
 
 1. Add the `in progress` GitHub issue label to the issue being addressed.
 
@@ -425,11 +425,15 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
 
-         1. Either use a database tool (e.g. DBeaver) or the GenDdl class to extract the relevant schema.  GenDdl.java can be modified to connect to the appropriate database by passing a suitable application.properties file to it in the run configuration, and should have the relevant entity added to the `.generateDatabaseDdl()` call near the bottom of the ghoti.  A sample run configuration is as follows:
+         1. Either use a database tool (e.g. DBeaver) or the `GenDdl` class to extract the relevant schema.  `GenDdl.java` can be modified to connect to the appropriate database by passing a suitable `application.properties` file to it in the run configuration, and should have the relevant entity added to the `.generateDatabaseDdl()` call near the bottom of the ghoti.  A sample run configuration for Eclipse is as follows:
 
             [[TG-Consultancy-Checklist_images/GenDdl_run_config_1.png]]
 
             [[TG-Consultancy-Checklist_images/GenDdl_run_config_2.png]]
+
+            And for IntelliJ is as follows:
+
+            [[TG-Consultancy-Checklist_images/GenDdl_run_config_3.png]]
 
          1. Compare the new SQL text with that captured before consultancy commenced, and remove the bits that have not changed.  For example if you have added a new property to an existing entity, your final SQL script would simply be an `ALTER TABLE x ADD y` statement (and whatever else was added with it, such as an index or foreign key).
 
