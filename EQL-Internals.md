@@ -1,3 +1,7 @@
+### Modifying / Extending EQL
+
+Refer to the javadoc of package `ua.com.fielden.platform.eql` in `platform-dao`.
+
 ### Transformation of EQL expressions
 
 ```
