@@ -192,6 +192,8 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
           Entities titles contained within such titles (i.e. `System`) should still be capitalised.
 
+       1. Titles should not include single quotes (`'`) as they do not render as expected in the webui.  Instead Unicode character \2019 ([right single quotation mark](https://www.compart.com/en/unicode/U+2019)) should be used instead.  On macOS this can be achieved with `Opt-Shift-]`.  On Windows, perhaps try [some of these suggestions](https://www.fileformat.info/tip/microsoft/enter_unicode.htm).
+
    1. #### Fetchings
 
       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
@@ -425,13 +427,13 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
          1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
 
-         1. Either use a database tool (e.g. DBeaver) or the `GenDdl` class to extract the relevant schema.  `GenDdl.java` can be modified to connect to the appropriate database by passing a suitable `application.properties` file to it in the run configuration, and should have the relevant entity added to the `.generateDatabaseDdl()` call near the bottom of the ghoti.  A sample run configuration for Eclipse is as follows:
+         1. Either use a database tool (e.g. DBeaver) or the `GenDdl` class to extract the relevant schema.  `GenDdl.java` can be modified to connect to the appropriate database by passing a suitable `application.properties` file to it in the run configuration, and should have the relevant entity added to the `.generateDatabaseDdl()` call near the bottom of the ghoti.  A sample run configuration for Eclipse is as follows (adjust it as required to suit your environment):
 
             [[TG-Consultancy-Checklist_images/GenDdl_run_config_1.png]]
 
             [[TG-Consultancy-Checklist_images/GenDdl_run_config_2.png]]
 
-            And for IntelliJ is as follows:
+            And for IntelliJ is as follows (similarly, adjust as required):
 
             [[TG-Consultancy-Checklist_images/GenDdl_run_config_3.png]]
 
