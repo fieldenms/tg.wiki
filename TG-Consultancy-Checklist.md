@@ -192,7 +192,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
           Entities titles contained within such titles (i.e. `System`) should still be capitalised.
 
-       1. Titles should not include single quotes (`'`) as they do not render as expected in the webui.  Instead Unicode character \2019 ([right single quotation mark](https://www.compart.com/en/unicode/U+2019)) should be used instead.  On macOS this can be achieved with `Opt-Shift-]`.  On Windows, perhaps try [some of these suggestions](https://www.fileformat.info/tip/microsoft/enter_unicode.htm).
+       1. Titles should not include single quotes (`'`) as they do not render as expected in the webui.  Unicode character \2019 ([right single quotation mark](https://www.compart.com/en/unicode/U+2019)) should be used instead.  On macOS this can be typed with `Opt-Shift-]`.  On Windows perhaps try [some of these suggestions](https://www.fileformat.info/tip/microsoft/enter_unicode.htm).
 
    1. #### Fetchings
 
