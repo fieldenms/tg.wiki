@@ -61,5 +61,5 @@
 
 *Notes*:
 - Equi-testing is unit testing in which SQLs produced by two EQL models are expected to be the same.
-- First EQL model (model under test) is at high level of abstraction. It employs different EQL features: calculated properties, dot-notation, auto yielding, UDFs, etc.
-- Second EQL model (expected) has a low level of abstraction (SQL like).
+  - First EQL model (model under test) is at high level of abstraction. It employs different EQL features: calculated properties, dot-notation, auto yielding, UDFs, etc.
+  - Second EQL model (expected) has a low level of abstraction (SQL like).
