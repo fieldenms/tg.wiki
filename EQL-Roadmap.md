@@ -36,6 +36,7 @@
 - [ ] 21. Ability to treat yielded entity ID as Entity Type in modelAsEntityAggregates() (i.e. be able to access entity subprops when such EA-query becomes source within another query).
 - [ ] 22. Support join(models...) similar to the existing select(models ..).
 - [ ] 23. Allow Lists in addition to Arrays in numerous EQL EQPI methods.
+    - https://github.com/fieldenms/tg/issues/2210
 - [ ] 24. Support calculated props of Synthetic Entity type (those that have ID).
 - [ ] 25. Support proper type preservation for val(..) operator.
     - in ServiceAvailabilityUtils.mkQueryToSelectOutagesAndReleases val(true/false) is yielded via modelAsAggregate() and becomes "Y/"N" instead.
