@@ -39,3 +39,12 @@ process (TODO need examples). Also, the logic encoding the rules of the language
 needs to be synchronised between "tokenisation" and "stage 0" processes. This could be improved by
 merging these processes into a single one, which would be performed by the implementation of the
 fluent interface.
+
+### Yielding in entity queries
+
+An entity query with a single yield which is either unaliased or targets property `id` is equivalent
+to an entity query that selects all entities of that type whose `id` is contained[^1] in the yielded
+value.
+
+[^1]: if the yielded value is a scalar, equality is used; in case of a set, membership test is used.
+
