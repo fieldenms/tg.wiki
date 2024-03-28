@@ -16,9 +16,9 @@
 - [ ] 10. Fix caseWhen to work with multiple conditions without conditions group.
 - [ ] 11. Substantially simplify internal logic once auto-addition of single member of CompositeUserType with single member (i.e., SimpleMoneyType .amount) is prohibited (it became obsolete after introduction of similar auto-addition for yielded money aliases.
 - [ ] 12. Adjust context processing logic for source-less queries to support extProp(..) within such queries (e.g., select().extProp("someProp")).
-- [ ] 13 Reuse instances of Expression2 and Expression3 that are generated for multiple occurrences of the same calculated property.
+- [ ] 13. Reuse instances of Expression2 and Expression3 that are generated for multiple occurrences of the same calculated property.
     - will result in same SQL expressions for multiple occurrences of the same calculated property (currently table and query aliases in such expressions are different due to unique numeration).
-- [ ] 14 Remove not used yielded non-calculated properties from source queries.
+- [ ] 14. Remove not used yielded non-calculated properties from source queries.
     - enables better performance and less cluttered SQL.
 
 ### III. New end-developer features.
@@ -52,7 +52,7 @@
 - [ ] 31. EQL metadata generation.
 - [ ] 32. Enhance EQL test domain to contain all types of entities (in terms of properties, their types, calculated nature, key membership, etc.) that are actually used in final applications.
 
-### V.  Improve troubleshooting.
+### V. Improve troubleshooting.
 - [ ] 33. Printing out HTML page containing details of EQL > SQL query transformation.
 - [ ] 34. Implement QueryModel.toString() printing out models as they look in java code for more accurate error messages.
 - [ ] 35. Be able to determine that EQL query at Stage 3 contains some implicit elements (joins, yields, conditions, props, etc.).
