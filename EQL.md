@@ -261,6 +261,24 @@ Model = model
 Expression = expr model;
 ```
 
+## Reference
+
+### `caseWhen`
+
+If all clauses return `val(null)`, then one of `endAs*` constructs must be used. 
+It is illegal to use `end()` in such an expression, otherwise EQL would have to guess which data type the user intended.
+
+Example:
+
+```java
+// illegal!
+caseWhen().prop("amount").eq().val(54).then().val(null).otherwise().val(null).end();
+// illegal!
+caseWhen().prop("amount").eq().val(54).then().val(null).end();
+// good
+caseWhen().prop("amount").eq().val(54).then().val(null).endAsInt();
+```
+
 ## Glossary of terms
 
 * _Subchaining_ -- a style of fluent API design that passes a chain to a method call in another chain as its argument. E.g., `select(X).where(prop("x").gt(5))`
