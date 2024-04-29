@@ -14,9 +14,13 @@ described using annotations.
 
 All properties are classified according to the following **essential** criteria:
 1. *Nature*
-  * *Persistent* - saved to and retrieved from a data storage.
-  * *Calculated* - calculated during retrieval from a data storage.
-  * *Crit-only* - applicable only to entity queries (?).
+  * *Persistent* - backed by a data storage, which they can be saved to and retrieved from.
+  * *Ephemeral* - not backed by a data storage.
+    * *Transient*
+
+      Examples: properties of synthetic and functional entities.
+    * *Calculated* - read-only value is derived by computing the associated expression.
+    * *Crit-only* - applicable only to entity queries (?).
 2. *Type*
   * *Entity* - entity types.
   * *Collectional* - represent a collection of values.
@@ -40,6 +44,7 @@ Additionally, a property may admit a combination of the following characteristic
 4. *Finality* 
 
    The first value that a property is persisted with remains unchanged for the whole lifetime of an entity.
+5. ...
 
 ## Property types
 
