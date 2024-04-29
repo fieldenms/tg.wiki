@@ -10,28 +10,58 @@ In Java terms -- a property is any field declared by an entity type and
 annotated with `@IsProperty`. Similarly, the integrity constraints are also
 described using annotations.
 
+## Classification
+
+All properties are classified according to the following **essential** criteria:
+1. *Nature*
+  * *Persistent* - saved to and retrieved from a data storage.
+  * *Calculated* - calculated during retrieval from a data storage.
+  * *Crit-only* - applicable only to entity queries (?).
+2. *Type*
+  * *Entity* - entity types.
+  * *Collectional* - represent a collection of values.
+  * *Primitive* - types with a single component (e.g., `String`).
+  * *Composite* - types with multiple components.
+    For example, type `Money` might have 2 components:
+    * `amount : BigDecimal` 
+    * `currency : Currency`
+
+Additionally, a property may admit a combination of the following characteristics:
+1. *Requiredness*
+   Property must be assigned a value. After assignment, the value cannot be removed, only replaced.
+2. *KeyMembership*
+   Property constitutes a part of its entity's key.
+   Implies *Requiredness*.
+3. *OptionalKeyMembership* 
+   Requires *KeyMembership*, excludes *Requiredness*.
+4. *PersistentImmutability* 
+   The first value that a property is persisted with remains unchanged for the whole lifetime of an entity.
+
 ## Property types
+
 The following property types are supported by the platform:
-1. Ordinary (aka primitive) types: `Long`, `Integer`, `BigDecimal`, `Date`, `String`, `boolean`.
-2. Custom platform types: `Money`, `Colour`, `Hyperlink`.
+1. Primitive standard Java types: `[Long, Integer, BigDecimal, Date, String, boolean]` 
+2. Custom platform types: `[Money, Colour, Hyperlink]`.
 3. Entity types: any registered domain entity (at the time of writing, this
    means an entity, registered in an application specific class `ApplicationDomain`).
 4. Collectional types: any type assignable to `java.util.Collection`, but
-   parameterised with any of the permitted types in items 1-3 (with `Boolean` instead of `boolean`)
-    1. Special case: any type assignable to `Map`.
+   parameterised with any of the permitted types in items 1-3 (boxing of primitive types applies).
+   Additionally, any type assignable to `Map`.
 5. Binary: `byte[]`.
 
 ### Collectional properties
+
 Apart from the set of supported collection element types, the following rules apply
 to definitions of collectional properties:
 1. The field must be declared using the `final` modifier.
 
-
 ## Accessors (getters) and setters
+
 Entity definition must include a pair of accessor and setter methods for every
 declared property.
 
 ### Accessors
+
 Accessor is synonymous with getter and serves the same purpose.
 The naming convention permits 2 kinds of prefixes immediately followed by the capitalised
 name of the property:
