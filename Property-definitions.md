@@ -28,13 +28,17 @@ All properties are classified according to the following **essential** criteria:
 
 Additionally, a property may admit a combination of the following characteristics:
 1. *Requiredness*
+
    Property must be assigned a value. After assignment, the value cannot be removed, only replaced.
 2. *KeyMembership*
+
    Property constitutes a part of its entity's key.
    Implies *Requiredness*.
 3. *OptionalKeyMembership* 
+
    Requires *KeyMembership*, excludes *Requiredness*.
 4. *PersistentImmutability* 
+
    The first value that a property is persisted with remains unchanged for the whole lifetime of an entity.
 
 ## Property types
