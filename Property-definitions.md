@@ -37,7 +37,7 @@ Additionally, a property may admit a combination of the following characteristic
 3. *OptionalKeyMembership* 
 
    Requires *KeyMembership*, excludes *Requiredness*.
-4. *PersistentImmutability* 
+4. *Finality* 
 
    The first value that a property is persisted with remains unchanged for the whole lifetime of an entity.
 
