@@ -1,3 +1,3 @@
 # Trident Genesis Platform
 
-Welcome to the tg wiki!
+Welcome to the TG wiki!
