@@ -15,10 +15,10 @@ described using annotations.
 All properties are classified according to the following **essential** criteria:
 1. *Nature*
   * *Persistent* - backed by a data storage, which they can be saved to and retrieved from.
-  * *Ephemeral* - not backed by a data storage.
-    * *Transient*
+  * *Transient* - not backed by a data storage.
 
-      Examples: properties of synthetic and functional entities.
+    Typically used in synthetic and action entities but also applicable to persisent entities.
+    Transient properties can also **optionally** belong to one of the following classes:
     * *Calculated* - read-only value is derived by computing the associated expression.
     * *Crit-only* - applicable only to entity queries (?).
 2. *Type*
