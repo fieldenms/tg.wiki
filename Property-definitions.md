@@ -57,6 +57,7 @@ The following property types are supported by the platform:
    parameterised with any of the permitted types in items 1-3 (boxing of primitive types applies).
    Additionally, any type assignable to `Map`.
 5. Binary: `byte[]`.
+6. `DynamicEntityKey` which is applicable only to property `key`.
 
 ### Collectional properties
 
