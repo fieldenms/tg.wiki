@@ -20,7 +20,7 @@ All properties are classified according to the following **essential** criteria:
     Typically used in synthetic and action entities but also applicable to persisent entities.
     Transient properties can also **optionally** belong to one of the following classes:
     * *Calculated* - read-only value is derived by computing the associated expression.
-    * *Crit-only* - applicable only to entity queries (?).
+    * *Crit-only* - used to provide additional search criteria, hence application is limited to EQL expressions.
 2. *Type*
   * *Entity* - entity types.
   * *Collectional* - represent a collection of values.
