@@ -38,9 +38,9 @@ Do not use:
 2. `Date.toString()`
 3. any deprecated `Date` method (`new Date("...")`, `new Date(2024, 5, 1)`, `Date.parse("...")` etc.)
 
-Safe operations:
+Safe operations (if all arguments were constructed properly):
 1. `DateTime.toDate()`
 2. `Date.before/after(Date other)`
 3. `Date.getTime()`
-4. `Date.equals(date)`
-5. `new Date(millis)` if `millis` was taken properly
+4. `Date.equals(Date date)`
+5. `new Date(millis)`
