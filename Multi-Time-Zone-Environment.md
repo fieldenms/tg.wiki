@@ -1,1 +1,25 @@
-Initial addition
+### Overview
+When developing TG applications we [now] use `Date` and Joda-Time `DateTime` for manipulating dates. For example, to create _now_ moment we create it using `new Date()` or `new DateTime()`. If we just need to persist date or to compare two dates it is perfectly okay to use `java.util.Date` and its `before/after` methods for that.
+
+Things get more nuanced when we need to do some time-zone dependent manipulations:
+1. get day start
+2. show human-readable (`toString`) date representation
+3. midnight moment of the date
+4. `3 AM` moment to perform some job
+
+We need to always remember about _"In which time-zone?"_ question before making these manipulations. Currently, to do them we create Joda-Time time-zone aware instance `org.joda.time.DateTime`. And then use its methods to manipulate it.
+
+If all users are in the same time-zone as a server (as specified explicitly in `-Duser.timezone`) its okay to not pass actual time-zone everywhere (e.g. use `new Date()` and `new DateTime(...)` without time-zone, meaning it will be created in server time-zone).
+
+However things get more messy in if the user makes request in different time-zone. "Day start" for him would not be the same as for the users in server time-zone.
+
+### Special Considerations
+In a multi time-zone environment, where users may reside in time-zones different from server one, it is important to create dates using our `IDates` API methods:
+
+1. `DateTime zoned(Date date)`
+2. `DateTime now()`
+3. `String toString(final Date[Time] date)`
+
+The needed time-zone may be retrieved from `DateTimeZone timeZone()` method. `IUniversalConstants` methods `DateTime now()` and `DateTime today()` are also suitable, as well as `DateTime now()` in `CommonEntityDao`.
+
+Please note, that these considerations are applicable for both `dependent` and `independent` `time-zone modes`.
