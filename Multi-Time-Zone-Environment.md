@@ -43,3 +43,4 @@ Safe operations:
 2. `Date.before/after(Date other)`
 3. `Date.getTime()`
 4. `Date.equals(date)`
+5. `new Date(millis)` if `millis` was taken properly
