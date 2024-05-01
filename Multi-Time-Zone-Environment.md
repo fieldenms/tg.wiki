@@ -35,9 +35,10 @@ Please note, that these considerations are applicable for both `dependent` and `
 
 Do not use:
 1. `java.util.Calendar`
+2. `Date.toString()`
 
 Safe operations:
 1. `DateTime.toDate()`
 2. `Date.before/after(Date other)`
 3. `Date.getTime()`
-4. 
+4. `Date.equals(date)`
