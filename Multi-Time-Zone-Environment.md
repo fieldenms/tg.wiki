@@ -29,7 +29,7 @@ Please note, that these considerations are applicable for both `dependent` and `
 ### Migration to multi time-zone environment
 
 1. `new Date()` => `now().toDate()`
-2. `new Date(System.currentTimeMillis())` => `now().toDate()`
+2. `new Date(System.currentTimeMillis())` => `now().toDate()`<br>
    `new Date(System.currentTimeMillis() + deltaMillis)` => `now().plus(deltaMillis).toDate()`
 3. 
 
