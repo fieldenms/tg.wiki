@@ -13,7 +13,7 @@ We need to always remember _"In which time-zone?"_ question before making these 
 
 If all users are in the same time-zone as a server (as specified explicitly in `-Duser.timezone`) its okay to not pass actual time-zone everywhere (e.g. use `new Date()` and `new DateTime(...)` without time-zone, meaning it will be created in server time-zone).
 
-However things get more messy in if the user makes request in different time-zone. "Day start" for him would not be the same as for the users in server time-zone.
+However things get more messy in if the user makes request in different time-zone. Their "Day start" would not be the same as for the users in server time-zone.
 
 ### Special Considerations
 In a multi time-zone environment, where users may reside in time-zones different from server one, it is important to create / manipulate dates using our `IDates` API methods:
