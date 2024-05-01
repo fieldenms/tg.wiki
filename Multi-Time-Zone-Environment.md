@@ -32,7 +32,8 @@ Please note, that these considerations are applicable for both `dependent` and `
 2. `new Date(System.currentTimeMillis())` => `now().toDate()`<br>
    `new Date(System.currentTimeMillis() + deltaMillis)` => `now().plus(deltaMillis).toDate()`
 3. `new DateTime()` => `now()`
-4.
+4. `new DateTime(date)` => `dates.zoned(date)`<br>
+   `new DateTime(date.getTime())` => `dates.zoned(date)`
 
 Do not use:
 1. `java.util.Calendar`
