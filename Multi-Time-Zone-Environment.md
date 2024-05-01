@@ -30,3 +30,10 @@ Please note, that these considerations are applicable for both `dependent` and `
 
 1. `new Date()` => `IDates.now().toDate()`
 2. `new Date(System.currentTimeMillis())` => `IDates.now().toDate()`
+
+Do not use:
+1. `java.util.Calendar`
+
+Safe operations:
+1. `DateTime.toDate()`
+2. `Date.before/after(Date other)`
