@@ -28,8 +28,10 @@ Please note, that these considerations are applicable for both `dependent` and `
 
 ### Migration to multi time-zone environment
 
-1. `new Date()` => `IDates.now().toDate()`
-2. `new Date(System.currentTimeMillis())` => `IDates.now().toDate()`
+1. `new Date()` => `now().toDate()`
+2. `new Date(System.currentTimeMillis())` => `now().toDate()`
+   `new Date(System.currentTimeMillis() + deltaMillis)` => `now().plus(deltaMillis).toDate()`
+3. 
 
 Do not use:
 1. `java.util.Calendar`
@@ -37,3 +39,5 @@ Do not use:
 Safe operations:
 1. `DateTime.toDate()`
 2. `Date.before/after(Date other)`
+3. `Date.getTime()`
+4. 
