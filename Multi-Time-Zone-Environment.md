@@ -23,3 +23,8 @@ In a multi time-zone environment, where users may reside in time-zones different
 The needed time-zone may be retrieved from `DateTimeZone timeZone()` method. `IUniversalConstants` methods `DateTime now()` and `DateTime today()` are also suitable, as well as `DateTime now()` in `CommonEntityDao`.
 
 Please note, that these considerations are applicable for both `dependent` and `independent` `time-zone modes`.
+
+### Migration to multi time-zone environment
+
+1. `new Date()` => `IDates.now().toDate()`
+2. 
