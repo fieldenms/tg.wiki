@@ -29,4 +29,4 @@ Please note, that these considerations are applicable for both `dependent` and `
 ### Migration to multi time-zone environment
 
 1. `new Date()` => `IDates.now().toDate()`
-2. 
+2. `new Date(System.currentTimeMillis())` => `IDates.now().toDate()`
