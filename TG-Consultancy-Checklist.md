@@ -1,4 +1,4 @@
-# TG Consultancy Checklist
+# Tr Consultancy Checklist
 
 ## Contents
 
@@ -142,7 +142,25 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
        1. [[TG-Consultancy-Checklist_images/eyes22.png]] Do not use a `Header` suffix for entity names (e.g. use `Invoice` instead of `InvoiceHeader`).  Avoid, where possible, other syntactically sugary suffixes like `No` (e.g. `System` instead of `SystemNo`).
 
-       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Private static final String variable names used as constants for various messages should have uppercase names starting with `ERR_` (for errors), `WARN_` (for warnings) or `INFO_` (for informational/informative messages).  An older convention of using `MSG_` for informational/informative messages is deprecated, but historical variables named with `MSG_` are not required to be changed (see [link](https://fielden-software.slack.com/archives/CMTMR9GNN/p1676334134674069)).
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] [[TG-Consultancy-Checklist_images/search22.png]] Private static final String variable names used as constants for various messages should have uppercase names starting with `ERR_` (for errors), `WARN_` (for warnings) or `INFO_` (for informational/informative messages).  An older convention of using `MSG_` for informational/informative messages is deprecated, but historical variables named with `MSG_` are not required to be changed (see [link](https://fielden-software.slack.com/archives/CMTMR9GNN/p1676334134674069)).
+
+       1. [[TG-Consultancy-Checklist_images/search22.png]] Naming of synthetic entities.
+
+          1. Synthetic entities, which represent separate concepts do not require any special prefixes.  This includes reports and entities extending persistent entities.  Examples: `WorkBoard`, `PmDashboard`, `Manpower`, `InventoryReorder`, `StockValue` (instead of existing `ReStockValue`), `PmRoutineCalendar` (instead of existing `RePmRoutineCalendar`).
+
+          1. Synthetic entities, which extend persistent entities, add additional selection criteria and appear in standalone centres "in place" of persistent entities that they extend, should have prefix `Re`.  Examples: `ReWorkActivity`, `ReWorkOrder`, `ReDocument`, `ReGlTransaction`.
+
+          1. All other synthetic entities should have prefix `Syn`.  This includes synthetic entities used as properties for special autocompletion logic (e.g. `SynSupplierPart` and `SynReferTo` instead of existing `ReReferTo`) and synthetic entities used in embedded centres (e.g. `SynRotableNote`, `SynLocationSubsystemCertification` and `SynRotableAndRotablePartAttachment`).
+
+       1. [[TG-Consultancy-Checklist_images/search22.png]] Design pattern for Synthetic Entities with multiple sources.
+
+          1. Such entities should have an origin property - refer entity `SynLocationSubsystemCertification` for inspiration.
+
+          1. Such entities should not attempt to remove duplicates - refer rows 79-82 in entity `SynLocationSubsystemCertification` for anti-inspiration.
+
+          1. Such entities should allow deletion with a meaningful error - refer `SynLocationSubsystemCertificationDao.batchDelete()`` for inspiration, but do not include `@SessionRequired`.
+
+          1. Editing should be possible for all origins - refer rows 444-447 in `LocationSubsystemWebUiConfig` for inspiration.
 
    1. #### Properties
 
@@ -161,14 +179,14 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    1. #### Titles
 
-       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@EntityTitle` is necessary in most situations and should include a meaningful description:
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] [[TG-Consultancy-Checklist_images/search22.png]] `@EntityTitle` is necessary in most situations and should include a meaningful description:
 
           ```java
           @EntityTitle(value = "Work Order", desc = "Work Order is usually a job that can be scheduled or assigned to someone.")
           public class WorkOrder extends ...
           ```
 
-       1. [[TG-Consultancy-Checklist_images/eyes22.png]] `@Title` is necessary in most situations and should include a meaningful description:
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] [[TG-Consultancy-Checklist_images/search22.png]] `@Title` is necessary in most situations and should include a meaningful description:
 
           ```java
           @IsProperty
@@ -176,13 +194,13 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
           private Technician inspector;
           ```
 
-       1. All entity and most property titles (with the exception of boolean, refer to the point below) should follow capitalisation rules that are normally applied to titles of newspaper articles: http://grammar.yourdictionary.com/capitalization/rules-for-capitalization-in-titles.html
+       1. [[TG-Consultancy-Checklist_images/search22.png]] All entity and most property titles (with the exception of boolean, refer to the point below) should follow capitalisation rules that are normally applied to titles of newspaper articles: http://grammar.yourdictionary.com/capitalization/rules-for-capitalization-in-titles.html
 
           There is even a website, which does this automagically: https://capitalizemytitle.com/
 
           Abbreviations GST, FX, PO, DC, etc. have to be fully capitalised in both entity and property titles.
 
-       1. Titles for boolean properties should avoid excessive capitalisation.  Since they contain a question mark at the end, they need to be constructed in such a way that they can be read as a sentence.
+       1. [[TG-Consultancy-Checklist_images/search22.png]] Titles for boolean properties should avoid excessive capitalisation.  Since they contain a question mark at the end, they need to be constructed in such a way that they can be read as a sentence.
 
           ```java
           @IsProperty
@@ -192,7 +210,9 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
           Entities titles contained within such titles (i.e. `System`) should still be capitalised.
 
-       1. [[TG-Consultancy-Checklist_images/eyes22.png]] Titles should not include single quotes (`'`) as they do not render as expected in the webui.  Unicode character \2019 ([right single quotation mark](https://www.compart.com/en/unicode/U+2019)) should be used instead.  On macOS this can be typed with `Opt-Shift-]`.  On Windows perhaps try [some of these suggestions](https://www.fileformat.info/tip/microsoft/enter_unicode.htm).
+       1. [[TG-Consultancy-Checklist_images/eyes22.png]] [[TG-Consultancy-Checklist_images/search22.png]] Titles should not include single quotes (`'`) as they do not render as expected in the webui.  Unicode character \2019 ([right single quotation mark](https://www.compart.com/en/unicode/U+2019)) should be used instead.  On macOS this can be typed with `Opt-Shift-]`.  On Windows perhaps try [some of these suggestions](https://www.fileformat.info/tip/microsoft/enter_unicode.htm).
+
+       1. [[TG-Consultancy-Checklist_images/search22.png]] Double quotes should be replaced wtih unicode U+201C (“) and U+201D (”) (left and right, respectively) e.g. `desc = "The State where the “From Bulk Store” is located."`.  Note that while it is possible to include these characters into string constants using their Unicode codes (e.g. `desc = "The State where the \u201cFrom Bulk Store\u201d is located."`), it is preferred to include them explicitly, as above.  On macOS these can be typed simply by pressing Opt-[ (“) and Opt-{ (”).  The equivalent single quote values are typed with Opt-] (‘) and Opt-} (’).  For those with a "compose" or "AltGr" key on the keyboard, [this post](https://unix.stackexchange.com/questions/9867/how-to-type-smart-quotes-u201c-u201d) provides a few alternatives to directly type them.
 
    1. #### Fetchings
 
