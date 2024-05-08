@@ -33,12 +33,14 @@ Please note, that these considerations are applicable for both `dependent` and `
    `new Date(System.currentTimeMillis() + deltaMillis)` => `now().plus(deltaMillis).toDate()`
 3. `new DateTime()` => `now()`
 4. `new DateTime(date)` => `dates.zoned(date)`<br>
-   `new DateTime(date.getTime())` => `dates.zoned(date)`
+   `new DateTime(date.getTime())` => `dates.zoned(date)`<br>
+5. deprecated `new DateMidnight(dateTime)` => `dateTime.withTimeAtStartOfDay()`
 
 Do not use:
 1. `java.util.Calendar`
 2. `Date.toString()`
 3. any deprecated `Date` method (`new Date("...")`, `new Date(2024, 5, 1)`, `Date.parse("...")` etc.)
+4. any deprecated Joda-Time class (`org.joda.time.DateMidnight`)
 
 Safe operations (if all arguments were constructed properly):
 1. `DateTime.toDate()`
