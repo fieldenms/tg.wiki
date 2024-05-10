@@ -37,7 +37,8 @@ Please note, that these considerations are applicable for both `dependent` and `
 5. deprecated `new DateMidnight(dateTime)` => `dateTime.withTimeAtStartOfDay()`<br>
 6. `new DateTime(y, m, d, h, m)` => `new DateTime(y, m, d, h, m, dates.timeZone())`<br>
    `new DateTime(y, m, d, h, m, s)` => `new DateTime(y, m, d, h, m, s, dates.timeZone())`<br>
-   `new DateTime(y, m, d, h, m, s, m)` => `new DateTime(y, m, d, h, m, s, m, dates.timeZone())`
+   `new DateTime(y, m, d, h, m, s, m)` => `new DateTime(y, m, d, h, m, s, m, dates.timeZone())`<br>
+7. `DateTime.now()` => our `now()`
 
 Do not use:
 1. `java.util.Calendar`
