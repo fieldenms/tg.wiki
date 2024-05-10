@@ -38,7 +38,8 @@ Please note, that these considerations are applicable for both `dependent` and `
 6. `new DateTime(y, m, d, h, m)` => `new DateTime(y, m, d, h, m, dates.timeZone())`<br>
    `new DateTime(y, m, d, h, m, s)` => `new DateTime(y, m, d, h, m, s, dates.timeZone())`<br>
    `new DateTime(y, m, d, h, m, s, m)` => `new DateTime(y, m, d, h, m, s, m, dates.timeZone())`<br>
-7. `DateTime.now()` => our `now()`
+7. `DateTime.now()` => our `now()`<br>
+8. `Local[Date]Time.toDateTime[Today]()` => `Local[Date]Time.toDateTime[Today](dates.timeZone())`
 
 Do not use:
 1. `java.util.Calendar`
