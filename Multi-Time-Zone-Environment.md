@@ -38,6 +38,8 @@ Please note, that these considerations are applicable for both `dependent` and `
    `new DateTime(y, m, d, h, m, s, m)` => `new DateTime(y, m, d, h, m, s, m, dates.timeZone())`<br>
 7. `DateTime.now()` => our `now()`<br>
 8. `Local[Date]Time.toDateTime[Today]()` => `Local[Date]Time.toDateTime[Today](dates.timeZone())`
+9. TODO continue about `EntityUtils.toString`, `DateTimeUtil.to[DateOnly]String`, `SimpleDateFormat.format` ...<br>
+   (see also [Bijection between client- and sever-side date/time formats #1661](https://github.com/fieldenms/tg/issues/1661))
 
 Do not use:
 1. `java.util.Calendar`
