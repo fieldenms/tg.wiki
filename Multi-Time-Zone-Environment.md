@@ -1,19 +1,16 @@
 ### Overview
-When developing TG applications we [now] use `Date` and Joda-Time `DateTime` for manipulating dates. For example, to create _now_ moment we sometimes use `new Date()` or `new DateTime()` construction.
+When developing TG applications we [currently] use `Date` and Joda-Time `DateTime` for manipulating dates (e.g. to create _now_ moment we may write `new Date()` or `new DateTime()` expression).
 
-If we just need to persist date or to compare two dates it is perfectly okay to use `java.util.Date` and its `before/after` methods for that.
+If we just need to persist date or to compare two dates it is perfectly okay to use `java.util.Date` class and its `before/after` methods for that. Things get more nuanced when we need to do some time-zone dependent manipulations:
 
-Things get more nuanced when we need to do some time-zone dependent manipulations:
-1. get day start
+1. get day start or some concrete hour of the day (e.g. `8 PM`)
 2. show human-readable (`toString`) date representation
-3. midnight moment of the date
+3. midnight moment before _now_
 4. `3 AM` moment to perform some job
 
-We need to always remember _"In which time-zone?"_ question before making these manipulations. Currently, to do them we create Joda-Time time-zone aware instance `org.joda.time.DateTime`. And then use its methods to manipulate it.
+We need to always remember _"In which time-zone?"_ question before making these manipulations. Currently, we create Joda-Time `org.joda.time.DateTime` time-zone-aware instance and then use its methods to perform such manipulations.
 
-If all users are in the same time-zone as a server (as specified explicitly in `-Duser.timezone`) its okay to not pass actual time-zone everywhere (e.g. use `new Date()` and `new DateTime(...)` without time-zone, meaning it will be created in server time-zone).
-
-However things get more messy in if the user makes request in different time-zone. Their "Day start" would not be the same as for the users in server time-zone.
+If all users are in the same time-zone as a server (as specified explicitly in `-Duser.timezone`) its okay to not pass actual time-zone everywhere (e.g. use `new Date()` and `new DateTime(...)` without time-zone, meaning it will be created in server time-zone). However, things get more messy if the user makes request in different time-zone. For example, their _day start_ would not be the same as for the users in server time-zone.
 
 ### Special Considerations
 In a multi time-zone environment, where users may reside in time-zones different from server one, it is important to create / manipulate dates using our `IDates` API methods:
