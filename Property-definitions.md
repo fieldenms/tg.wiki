@@ -49,15 +49,18 @@ Additionally, a property may admit a combination of the following characteristic
 ## Property types
 
 The following property types are supported by the platform:
-1. Primitive standard Java types: `[Long, Integer, BigDecimal, Date, String, boolean]` 
-2. Custom platform types: `[Money, Colour, Hyperlink]`.
-3. Entity types: any registered domain entity (at the time of writing, this
-   means an entity, registered in an application specific class `ApplicationDomain`).
-4. Collectional types: any type assignable to `java.util.Collection`, but
-   parameterised with any of the permitted types in items 1-3 (boxing of primitive types applies).
+1. Primitive
+  * Standard Java: `[Long, Integer, BigDecimal, Date, String, boolean, Class, Currency, byte[]]`.
+  * Platform: `[Colour, Hyperlink]`.
+2. Composite: `[Money]`.
+3. Domain Entity: any registered domain entity (at the time of writing, this means an entity,
+   registered in an application specific class `ApplicationDomain`).
+4. Value Entity: Union Entity, `PropertyDescriptor`.
+5. Collectional types: any type assignable to `java.util.Collection` and parameterised with a type
+   listed in items 1-3 (boxing of primitive types applies). 
    Additionally, any type assignable to `Map`.
-5. Binary: `byte[]`.
 6. `DynamicEntityKey` which is applicable only to property `key`.
+7. `NoKey` which is applicable only to property `key`.
 
 ### Collectional properties
 
