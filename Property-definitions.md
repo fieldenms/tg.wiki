@@ -50,8 +50,8 @@ Additionally, a property may admit a combination of the following characteristic
 
 The following property types are supported by the platform:
 1. Primitive
-  * Standard Java: `[Long, Integer, BigDecimal, Date, String, boolean, Class, Currency, byte[]]`.
-  * Platform: `[Colour, Hyperlink]`.
+   * Standard Java: `[Long, Integer, BigDecimal, Date, String, boolean, Class, Currency, byte[]]`.
+   * Platform: `[Colour, Hyperlink]`.
 2. Composite: `[Money]`.
 3. Domain Entity: any registered domain entity (at the time of writing, this means an entity,
    registered in an application specific class `ApplicationDomain`).
