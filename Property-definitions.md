@@ -18,9 +18,10 @@ All properties are classified according to the following **essential** criteria:
   * *Transient* - not backed by a data storage.
 
     Typically used in synthetic and action entities but also applicable to persisent entities.
-    Transient properties can also **optionally** belong to one of the following classes:
+    Transient properties are further classified into:
     * *Calculated* - read-only value is derived by computing the associated expression.
     * *Crit-only* - used to provide additional search criteria, hence application is limited to EQL expressions.
+    * *Plain* - all other transient properties.
 2. *Type*
   * *Entity* - entity types.
   * *Collectional* - represent a collection of values.
