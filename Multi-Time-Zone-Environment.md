@@ -55,3 +55,9 @@ Safe operations (if all arguments were constructed properly):
 3. `Date.getTime()`
 4. `Date.equals(Date date)`
 5. `new Date(millis)`
+
+--------------------------
+Lets consider situation where no IDates API was used. I.e. instead of IDates.now we have used new Date() and new DateTime(); instead of dates.zoned(date) we have used new DateTime(date). And instead of dates.toString(), Date.toString() and EntityUtils.toString() and DateTimeUtil.toString methods were used. In this case, for functionality to work in multiple time-zones we need:
+
+1. dependent time-zone mode -- all three methods must be used to properly work ('now', 'zoned' and 'toString')
+2. independent time-zone mode -- only 'now' method is essential, because 'zoned' = new DateTime(date, timeZone()) = new DateTime(date, getDefault()) = new DateTime(date); (and derived 'toString' will work too)
