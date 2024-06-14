@@ -160,14 +160,12 @@ To demonstrate factory usage, consider class `Controller` that depends on `Delet
 
 ```java
 public class Controller {
-
   @Inject DeleteOperationFactory deleteOpFactory;
 
   void delete(...) {
     Session session = ...;
     DeleteOperation deleteOp = deleteOpFactory.create(session);
   }
-
 }
 ```
 
