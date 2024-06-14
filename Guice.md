@@ -1,0 +1,218 @@
+# Guice
+
+This document contains guidelines for using [Guice](https://github.com/google/guice) in TG.
+
+## Singleton Scope
+
+There are 2 ways of specifying the Singleton scope:
+1. Annotate the class with `@Singleton`.
+2. Use the DSL: `bind(...).to(...).in(Scopes.SINGLETON)`
+
+Using the annotation is preferred as it lends itself better to evolvabililty of the annotated class.
+For example, if the class is changed in such a way that the singleton scope is no longer fitting,
+the author of the change is more likely to think about the scope if the annotation is present in
+that same class; otherwise, they would need to find all places where that class is used in the Guice
+DSL and adjust scopes there (typically there is only one such place, but still; also the DSL way is
+prone to be subject to copy-paste, which hinders evolvability).
+
+## Modules
+
+In TG Guice modules are organised in a type hierarchy.
+An `Injector` is obtained by passing the most specific module to `ApplicationInjectorFactory`.
+
+### Overriding Module Bindings
+
+Overriding a binding from any module in the hierarchy can be achieved as follows:
+
+```java
+var mostSpecificModule = ...;
+var newModule = com.google.inject.util.Modules.override(mostSpecificModule)
+  .with(new AbstractModule() {
+    @Override
+    protected void configure() {
+        // overrides go here
+    }
+});
+// from here onwards use newModule
+```
+
+### Module Design Best Practices
+
+#### Make modules customisable
+
+If a module contains dynamic behaviour that is responsible for bindings things, consider putting
+that code in a `protected` method and calling that method in `configure()`. This will allow
+application-specific modules to have control over that behaviour.
+
+Example: binding companion objects by iterating over application domain entity types.
+
+#### Hide implementations
+
+Consider the following project structure:
+
+```
+world
+| find
+  | IFinder    (public)
+  | FinderImpl (package-private)
+| ioc
+  WorldModule
+```
+
+* `WorldModule` - a Guice module.
+* `IFinder` - an interface that needs to be bound to its implementation `FinderImpl`.
+
+Question: how to bind `IFinder` to `FinderImpl` while keeping the implementation hidden (package-private)?
+
+Establishing the binding in `ioc.WorldModule` will require `world.find.FinderImpl` to become `public`, 
+since they reside in different packages.
+
+There are 2 viable approaches:
+1. Using `@ImplementedBy`.
+2. Using a package-local module.
+
+##### `@ImplementedBy`
+
+Simply annotate the interface with information about the implementation class:
+
+```java
+// world.find.IFinder
+@ImplementedBy(FinderImpl.class)
+public interface IFInder {}
+
+// world.find.FinderImpl
+class FinderImpl implements IFinder {}
+```
+
+This approach is preferred in most cases as it is far more concise.
+On the other hand, if non-trivial construction logic is required for the implementation class,
+consider using a package-local module.
+
+##### Package-local modules
+
+Create `world.find.FinderModule` which will contain the binding and preserve the package-private
+visibility of `FinderImpl`. Then, this module can be installed in `WorldModule`.
+
+```java
+// world.ioc.WordModule
+public class WordModule extends AbstractModule {
+  void configure() {
+    install(new FinderModule());
+    // other bindings...
+  }
+}
+
+// world.find.FinderModule
+public class FinderModule extends AbstractModule {
+  void configure() {
+    bind(IFinder.class).to(FinderImpl.class);
+    // other bindings...
+  }
+}
+
+// world.find.IFinder
+public interface IFinder {}
+
+// world.find.FinderImpl
+// doesn't need to be public!
+class FinderImpl implements IFinder {}
+```
+
+## Combining injected and non-injected parameters
+
+In some cases a class has both injectable dependencies and ones that are known only at the call site.
+
+Example:
+
+```java
+public class DeleteOperation {
+  @Inject
+  public DeleteOperation(Metadata metadata, // injectable
+                         @Assisted Session session // known at the call site
+  ) {...}
+}
+```
+
+In such cases we can user neither `new` nor ask Guice to construct the object, we need to combine both.
+[Assisted Inject](https://github.com/google/guice/wiki/AssistedInject) attempts to solve this problem
+through the usage of factories. Essentially, for each class that needs a combination of both
+injectable and call site dependencies, there is a factory class that:
+1. Contains state composed only of injectable dependencies.
+2. Declares a method that accepts call site dependencies and constructs the required object by
+   combining both kinds of dependencies.
+
+```java
+public class DeleteOperationFactory {
+  final Metadata metadata;
+
+  @Inject
+  public DeleteOperationFactory(Metadata metadata) {
+    this.metadata = metadata;
+  }
+
+  public DeleteOperation create(Session session) {
+    return new DeleteOperation(method, session);
+  }
+}
+```
+
+To demonstrate factory usage, consider class `Controller` that depends on `DeleteOperation`:
+
+```java
+public class Controller {
+
+  @Inject DeleteOperationFactory deleteOpFactory;
+
+  void delete(...) {
+    Session session = ...;
+    DeleteOperation deleteOp = deleteOpFactory.create(session);
+  }
+
+}
+```
+
+[Assisted Inject](https://github.com/google/guice/wiki/AssistedInject) explains how to bind factories.
+
+### Generic factory methods
+
+There is a caveat with Assisted Inject: factories that have generic methods must be written out by
+hand because `FactoryModuleBuilder` doesn't support such cases.
+
+Example:
+
+```java
+interface StoreFactory {
+  <T> Store<T> create(T item);
+}
+
+// DOES NOT WORK
+// Produces error message:
+// "StoreFactory cannot be used as a key; It is not fully specified"
+install(new FactoryModuleBuilder().build(StoreFactory.class));
+```
+
+The solution is to implement the factory by hand. The interface can be skipped alltogether, which
+has the benefit of not requiring an explicit binding. For example:
+
+```java
+class StoreFactory {
+  // fields for injectable dependencies...
+
+  public <T> Store<T> create(T item) {
+    return new Store(/*injectable dependencies...*/, item);
+  }
+}
+```
+
+Then this factory can be requested directly, without binding it explicitly (see [Just-In-Time Bindings](https://github.com/google/guice/wiki/JustInTimeBindings)).
+
+## Miscellaneous
+
+Various useful bits of information about Guice.
+
+### Binding Resolution
+
+Guice will use a single `@Inject` constructor or a public no-arg constructor.
+
+* https://github.com/google/guice/wiki/BindingResolution
+
