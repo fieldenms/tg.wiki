@@ -37,6 +37,7 @@
   * [Multi Time Zone Environment](https://github.com/fieldenms/tg/wiki/Multi-Time-Zone-Environment)
   * [GraphQL Web API](https://github.com/fieldenms/tg/wiki/GraphQL-Web-API)
   * [Guice](https://github.com/fieldenms/tg/wiki/Guice)
+  * [Maven](https://github.com/fieldenms/tg/wiki/Maven)
 * [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
   * [Docker](https://github.com/fieldenms/tg/wiki/Docker-deployment)
