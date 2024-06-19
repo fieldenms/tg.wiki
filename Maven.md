@@ -53,7 +53,7 @@ which is equivalent to `B -> D (test)`. Refer to the [dependency scope matrix](h
 Had A declared `test` scope for D, it would not be visible to B, and `ClassNotFoundException` would
 occur at runtime.
 
-The only disadvantage of this approach is reduced encapsulation: `D` becomes accessible to main
+The only disadvantage of this approach is the reduced encapsulation: `D` becomes accessible to main
 sources of `A`.
 
 In general, it is better to extract reusable test classes into a separate module.
