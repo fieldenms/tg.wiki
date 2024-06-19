@@ -6,6 +6,9 @@ This documents outlines guidelines for using Maven.
 
 ### Test scope is not transitive!
 
+**TLDR**: If module `X` contains test classes that depend on another module `Y` and you want to use module
+`X` in tests of module `Z`, create a separate module `X-test`.
+
 Consider the following example:
 * Module `A` contains test classes that use dependency `D`.
 * Module `B` contains tests that use test classes of `A`.
