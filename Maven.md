@@ -50,7 +50,7 @@ The default scope is `compile`, which is transitive.
 This effectively establishes a relationship between `B` and `D` to be `B -> A (test) -> D (compile)`,
 which is equivalent to `B -> D (test)`. Refer to the [dependency scope matrix](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope) for details.
 
-Had A declard `test` scope for D, it would not be visible to B, and `ClassNotFoundException` would
+Had A declared `test` scope for D, it would not be visible to B, and `ClassNotFoundException` would
 occur at runtime.
 
 The only disadvantage of this approach is reduced encapsulation: `D` becomes accessible to main
