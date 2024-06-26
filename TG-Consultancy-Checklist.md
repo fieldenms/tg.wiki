@@ -732,13 +732,17 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    _Note: This is a good opportunity to review the issue requirements and ensure that all have been met._
 
-   _Note: This is also a good opportunity to capture screenshots of essential parts of the functionality for the preparation of the change overview (TG Air and TG Fleet in particular)._
+   _Note: This is also a good opportunity to capture screenshots of essential parts of the functionality for the preparation of the change overview (TG Air in particular), and for the preparation of release documentation (TG Fleet and WAMS in particular)._
 
 1. Double-check that all changes have actually been committed **and** pushed upwind.
 
-1. For Airways (TG Air) and SAAS (TG Fleet) - write the `change overview` section of the issue description, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.
+1. For Airways (TG Air) - write the `change overview` section of the issue description, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.
 
    _Note: If the pull request review implements changes during their review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the change overview._
+
+1. For SAAS (TG Fleet) and Watco (WAMS) - write release documentation based on the template in the respective `releases` directory, like unto a change overview, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.  The release documentation should be named following the pattern `incident #issue - short description`, for example `20604 #812 - Support for reset of Rotable readings.docx`, and committed into the `releases` directory.
+
+   _Note: If the pull request review implements changes during their review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the release documentation._
 
 1. Create the pull request, carefully selecting the base branch (usually it will be `develop`, but perhaps not if your feature branch was created from some other branch).
    Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
@@ -776,13 +780,15 @@ _If any of the steps undergo upgrade, report to the author of the pull request a
 
    _Note: The `change overview` section of the issue description may be of assistance for Airways changes._
 
+   _Note: The release documentation (in the `releases directory` may be of assistance for SAAS and Watco changes._
+
 1. Run through the [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request) checks and ensure that everything has been attended to.
 
 1. Perform spot check audits on the ghoti looking for consistency, simplicity, adherence to standards and practices etc.
 
 1. Sometimes it is simpler to implement small changes on the fly, rather than request them from the issue assignee, wait for them to be implemented, and then start the review again.
 
-   In these situations, particularly for Airways issues, if the changes you implemented affect the `change overview` section of the issue description, it is your responsibility to update the `change overview` accordingly.
+   In these situations, particularly for Airways issues, if the changes you implemented affect the `change overview` section of the issue description, it is your responsibility to update the `change overview` accordingly, and for SAAS and Watco issues, if the changes you implemented affect the release documentation, it is your responsibility to update the release documentation accordingly.
 
 1. Add comments for consumption by the original comitter:
 
