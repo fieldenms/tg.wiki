@@ -740,7 +740,7 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
    _Note: If the pull request review implements changes during their review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the change overview._
 
-1. For SAAS (TG Fleet) and Watco (WAMS) - write release documentation based on the template in the respective `releases` directory, like unto a change overview, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.  The release documentation should be named following the pattern `incident #issue - short description`, for example `20604 #812 - Support for reset of Rotable readings.docx`, and committed into the `releases` directory.
+1. For SAAS (TG Fleet) and Watco (WAMS) - write release documentation based on the template in the respective `releases` directory, like unto a change overview, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.  The release documentation should be named following the pattern `incident #issue - short description.docx`, for example `20604 #812 - Support for reset of Rotable readings.docx`, and committed into the `releases` directory.
 
    _Note: If the pull request reviewer implements changes during the review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the release documentation._
 
