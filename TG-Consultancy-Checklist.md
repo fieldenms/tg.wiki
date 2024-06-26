@@ -742,11 +742,11 @@ Although some of the entries refer specifically to TTGAMS (TG Air), the document
 
 1. For SAAS (TG Fleet) and Watco (WAMS) - write release documentation based on the template in the respective `releases` directory, like unto a change overview, including screen captures of the functionality (where relevant) and some notes that will assist both the pull request reviewer and the end user in assessing the functionality.  The release documentation should be named following the pattern `incident #issue - short description`, for example `20604 #812 - Support for reset of Rotable readings.docx`, and committed into the `releases` directory.
 
-   > [!NOTE]
-   > If the pull request reviewer implements changes during the review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the release documentation.
+> [!NOTE]
+> If the pull request reviewer implements changes during the review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the release documentation.
 
-   > [!IMPORTANT]
-   > Remember to commit the release documentation and push it upwind before proceeding to create the pull request.
+> [!IMPORTANT]
+> Remember to commit the release documentation and push it upwind before proceeding to create the pull request.
 
 1. Create the pull request, carefully selecting the base branch (usually it will be `develop`, but perhaps not if your feature branch was created from some other branch).
    Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
