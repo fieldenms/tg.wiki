@@ -2,7 +2,26 @@
 
 This document contains guidelines for using [Guice](https://github.com/google/guice) in TG.
 
-## Singleton Scope
+## Guice Concepts
+
+This section outlines concepts and terminology used in Guice. It should be used as a reference for the rest of the document.
+
+- **Injector** - an instance of `com.google.inject.Injector`, the core abstraction in Guice, literally injects your dependencies.
+- **Module** - a subtype of `com.google.inject.Module`, serves as a means of configuring an injector, is composed of bindings.
+- **Binding** - an association between a key and a provider.
+- **Key** - describes a dependency, typically a Java class or an interface.
+- **Provider** - is bound to a key, provides a dependency described by that key, typically an instance of a class/interface.
+- **Explicit binding** - a binding that is explicitly declared in a module.
+  
+  ```java
+  class MyModule extends com.google.inject.AbstractModule {
+    void configure() {
+      bind(IDates.class).to(DefaultDates.class);
+    }
+  }
+  ```
+
+### Singleton Scope
 
 There are 2 ways of specifying the Singleton scope:
 1. Annotate the class with `@Singleton`.
