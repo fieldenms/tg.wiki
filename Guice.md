@@ -68,8 +68,8 @@ injector = new ApplicationInjectorFactory()
 When designing platform-level modules the following is recommended:
 1. Provide default implementations of those interfaces that are exposed to applications and specify them via ImplementedBy bindings.
 
-  * Providing a default implementation frees the module extender from the burden of configuring an explicit binding for it by themselves.
-  * Using an ImplementedBy binding, rather than an explicit binding, allows the module extender to freely bind their own implementation if they wish to override the default one. See `ref 1,2`.
+   * Providing a default implementation frees the module extender from the burden of configuring an explicit binding for it by themselves.
+   * Using an ImplementedBy binding, rather than an explicit binding, allows the module extender to freely bind their own implementation if they wish to override the default one. See `ref 1,2`.
 2. Use `requireBinding` for keys that are *required* to be bound by some other module (typically an application-level one) or by an implicit binding.
    This will instruct Guice to check that the specified key has been bound when creating an injector.
    This practice strengthens the modules and assists in detecting misconfigurations.
