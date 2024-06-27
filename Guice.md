@@ -36,16 +36,25 @@ These are referred below in the form of regular expression `ref n(,m)*`, where `
 
 ### Singleton Scope
 
-There are 2 ways of specifying the Singleton scope:
+There are 2 ways of specifying the [Singleton](https://github.com/google/guice/wiki/Scopes#singleton) scope:
 1. Annotate the class with `@Singleton`.
 2. Use the DSL: `bind(...).to(...).in(Scopes.SINGLETON)`
 
-Using the annotation is preferred as it lends itself better to evolvabililty of the annotated class.
-For example, if the class is changed in such a way that the singleton scope is no longer fitting,
-the author of the change is more likely to think about the scope if the annotation is present in
-that same class; otherwise, they would need to find all places where that class is used in the Guice
-DSL and adjust scopes there (typically there is only one such place, but still; also the DSL way is
-prone to be subject to copy-paste, which hinders evolvability).
+**`@Singleton` annotation is strongly preferred** for the following reasons:
+1. *Better evolvability*
+
+   If the class is modified in such a way that the singleton scope is no longer fitting,
+   the author of the change is more likely to think about the scope if the annotation is present in
+   that same class; otherwise, they would need to find all explicit bindings of that class and
+   adjust the respective scopes.
+2. *It avoids confusion if the class is bound in several modules with different scopes*
+
+   Imagine a scenario where a class is bound in modules `A` and `B`, with `Singleton` scope in the
+   former and no scope in the latter. What does this mean? Did the author of `B` simply forget to
+   specify the `Singleton` scope? Or was this a deliberate choice? Unless there is a comment that
+   explains it, confusion is guaranteed to take place.
+
+Also, the `@Singleton` scope can be overriden by specifying `NO_SCOPE` with an explicit binding ([see more](https://github.com/google/guice/wiki/Scopes#using-no_scope-in-tests)).
 
 ## Guice in TG
 
