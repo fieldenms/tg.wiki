@@ -6,6 +6,8 @@ This document contains guidelines for using [Guice](https://github.com/google/gu
 
 This section outlines concepts and terminology used in Guice. It should be used as a reference for the rest of the document.
 
+### Glossary
+
 - **Injector** - an instance of `com.google.inject.Injector`, the core abstraction in Guice, literally injects your dependencies.
 - **Module** - a subtype of `com.google.inject.Module`, serves as a means of configuring an injector, is composed of bindings.
 - **Binding** - an association between a key and a provider.
@@ -24,6 +26,13 @@ This section outlines concepts and terminology used in Guice. It should be used 
   these come in 2 forms:
   1. Any type with an `@Inject`-annotated constructor or a nullary (no-arg) constructor.
   2. A type specified in a `@ImplementedBy` annotation (aka **ImplementedBy binding**).
+
+### Reference Points
+
+These are referred below in the form of regular expression `ref n(,m)*`, where `n` and `m` are reference numbers.
+
+1. The same key cannot be *explicitly bound* twice in the same injector configuration, even if those bindings appear in different modules.
+2. Explicit bindings override implicit ones.
 
 ### Singleton Scope
 
