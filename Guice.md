@@ -4,7 +4,7 @@ This document contains guidelines for using [Guice](https://github.com/google/gu
 
 ## Guice Concepts
 
-This section outlines concepts and terminology used in Guice. It should be used as a reference for the rest of the document.
+This section outlines concepts and terminology related to Guice. It should be used as a reference for the rest of the document.
 
 ### Glossary
 
