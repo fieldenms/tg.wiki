@@ -20,6 +20,10 @@ This section outlines concepts and terminology used in Guice. It should be used 
     }
   }
   ```
+- [**Implicit binding**](https://github.com/google/guice/wiki/JustInTimeBindings) (aka **Just-in-time binding**) - a binding that is not declared in a module;
+  these come in 2 forms:
+  1. Any type with an `@Inject`-annotated constructor or a nullary (no-arg) constructor.
+  2. A type specified in a `@ImplementedBy` annotation (aka **ImplementedBy binding**).
 
 ### Singleton Scope
 
