@@ -76,13 +76,63 @@ injector = new ApplicationInjectorFactory()
 ### Platform-level Modules
 
 When designing platform-level modules the following is recommended:
-1. Provide default implementations of those interfaces that are exposed to applications and specify them via ImplementedBy bindings.
 
-   * Providing a default implementation frees the module extender from the burden of configuring an explicit binding for it by themselves.
-   * Using an ImplementedBy binding, rather than an explicit binding, allows the module extender to freely bind their own implementation if they wish to override the default one. See `ref 1,2`.
-2. Use `com.google.inject.AbstractModule#requireBinding` for keys that are *required* to be bound by some other module (typically an application-level one) or by an implicit binding.
-   This will instruct Guice to check that the specified key has been bound when creating an injector.
-   This practice strengthens the modules and assists in detecting misconfigurations.
+#### 1. Provide default implementations for interfaces that are exposed to applications
+
+Providing a default implementation frees the module extender from the burden of configuring an explicit binding for it by themselves.
+
+How to configure bindings for default implementation? 
+There are 2 cases:
+1. Using `@ImplementedBy`. This approach, as opposed to an explicit binding, allows the module extender to freely bind their own implementation if they wish to override the default one. See `ref 1,2`.
+2. The default implementation is not accessible to the interface (e.g., due to limited visibility access or residing in different Maven modules).
+
+   This case is a problematic one for Guice. There are several approaches to binding the default implementation:
+   1. Explicit binding. Suffers from `ref 1`, requires the use `Modules.override`, additional cognitive strain.
+   2. Module constructor parameter. Slightly better than 1 due to being immediately visible. Worse because of reduced ergonomics.
+      
+      ```java
+      class MyModule extends AbstractModule {
+        final Class<? extends Contract> contractImpl;
+
+        // accepts user-supplied implementation
+        MyModule(Class<? extends Contract> contractImpl) {
+          this.contractImpl = contractImpl;
+        }
+
+        // default implementation
+        MyModule() {
+          this(DefaultContractImpl.class);
+        }
+
+        void configure() {
+          bind(Contract.class).to(contractImpl);
+        }
+      }
+      ```
+   3. Module methods that can be overriden. Similar to 2, but less visible and increased cognitive strain.
+
+      ```java
+      class MyModule extends AbstractModule {
+        void configure() {
+          bindContract();
+        }
+
+        protected void bindContract() {
+          bind(Contract.class).to(DefaultContractImpl.class);
+        }
+      }
+      ```
+
+   Yet another approach is to embrace `Modules.override` for all modules, i.e., before creating an injector override modules sequentially on top of each other.
+   This is by far the most concise and ergonomic approach, but it makes debugging more difficult.
+
+#### 2. Use `requireBinding` for keys that are expected be bound
+
+`com.google.inject.AbstractModule#requireBinding` instructs Guice to check that the specified key has been bound when creating an injector.
+
+This practice strengthens the modules and assists in detecting misconfigurations.
+
+Note that a constraint imposed by `requireBinding` can be satisfied both by an explicit and an implicit binding.
 
 ### Overriding Module Bindings
 
