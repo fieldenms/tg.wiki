@@ -88,7 +88,7 @@ There are 2 cases:
 
    This case is a problematic one for Guice. There are several approaches to binding the default implementation:
    1. Explicit binding. Suffers from `ref 1`, requires the use `Modules.override`, additional cognitive strain.
-   2. Module constructor parameter. Slightly better than 1 due to being immediately visible. Worse because of reduced ergonomics.
+   2. Module constructor parameter. Slightly better than 1 due to being immediately visible. Worse because of reduced ergonomics. Also, expect combinatorial explosion of constructors as the number of such bindings increases.
       
       ```java
       class MyModule extends AbstractModule {
