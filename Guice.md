@@ -26,6 +26,7 @@ This section outlines concepts and terminology related to Guice. It should be us
   these come in 2 forms:
   1. Any type with an `@Inject`-annotated constructor or a nullary (no-arg) constructor.
   2. A type specified in a `@ImplementedBy` annotation (aka **ImplementedBy binding**).
+- [**Provider**](https://github.com/google/guice/wiki/InjectingProviders) - a computation that produces a value as if it was created by Guice.
 
 ### Reference Points
 
