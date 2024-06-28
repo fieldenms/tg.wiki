@@ -84,7 +84,7 @@ Providing a default implementation frees the module extender from the burden of 
 How to configure bindings for default implementations? 
 There are 2 cases:
 1. Using `@ImplementedBy`. This approach, as opposed to an explicit binding, allows the module extender to freely bind their own implementation if they wish to override the default one. See `ref 1,2`.
-2. The default implementation is not accessible to the interface (e.g., due to limited visibility access or residing in different Maven modules).
+2. The default implementation is not accessible to the interface (e.g., due to limited visibility access or residing in different Maven modules), eliminating the possibility of using `@ImplementedBy`.
 
    This case is a problematic one for Guice. There are several approaches to binding the default implementation:
    1. Explicit binding. Suffers from `ref 1`, requires the use `Modules.override`, additional cognitive strain.
