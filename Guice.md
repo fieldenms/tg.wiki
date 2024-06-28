@@ -101,7 +101,7 @@ var newModule = com.google.inject.util.Modules.override(mostSpecificModule)
 
 ### Module Design Best Practices
 
-#### Make modules customisable
+#### 1. Make modules customisable
 
 If a module contains dynamic behaviour that is responsible for bindings things, consider putting
 that code in a `protected` method and calling that method in `configure()`. This will allow
@@ -109,7 +109,7 @@ application-specific modules to have control over that behaviour.
 
 Example: binding companion objects by iterating over application domain entity types.
 
-#### Hide implementations
+#### 2. Hide implementations
 
 Consider the following project structure:
 
@@ -179,6 +179,47 @@ public interface IFinder {}
 // world.find.FinderImpl
 // doesn't need to be public!
 class FinderImpl implements IFinder {}
+```
+
+#### 3. Interceptors with dependencies
+
+Besides dependency injection, Guice also provides support for AOP in the form of method interceptors which can be bound in modules.
+
+In some scenarios an interceptor has dependencies which we would like Guice to inject. The way to do this, however, is not as straightforward as with ordinary injections
+since an interceptor instance needs to be created inside a module's `configure` method (i.e., before the Injector is created).
+So, to achieve injection of an interceptor, `Provider<T>` can be used, which represents a computation that provides a dependency specified by type variable `T`.
+A provider instance can be obtained inside a module's `configure` method via `getProvider(Class)`.
+
+Keep in mind that **you must not call the provider until the injector has been created**, otherwise it will lead to failure.
+
+Example:
+
+```java
+// MyInterceptor.java
+class MyInterceptor implements org.aopalliance.intercept.MethodInterceptor {
+
+  final Provider<Dependency> dependencyProvider;
+
+  MyInterceptor(Provider<Dependency> dependencyProvider) {
+    // must not call the provider here, as the injector hasn't been created yet
+    this.dependencyProvider = dependencyProvider;
+  }
+
+  public Object invoke(MethodInvocation invocation) {
+    // use the dependency
+    Dependency dependency = dependencyProvider.get();
+    // ...
+  }
+}
+
+// MyModule.java
+class MyModule extends AbstractModule {
+  void configure() {
+    bindInterceptor(Matchers.any(), 
+                   annotatedWith(MyAnnotation.class), 
+                   new MyInterceptor(getProvider(Dependency.class)));
+  }
+}
 ```
 
 ## Combining injected and non-injected parameters
