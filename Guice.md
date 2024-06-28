@@ -81,7 +81,7 @@ When designing platform-level modules the following is recommended:
 
 Providing a default implementation frees the module extender from the burden of configuring an explicit binding for it by themselves.
 
-How to configure bindings for default implementation? 
+How to configure bindings for default implementations? 
 There are 2 cases:
 1. Using `@ImplementedBy`. This approach, as opposed to an explicit binding, allows the module extender to freely bind their own implementation if they wish to override the default one. See `ref 1,2`.
 2. The default implementation is not accessible to the interface (e.g., due to limited visibility access or residing in different Maven modules).
