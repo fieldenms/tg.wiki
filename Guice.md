@@ -273,6 +273,29 @@ class MyModule extends AbstractModule {
 }
 ```
 
+## Use `Lazy` when a `Provider` needs to be memoised
+
+In cases where a dependency might be expensive to instaniate but can be reused, the result of the first `Provider.get()` can be memoised.
+The TG platform provides `ua.com.fielden.platform.utils.Lazy` for this purpose. In fact, this utility can be applied to any `Provider` or `Supplier`.
+
+Example:
+
+```java
+class A {
+  Lazy<B> b;
+
+  @Inject A (Provider<B> b) {
+    this.b = Lazy.lazyP(b);
+  }
+
+  // example usage of Lazy<B>
+  Object compute() {
+    B b = b.get();
+    // ...
+  }
+}
+```
+
 ## Combining injected and non-injected parameters
 
 In some cases a class has both injectable dependencies and ones that are known only at the call site.
