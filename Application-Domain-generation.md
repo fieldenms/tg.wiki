@@ -22,6 +22,10 @@ To enable the new processor make sure to include it in your `pom.xml`:
             <!-- to enable output of annotation processors -->
             <showWarnings>true</showWarnings>
             <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
+            <compilerArgs>
+                <!-- Options for annotation processors -->
+                <!-- <arg>-AappDomainPkg=fielden.config</arg> -->
+            </compilerArgs>
             <annotationProcessorPaths>
                 <annotationProcessorPath>
                     <groupId>fielden</groupId>
