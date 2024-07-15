@@ -2,6 +2,9 @@
 
 This documents outlines guidelines for using Maven.
 
+1. [Dependencies](#dependencies)
+2. [TG releases and Versions Plugin](#tg-releases-and-versions-plugin)
+
 ## Dependencies
 
 ### Test scope is not transitive!
@@ -80,3 +83,6 @@ References:
 * [POM Reference: Dependencies](https://maven.apache.org/pom.html#dependencies)
 * [Dependency scopes](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope) - see the matrix of scopes.
 
+## TG releases and Versions Plugin
+
+TODO work in progres...
