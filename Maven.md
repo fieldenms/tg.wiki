@@ -85,7 +85,7 @@ References:
 
 ## TG Releases and Versions Plugin
 
-Releasing of TG following a gitflow workflow with minor deviation from the naming conventions for branches. However, instead of utilising the git's `gitflow` extension library and Maven's `release` plugin, there is bash script `tg-release.sh`. This script uses Maven's `versions` plugin for updating module versions and implements the release steps according to the gitflow workflow.
+Releasing of TG following a gitflow workflow with minor deviation from the naming conventions for branches. However, instead of utilising the git's [`gitflow`](https://github.com/nvie/gitflow) extension library and Maven's `release` plugin, there is bash script `tg-release.sh`. This script uses Maven's [`versions`](https://www.mojohaus.org/versions/versions-maven-plugin/index.html) plugin for updating module versions and implements the release steps according to the gitflow workflow.
 
 The script requires 4 parameters:
 1. A release version. For example, `1.4.6`.
