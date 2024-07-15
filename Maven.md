@@ -3,7 +3,7 @@
 This documents outlines guidelines for using Maven.
 
 1. [Dependencies](#dependencies)
-2. [TG releases and Versions Plugin](#tg-releases-and-versions-plugin)
+2. [TG Releases and Versions Plugin](#tg-releases-and-versions-plugin)
 
 ## Dependencies
 
@@ -83,6 +83,20 @@ References:
 * [POM Reference: Dependencies](https://maven.apache.org/pom.html#dependencies)
 * [Dependency scopes](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope) - see the matrix of scopes.
 
-## TG releases and Versions Plugin
+## TG Releases and Versions Plugin
 
-TODO work in progres...
+Releasing of TG following a gitflow workflow with minor deviation from the naming conventions for branches. However, instead of utilising the git's `gitflow` extension library and Maven's `release` plugin, there is bash script `tg-release.sh`. This script uses Maven's `versions` plugin for updating module versions and implements the release steps according to the gitflow workflow.
+
+The script requires 4 parameters:
+1. A release version. For example, `1.4.6`.
+2. The next development version. For example, `1.5.0-SNAPSHOT`.
+3. A value for parameter `databaseUri.prefix`. For example, `//localhost:5432/ci_`.
+4. A value for parameter `fork.count`. For example, `4`.
+
+Here is an example of how release `1.4.6` was performed.
+
+```bash
+./tg-release.sh '1.4.6' '1.5.0-SNAPSHOT' '//localhost:5432/ci_' 4
+```
+
+**Note:** In order to perform TG releases, the user should have the `git push` rights for branches `develop` and `master`.
