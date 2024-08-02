@@ -27,6 +27,7 @@ Cache parameters:
    Specifies that each entry should be automatically removed from the cache once a fixed duration
    has elapsed after the entry's creation, or the most recent replacement of its value.
 
+Glossary:
 * **Duration specifier** - a non-negative decimal followed by a *unit character*.
 * **Unit character** - one of:
   * `s` - seconds;
