@@ -17,15 +17,15 @@ This category of parameters controls various aspects of dynamic property access,
 * `dynamicPropertyAccess.tempTypeCache` - configures the temporary type cache (see cache parameters below)
 
 Cache parameters:
-  * `concurrEncyLevel` - a non-negative decimal;
-  * `maxSize` - a non-negative decimal;
-  * `expireAfterAccess` - a *duration specifier*;
-    Specifies that each entry should be automatically removed from the cache once a fixed duration
-    has elapsed after the entry's creation, the most recent replacement of its value, or its last
-    access.
-  * `expireAfterWrite` - a *duration specifier*;
-    Specifies that each entry should be automatically removed from the cache once a fixed duration
-    has elapsed after the entry's creation, or the most recent replacement of its value.
+* `concurrEncyLevel` - a non-negative decimal;
+* `maxSize` - a non-negative decimal;
+* `expireAfterAccess` - a *duration specifier*;
+   Specifies that each entry should be automatically removed from the cache once a fixed duration
+   has elapsed after the entry's creation, the most recent replacement of its value, or its last
+   access.
+* `expireAfterWrite` - a *duration specifier*;
+   Specifies that each entry should be automatically removed from the cache once a fixed duration
+   has elapsed after the entry's creation, or the most recent replacement of its value.
 
 * **Duration specifier** - a non-negative decimal followed by a *unit character*.
 * **Unit character** - one of:
