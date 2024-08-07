@@ -14,4 +14,9 @@ Entity type enhancements can be categorised into 2 groups:
    * Instrumented entity types
    * Proxied entity types
 
+Structure of an entity type is defined to consist of the following:
+* Entity nature
+* Properties
+* Type-level annotations that affect entity nature or its properties (e.g., `@KeyType` determines the type of property `key`).
+
 This categorisation is especially useful in application to computations that operate on the structure of an entity type and use caching: non-structurally enhanced entity types can be treated as their base types.
