@@ -10,7 +10,7 @@ Entity type enhancements can be categorised into 2 groups:
 1. _Structural enhancement_ - the structure of an enhanced type differs from that of its base type. E.g., new properties are added.
    * Criteria entity types
    * Entity types with custom calculated properties
-2. _Non-structural enhancemen_t - the opposite of structural enhancements.
+2. _Non-structural enhancement_ - the opposite of structural enhancements.
    * Instrumented entity types
    * Proxied entity types
 
