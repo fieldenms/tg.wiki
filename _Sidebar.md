@@ -20,6 +20,7 @@
   * [TG Development Checklist](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Checklist)
   * [Entity Properties](https://github.com/fieldenms/tg/wiki/Entity-Properties)
     * [Property definitions](https://github.com/fieldenms/tg/wiki/Property-definitions)
+  * [Entity Type Enhancement](https://github.com/fieldenms/tg/wiki/Entity-Type-Enhancement)
   * [EQL](https://github.com/fieldenms/tg/wiki/EQL)
       * [EQL Internals](https://github.com/fieldenms/tg/wiki/EQL-Internals)
       * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-insights)
