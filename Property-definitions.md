@@ -1,6 +1,6 @@
 # Property definitions
 
-In TG, properties are fundamental atoms that form entities.
+Properties are fundamental constituent parts of entities.
 Similar to attributes in conceptual modeling, properties describe
 characteristics of entity types and their relationships to other entity types.
 And similar to columns in a database schema, properties can be decorated with
