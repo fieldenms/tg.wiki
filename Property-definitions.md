@@ -27,9 +27,6 @@ All properties are classified according to the following **essential** criteria:
   * *Collectional* - represent a collection of values.
   * *Primitive* - types with a single component (e.g., `String`).
   * *Component* - product types with one or more distinct attributes.
-    For example, type `Money` might have 2 attributes:
-    * `amount : BigDecimal` 
-    * `currency : Currency`
   * Special types. 
 
 Additionally, a property may admit a combination of the following characteristics:
@@ -63,7 +60,12 @@ The following property types are supported by the platform:
 3. Primitive
    * Standard Java: `[Long, Integer, BigDecimal, Date, String, boolean, Class, Currency, byte[]]`.
    * Platform: `[Colour, Hyperlink]`.
+
 4. Component: `[Money]`.
+    Type `Money` might have 2 attributes:
+    * `amount : BigDecimal` 
+    * `currency : Currency`
+
 5. Special types:
    * `DynamicEntityKey` – a special type to represent composite `key` with one or more key members.
    * `NoKey` – a special type to represent property `key` for action-entities that do have any practical use for a key.
