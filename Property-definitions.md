@@ -10,7 +10,7 @@ In Java terms -- a property is any field declared by an entity type and
 annotated with `@IsProperty`. Similarly, the integrity constraints are also
 described using annotations.
 
-## Classification
+## Categorisation
 
 All properties are classified according to the following **essential** criteria:
 1. *Nature*
@@ -26,10 +26,11 @@ All properties are classified according to the following **essential** criteria:
   * *Entity* - entity types.
   * *Collectional* - represent a collection of values.
   * *Primitive* - types with a single component (e.g., `String`).
-  * *Composite* - types with multiple components.
-    For example, type `Money` might have 2 components:
+  * *Component* - product types with one or more distinct attributes.
+    For example, type `Money` might have 2 attributes:
     * `amount : BigDecimal` 
     * `currency : Currency`
+  * Special types. 
 
 Additionally, a property may admit a combination of the following characteristics:
 1. *Requiredness*
@@ -47,21 +48,25 @@ Additionally, a property may admit a combination of the following characteristic
    The first value that a property is persisted with remains unchanged for the whole lifetime of an entity.
 5. ...
 
-## Property types
+## Types
 
 The following property types are supported by the platform:
-1. Primitive
-   * Standard Java: `[Long, Integer, BigDecimal, Date, String, boolean, Class, Currency, byte[]]`.
-   * Platform: `[Colour, Hyperlink]`.
-2. Composite: `[Money]`.
-3. Domain Entity: any registered domain entity (at the time of writing, this means an entity,
-   registered in an application specific class `ApplicationDomain`).
-4. Value Entity: Union Entity, `PropertyDescriptor`.
-5. Collectional types: any type assignable to `java.util.Collection` and parameterised with a type
+1. Entity:
+   * Domain Entity: any registered domain entity (at the time of writing, this means an entity,
+   registered in the application-specific class `ApplicationDomain`).
+   * Value Entity: Union Entity, `PropertyDescriptor`.
+
+2. Collectional: any type assignable to `java.util.Collection` and parameterised with a type
    listed in items 1-3 (boxing of primitive types applies). 
    Additionally, any type assignable to `Map`.
-6. `DynamicEntityKey` which is applicable only to property `key`.
-7. `NoKey` which is applicable only to property `key`.
+
+3. Primitive
+   * Standard Java: `[Long, Integer, BigDecimal, Date, String, boolean, Class, Currency, byte[]]`.
+   * Platform: `[Colour, Hyperlink]`.
+4. Component: `[Money]`.
+5. Special types:
+   * `DynamicEntityKey` – a special type to represent composite `key` with one or more key members.
+   * `NoKey` – a special type to represent property `key` for action-entities that do have any practical use for a key.
 
 ### Collectional properties
 
