@@ -13,7 +13,7 @@ In Java terms, a property is a field declared as part of an entity (descendant o
 
 All properties are classified according to the following **essential** criteria:
 1. *Nature*
-  * *Persistent* - backed by a data storage, which they can be saved to and retrieved from.
+  * *Persistent* - backed by a data storage, where property values can be saved to and retrieved from.
   * *Transient* - not backed by a data storage.
 
     Typically used in synthetic and action entities, but also applicable to persistent entities.
