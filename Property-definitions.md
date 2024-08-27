@@ -1,51 +1,35 @@
 # Property definitions
 
-Properties are fundamental constituent parts of entities.
-Similar to attributes in conceptual modeling, properties describe
-characteristics of entity types and their relationships to other entity types.
-And similar to columns in a database schema, properties can be decorated with
-meta-data that describes their integrity constraints.
+### Abstract
 
-In Java terms -- a property is any field declared by an entity type and
-annotated with `@IsProperty`. Similarly, the integrity constraints are also
-described using annotations.
+The central concept in TG is "entity", which consists of "properties". This article discusses structural aspects of property definitions with the main emphasis on deriving the metadata, used for database interactions.
 
-## Categorisation
+Properties are fundamental constituent parts of entities that define their structure and define the relationships between entities.
+Properties carry the type information and the integrity constraints. Please refer to [Entities and their validation](https://github.com/fieldenms/tg/wiki/Entities-and-their-validation) for more details about integrity constraints.
+
+In Java terms, a property is a field declared as part of an entity (descendant of `AbstractEntity`) that is annotated with `@IsProperty`, which has a getter and a setter (explicit or implicit).
+
+## Categorisation of properties
 
 All properties are classified according to the following **essential** criteria:
 1. *Nature*
   * *Persistent* - backed by a data storage, which they can be saved to and retrieved from.
   * *Transient* - not backed by a data storage.
 
-    Typically used in synthetic and action entities but also applicable to persisent entities.
-    Transient properties are further classified into:
-    * *Calculated* - read-only value is derived by computing the associated expression.
-    * *Crit-only* - used to provide additional search criteria, hence application is limited to EQL expressions.
-    * *Plain* - all other transient properties.
+    Typically used in synthetic and action entities, but also applicable to persistent entities.
+    Transient properties are further categorised into:
+    * *Calculated* - usually read-only values, derived by computing the associated EQL expression.
+    * *CritOnly* - used to provide additional search criteria, hence application is limited to Synthetic Entities.
+    * *Plain* - all other transient properties, which can be used for intermediate state with all the benefits properties provide (e.g., integrity constraints).
+
 2. *Type*
   * *Entity* - entity types.
   * *Collectional* - represent a collection of values.
-  * *Primitive* - types with a single component (e.g., `String`).
-  * *Component* - product types with one or more distinct attributes.
-  * Special types. 
+  * *Primitive* - types with a single component (e.g., `String`, `Integer`).
+  * *Component* - product types with one or more distinct attributes, where identity is defined by values of those attributes (e.g. `Money`, `Kilometer`, `Tonn`).
+  * Special – a set of special types that do not fall into any of the above categories, introduced mainly as an implementation convenience, but also convey modelling aspects (see below for more details).
 
-Additionally, a property may admit a combination of the following characteristics:
-1. *Requiredness*
-
-   Property must be assigned a value. After assignment, the value cannot be removed, only replaced.
-2. *KeyMembership*
-
-   Property constitutes a part of its entity's key.
-   Implies *Requiredness*.
-3. *OptionalKeyMembership* 
-
-   Requires *KeyMembership*, excludes *Requiredness*.
-4. *Finality* 
-
-   The first value that a property is persisted with remains unchanged for the whole lifetime of an entity.
-5. ...
-
-## Types
+## More about Types
 
 The following property types are supported by the platform:
 1. Entity:
@@ -62,6 +46,7 @@ The following property types are supported by the platform:
    * Platform: `[Colour, Hyperlink]`.
 
 4. Component: `[Money]`.
+
     Type `Money` might have 2 attributes:
     * `amount : BigDecimal` 
     * `currency : Currency`
@@ -106,7 +91,7 @@ in order to benefit from method chaining. This can be achieved by ending a sette
 
 All setter methods must be annotated with `@Observable` in order to enable interception.
 
-In most cases a setter method should update its property's value in a straight-forward
+In most cases a setter method should update its property's value in a straightforward
 manner -- by means of assignment. However, for collectional properties (which are `final`)
 it is required to first clear the collection and then add all elements of the argument.
 
@@ -118,3 +103,24 @@ public Vehicle setParts(final List<Part> parts) {
     return this;
 }
 ```
+
+## Other property attributes
+
+Additionally, a property may admit a combination of the following characteristics:
+1. *Requiredness*
+
+   Property must be assigned a value. After assignment, the value cannot be removed, only replaced.
+2. *KeyMembership*
+
+   Property constitutes a part of its entity's key.
+   Implies *Requiredness*.
+
+3. *OptionalKeyMembership* 
+
+   Requires *KeyMembership*, excludes *Requiredness*.
+
+4. *Finality* 
+
+   The first value that a property is persisted with remains unchanged for the whole lifetime of an entity.
+5. ...
+
