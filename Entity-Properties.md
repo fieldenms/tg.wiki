@@ -5,7 +5,7 @@
 ### Composite Key
 
 Composite key -- property `key` with type `DynamicEntityKey`. 
-Its nature is that of a calculated property. Its value is a concatenation of values of all key member properties.
+Its nature is that of a calculated property. Its string representation is a concatenation of values for all key member properties, separated by the specified separator (` ` by default).
 
 ## One-to-one Association Properties
 
