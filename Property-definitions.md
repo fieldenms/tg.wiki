@@ -31,31 +31,52 @@ All properties are classified according to the following **essential** criteria:
 
 ## More about Types
 
-The following property types are supported by the platform:
-1. Entity:
-   * Domain Entity: any registered domain entity (at the time of writing, this means an entity,
-   registered in the application-specific class `ApplicationDomain`).
-   * Value Entity: Union Entity, `PropertyDescriptor`.
+The following property types are supported by the platform.
 
-2. Collectional: any type assignable to `java.util.Collection` and parameterised with a type
-   listed in items 1-3 (boxing of primitive types applies). 
-   Additionally, any type assignable to `Map`.
+### Entity
+Technically speaking, any class that extends `AbstractEntity` is an entity type.
 
-3. Primitive
-   * Standard Java: `[Long, Integer, BigDecimal, Date, String, boolean, Class, Currency, byte[]]`.
-   * Platform: `[Colour, Hyperlink]`.
+However, there are different intentions of creating entity types, which lead to further categorisation.
 
-4. Component: `[Money]`.
+1. Domain Entities: entities that represent a domain concept such as a vehicle, person, etc.
 
-    Type `Money` might have 2 attributes:
+   Such entities can be persistent or synthetic and their instances can exist in their own right. Action entities are also domain entities, but they cannot be property types.
+   
+   Persistent and synthetic entities are [product types](https://en.wikipedia.org/wiki/Product_type), and represent a domain concept or association between domain concepts.
+        
+2. Value Entity: entities that exist strictly to be used as property types for properties of a domain entity.
+  
+   The two main representatives are: Union Entity and `PropertyDescriptor`.
+   
+   Union entities model [sum types or tagged union](https://en.wikipedia.org/wiki/Tagged_union). Their purpose is to hold a value that could take on several different, but fixed, persistent entity types. Only one of the entity types can be in use at any one time, and an _active_ property explicitly indicates, which entity type is in use. All union entities should extend `AbstractUnionEntity`.
+
+
+### Collectional
+Any type assignable to `java.util.Collection` and parameterised with a type listed in items 1-3 (boxing of primitive types applies). 
+
+Additionally, any type assignable to `Map`.
+
+### Primitive
+
+Types that represent what is considered to be an atomic value.
+
+* Standard Java: `Long`, `Integer`, `BigDecimal`, `Date`, `String`, `boolean`, `Class`, `Currency`, `byte[]`.
+* Platform: `Colour`, `Hyperlink`.
+
+### Component
+
+Types for representing values that have internal structure, but are not entities.
+
+For example, type `Money` might have 2 attributes:
     * `amount : BigDecimal` 
     * `currency : Currency`
 
-5. Special types:
-   * `DynamicEntityKey` – a special type to represent composite `key` with one or more key members.
-   * `NoKey` – a special type to represent property `key` for action-entities that do have any practical use for a key.
+### Special types
+The are helper types. And there are currently only 2:
+1. `DynamicEntityKey` – a special type to represent composite `key` with one or more key members.
+2. `NoKey` – a special type to represent property `key` for action-entities that do have any practical use for a key.
 
-### Collectional properties
+## Collectional properties
 
 Apart from the set of supported collection element types, the following rules apply
 to definitions of collectional properties:
