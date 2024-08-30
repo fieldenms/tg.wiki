@@ -44,7 +44,7 @@ However, there are different intentions of creating entity types, which lead to 
    
    Persistent and synthetic entities are [product types](https://en.wikipedia.org/wiki/Product_type), and represent a domain concept or association between domain concepts.
         
-2. Value Entity: entities that exist strictly to be used as property types for properties of a domain entity.
+2. Value Entities: entities that exist strictly to be used as property types for properties of a domain entity.
   
    The two main representatives are: Union Entity and `PropertyDescriptor`.
    
