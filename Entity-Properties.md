@@ -15,7 +15,7 @@ Property `P` declared by entity `E` represents a one-to-one association if:
 
 Example:
 
-```
+```java
 @KeyType(String.class)
 class Vehicle extends AbstractPersistentEntity<String> {
   // one-to-one association
