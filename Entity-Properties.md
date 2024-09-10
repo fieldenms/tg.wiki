@@ -16,19 +16,26 @@ Property `P` declared by entity `E` represents a one-to-one association if:
 Example:
 
 ```
+@KeyType(String.class)
 class Vehicle extends AbstractPersistentEntity<String> {
   // one-to-one association
   @IsProperty VehicleDetails details;
 }
 
-class VehicleDetails extends AbstractPersistentEntity<Vehicle> {
-  @IsProperty Vehicle key;
-}
+@KeyType(Vehicle.class)
+class VehicleDetails extends AbstractPersistentEntity<Vehicle> {}
 ```
 
-Such properties are implicitly calculated. 
-In the example above, the value of `Vehicle.details` for any given `Vehicle` `v` will be calculated
-to find the `VehicleDetails` associated with `v`, if such an association indeed exists.
+Here, property `Vehicle.details` is implicitly calculated. 
+The value of `Vehicle.details` for any given `Vehicle` `v` will be calculated
+to find the `VehicleDetails` associated with `v`, if such an association indeed exists
+(thus, `Vehicle.details` is also nullable).
+
+Specifically, the EQL expression for `Vehicle.details` will be the following:
+
+```java
+select(VehicleDetails.class).where().prop("key").eq().extProp("id").model()
+```
 
 ## See also
 
