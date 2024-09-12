@@ -81,7 +81,7 @@ A synthetic entity can be one of the following kinds:
    Such entities will greatly benefit from a convenient yielding syntax in EQL - `yieldAll()`, which is equivalent to yielding all properties (both declared and inherited) explicitly.
 2. One-to-one association (i.e., having a key typed with a persistent entity).
    A synthetic entity of this kind is associated with a particular persistent entity, similar to those that are based on a persistent type.
-   They differ, however, in that they don't inherit properties of the persistent entity (because there is no subtyping relationship).
+   They differ, however, in that one-to-one synthetic entities don't inherit properties of the persistent entity (because there is no subtyping relationship).
 3. Otherwise, it serves a basic purpose of data aggregation.
    A synthetic entity of this kind is useful when data needs to be pulled from several sources, and there is no single persistent entity type that is associated with the synthetic entity.
 
