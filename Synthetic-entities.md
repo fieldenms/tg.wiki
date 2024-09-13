@@ -68,6 +68,9 @@ It can be defined in 2 ways:
    }
    ```
 
+A synthetic entity's model is not meant to be used directly by the developer.
+Rather, it gets processed by the EQL engine when a synthetic entity is used as a query source.
+
 ### Kinds of synthetic entities
 
 A synthetic entity can be one of the following kinds:
