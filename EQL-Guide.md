@@ -3,7 +3,7 @@
 A source subquery is a query that is used as a source of another query.
 
 Example:
-```
+```java
 select(
   // source subquery 1
   select(InventoryItem.class).yield().prop("price").as("cost").modelAsEntity(ReTransaction.class),
@@ -23,7 +23,7 @@ A query that contains source subqueries is subject to the following constraints:
   The following examples demonstrate invalid queries:
 
   1. Different numbers of yields.
-     ```
+     ```java
      select(
        // 2 yields
        select(InventoryItem.class)
@@ -38,7 +38,7 @@ A query that contains source subqueries is subject to the following constraints:
      ```
 
   2. Different sets of yield aliases.
-     ```
+     ```java
      select(
        // { "cost", "id" }
        select(InventoryItem.class)
