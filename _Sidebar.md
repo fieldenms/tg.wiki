@@ -23,6 +23,7 @@
     * [Property definitions](https://github.com/fieldenms/tg/wiki/Property-definitions)
   * [Entity Type Enhancement](https://github.com/fieldenms/tg/wiki/Entity-Type-Enhancement)
   * [EQL](https://github.com/fieldenms/tg/wiki/EQL)
+      * [EQL Guide](https://github.com/fieldenms/tg/wiki/EQL-Guide)
       * [EQL Internals](https://github.com/fieldenms/tg/wiki/EQL-Internals)
       * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-insights)
       * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
