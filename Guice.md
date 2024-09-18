@@ -9,7 +9,7 @@ This section outlines concepts and terminology related to Guice. It should be us
 ### Glossary
 
 - **Injector** - an instance of `com.google.inject.Injector`, the core abstraction in Guice, literally injects your dependencies.
-- **Module** - a subtype of `com.google.inject.Module`, serves as a means of configuring an injector, is composed of bindings.
+- **Module** - an instance of `com.google.inject.Module`, serves as a means of configuring an injector, is composed of bindings.
 - **Binding** - an association between a key and a provider.
 - **Key** - describes a dependency, typically a Java class or an interface.
 - **Provider** - is bound to a key, provides a dependency described by that key, typically an instance of a class/interface.
