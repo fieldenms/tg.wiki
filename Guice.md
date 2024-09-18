@@ -29,7 +29,7 @@ This section outlines concepts and terminology related to Guice. It should be us
 
 ### Reference Points
 
-These are referred below in the form of regular expression `ref n(,m)*`, where `n` and `m` are reference numbers.
+These are referred below in the form of regular expression `ref \d(,\d)*`, where digits are reference numbers.
 
 1. The same key cannot be *explicitly bound* twice in the same injector configuration, even if those bindings appear in different modules.
 2. Explicit bindings override implicit ones.
