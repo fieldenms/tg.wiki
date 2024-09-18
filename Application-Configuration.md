@@ -8,6 +8,11 @@ which is then specified as the first argument on the command line to the Java ap
 
 This section describes parameters that can be specified in a .properties file to configure TG applications.
 
+### Email
+
+* `email.smtp` - address of the mail server where emails will be sent (e.g., for password reset).
+  * A string matching pattern `HOST(:PORT)?`; the default port is `25`.
+
 ### Dynamic property access 
 
 This category of parameters controls various aspects of dynamic property access, which affects performance.
