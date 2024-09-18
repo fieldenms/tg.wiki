@@ -12,7 +12,7 @@ This section outlines concepts and terminology related to Guice. It should be us
 - **Module** - an instance of `com.google.inject.Module`, serves as a means of configuring an injector, is composed of bindings.
 - **Binding** - an association between a key and a provider.
 - **Key** - describes a dependency, typically a Java class or an interface.
-- **Provider** - is bound to a key, provides a dependency described by that key, typically an instance of a class/interface.
+- **Provider** - is bound to a key, provides a dependency described by that key, typically an instance of a class/interface, but can also represent a [computation](https://github.com/google/guice/wiki/InjectingProviders).
 - **Explicit binding** - a binding that is explicitly declared in a module.
   
   ```java
@@ -26,7 +26,6 @@ This section outlines concepts and terminology related to Guice. It should be us
   these come in 2 forms:
   1. Any type with an `@Inject`-annotated constructor or a nullary (no-arg) constructor.
   2. A type specified in a `@ImplementedBy` annotation (aka **ImplementedBy binding**).
-- [**Provider**](https://github.com/google/guice/wiki/InjectingProviders) - a computation that produces a value as if it was created by Guice.
 
 ### Reference Points
 
