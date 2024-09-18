@@ -86,7 +86,7 @@ There are 2 cases:
 2. The default implementation is not accessible to the interface (e.g., due to limited visibility access or residing in different Maven modules), eliminating the possibility of using `@ImplementedBy`.
 
    This case is a problematic one for Guice. There are several approaches to binding the default implementation:
-   1. Explicit binding. Suffers from `ref 1`, requires the use `Modules.override`, additional cognitive strain.
+   1. Explicit binding. Suffers from `ref 1`, requires the use of `Modules.override`, additional cognitive strain.
    2. Module constructor parameter. Slightly better than 1 due to being immediately visible. Worse because of reduced ergonomics. Also, expect combinatorial explosion of constructors as the number of such bindings increases.
       
       ```java
@@ -125,7 +125,7 @@ There are 2 cases:
    Yet another approach is to embrace `Modules.override` for all modules, i.e., before creating an injector override modules sequentially on top of each other.
    This is by far the most concise and ergonomic approach, but it makes debugging more difficult.
 
-#### 2. Use `requireBinding` for keys that are expected be bound
+#### 2. Use `requireBinding` for keys that are expected to be bound
 
 `com.google.inject.AbstractModule#requireBinding` instructs Guice to check that the specified key has been bound when creating an injector.
 
@@ -233,7 +233,7 @@ class FinderImpl implements IFinder {}
 
 #### 3. Interceptors with dependencies
 
-Besides dependency injection, Guice also provides support for AOP in the form of method interceptors which can be bound in modules.
+Beside dependency injection, Guice also provides support for AOP in the form of method interceptors which can be bound in modules.
 
 In some scenarios an interceptor has dependencies which we would like Guice to inject. The way to do this, however, is not as straightforward as with ordinary injections
 since an interceptor instance needs to be created inside a module's `configure` method (i.e., before the Injector is created).
@@ -310,10 +310,10 @@ public class DeleteOperation {
 }
 ```
 
-In such cases we can user neither `new` nor ask Guice to construct the object, we need to combine both.
+In such cases we can use neither `new` nor ask Guice to construct the object, we need to combine both.
 [Assisted Inject](https://github.com/google/guice/wiki/AssistedInject) attempts to solve this problem
-through the usage of factories. Essentially, for each class that needs a combination of both
-injectable and call site dependencies, there is a factory class that:
+with *factories*. Essentially, for each class that needs a combination of both injectable and call site 
+dependencies, there should be a factory class that:
 1. Contains state composed only of injectable dependencies.
 2. Declares a method that accepts call site dependencies and constructs the required object by
    combining both kinds of dependencies.
