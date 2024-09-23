@@ -74,7 +74,15 @@ injector = new ApplicationInjectorFactory()
 
 ### Platform-level Modules
 
-When designing platform-level modules the following is recommended:
+The platform provides a base Guice module - `ua.com.fielden.platform.entity.ioc.AbstractPlatformIocModule` - which should be extended by all platform-level modules.
+
+All platform-level modules should be named according to the current convention - suffixed with `IocModule` (e.g., `AuthorisationIocModule`).
+
+When choosing a location for a platform-level module, consider the following:
+1. If the module enables encapsulation by having public visibility while implementation classes used in the module are package-private, then the module should be left as is (in the same package as implementation classes).
+2. Otherwise, the module should be placed in the `ua.com.fielden.platform.entity.ioc` package. This will facilitate locality, making all IoC modules immediately visible to platform developers.
+
+General recommendations for design of platform-level modules are outlined below.
 
 #### 1. Provide default implementations for interfaces that are exposed to applications
 
