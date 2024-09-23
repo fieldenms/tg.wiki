@@ -133,25 +133,7 @@ This practice strengthens the modules and assists in detecting misconfigurations
 
 Note that a constraint imposed by `requireBinding` can be satisfied both by an explicit and an implicit binding.
 
-### Overriding Module Bindings
-
-Overriding a binding from any module in the hierarchy can be achieved as follows:
-
-```java
-var mostSpecificModule = ...;
-var newModule = com.google.inject.util.Modules.override(mostSpecificModule)
-  .with(new AbstractModule() {
-    @Override
-    protected void configure() {
-        // overrides go here
-    }
-});
-// from here onwards use newModule
-```
-
-### Module Design Best Practices
-
-#### 1. Make modules customisable
+#### 3. Make modules customisable
 
 If a module contains dynamic behaviour that is responsible for bindings things, consider putting
 that code in a `protected` method and calling that method in `configure()`. This will allow
@@ -159,7 +141,7 @@ application-specific modules to have control over that behaviour.
 
 Example: binding companion objects by iterating over application domain entity types.
 
-#### 2. Hide implementations
+#### 4. Hide implementations
 
 Consider the following project structure:
 
@@ -231,7 +213,33 @@ public interface IFinder {}
 class FinderImpl implements IFinder {}
 ```
 
-#### 3. Interceptors with dependencies
+
+#### 5. Use `Lazy` when a `Provider` needs to be memoised
+
+In cases where a dependency might be expensive to instaniate but can be reused, the result of the first `Provider.get()` can be memoised.
+The TG platform provides `ua.com.fielden.platform.utils.Lazy` for this purpose. In fact, this utility can be applied to any `Provider` or `Supplier`.
+
+Example:
+
+```java
+class A {
+  Lazy<B> b;
+
+  @Inject A (Provider<B> b) {
+    this.b = Lazy.lazyP(b);
+  }
+
+  // example usage of Lazy<B>
+  Object compute() {
+    B b = b.get();
+    // ...
+  }
+}
+```
+
+## Guice "how-to"s
+
+### Interceptors with dependencies
 
 Beside dependency injection, Guice also provides support for AOP in the form of method interceptors which can be bound in modules.
 
@@ -272,30 +280,23 @@ class MyModule extends AbstractModule {
 }
 ```
 
-## Use `Lazy` when a `Provider` needs to be memoised
+### Overriding Module Bindings
 
-In cases where a dependency might be expensive to instaniate but can be reused, the result of the first `Provider.get()` can be memoised.
-The TG platform provides `ua.com.fielden.platform.utils.Lazy` for this purpose. In fact, this utility can be applied to any `Provider` or `Supplier`.
-
-Example:
+Overriding a binding from any module in the hierarchy can be achieved as follows:
 
 ```java
-class A {
-  Lazy<B> b;
-
-  @Inject A (Provider<B> b) {
-    this.b = Lazy.lazyP(b);
-  }
-
-  // example usage of Lazy<B>
-  Object compute() {
-    B b = b.get();
-    // ...
-  }
-}
+var mostSpecificModule = ...;
+var newModule = com.google.inject.util.Modules.override(mostSpecificModule)
+  .with(new AbstractModule() {
+    @Override
+    protected void configure() {
+        // overrides go here
+    }
+});
+// from here onwards use newModule
 ```
 
-## Combining injected and non-injected parameters
+### Combining injected and non-injected parameters
 
 In some cases a class has both injectable dependencies and ones that are known only at the call site.
 
@@ -348,7 +349,7 @@ public class Controller {
 
 [Assisted Inject](https://github.com/google/guice/wiki/AssistedInject) explains how to bind factories.
 
-### Generic factory methods
+#### Generic factory methods
 
 There is a caveat with Assisted Inject: factories that have generic methods must be written out by
 hand because `FactoryModuleBuilder` doesn't support such cases.
