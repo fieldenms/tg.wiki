@@ -322,6 +322,6 @@ First, export the `.crt` certificate file from the certificate dialog, which app
 
 6. iOS: `Settings` -> `General` -> `Certificate Trust Settings` -> localhost -> enable full trust
 
-7. Android: `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Install from storage`
+7. Android: `Settings` -> `Security and Privacy` -> `More security settings` -> `Encryption & credentials` -> `Install a certificate` -> `CA certificate`
 
-8. Android (check): `Settings` -> `Adittional Settings` -> `Privacy` -> `Credential Storage` -> `Trusted Credentials` -> `User` -> localhost
+8. Android (check): `Settings` -> `Security and Privacy` -> `More security settings` -> `Encryption & credentials` -> `Trusted credentials` -> `User`
