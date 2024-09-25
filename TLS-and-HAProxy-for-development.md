@@ -316,12 +316,14 @@ First, export the `.crt` certificate file from the certificate dialog, which app
 
 `openssl x509 -inform PEM -outform DER -in CA.crt -out CA.der.crt`
 
-4. Place `CA.der.crt` to Android `/sdcard` location or download file in iOS
+4. Place `CA.der.crt` to some location on Android / iOs file system or download it
 
-5. iOS: `Settings` -> `General` -> `Profile` -> `localhost` -> install it
+5. iOS: `Files` -> tap on `CA.der.crt` and see `Profile Downloaded. Review the profile in the Settings app if you want to install it.`
 
-6. iOS: `Settings` -> `General` -> `Certificate Trust Settings` -> localhost -> enable full trust
+5a. iOS: `Settings` -> `General` -> `VPN & Device Management` -> `localhost` -> install it
 
-7. Android: `Settings` -> `Security and Privacy` -> `More security settings` -> `Encryption & credentials` -> `Install a certificate` -> `CA certificate`
+6. iOS: `Settings` -> `General` -> `About` -> `Certificate Trust Settings` -> `localhost` -> enable full trust
+
+7. Android: `Settings` -> `Security and Privacy` -> `More security settings` -> `Encryption & credentials` -> `Install a certificate` -> `CA certificate` -> choose in local file system
 
 8. Android (check): `Settings` -> `Security and Privacy` -> `More security settings` -> `Encryption & credentials` -> `Trusted credentials` -> `User`
