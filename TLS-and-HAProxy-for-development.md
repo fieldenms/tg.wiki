@@ -308,7 +308,7 @@ First, export the `.crt` certificate file from the certificate dialog, which app
 
 2. Generate `CA.crt` from certificate request with special options
 
-`openssl x509 -req -days 1024 -in localhost.csr -signkey localhost.key -extfile ./android_options.txt -out CA.crt`
+`openssl x509 -req -days 397 -in localhost.csr -signkey localhost.key -extfile ./android_options.txt -out CA.crt`
 
  where `android_options.txt` has only one line: `basicConstraints=CA:true`
 
