@@ -2,11 +2,6 @@
 
 A fetch model represents a graph that describes the shape of an entity to be fetched.
 
-Core abstractions for fetch models in the platform code are:
-* `ua.com.fielden.platform.entity.fetch.IFetchProvider` - application developer facing API, used for Web UI and entity companions.
-* `ua.com.fielden.platform.entity.query.fluent.fetch` - application developer facing API, used for EQL queries.
-* `ua.com.fielden.platform.entity.query.IRetrievalModel` - internal representation, used by the EQL engine.
-
 ## Fetch Categories
 
 An essential component of a fetch model is its category, which defines a set of properties that are implicitly included in a fetch model.
@@ -32,3 +27,10 @@ Description of each category follows, with the categories ordered by richness, a
   * non-retrievable properties are excluded;
   * calculated properties are excluded (unless they have a component type).
 * `ALL_INCL_CALC` (all, including calculated) - equivalent to `ALL` but also includes calculated properties.
+
+## API
+
+Core abstractions for fetch models in the platform code are:
+* `ua.com.fielden.platform.entity.fetch.IFetchProvider` - application developer facing API, used for Web UI and entity companions.
+* `ua.com.fielden.platform.entity.query.fluent.fetch` - application developer facing API, used for EQL queries.
+* `ua.com.fielden.platform.entity.query.IRetrievalModel` - internal representation, used by the EQL engine.
