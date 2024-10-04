@@ -13,13 +13,22 @@ It is recommended to use these utilities to abstract out these important aspects
 
 ## Why re-fetching is even important?
 
-Lets say producer context contains some entity inside. Imagine situation where this entity is not [yet] persisted. In this case re-fetching is not needed and subproperties of this entity [or the entity itself] can be used for constructing new entity backed by the producer. This case is rare.
+Lets say a producer context contains an entity. Imagine a situation where this entity is not *yet* persisted. In this case, re-fetching is not needed and sub-properties of this entity *or the entity itself* can be used to construct a new entity backed by the producer. This case is rare.
 
-But what happens when context contains persisted entity? This is where things get complicated. It is not easy to know _fetched properties'_ graph for this entity (all other properties are _proxied_). In this case we can re-fetch the instance to know for sure that all necessary information is present.
+But what happens when a context contains a persisted entity? This is where things start getting complicated. 
+It is not easy to know the shape of the fetch graph which was used to retrieve the entity (i.e., which properties are proxied and which are not?). 
+In this case, we can re-fetch the entity instance with the desired fetch model to ensure that all required information is present.
 
-Someone would argue that if _fetched properties'_ graph is known then it is easier not to re-fetch instance if the graph is sufficient. Or even graph can be altered to make it sufficient. But that is not very reliable approach. The problem is that actions are added all over the place inside end-application and upper fetch models differ in each place. Also these models evolve and that could break producer logic.
+One could argue that, if the shape of the fetch graph is known and it fits the requirements of the use case at hand (i.e., all required information is present), then it is redundant to re-fetch the instance. 
+<!--
+The following needs to be clarified.
+-->
+Or that the graph could be altered to make it sufficient. 
+But that is not a very reliable approach. The problem is that actions are added all over the place in an end-application and root fetch models differ in each place. 
+<!-- end comment -->
+Also these fetch models evolve, which could break producers that rely on them having a specific shape.
 
-Standartisation is very reasonable here and our answer to that is: **re-fetch everywhere**.
+It is appropriate to follow the standard practice and **re-fetch everywhere**.
 
 ## Utilities
 
