@@ -31,6 +31,7 @@
       * [EQL Roadmap](https://github.com/fieldenms/tg/wiki/EQL-Roadmap)
   * [Tooltip How To](https://github.com/fieldenms/tg/wiki/How-to-tooltip)
   * [All about Matchers](https://github.com/fieldenms/tg/wiki/All-about-Matchers)
+  * [All about Fetch Models](https://github.com/fieldenms/tg/wiki/All-about-Fetch-Models)
   * [Streaming data](https://github.com/fieldenms/tg/wiki/streaming-data)
   * [Synthetic entities](https://github.com/fieldenms/tg/wiki/Synthetic-entities)
   * [Activatable entities](https://github.com/fieldenms/tg/wiki/Activatable-entities)
