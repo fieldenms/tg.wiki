@@ -6,7 +6,7 @@ which is then specified as the first argument on the command line to the Java ap
 
 ## Application properties
 
-This section describes parameters that can be specified in a .properties file to configure TG applications.
+This section describes parameters that can be specified in a `.properties` file to configure TG applications.
 
 ### Email
 
