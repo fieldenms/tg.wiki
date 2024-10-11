@@ -64,27 +64,26 @@ However, the top-level query must specify the full component sub-property path (
 This limited form of support is useful for working with synthetic entities. 
 **Synthetic entity models are always interpreted as source queries**, enabling the use of alias shortcuts described in this section.
 
-### Source Subqueries
+### Source queries
 
-A source subquery is a query that is used as a source of another query.
+A source query is a query that is used as a source of another query.
 
 Example:
 ```java
 select(
-  // source subquery 1
+  // source query 1
   select(InventoryItem.class).yield().prop("price").as("cost").modelAsEntity(ReTransaction.class),
-  // source subquery 2
+  // source query 2
   select(ReturnReceipt.class).yield().prop("refund").as("cost").modelAsEntity(ReTransaction.class)
 )
 .where().prop("cost").ge().val(100)
 .modelAsEntity(ReTransaction.class)
 ```
 
-If two or more source subqueries are used as a source, they form an implicit union.
+If two or more source queries are used, they form a union.
 
-A query that contains source subqueries is subject to the following constraints:
-* If two or more source subqueries are used as a source, then they must have the same number of
-  yields and use the same set of yield aliases.
+A query that contains source queries is subject to the following constraints:
+* If two or more source queries are used, they must have the same number of yields and use the same set of yield aliases.
 
   The following examples demonstrate invalid queries:
 
