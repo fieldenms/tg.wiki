@@ -37,7 +37,7 @@ Core abstractions for fetch models in the platform code are:
 
 ## Fetching sub-properties of a component type
 
-**2024-10-11**
+**TG version 2.0.0**
 Fetching of standalone sub-properties of a component type is unsupported.
 The whole component-typed property must be fetched.
 
