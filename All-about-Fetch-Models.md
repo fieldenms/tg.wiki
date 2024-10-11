@@ -34,3 +34,22 @@ Core abstractions for fetch models in the platform code are:
 * `ua.com.fielden.platform.entity.fetch.IFetchProvider` - application developer facing API, used for Web UI and entity companions.
 * `ua.com.fielden.platform.entity.query.fluent.fetch` - application developer facing API, used for EQL queries.
 * `ua.com.fielden.platform.entity.query.IRetrievalModel` - internal representation, used by the EQL engine.
+
+## Fetching sub-properties of a component type
+
+**2024-10-11**
+Fetching of standalone sub-properties of a component type is unsupported.
+The whole component-typed property must be fetched.
+
+For example, let `Note` be an entity with property `text: RichText`.
+
+```
+fetch1 = fetchNone(Note.class).with("text.coreText");
+fetch2 = fetchNone(Note.class).with("text");
+
+query = select(Note.class).yieldAll().modelAsEntity(Note.class);
+```
+
+Then, `query` with `fetch1` will produce notes with property `text` proxied, while with `fetch2` - all components of RichText will be retrieved and `text` will be assigned a corresponding value.
+
+---
