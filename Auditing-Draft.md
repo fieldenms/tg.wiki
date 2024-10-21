@@ -189,3 +189,35 @@ Alternatively, the data retriveal algorithm could search audit records for `Work
 On the other hand, if audit records always refer to historic data, the data retrieval algorithm could be simpler.
 For example, the audit entity type for `WorkActivity` would have property `type: WorkActivityTypeAudit`.
 
+### Synthetic audit entity
+
+One of the primary functions of audit entities is an informational one - the display of historic data.
+This function can be modelled with a synthetic entity.
+
+One challenge of this approach relates to the structure of synthetic entities used for such purposes.
+Using the rectangular shape approach, such a synthetic entity type would represent a union of all version of an audit entity type (i.e., all properties that ever existed in the audited entity type).
+
+### Persistence
+
+This section is about the interplay of persistence and auditing.
+
+#### Saving
+
+Several strategies are applicable for the saving of an audit entity instance:
+1. The audit entity is saved in the same transaction as the audited entity.
+   
+   This strategy makes sense when an entity type must be audited, and a failure to save an audit record is unacceptable.
+   If saving of an audit record fails, the saving of the audited entity fails as well.
+2. The audit entity is saved in a different (typically, subsequent) transaction than the audited entity.
+
+   In contrast to the first approach, this strategy is applicable when a failure to save an audit record is acceptable.
+
+The ability to choose a saving strategy can be provided in the form of an annotation on entity types.
+
+#### Deletion
+
+When deleting an audited entity instance, its audit records have to be taken into account.
+
+In general, users of TG applications are warned when deleting entities that have active references from other entities.
+This approach may need to be modified, as audit records will be refering to the audited entities, making the reference count always positive.
+One approach is to ignore references to audited entities from their audit entities, and allow its deletion without even issuing a warning.
