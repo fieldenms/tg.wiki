@@ -84,13 +84,33 @@ To avoid data loss, a removed property could be added to the the audit entity.
 This solution feels hacky and does not lend itself well to evolvability. 
 Moreover, it does not cover the case when the audited entity introduces a new property with the same name as the removed one - the audit entity's definition of the removed property will shadow it, making the new property non-existent in the audit entity.
 
-##### Evolvability: a table per entity definition version
+##### Evolvability: an audit entity type per entity definition version
 
-Another solution is to create a new table whenever the structure of an entity is changes in such a way that makes it incompatible with the previous definition (e.g., a destructive change such as removal of a property).
+With this approach, each change to the definition of an entity, which makes it incompatible with the previous definition (e.g., a destructive change such as removal of a property), results in a new audit entity type.
+Effectively, the history of an entity type's definition is reflected in its corresponding audit entity types.
 
-This approach would capture the system's evolution while preserving the simplicity of audit entities.
-However, it would have a hidden cost in the form of additional complexity at the platform level, which would have to manage the mapping between the audit entity and all of its tables.
-The performance implications of retrieving data from multiple tables would have to be considered as well.
+1. For all entity types `e`, let `auditTypes(e)` be the set of its audit entity types; `currentAuditType(e)` - its currently active audit entity type; and `previousAuditTypes(e)` can be defined as `auditTypes(e) - currentAuditType(e)`.
+2. When the definition of entity type `e` is changed, its current audit entity type `a1` is replaced by a new audit entity type `a2`. Afterwards, the following holds:
+   * `a1` is a member of `previousAuditTypes(e)`;
+   * `currentAuditType(e) = a2`.
+
+The following table demonstrates one possible history of entity `Vehicle` and the corresponding changes that would be applied to its audit entity types.
+
+ event                 | currentAuditType   | previousAuditTypes   |
+ ------------------    | -----------        | -----------          |
+ `Vehicle` is created  | `VehicleAudit1`    | `{}`                   |
+ A new property is added  | `VehicleAudit2`    | `{VehicleAudit1}`                   |
+ A property is removed  | `VehicleAudit3`    | `{VehicleAudit1, VehicleAudit2}`                   |
+
+This approach would have a hidden cost in the form of additional complexity at the platform level, which would have to manage the mapping between the audited entity type and all of its audit types.
+The effects on performance, from retrieving data from multiple tables, need to be considered as well.
+
+The nature of changes that require the creation of a new audit type has to be defined.
+
+The process of creating an audit entity type can be automated with source code generation.
+The generative tool should provide a reasonable degree of control over the process, given that there may exist an interpretation of a change that cannot be correctly identified by the tool.
+
+It would be helpful to have verification of audit entity types (i.e., whether the structures of an entity type ands its current audit entity type match).
 
 #### Approach 2: Diff structure
 
