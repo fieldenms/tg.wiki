@@ -153,3 +153,39 @@ Pros:
 Cons:
 * Large number of tables (> 10k); needs to be assessed further to understand whether this would affect performance. 
 
+### Modelling the audit entity graph
+
+The audit entity graph has the same shape as the graph of audited entities.
+
+One powerful feature would be the ability to obtain an entity graph at any given point in time, enabling the inspection of history of the whole graph.
+This idea gives rise to the following question: should audit records reference live data or historic data?
+
+*Live data* is comprised of records of audited entities.
+*Historic data* is comprised of audit records (i.e., records of audit entities).
+
+If audit entities refer to live data, the audit entity graph is connected to the live entity graph.
+At the database level, this means that an audit record stores IDs of live entities.
+
+If audit entities refer to historic data, the audit entity graph is (almost) disconnected from the live entity graph.
+It is *almost* disconnected because each audit record must contain a reference to the audited instance.
+
+This contrast resembles the difference between mutable and immutable data structures.
+
+For example, consider the following entity types:
+
+```java
+class WorkActivity extends AbstractEntity<...> {
+  @IsProperty
+  @MapTo
+  WorkActivityType type;
+}
+
+class WorkActivityType extends AbstractEntity<String> {}
+```
+
+If audit records for `WorkActivity` refer to `WorkActivityType` (live data), then, depending on the sophistication of the historic data retrieval algorithm, the following can happen: audit records for `WorkActivity` will contain only the current versions of `WorkActivityType` they refer to.
+Alternatively, the data retriveal algorithm could search audit records for `WorkActivityType`, and match them with audit records for `WorkActivity` by the audit date, to produce results that precisely reflect historic data.
+
+On the other hand, if audit records always refer to historic data, the data retrieval algorithm could be simpler.
+For example, the audit entity type for `WorkActivity` would have property `type: WorkActivityTypeAudit`.
+
