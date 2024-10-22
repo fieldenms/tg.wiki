@@ -5,7 +5,6 @@
 1. [Abstract](#abstract)
 1. [What to do when starting consultancy](#what-to-do-when-starting-consultancy)
 1. [Conventions and best practices](#conventions-and-best-practices)
-1. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
    1. [Naming conventions](#naming-conventions)
    1. [Properties](#properties)
    1. [Titles](#titles)
@@ -19,6 +18,7 @@
    1. [Validators](#validators)
    1. [Grouping properties](#grouping-properties)
    1. [Other](#other)
+1. [What to do before creating a pull request](#what-to-do-before-creating-a-pull-request)
 1. [What to do when reviewing a pull request](#what-to-do-when-reviewing-a-pull-request)
 1. [TODO](#todo)
 
@@ -34,93 +34,73 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
 ## What to do when starting consultancy
 
-1. Update the TG source (if available):
+1. Update the TG source (if relevant - in general having the TG source is no longer required during development of TG-based applications, but is required if you are preparing for a release i.e. going to run vulcanisation):
 
-   1. ```$ git pull```
+   1. Check the current branch and switch to `develop` if required:
 
-   1. ```$ mvn clean```
+      ```
+      git status
+      git checkout develop
+      ```
 
-   1. ```$ mvn eclipse:clean```
+   1. Pull the latest changes:
 
-   1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+      ```
+      git pull
+      ```
 
-   1. ```$ mvn clean install```
+   1. Install the pulled version locally:
 
-   1. In Eclipse select all TG modules.
+      ```
+      mvn clean install
+      ```
 
-   1. Refresh (press F5 or right-click and select Refresh from the popup menu).
+1. Update TTGAMS or the relevant project to ensure all changes have arrived - start with the base branch, usually `develop`, although if you are implementing changes on top of another branch that has not yet been merged, then use that branch as the base (this should be noted in the issue description):
 
-   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the relevant modules, click OK.
+   1. Check the current branch and switch to `develop` if required (substitute the appropriate base branch if not `develop`):
 
-   1. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
+      ```
+      git status
+      git checkout develop
+      ```
 
-1. Update the tg-libs source (if available):
+   1. Pull the latest changes:
 
-   1. ```$ git pull```
+      ```
+      git pull
+      ```
 
-   1. ```$ mvn clean```
+   1. In IntelliJ you can try clickin the "m" button on the toolbar running down the right side of the window and click the "Reload All Maven Project Incrementally" button on the toolbar on the popout window, although whether this works or not is another matter.
 
-   1. ```$ mvn eclipse:clean```
+      [[TG-Consultancy-Checklist_images/01_intellij_maven_refresh_ell_round_shadow.png]]
 
-   1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
+   1. From the IntelliJ menu, select `Build` - `Rebuild Project`.
 
-   1. ```$ mvn clean install```
+   1. If that does not achieve the desired result (i.e. successful recompilation of the project) you can try selecting `File` - `Reload All from Disk`, then try rebuilding the project again.
 
-   1. In Eclipse select all tg-libs modules.
-
-   1. Refresh (press F5 or right-click and select Refresh from the popup menu).
-
-   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the relevant modules, click OK.
-
-   1. Any errors at this stage are probably not your fault, and should be brought to the attention of the project (mis-)manager.
-
-1. Update TTGAMS or the relevant project to ensure all changes have arrived:
-
-   1. ```$ git pull```
-
-   1. ```$ mvn clean```
-
-   1. ```$ mvn eclipse:clean```
-
-   1. ```$ mvn -DdownloadSources="true" -DdownloadJavadocs="true" eclipse:eclipse```
-
-   1. In Eclipse select all application modules (e.g. ttgams-dao, ttgams-pojo-bl, ttgams-web-server, ttgams-web-ui).
-
-   1. Refresh (press F5 or right-click and select Refresh from the popup menu).
-
-   1. From the Eclipse menu select Project - Clean, select (or ensure they are selected) the relevant modules, click OK.
+   1. If that still does not work, try selecting `File` - `Invalidate Caches...`, probably select option `Clear file system cache and Local History`, and click `Invalidate and Restart`; then repeat the rebuild.
 
 1. [Checkout](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#switching-to-an-existing-branch) or [create](https://github.com/fieldenms/tg/wiki/Abbreviated-git-Workflow#creating-a-new-branch) the feature branch in, which you will be working.
 
-1. Create a database against, which to perform consultancy.  This should be your own consultancy database, preferably not used by other consultants to avoid overwriting or altering someone else's carefully constructed data.  For some projects (e.g. TTGAMS) a copy of the latest production database is preferred.  For other projects (e.g. tgpsa) you can run `PopulateDb` to create a sample database.  You can either use the shared database server at your site, or create a local database with the server software either installed natively on your consultancy workstation, or running in a VM or under Docker (the tgpsa project contains [instructions](https://github.com/fieldenms/tgpsa/wiki/Unit-testing-with-PostgreSQL) and [scripts](https://github.com/fieldenms/tgpsa/tree/develop/docker/postgresql) and scripts to facilitate local Docker database deployment).
+1. (Recommended) Run all unit tests for the project in, which you are working.
+   This will ensure that the project is clean and operational before you start making changes, and avoid confusion should you implement some changes and later run tests, which undergo upgrade for unrelated reasons.
 
-1. (Not TTGAMS) Run `PopulateDb` for the project in, which you are working. This is to ensure that it is working before you start making changes. Any unexpected errors at this stage are probably not your fault.
+1. Prepare a medium for taking notes.
+   A physical paper notebook was suggested, but an electronic version is also suitable (and would allow for easier copy/paste).
+   A note should be made of the reasons for any significant refactoring so that it can be defended later on.
 
-   _Note: Since some time before 16-Jul-2019 `PopulateDb` in TTGAMS is deprecated (and even broken) in favour of using a copy of the production database._
+1. If schema changes are anticipated (such as adding a new entity or property, or adjusting an existing property), extract the current database schema.
+   This will allow comparing the original schema with a schema extracted once changes are complete in order to craft an SQL script to include with the relevant release.
+   Either use a database tool that can generate schema (such a DBeaver, or perhaps proprietary MSSQL tools) or run class `GenDdl` to take a snapshot of the schema prior to implementing any changes.
+   If you ran tests in the step above, using a schema extraction tool against the test database is an excellent idea as it exactly reflects the current model, whereas a development database might be a little out of date.
 
-   * If there are any unexpected errors and you have not already done so, try merging changes from the `develop` (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
-
-   * If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
-
-1. (Not TTGAMS) Run all unit tests for the project in, which you are working.  Ideally the unit tests should be run against the same database type as the production deployment (e.g. TTGAMS unit tests should be run against a MSSQL database; tgpsa unit tests should be run against a PostgreSQL database).  This is to ensure that they are working before you start making changes. Any unexpected errors at this stage are probably not your fault.
-
-   * Note that TTGAMS tests have been recorded as taking about 1.5 hours to run.  In general it has been advised to let Jenkins' auto-running of tests when your branch is merged into `develop` take care of testing, unless you are going to perform changes likely to break a number of tests (or perhaps have a second workstation where tests can be run in parallel).
-
-   * If there are any unexpected errors and you have not already done so, try merging changes from the `develop` (or other appropriate ancestor) branch and repeat these steps from the mvn commands listed above for the feature branch.
-
-   * If the unexpected errors persist after merging, they will need to be brought to the attention of the project (mis-)manager, and probably enhanced before further consultancy can take place.
-
-1. Prepare a medium for taking notes.  A physical paper notebook was suggested, but an electronic version is also suitable (and would allow for easier copy/paste).
-
-1. If schema changes are anticipated (such as adding a new property to an entity, or adjusting an existing property), extract the relevant database schema.  This will allow comparing the original schema with a schema extracted once changes are complete in order to craft an SQL script to include with the relevant release.  Either use a database tool that can generate schema (such a DBeaver, or perhaps proprietary MSSQL tools) or run class `GenDdl` to take a snapshot of the schema prior to implementing any changes.
-
-1. Add the `in progress` GitHub issue label to the issue being addressed.
+1. Add the `In progress` label to the GitHub issue being addressed.
 
 -----------------------------------------------------------------------------
 
 ## Conventions and best practices
 
-1. #### Naming conventions
+1. ### Naming conventions
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that the word "ensure" is not used in unit test names.
 
@@ -150,7 +130,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
       1. Editing should be possible for all origins - refer rows 444-447 in `LocationSubsystemWebUiConfig` for inspiration.
 
-1. #### Properties
+1. ### Properties
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] New `String` properties should be created including:
 
@@ -165,7 +145,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. When deleting a property, include an SQL script to delete any associated records from tables representing entities like `WaTypeDefault`, `WorkActivityStatusRequiredProperty` and `WorkActivityStatusNotApplicableProperty`.
 
-1. #### Titles
+1. ### Titles
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] [[TG-Consultancy-Checklist_images/search22.png]] `@EntityTitle` is necessary in most situations and should include a meaningful description:
 
@@ -202,13 +182,13 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] [[TG-Consultancy-Checklist_images/search22.png]] Double quotes should be replaced wtih unicode U+201C (“) and U+201D (”) (left and right, respectively) e.g. `desc = "The State where the “From Bulk Store” is located."`.  Note that while it is possible to include these characters into string constants using their Unicode codes (e.g. `desc = "The State where the \u201cFrom Bulk Store\u201d is located."`), it is preferred to include them explicitly, as above.  On macOS these can be typed simply by pressing Opt-[ (“) and Opt-{ (”).  The equivalent single quote values are typed with Opt-] (‘) and Opt-} (’).  For those with a "compose" or "AltGr" key on the keyboard, [this post](https://unix.stackexchange.com/questions/9867/how-to-type-smart-quotes-u201c-u201d) provides a few alternatives to directly type them.
 
-1. #### Fetchings
+1. ### Fetchings
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] Check whether any data retrieval needs to be instrumental, or can be uninstrumented (i.e. change `co$(Something.class).findByKey(...)` to `co(Something.class).findByKey()` - note the absence of the `'$'`.  See also the page on [Fetch Models](https://github.com/fieldenms/TTGAMS/wiki/Fetch-models).  Validators and definers should always use uninstrumental versions.  Companions should use uninstrumental versions too, unless they intend to modify or save some other entity as part of save().
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] `fetchAll()` should generally be avoided, unless you know a reason why it should be used.
 
-1. #### Unit tests
+1. ### Unit tests
 
    1. Ensure that each decision path in the business rules is covered by a separate unit test.
 
@@ -230,7 +210,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. Endeavour not to populate fields in valuable (unit) test data that are populated as a result of execution of definers.  For example if `Entity.amount` is calculated by a definer as `Entity.hours * Entity.rate`, then by all means populate `Entity.hours` and `Entity.rate`, but do not populate `Entity.amount`.
 
-1. #### Webui
+1. ### Webui
 
    1. When composing a WebUI, ensure that `width` and `minWidth` are set in such way that column titles do not appear truncated, unless there are some special circumstances.  The browser window should be reduced in size horizontally until the horizontal scroll bar just appears, and the column titles checked.
 
@@ -298,7 +278,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] When adding a summary to an EGI (typically with `.withSummary()`), the artificial property name should not resemble a real property name.  For example for a kount of all rows (when using `COUNT(SELF)`), the artificial property name should be `total_count_`.  For subtotals (`SUM()`), the property name should be, perhaps, `total_time_` instead of `timeTotal`.
 
-1. #### Streaming
+1. ### Streaming
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] Ensure that method getAllEntities() is only used when it is certain that a limited number of entities will be returned.  Otherwise use streaming (see [Streaming Data](https://github.com/fieldenms/tg/wiki/streaming-data)).
 
@@ -334,7 +314,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
       }
       ```
 
-1. #### Security
+1. ### Security
 
    _Please note that _security_ is not a dirty word._
 
@@ -431,23 +411,20 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
               where key_ in ('ADMIN', 'SUPER_TI', 'SUPERUSE', 'TRIDENT')
       ```
 
-1. #### Database changes
+1. ### Database changes
 
    1. If a new entity is created, or if a new property is added to an existing entity or an existing property is altered, the corresponding database changes must be reflected in an SQL script to be included in the relevant release.
 
-      1. Create an SQL script in TTGAMS/releases with the date and issue number in the filename e.g. 20181101-#1395.sql
+      1. Create an SQL script in the `releases` directory at the project's top level, with the date and issue number in the filename e.g. `20181101-#1395.sql`
 
-      1. Either use a database tool (e.g. DBeaver) or the `GenDdl` class to extract the relevant schema.  `GenDdl.java` can be modified to connect to the appropriate database by passing a suitable `application.properties` file to it in the run configuration, and should have the relevant entity added to the `.generateDatabaseDdl()` call near the bottom of the ghoti.  A sample run configuration for Eclipse is as follows (adjust it as required to suit your environment):
-
-         [[TG-Consultancy-Checklist_images/GenDdl_run_config_1.png]]
-
-         [[TG-Consultancy-Checklist_images/GenDdl_run_config_2.png]]
-
-         And for IntelliJ is as follows (similarly, adjust as required):
+      1. Either use a database tool (e.g. DBeaver) or the `GenDdl` class to extract the relevant schema.
+         `GenDdl.java` can be modified to connect to the appropriate database by passing a suitable `application.properties` file to it in the run configuration, and should have the relevant entity added to the `.generateDatabaseDdl()` call near the bottom of the ghoti.
+         A sample run configuration for IntelliJ is as follows (adjust it as required to suit your environment):
 
          [[TG-Consultancy-Checklist_images/GenDdl_run_config_3.png]]
 
-      1. Compare the new SQL text with that captured before consultancy commenced, and remove the bits that have not changed.  For example if you have added a new property to an existing entity, your final SQL script would simply be an `ALTER TABLE x ADD y` statement (and whatever else was added with it, such as an index or foreign key).
+      1. Compare the new SQL text with that captured before consultancy commenced, and remove the bits that have not changed.
+         For example if you have added a new property to an existing entity, your final SQL script would simply be an `ALTER TABLE x ADD y` statement (and whatever else was added with it, such as an index or foreign key).
 
    1. If activatable dependencies have changed, i.e.:
 
@@ -462,12 +439,12 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
       ```sql
       BEGIN TRANSACTION;
 
-      UPDATE Rotable_ SET REFCOUNT_ = 0;
+      UPDATE ROTABLE_ SET REFCOUNT_ = 0;
 
-      UPDATE Rotable_ SET REFCOUNT_ = REFCOUNT_
-        + (SELECT COUNT(*) FROM Equipment_ AS DEPENDENT_
+      UPDATE ROTABLE_ SET REFCOUNT_ = REFCOUNT_
+        + (SELECT COUNT(*) FROM EQUIPMENT_ AS DEPENDENT_
            WHERE DEPENDENT_.ACTIVE_ = 'Y' AND
-                 DEPENDENT_.Rotable_ = Rotable_._ID
+                 DEPENDENT_.Rotable_ = ROTABLE_._ID
           )
        WHERE ACTIVE_ = 'Y';
 
@@ -475,9 +452,12 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
       GO
       ```
 
-      The creation of such SQL scripts can be facilitated by the use of the `main()` function in `ApplicationDomain`.  The function should be modified to include the class for, which dependencies are sought.  Then simply run it.  Messages will be displayed if there are no (activatable) dependencies, otherwise a list of such dependencies will be displayed.  The list can be considered authoratative as it is generated from the model itself.
+      The creation of such SQL scripts can be facilitated by the use of the `GenRefCountSql` class.
+      It can be run with a run configuration similar to the following:
 
-1. #### Retrievers
+      [[TG-Consultancy-Checklist_images/GenRefCountSql_RunConfiguration.png]]
+
+1. ### Retrievers
 
    1. Any `Money` properties that are the subject of database migration must be annotated with `.amount`.  For example, properties `actualCost` and `estimatedCost` are of type `Money` and thus annotated with `.amount`:
 
@@ -504,7 +484,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
       For another example, in the above ghoti extract can be seen references to `workOrder.number` and `person.name`.
 
-1. #### Validators
+1. ### Validators
 
    1. Ensure that you check for nulls in definers and validators that pertain to `@CritOnly(Type.SINGLE)` properties.  _Invalid entities cannot be saved, including the cases of required properties having no values.  However, entities representing selection criteria can be saved, even if some of the properties that model selection criteria (namely `@CritOnly(Type.SINGLE)`) are null — this is a feature, not a bug.  Hence, when an entity with `null` values in `@CritOnly(Type.SINGLE)` properties is loaded, definers for such properties get executed._
 
@@ -514,7 +494,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] Validators return a `Result`, such as `successful()` or `warningEx()`.  These support the passing of an extra parameter - `instance`, however when returned from a validator parameter `instance` is not used and should be omitted.  Where a `Result` is returned from a non-validator, `instance` might be used and in such cases should be included, but otherwise should also be omitted.  See [here](https://fielden-software.slack.com/archives/CMTMR9GNN/p1693449713832749) for details.
 
-1. #### Grouping Properties
+1. ### Grouping Properties
 
    Grouping properties are used to group the results of reports and analyses.
    They are typically implemented as entities with an `enum` defining a fixed list of possible values, and displayed to the user as selection criteria in the respective centres.
@@ -527,7 +507,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. The related matcher should always return all values.
 
-1. #### Other
+1. ### Other
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] `"string".formatted(...)` is preferred over `format("string", ...)`.
 
@@ -689,7 +669,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
    Once committed, such information becomes part of the repository's history even if it is removed in a subsequent commit.
    Although most of FMS's repositories are private, `tg` is not, and in some cases other people may be granted access to private repositories.
 
-1. (If applicable, typically very early in an application's development) Run `PopulateDb` for the project in, which you are working. **Ensure it is successful.**
+1. (If applicable, typically very early in an application's development cycle, before it has reached GA) Run `PopulateDb` for the project in, which you are working. **Ensure it is successful.**
 
 1. (If applicable i.e. retriever/s were modified and the project is still in the legacy data migration phase) Run `MigrateLegacyDb` for the project in, which you are working. **Ensure it is successful.**
 
@@ -701,7 +681,11 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
 1. Merge from `develop` (or from the appropriate ancestor branch).
 
-   * Note that it is recommended to recompile (Build - Rebuild Project) the project to ensure that all changes have been recognised and compiled.
+   ```
+   git merge --no-ff origin/develop
+   ```
+
+   * It is recommended to recompile (`Build` - `Rebuild Project`) the project to ensure that all changes have been recognised and compiled.
 
 1. (If applicable) Run `PopulateDb` again. **Ensure it is successful.**
 
@@ -727,7 +711,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    _Note: This is a good opportunity to review the issue requirements and ensure that all have been met._
 
-   _Note: This is also a good opportunity to capture screenshots of essential parts of the functionality for the preparation of the change overview (TG Air in particular), and for the preparation of release documentation (TG Fleet and WAMS in particular)._
+   _Note: This is also a good opportunity to capture screenshots of essential parts of the functionality for the preparation of the change overview (TG Air), or for the preparation of release documentation (TG Fleet and WAMS)._
 
 1. Double-check that all changes have actually been committed **and** pushed upwind.
 
@@ -742,12 +726,12 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
    _IMPORTANT: Remember to commit the release documentation and push it upwind before proceeding to create the pull request._
 
 1. Create the pull request in GitHub, carefully selecting the base branch (usually it will be `develop`, but perhaps not if your feature branch was created from some other branch).
-   Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
+   Ensure that the text `Resolve #nnn` (referencing the issue number) is included in the pull request description.
    Nominate one or more reviewers for the pull request - those reviewers should automatically receive an email or other notification advising of their nomination, and the pull request should appear in their list of [pending pull requests](https://github.com/pulls/review-requested).
 
 1. Remove the `In progress` GitHub issue label from the issue that was addressed and add the `Pull request` label.
 
-1. Send a more direct message to the reviewer/s nominated above advising that their review of the pull request has been requested.
+1. Send a more direct message (e.g. via Slack) to the nominated reviewer/s advising that their review of the pull request has been requested.
 
 -----------------------------------------------------------------------------
 
