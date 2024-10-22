@@ -70,7 +70,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
       git pull
       ```
 
-   1. In IntelliJ you can try clickin the "m" button on the toolbar running down the right side of the window and click the "Reload All Maven Project Incrementally" button on the toolbar on the popout window, although whether this works or not is another matter.
+   1. Start IntelliJ, select the project, and then try clicking the "m" button on the toolbar running down the right side of the window and clicking the "Reload All Maven Projects Incrementally" button on the toolbar on the popout window, although whether this works or not is another matter.
 
       [[TG-Consultancy-Checklist_images/01_intellij_maven_refresh_ell_round_shadow.png]]
 
@@ -84,6 +84,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
 1. (Recommended) Run all unit tests for the project in, which you are working.
    This will ensure that the project is clean and operational before you start making changes, and avoid confusion should you implement some changes and later run tests, which undergo upgrade for unrelated reasons.
+   It will also provide a base reference for the current database schema, should any changes be implemented to the model resulting in the need to compare the old and new database schemas in order to write an SQL script to update the schema.
 
 1. Prepare a medium for taking notes.
    A physical paper notebook was suggested, but an electronic version is also suitable (and would allow for easier copy/paste).
