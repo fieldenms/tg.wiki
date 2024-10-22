@@ -683,7 +683,7 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 ## What to do before creating a pull request
 
 > [!TIP]
-> This section should be read in conjunction with section [Preparing PR](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#preparing-pr) of the [Code and PR reviews](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#preparing-pr) wiki page.
+> This section should be read in conjunction with section [Preparing PR](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#preparing-pr) of the [Code and PR reviews](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews) wiki page.
 
 1. Do not commit any secrets - password, tokens, certificates, credentials, etc. - especially in `.properties` files.
    Once committed, such information becomes part of the repository's history even if it is removed in a subsequent commit.
@@ -754,11 +754,11 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
 ## What to do when reviewing a pull request
 
-1. Follow the steps in section [Performing PR review](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#performing-pr-review) of the [Code and PR reviews](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#preparing-pr) wiki page.
+1. Follow the steps in section [Performing PR review](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#performing-pr-review) of the [Code and PR reviews](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews) wiki page.
 
 If the change is approved:
 
-1. Follow the steps in section [Approving and merging PR](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#approving-and-merging-pr) of the [Code and PR reviews](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#preparing-pr) wiki page.
+1. Follow the steps in section [Approving and merging PR](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews#approving-and-merging-pr) of the [Code and PR reviews](https://github.com/fieldenms/devops/wiki/Code-and-PR-reviews) wiki page.
 
 -----------------------------------------------------------------------------
 
