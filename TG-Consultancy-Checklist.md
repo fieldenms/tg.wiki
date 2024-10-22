@@ -739,8 +739,8 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    _Note: If the pull request reviewer implements changes during the review that affect the screen captures or the text, it is the responsibility of the pull request reviewer to update the release documentation._
 
-> [!IMPORTANT]
-> Remember to commit the release documentation and push it upwind before proceeding to create the pull request.
+   > [!IMPORTANT]
+   > Remember to commit the release documentation and push it upwind before proceeding to create the pull request.
 
 1. Create the pull request in GitHub, carefully selecting the base branch (usually it will be `develop`, but perhaps not if your feature branch was created from some other branch).
    Ensure that the text `Resolve #nnn` (referencing the original issue) is included in the pull request description.
