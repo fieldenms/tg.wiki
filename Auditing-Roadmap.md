@@ -6,3 +6,4 @@
     2. [ ] IDE plugin that generates sources for audit entities.
 2. [ ] Verification of the structure of audit-entities to ensure that the current version of an audit-entity matches the corresponding auditable entity.
 3. [ ] Generation of synthetic audit-entity types.
+4. [ ] Delete strategy for audited entities that preserves audit records.
