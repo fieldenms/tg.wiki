@@ -6,7 +6,7 @@ Before you install Polymer you should make sure that all prerequisites were prop
 
 1. Install Git, the detail information about how to install git can be fond here: [Install Git](https://git-scm.com/download/)
 
-2. Install npm and Node.js. Currently Polymer supports node 8.x and 10.x versions and npm v3 or newer. If you have previously installed node and npm, please make sure that their versions are supported, and update them otherwise. You can choose one of the options below to install Node.js and npm:
+2. Install npm and Node.js. Currently Polymer supports node 8.x => 22.x versions and npm 3.x => 10.x versions. If you have previously installed node and npm, please make sure that their versions are supported, and update them otherwise. You can choose one of the options below to install Node.js and npm:
     * Download and install binaries. Detail documentation can be found here: [Download Node](https://nodejs.org/en/download/) and here: [Node installation instruction](https://github.com/nodejs/help/wiki/Installation). If you followed this instruction please do create links as it was described here: [Create node links](https://github.com/nodejs/help/wiki/Installation#to-create-a-sudo-link)
     * Install Node.js using Node Version Manager. The detail documentation is here: [Install Node via nvm](https://nodesource.com/blog/installing-node-js-tutorial-using-nvm-on-mac-os-x-and-ubuntu/).
 
@@ -15,6 +15,21 @@ Before you install Polymer you should make sure that all prerequisites were prop
     `node -v`
 
     `npm -v`
+
+[Installing through `nvm`](https://github.com/nvm-sh/nvm?tab=readme-ov-file#manual-install) is a recommended way. If you want to have `node / npm / rollup / terser etc.` on the path everywhere, place the following snippet into both `.profile` and `.bashrc|.zshrc`.
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+
+Also add the following snippet to `.profile` to eliminate the need to specify `NODE_PATH` and `NODE_OPTIONS` in `Vulcanize` launchers (in this case only `[src/main/resources/]application-*.properties` will be needed).
+
+```bash
+export NODE_PATH="$(npm root -g)"
+export NODE_OPTIONS="--max-old-space-size=3072"
+```
 
 ### Install Polymer CLI
 Install Polymer CLI using the following command: `npm install -g polymer-cli`. If the previous command caused an exception, then please try this command: `sudo npm install -g polymer-cli` and as the last resort, use this one: `sudo npm install --unsafe-perm=true -g polymer-cli`. After that please make sure that polymer was installed properly, to do that please restart the terminal and type: `polymer --version`. If you can see the Polymer-CLI version then everything is fine, otherwise you can create a link for the installed polymer. In order to do that you should know where it was installed. The next command: `npm root -g` will print out the path to the global npm directory where all global packages should be installed. Then create link using this command:
@@ -31,7 +46,7 @@ In order to install or update Polymer and its components to use them in TG appli
 
 ### Install vulcanisation tools
 Three node components are required: `rollup`, `rollup-plugin-root-import` and `terser`. 
-Install them by running `npm install -g rollup`, `npm install -g rollup-plugin-root-import` and `npm install -g terser`.
+Install them by running `npm install -g rollup@2.67.2`, `npm install -g rollup-plugin-root-import` and `npm install -g terser`.
 
 ### Running vulcaniser
 In order to run vulcanise, two environment variables need to be specified as parameters to the Java process:
