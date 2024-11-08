@@ -46,7 +46,7 @@ In order to install or update Polymer and its components to use them in TG appli
 
 ### Install vulcanisation tools
 Three node components are required: `rollup`, `rollup-plugin-root-import` and `terser`. 
-Install them by running `npm install -g rollup@2.67.2`, `npm install -g rollup-plugin-root-import` and `npm install -g terser`.
+Install them by running `npm install -g rollup@2.x`, `npm install -g rollup-plugin-root-import` and `npm install -g terser`.
 
 ### Running vulcaniser
 In order to run vulcanise, two environment variables need to be specified as parameters to the Java process:
