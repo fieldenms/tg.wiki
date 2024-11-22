@@ -12,5 +12,6 @@ Web UI unit test can be executed manually. In future these tests are planned to 
    1. Use `ua.com.fielden.platform.web.test.server.Start` from `platform-web-resources`.
    2. Add any Web UI specific logic (i.e. masters, centres registration) to `ua.com.fielden.platform.web.test.server.WebApp`, if necessary.
 4. **Web UI tests start**.
-   1. Visit `https://tgdev.com:9999/resources/tests.html`, which will run all tests.
+   1. Visit `https://tgdev.com` and log in.
+   2. Visit `https://tgdev.com/resources/tests.html`, which will start running all tests.
       * See `platform-web-ui/src/main/web/ua/com/fielden/platform/web/tests.html`.
