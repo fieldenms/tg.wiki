@@ -42,6 +42,7 @@
   * [GraphQL Web API](https://github.com/fieldenms/tg/wiki/GraphQL-Web-API)
   * [Guice](https://github.com/fieldenms/tg/wiki/Guice)
   * [Maven](https://github.com/fieldenms/tg/wiki/Maven)
+  * [RichText Data Migration](https://github.com/fieldenms/tg/wiki/RichText-Data-Migration)
 * [Full Text Search](https://github.com/fieldenms/tg/wiki/Full-text-search)
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
   * [Docker](https://github.com/fieldenms/tg/wiki/Docker-deployment)
