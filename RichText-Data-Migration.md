@@ -5,7 +5,7 @@ Scenarios in which the tool is applicable:
 * An entity property changes type from `String` to `RichText`.
 * An entity property of type `String` is replaced by a property of type `RichText`.
 
-The tool, given the description of a data migration, generates SQL that performs the migration.
+The tool, given a description of data migration, generates SQL that performs the migration.
 
 The tool is designed for the blue/green deployment strategy, and generates SQL scripts that suppport each deployment stage.
 
