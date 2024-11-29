@@ -70,11 +70,19 @@ Types that represent what is considered to be an atomic value.
 
 ### Component
 
-Types for representing values that have internal structure, but are not entities.
+Component types represent values that have internal structure, but are not entities.
 
-For example, type `Money` might have 2 attributes:
-    * `amount : BigDecimal` 
-    * `currency : Currency`
+A component type is composed of one or more components.
+
+For example, type `Money` may be defined with 2 components:
+  * `amount : BigDecimal` 
+  * `currency : Currency`
+
+Component types provided by the platform are:
+* `Money`
+* `RichText`
+  
+  Rich text  cannot be used as a part of an entity key as it is not designed to have identity.
 
 ### Special types
 The are helper types. And there are currently only 2:
