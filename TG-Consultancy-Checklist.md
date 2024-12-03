@@ -659,6 +659,8 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. [[TG-Consultancy-Checklist_images/eyes22.png]] `CollectionUtil.setOf(...)` is preferred over creation of a `HashSet` as a separate variable.
 
+   1. [[TG-Consultancy-Checklist_images/eyes22.png]] Each new sentence in Javadoc and code comments should be placed on a new line.  Long sentences can be split by comma where appropriate.  This helps when dealing with conflict resolutions.
+
 -----------------------------------------------------------------------------
 
 ## What to do before creating a pull request
