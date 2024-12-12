@@ -98,3 +98,38 @@ Save time statistics:
 * `T1.3` is ~2.5 times slower than `T1.1`.
 * `T1.3` is ~31 times faster than `T1.2`.
 
+#### Test 1.4: save new entity with auditing, batch insert audit-props
+
+This test measures time `T1.4`.
+
+For each audit-entity, audit-prop records are inserted in batches (a single batch since there are
+only 67 of them) instead of one-by-one.
+
+1. 1 thread, 1 op/thread, 30 warmup iters, 100 iters.
+
+```
+[WARMUP] Save time statistics:
+  Mean: 1.1290954531333334E9 ns
+  Standard deviation: 1.7118150794885808E8 ns
+  Min: 9.74989659E8 ns
+  Max: 1.808951392E9 ns
+  10th percentile: 9.835894485E8 ns
+  50th percentile: 1.0891136E9 ns
+  90th percentile: 1.3324465727E9 ns
+```
+
+```
+Save time statistics:
+  Mean: 1.03726587255E9 ns
+  Standard deviation: 1.0174591872045287E8 ns
+  Min: 9.22034649E8 ns
+  Max: 1.323541895E9 ns
+  10th percentile: 9.484627742E8 ns
+  50th percentile: 9.92333474E8 ns
+  90th percentile: 1.2042379738000002E9 ns
+```
+
+* `T1.4` is ~6.6 times slower than `T1.1`.
+* `T1.4` is ~11 times faster than `T1.2`.
+* `T1.4` is ~2.6 slower times slower than `T1.3`.
+
