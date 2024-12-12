@@ -65,5 +65,36 @@ Save time statistics:
   90th percentile: 1.27702671289E10 ns
 ```
 
-`T1.2` is ~100 times slower than `T1.1`.
+`T1.2` is ~78 times slower than `T1.1`.
+
+#### Test 1.3: save new entity with auditing, without audit-props
+
+This test measures time `T1.3`.
+
+1. 1 thread, 1 op/thread, 30 warmup iters, 100 iters.
+
+```
+[WARMUP] Save time statistics:
+  Mean: 4.987132896E8 ns
+  Standard deviation: 1.2549573887492329E8 ns
+  Min: 3.55831606E8 ns
+  Max: 7.94750852E8 ns
+  10th percentile: 3.63876391E8 ns
+  50th percentile: 4.972453245E8 ns
+  90th percentile: 7.054543405E8 ns
+```
+
+```
+Save time statistics:
+  Mean: 3.8875159972E8 ns
+  Standard deviation: 1.2312170626883343E8 ns
+  Min: 2.65888855E8 ns
+  Max: 8.95171218E8 ns
+  10th percentile: 2.833634818E8 ns
+  50th percentile: 3.397568415E8 ns
+  90th percentile: 5.945943302E8 ns
+```
+
+* `T1.3` is ~2.5 times slower than `T1.1`.
+* `T1.3` is ~31 times faster than `T1.2`.
 
