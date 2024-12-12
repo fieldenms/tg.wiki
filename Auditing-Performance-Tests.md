@@ -3,11 +3,26 @@
 Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkActivity`, and which is audited.
 `TestActivity` has only persistent properties. There are 67 of them and all are audited.
 
+### Variations on test data
+
+1. PK + unique index for key members.
+   * Audit entity: PK on `id`, UNIQUE INDEX on (`auditedVersion`, `auditedEntity`).  
+   * Audit-prop: PK on `id`, UNIQUE INDEX on (`auditEntity`, `property`).  
+2. 1 + FKs.
+   * Audit entity: 1 + FK on entity-typed properties.
+   * Audit prop: 1 + FK on `auditEntity`.
+3. 1 + indices.
+4. 1 + 2 + 3.
+
+These are referred to as `TestDataN` with `N` varying.
+
 ### Results
 
 *Note*: 1E9 in nanoseconds = 1 second.
 
-#### Test 1.1: save new entity without auditing
+#### TestData1
+
+##### Test 1.1: save new entity without auditing
 
 This test measures baseline time `T1.1`.
 
@@ -35,7 +50,7 @@ Save time statistics:
   90th percentile: 2.2437731730000004E8 ns
 ```
 
-#### Test 1.2: save new entity with auditing
+##### Test 1.2: save new entity with auditing
 
 This test measures time `T1.2`.
 
@@ -69,7 +84,7 @@ Save time statistics:
 
 `T1.2` is ~9 times slower than `T1.1`.
 
-#### Test 1.3: save new entity with auditing, without audit-props
+##### Test 1.3: save new entity with auditing, without audit-props
 
 This test measures time `T1.3`.
 
@@ -100,7 +115,7 @@ Save time statistics:
 * `T1.3` is ~2.5 times slower than `T1.1`.
 * `T1.3` is ~3 times faster than `T1.2`.
 
-#### Test 1.4: save new entity with auditing, batch insert audit-props
+##### Test 1.4: save new entity with auditing, batch insert audit-props
 
 This test measures time `T1.4`.
 
