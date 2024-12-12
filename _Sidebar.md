@@ -52,3 +52,4 @@
 * Work in progress
   * [Auditing (Draft)](https://github.com/fieldenms/tg/wiki/Auditing-Draft)
     * [Auditing Roadmap](https://github.com/fieldenms/tg/wiki/Auditing-Roadmap)
+    * [Auditing Performance Tests](https://github.com/fieldenms/tg/wiki/Auditing-Performance-Tests)
