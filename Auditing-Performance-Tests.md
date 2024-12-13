@@ -58,31 +58,31 @@ This test measures time `T1.2`.
 
 ```
 [WARMUP] Save time statistics:
-  Mean: 1.3714112301E9 ns
-  Standard deviation: 2.5862924938004375E8 ns
-  Min: 1.136137938E9 ns
-  Max: 2.420823604E9 ns
-  10th percentile: 1.1740889542E9 ns
-  25th percentile: 1.21087708325E9 ns
-  50th percentile: 1.281714217E9 ns
-  75th percentile: 1.45932895025E9 ns
-  90th percentile: 1.6936435000000002E9 ns
+  Mean: 8.577101181333333E8 ns
+  Standard deviation: 1.9543185050930005E8 ns
+  Min: 6.47975489E8 ns
+  Max: 1.506159411E9 ns
+  10th percentile: 7.069433093E8 ns
+  25th percentile: 7.2267449225E8 ns
+  50th percentile: 7.7858537E8 ns
+  75th percentile: 8.975653295E8 ns
+  90th percentile: 1.1166775449E9 ns
 ```
 
 ```
 Save time statistics:
-  Mean: 1.30814262051E9 ns
-  Standard deviation: 1.5327958974011683E8 ns
-  Min: 1.122716909E9 ns
-  Max: 1.977651662E9 ns
-  10th percentile: 1.1698713337E9 ns
-  25th percentile: 1.1985085255E9 ns
-  50th percentile: 1.261179736E9 ns
-  75th percentile: 1.374253354E9 ns
-  90th percentile: 1.5196335607E9 ns
+  Mean: 7.3445700991E8 ns
+  Standard deviation: 1.1355240970238604E8 ns
+  Min: 5.93401213E8 ns
+  Max: 1.111737372E9 ns
+  10th percentile: 6.188810838E8 ns
+  25th percentile: 6.5730557675E8 ns
+  50th percentile: 6.9499498E8 ns
+  75th percentile: 7.8875776475E8 ns
+  90th percentile: 9.15425315E8 ns
 ```
 
-`T1.2` is ~9 times slower than `T1.1`.
+`T1.2` is ~4.7 times slower than `T1.1`.
 
 ##### Test 1.3: save new entity with auditing, without audit-props
 
@@ -113,7 +113,7 @@ Save time statistics:
 ```
 
 * `T1.3` is ~2.5 times slower than `T1.1`.
-* `T1.3` is ~3 times faster than `T1.2`.
+* `T1.3` is ~2 times faster than `T1.2`.
 
 ##### Test 1.4: save new entity with auditing, batch insert audit-props
 
@@ -126,31 +126,32 @@ only 67 of them) instead of one-by-one.
 
 ```
 [WARMUP] Save time statistics:
-  Mean: 1.1838073591E9 ns
-  Standard deviation: 1.9668499233873746E8 ns
-  Min: 1.000341152E9 ns
-  Max: 1.797511545E9 ns
-  10th percentile: 1.0116076679E9 ns
-  25th percentile: 1.049514855E9 ns
-  50th percentile: 1.097363975E9 ns
-  75th percentile: 1.2578858405E9 ns
-  90th percentile: 1.4752655792E9 ns
+  Mean: 6.627531513333334E8 ns
+  Standard deviation: 2.2500942118689594E8 ns
+  Min: 4.70322287E8 ns
+  Max: 1.639610183E9 ns
+  10th percentile: 4.824599097E8 ns
+  25th percentile: 5.02445569E8 ns
+  50th percentile: 6.205424825E8 ns
+  75th percentile: 7.4914616925E8 ns
+  90th percentile: 8.357853534E8 ns
+Warmup finished.
 ```
 
 ```
 Save time statistics:
-  Mean: 1.07447548472E9 ns
-  Standard deviation: 1.0303446497495797E8 ns
-  Min: 9.3832433E8 ns
-  Max: 1.39233424E9 ns
-  10th percentile: 9.823450024E8 ns
-  25th percentile: 1.005975725E9 ns
-  50th percentile: 1.036377384E9 ns
-  75th percentile: 1.11756704E9 ns
-  90th percentile: 1.2549170466000001E9 ns
+  Mean: 4.8502605301E8 ns
+  Standard deviation: 8.5904473966327E7 ns
+  Min: 3.9436093E8 ns
+  Max: 7.6263736E8 ns
+  10th percentile: 4.23245275E8 ns
+  25th percentile: 4.3527134925E8 ns
+  50th percentile: 4.515445125E8 ns
+  75th percentile: 4.87908608E8 ns
+  90th percentile: 6.495762122E8 ns
 ```
 
-* `T1.4` is ~6.8 times slower than `T1.1`.
-* `T1.4` is ~1.2 times faster than `T1.2`.
-* `T1.4` is ~2.7 times times slower than `T1.3`.
+* `T1.4` is ~3 times slower than `T1.1`.
+* `T1.4` is ~1.5 times faster than `T1.2`.
+* `T1.4` is ~1.2 times times slower than `T1.3`.
 
