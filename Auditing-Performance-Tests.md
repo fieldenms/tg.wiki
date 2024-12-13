@@ -20,13 +20,21 @@ These are referred to as `TestDataN` with `N` varying.
 
 *Note*: 1E9 in nanoseconds = 1 second.
 
+Interpreting results:
+* `Mean [x,y]` represents an arithmetical mean on a subrange of values from `x%` to `y%`.
+  The values in a range are ordered chronologically by their recorded time.
+  This information can be used to estimate the effects of database operations that happened prior to
+  the range start.
+  For exampe, the first value in the range `[75,100]` is recorded after 75% of operations were
+  performed.
+
 #### TestData1
 
 ##### Test 1.1: save new entity without auditing
 
 This test measures baseline time `T1.1`.
 
-1. 1 thread, 1 operation per thread, 30 warmup iters, 100 iters.
+1. 1 thread, 1 concurrent task, 30 warmup iters, 100 iters.
 
 ```
 [WARMUP] Save time statistics:
@@ -50,11 +58,53 @@ Save time statistics:
   90th percentile: 2.2437731730000004E8 ns
 ```
 
+2. 10 threads, 10 concurrent tasks, 30 warmup iters, 100 iters.
+
+This test measures baseline time `T1.2`.
+
+Total saved entities: 1300.
+
+```
+[WARMUP] Save time statistics:
+  Mean: 4.658499861633336E8 ns
+  Standard deviation: 1.1914279696602307E8 ns
+  Min: 3.08605647E8 ns
+  Max: 1.010237318E9 ns
+  10th percentile: 3.682842197E8 ns
+  25th percentile: 3.9464711675E8 ns
+  50th percentile: 4.310022135E8 ns
+  75th percentile: 5.0446443225E8 ns
+  90th percentile: 5.79955315E8 ns
+  Mean [0,25]:  9.6466218E8 ns
+  Mean [25,50]: 9.6466218E8 ns
+  Mean [50,75]: 9.6466218E8 ns
+  Mean [75,100] 4.658499861633336E8 ns
+```
+
+```
+Save time statistics:
+  Mean: 2.9344062348300016E8 ns
+  Standard deviation: 7.105534302473229E7 ns
+  Min: 2.06309062E8 ns
+  Max: 6.31811144E8 ns
+  10th percentile: 2.282024973E8 ns
+  25th percentile: 2.4135107675E8 ns
+  50th percentile: 2.666915315E8 ns
+  75th percentile: 3.326615715E8 ns
+  90th percentile: 3.968688215E8 ns
+  Mean [0,25]: 6.31811144E8 ns
+  Mean [25,50]: 6.31811144E8 ns
+  Mean [50,75]: 6.31811144E8 ns
+  Mean [75,100]: 2.9344062348300016E8 ns
+```
+
+* `T1.2` is 1.87 times slower than `T1.1`.
+
 ##### Test 1.2: save new entity with auditing
 
 This test measures time `T1.2`.
 
-1. 1 thread, 1 op/thread, 30 warmup iters, 100 iters.
+1. 1 thread, 1 concurrent tasks, 30 warmup iters, 100 iters.
 
 ```
 [WARMUP] Save time statistics:
@@ -88,7 +138,7 @@ Save time statistics:
 
 This test measures time `T1.3`.
 
-1. 1 thread, 1 op/thread, 30 warmup iters, 100 iters.
+1. 1 thread, 1 concurrent tasks, 30 warmup iters, 100 iters.
 
 ```
 [WARMUP] Save time statistics:
@@ -122,7 +172,7 @@ This test measures time `T1.4`.
 For each audit-entity, audit-prop records are inserted in batches (a single batch since there are
 only 67 of them) instead of one-by-one.
 
-1. 1 thread, 1 op/thread, 30 warmup iters, 100 iters.
+1. 1 thread, 1 concurrent tasks, 30 warmup iters, 100 iters.
 
 ```
 [WARMUP] Save time statistics:
@@ -154,4 +204,5 @@ Save time statistics:
 * `T1.4` is ~3 times slower than `T1.1`.
 * `T1.4` is ~1.5 times faster than `T1.2`.
 * `T1.4` is ~1.2 times times slower than `T1.3`.
+
 
