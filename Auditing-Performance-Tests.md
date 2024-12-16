@@ -37,14 +37,19 @@ Interpreting results:
 This test measures baseline time `T1.1.1`.
 
 ```
-Save time statistics:
-  Mean: 1.5684820404000002E8 ns
-  Standard deviation: 3.737117102968479E7 ns
-  Min: 1.17970991E8 ns
-  Max: 2.91448251E8 ns
-  10th percentile: 1.235386875E8 ns
-  50th percentile: 1.43060434E8 ns
-  90th percentile: 2.2437731730000004E8 ns
+Mean: 1.6111994788E8 ns
+Standard deviation: 3.920886658549173E7 ns
+Min: 1.10852638E8 ns
+Max: 2.68259683E8 ns
+10th percentile: 1.211362764E8 ns
+25th percentile: 1.3161261325E8 ns
+50th percentile: 1.428170445E8 ns
+75th percentile: 1.937649945E8 ns
+90th percentile: 2.2759220540000007E8 ns
+Mean [0,25]: 1.60547247E8 ns
+Mean [25,50]: 1.60547247E8 ns
+Mean [50,75]: 1.60547247E8 ns
+Mean [75,100]: 1.6111994788E8 ns
 ```
 
 2. 10 threads, 10 concurrent tasks, 30 warmup iters, 100 iters.
@@ -54,20 +59,19 @@ This test measures baseline time `T1.1.2`.
 Total saved entities: 1300.
 
 ```
-Save time statistics:
-  Mean: 2.9344062348300016E8 ns
-  Standard deviation: 7.105534302473229E7 ns
-  Min: 2.06309062E8 ns
-  Max: 6.31811144E8 ns
-  10th percentile: 2.282024973E8 ns
-  25th percentile: 2.4135107675E8 ns
-  50th percentile: 2.666915315E8 ns
-  75th percentile: 3.326615715E8 ns
-  90th percentile: 3.968688215E8 ns
-  Mean [0,25]: 6.31811144E8 ns
-  Mean [25,50]: 6.31811144E8 ns
-  Mean [50,75]: 6.31811144E8 ns
-  Mean [75,100]: 2.9344062348300016E8 ns
+Mean: 2.9344062348300016E8 ns
+Standard deviation: 7.105534302473229E7 ns
+Min: 2.06309062E8 ns
+Max: 6.31811144E8 ns
+10th percentile: 2.282024973E8 ns
+25th percentile: 2.4135107675E8 ns
+50th percentile: 2.666915315E8 ns
+75th percentile: 3.326615715E8 ns
+90th percentile: 3.968688215E8 ns
+Mean [0,25]: 6.31811144E8 ns
+Mean [25,50]: 6.31811144E8 ns
+Mean [50,75]: 6.31811144E8 ns
+Mean [75,100]: 2.9344062348300016E8 ns
 ```
 
 3. 25 threads, 25 concurrent tasks, 30 warmup iters, 100 iters.
@@ -75,19 +79,19 @@ Save time statistics:
 This test measures baseline time `T1.1.3`.
 
 ```
-  Mean: 7.386687229787978E8 ns
-  Standard deviation: 1.6825787793673468E8 ns
-  Min: 3.70974486E8 ns
-  Max: 1.735974272E9 ns
-  10th percentile: 5.735922265E8 ns
-  25th percentile: 6.19438711E8 ns
-  50th percentile: 6.88745674E8 ns
-  75th percentile: 8.3171933E8 ns
-  90th percentile: 9.881290499000001E8 ns
-  Mean [0,25]: 5.94233221E8 ns
-  Mean [25,50]: 5.94233221E8 ns
-  Mean [50,75]: 5.94233221E8 ns
-  Mean [75,100]: 7.386687229787978E8 ns
+Mean: 7.386687229787978E8 ns
+Standard deviation: 1.6825787793673468E8 ns
+Min: 3.70974486E8 ns
+Max: 1.735974272E9 ns
+10th percentile: 5.735922265E8 ns
+25th percentile: 6.19438711E8 ns
+50th percentile: 6.88745674E8 ns
+75th percentile: 8.3171933E8 ns
+90th percentile: 9.881290499000001E8 ns
+Mean [0,25]: 5.94233221E8 ns
+Mean [25,50]: 5.94233221E8 ns
+Mean [50,75]: 5.94233221E8 ns
+Mean [75,100]: 7.386687229787978E8 ns
 ```
 
 4. 50 threads, 50 concurrent tasks, 10 warmup iters, 40 iters.
@@ -130,9 +134,6 @@ Mean [50,75]: 6.16225508E8 ns
 Mean [75,100]: 1.6003594331973326E9 ns
 ```
 
-
-* `T1.1.2` is 1.87 times slower than `T1.1.1`.
-
 ##### Test 1.2: save new entity with auditing
 
 1. 1 thread, 1 concurrent tasks, 30 warmup iters, 100 iters.
@@ -140,19 +141,20 @@ Mean [75,100]: 1.6003594331973326E9 ns
 This test measures time `T1.2.1`.
 
 ```
-Save time statistics:
-  Mean: 7.3445700991E8 ns
-  Standard deviation: 1.1355240970238604E8 ns
-  Min: 5.93401213E8 ns
-  Max: 1.111737372E9 ns
-  10th percentile: 6.188810838E8 ns
-  25th percentile: 6.5730557675E8 ns
-  50th percentile: 6.9499498E8 ns
-  75th percentile: 7.8875776475E8 ns
-  90th percentile: 9.15425315E8 ns
+Mean: 5.0851725385999995E8 ns
+Standard deviation: 1.0944994044628686E8 ns
+Min: 4.0022087E8 ns
+Max: 8.11068742E8 ns
+10th percentile: 4.137339333E8 ns
+25th percentile: 4.2971037625E8 ns
+50th percentile: 4.520326245E8 ns
+75th percentile: 5.73656723E8 ns
+90th percentile: 7.048080976E8 ns
+Mean [0,25]: 4.8072919E8 ns
+Mean [25,50]: 4.8072919E8 ns
+Mean [50,75]: 4.8072919E8 ns
+Mean [75,100]: 5.0851725385999995E8 ns
 ```
-
-`T1.2.1` is ~4.7 times slower than `T1.1`.
 
 2. 10 threads, 10 concurrent tasks, 30 warmup iters, 100 iters.
 
@@ -228,17 +230,20 @@ This test measures time `T1.3.1`.
 1. 1 thread, 1 concurrent tasks, 30 warmup iters, 100 iters.
 
 ```
-Mean: 3.8875159972E8 ns
-Standard deviation: 1.2312170626883343E8 ns
-Min: 2.65888855E8 ns
-Max: 8.95171218E8 ns
-10th percentile: 2.833634818E8 ns
-50th percentile: 3.397568415E8 ns
-90th percentile: 5.945943302E8 ns
+Mean: 3.6390640029E8 ns
+  Standard deviation: 1.0063375012290812E8 ns
+  Min: 2.63401387E8 ns
+  Max: 6.1026156E8 ns
+  10th percentile: 2.828201893E8 ns
+  25th percentile: 2.9233134075E8 ns
+  50th percentile: 3.18252464E8 ns
+  75th percentile: 4.34071311E8 ns
+  90th percentile: 5.591278531E8 ns
+  Mean [0,25]: 3.36957102E8 ns
+  Mean [25,50]: 3.36957102E8 ns
+  Mean [50,75]: 3.36957102E8 ns
+  Mean [75,100]: 3.6390640029E8 ns
 ```
-
-* `T1.3.1` is ~2.5 times slower than `T1.1`.
-* `T1.3.1` is ~2 times faster than `T1.2.1`.
 
 2. 10 threads, 10 concurrent tasks, 30 warmup iters, 100 iters.
 
@@ -320,29 +325,30 @@ Mean [50,75]: 2.226474653E9 ns
 Mean [75,100]: 5.460972403712667E9 ns
 ```
 
-##### Test 1.4: save new entity with auditing, batch insert audit-props
+##### Summary
 
-This test measures time `T1.4`.
+The following table summarises the results of tests in category 1.
+Times are given in seconds.
 
-For each audit-entity, audit-prop records are inserted in batches (a single batch since there are
-only 67 of them) instead of one-by-one.
+| Title | Threads | Tasks | Warmup Iters | Iters | Mean | Std. | Min | Max | 10th percentile | 25th percentile | 50th percentile | 75th percentile | 90th percentile | Mean [0,25] | Mean [25,50] | Mean [50,75] | Mean [75,100] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.1.1 | 1 | 1 | 30 | 100 | 0.16112 | 0.03921 | 0.11085 | 0.26826 | 0.12114 | 0.13161 | 0.14282 | 0.19376 | 0.22759 | 0.16055 | 0.16055 | 0.16055 | 0.16112 |
+| 1.1.2 | 10 | 10 | 30 | 100 | 0.28688 | 0.06790 | 0.20001 | 0.56952 | 0.22879 | 0.23922 | 0.26035 | 0.31787 | 0.38722 | 0.31509 | 0.31509 | 0.31509 | 0.28688 |
+| 1.1.3 | 25 | 25 | 30 | 100 | 0.73867 | 0.16826 | 0.37097 | 1.73597 | 0.57359 | 0.61944 | 0.68875 | 0.83172 | 0.98813 | 0.59423 | 0.59423 | 0.59423 | 0.73867 |
+| 1.1.4 | 50 | 50 | 10 | 40 | 1.14478 | 0.23861 | 0.44465 | 1.88860 | 0.83061 | 0.96533 | 1.14153 | 1.32059 | 1.45462 | 0.95782 | 0.95782 | 0.95782 | 1.14478 |
+| 1.1.5 | 100 | 100 | 10 | 30 | 1.60036 | 0.53333 | 0.42990 | 3.21784 | 0.85204 | 1.12232 | 1.63244 | 2.02664 | 2.23987 | 0.61623 | 0.61623 | 0.61623 | 1.60036 |
+| 1.2.1 | 1 | 1 | 30 | 100 | 0.50852 | 0.10945 | 0.40022 | 0.81107 | 0.41373 | 0.42971 | 0.45203 | 0.57366 | 0.70481 | 0.48073 | 0.48073 | 0.48073 | 0.50852 |
+| 1.2.2 | 10 | 10 | 30 | 100 | 2.36215 | 0.22345 | 1.41063 | 3.17053 | 2.10375 | 2.21166 | 2.37907 | 2.51399 | 2.60570 | 2.11482 | 2.11482 | 2.11482 | 2.36215 |
+| 1.2.3 | 25 | 25 | 20 | 80 | 3.61950 | 0.26193 | 1.72217 | 4.18076 | 3.37387 | 3.51762 | 3.64727 | 3.76655 | 3.88753 | 3.20549 | 3.20549 | 3.20549 | 3.61950 |
+| 1.2.4 | 50 | 50 | 10 | 40 | 5.32332 | 1.43829 | 2.29621 | 9.81939 | 3.93199 | 4.16907 | 4.66365 | 6.81549 | 7.29864 | 4.04481 | 4.04481 | 4.04481 | 5.32332 |
+| 1.2.5 | 100 | 100 | 10 | 30 | 7.95757 | 3.12549 | 2.18205 | 13.16977 | 3.97068 | 4.30568 | 8.07762 | 11.46172 | 12.10003 | 4.10329 | 4.10329 | 4.10329 | 7.95757 |
+| 1.3.1 | 1 | 1 | 30 | 100 | 0.36391 | 0.10063 | 0.26340 | 0.61026 | 0.28282 | 0.29233 | 0.31825 | 0.43407 | 0.55913 | 0.33696 | 0.33696 | 0.33696 | 0.36391 |
+| 1.3.2 | 10 | 10 | 30 | 100 | 0.81429 | 0.18245 | 0.57962 | 1.57477 | 0.65514 | 0.69057 | 0.74268 | 0.89488 | 1.10182 | 0.72717 | 0.72717 | 0.72717 | 0.81429 |
+| 1.3.3 | 25 | 25 | 20 | 80 | 2.05373 | 0.26340 | 1.36312 | 3.25692 | 1.77710 | 1.87048 | 2.00373 | 2.18410 | 2.40306 | 2.60058 | 2.60058 | 2.60058 | 2.05373 |
+| 1.3.4 | 50 | 50 | 10 | 40 | 3.43335 | 0.89213 | 1.93899 | 5.78285 | 2.35051 | 2.58625 | 3.37910 | 4.17824 | 4.57786 | 3.29293 | 3.29293 | 3.29293 | 3.43335 |
+| 1.3.5 | 100 | 100 | 10 | 30 | 5.46097 | 2.03747 | 1.87716 | 9.30651 | 2.50117 | 3.35214 | 5.50278 | 7.28700 | 7.90574 | 2.22647 | 2.22647 | 2.22647 | 5.46097 |
 
-1. 1 thread, 1 concurrent tasks, 30 warmup iters, 100 iters.
-
-```
-Save time statistics:
-  Mean: 4.8502605301E8 ns
-  Standard deviation: 8.5904473966327E7 ns
-  Min: 3.9436093E8 ns
-  Max: 7.6263736E8 ns
-  10th percentile: 4.23245275E8 ns
-  25th percentile: 4.3527134925E8 ns
-  50th percentile: 4.515445125E8 ns
-  75th percentile: 4.87908608E8 ns
-  90th percentile: 6.495762122E8 ns
-```
-
-* `T1.4` is ~3 times slower than `T1.1`.
-* `T1.4` is ~1.5 times faster than `T1.2.1`.
-* `T1.4` is ~1.2 times times slower than `T1.3.1`.
-
+`Title` represents titles of tests. The numbering scheme has the following meaning:
+* `1.1.*` - baseline tests, auditing is disabled.
+* `1.2.*` - tests with auditing fully enabled.
+* `1.3.*` - tests with auditing partially enabled: audit-entity records are created, but audit-props are not.
