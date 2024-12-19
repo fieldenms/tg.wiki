@@ -65,11 +65,6 @@ Format of test titles: `TD{n}_{m}{suffix}?`
 
 ### Test A, Batch model
 
-Observations of individual tests:
-* `TD2_2`
-  With 100 threads some threads have to wait longer. 
-  The measured times are evenly distributed between threads in the range [2s, 13s].
-
 The following table summarises the results of tests in category A.
 Times are given in seconds.
 
@@ -82,7 +77,7 @@ Times are given in seconds.
 | TD2_1 | 1 | 1 | 30 | 100 | 0.16112 | 0.03921 | 0.11085 | 0.26826 | 0.12114 | 0.13161 | 0.14282 | 0.19376 | 0.22759 | 0.16055 | 0.16055 | 0.16055 | 0.16112 |
 | TD2_1_vt_c | 10 | 10 | 30 | 100 | 0.32619 | 0.07905 | 0.16858 | 0.57899 | 0.23803 | 0.26296 | 0.30933 | 0.38002 | 0.44432 | 0.34726 | 0.34726 | 0.34726 | 0.32619 |
 | TD2_2 | 10 | 10 | 30 | 100 | 2.36215 | 0.22345 | 1.41063 | 3.17053 | 2.10375 | 2.21166 | 2.37907 | 2.51399 | 2.60570 | 2.11482 | 2.11482 | 2.11482 | 2.36215 |
-| TD2_2 | 10 | 10 | 30 | 100 | 2.34165 | 0.22923 | 1.51283 | 2.88804 | 2.03568 | 2.16540 | 2.40063 | 2.51221 | 2.59121 | 2.35229 | 2.35229 | 2.35229 | 2.34165 |
+| TD1_2 | 10 | 10 | 30 | 100 | 2.34165 | 0.22923 | 1.51283 | 2.88804 | 2.03568 | 2.16540 | 2.40063 | 2.51221 | 2.59121 | 2.35229 | 2.35229 | 2.35229 | 2.34165 |
 | TD2_2 | 25 | 25 | 20 | 80 | 3.61950 | 0.26193 | 1.72217 | 4.18076 | 3.37387 | 3.51762 | 3.64727 | 3.76655 | 3.88753 | 3.20549 | 3.20549 | 3.20549 | 3.61950 |
 | TD2_2 | 50 | 50 | 10 | 40 | 5.32332 | 1.43829 | 2.29621 | 9.81939 | 3.93199 | 4.16907 | 4.66365 | 6.81549 | 7.29864 | 4.04481 | 4.04481 | 4.04481 | 5.32332 |
 | TD2_2 | 100 | 100 | 10 | 30 | 7.95757 | 3.12549 | 2.18205 | 13.16977 | 3.97068 | 4.30568 | 8.07762 | 11.46172 | 12.10003 | 4.10329 | 4.10329 | 4.10329 | 7.95757 |
@@ -97,8 +92,21 @@ Times are given in seconds.
 | TD2_3 | 100 | 100 | 10 | 30 | 5.46097 | 2.03747 | 1.87716 | 9.30651 | 2.50117 | 3.35214 | 5.50278 | 7.28700 | 7.90574 | 2.22647 | 2.22647 | 2.22647 | 5.46097 |
 | TD2_3 | 1 | 1 | 30 | 100 | 0.36391 | 0.10063 | 0.26340 | 0.61026 | 0.28282 | 0.29233 | 0.31825 | 0.43407 | 0.55913 | 0.33696 | 0.33696 | 0.33696 | 0.36391 |
 
-Note: suffix `vt_c` means virtual threads + concurrent hash map in meta-property factory.
+**Test `TD1_2`**.
+With 100 threads some threads have to wait longer. 
+The measured times are evenly distributed between threads in the range [2s, 13s].
 
-Observartions of using virtual threads:
+**TestData1**.
+This test data variation does not include an index for key members of audit types, which is expected
+to speed up insertions as there is no index to maintain.
+However, the current implementation of `PersistentEntitySaver` guards against saving a duplicate
+entity by issuing a query that searches by the key of the entity being saved.
+Absence of an index for key members thus leads to worse performance.
+Therefore, the mentioned guard code in `PersistentEntitySaver` was temporarily removed.
+
+Test `TD1_2` shows that with this variation throughput is a bit higher, but not significantly.
+
+**Virtual threads**.
 * CPU is doing less work.
 * Measured times are very similar to those measured without virtual threads.
+
