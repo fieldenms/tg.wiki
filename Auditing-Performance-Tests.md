@@ -115,10 +115,11 @@ Test `TD1_2` shows that with this variation throughput is a bit higher, but not 
 The following table summarises the results of tests in category A.
 Times are given in seconds.
 
-This table contains the following measurements:
+Meaning of columns:
 * Duration -- time to perform a save operation.
 * Response -- time to process a task; starts when a task arrives, and ends when the
   coresponding save operation completes.
+* Delay -- time period between the arrival of one task group and the next; is given is milliseconds.
 
 | Title | Threads | Warmup Iters | Iters | Delay | Group Size | Duration Mean | Duration Standard deviation | Duration Min | Duration Max | Duration 10th percentile | Duration 25th percentile | Duration 50th percentile | Duration 75th percentile | Duration 90th percentile | Duration Mean [0,25] | Duration Mean [25,50] | Duration Mean [50,75] | Duration Mean [75,100] | Response Mean | Response Standard deviation | Response Min | Response Max | Response 10th percentile | Response 25th percentile | Response 50th percentile | Response 75th percentile | Response 90th percentile | Response Mean [0,25] | Response Mean [25,50] | Response Mean [50,75] | Response Mean [75,100] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
