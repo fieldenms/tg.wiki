@@ -157,10 +157,8 @@ The two tables should be viewed independently, their contents should not be comp
 | TD5_2 | 50 | 300 | 50 | random(500, 5000) | random(1, 25) | 2.06247 | 1.06431 | 0.46379 | 6.61832 | 1.03743 | 1.48971 | 1.86747 | 2.32781 | 3.15838 | 0.78325 | 0.78325 | 0.78325 | 2.06247 | 2.12976 | 1.11385 | 0.47723 | 6.83157 | 1.04901 | 1.53187 | 1.92210 | 2.41921 | 3.19127 | 0.78713 | 0.78713 | 0.78713 | 2.12976 |
 | TD5_2 | 50 | 300 | 50 | random(500, 5000) | random(1, 50) | 5.13454 | 1.38406 | 1.37346 | 9.16762 | 3.23145 | 4.45829 | 5.07837 | 5.91884 | 7.01361 | 1.49213 | 1.49213 | 1.49213 | 5.13454 | 13.12611 | 6.88219 | 1.39676 | 27.75254 | 3.65286 | 6.14092 | 14.49635 | 19.11821 | 21.69444 | 1.50018 | 1.50018 | 1.50018 | 13.12611 |
 
-**TestData4**. 
-SQL Server crashes with 25 threads, so results could be obtained with 10 threads only.
-They show that indices for audit-entity columns do not negatively affect performance, and the
-opposite effect is observed.
+**Indices for audit data**. 
+It was observed that indices for columns in audit tables have insignificant effect on performance.
 It was hypothesised that this could be explained by too little variability in the contents of
 entities being saved. 
 To test this, the size of an entity pool for each entity-typed property was increased from 100 to
