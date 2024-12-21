@@ -14,10 +14,10 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
 * 4.1: 4 without the index on `AbstractAuditEntity.auditEntity`.
   This was used to test a certain hypothesis, which involved a comparison with variation 4.
 * 5: 3 + 4
-* 6: 2 + FKs
-  * Audit entity: FK on entity-typed properties.
-  * Audit prop: FK on `auditEntity`.
-* 7: 5 + 6
+* 6: FK on entity-typed properties of the audit-entity.
+* 7: FK on `AbstractAuditProp.auditEntity`.
+* 8: 6 + 7
+* 9: 5 + 8
 
 These are referred to as `TestDataN` with `N` varying.
 
