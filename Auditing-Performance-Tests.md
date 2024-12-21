@@ -5,14 +5,19 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
 
 ### Variations on test data
 
-1. PK on `id`.
-2. 1 + unique index for key members.
-   * Audit entity: UNIQUE INDEX on (`auditedVersion`, `auditedEntity`).  
-   * Audit-prop: UNIQUE INDEX on (`auditEntity`, `property`).  
-3. 2 + FKs.
-   * Audit entity: FK on entity-typed properties.
-   * Audit prop: FK on `auditEntity`.
-4. 3 + indices.
+* 1: PK on `id`.
+* 2: 1 + unique index for key members.
+  * Audit entity: UNIQUE INDEX on (`auditedVersion`, `auditedEntity`).  
+  * Audit-prop: UNIQUE INDEX on (`auditEntity`, `property`).  
+* 3: 2 + index for `AbstractAuditProp.auditEntity`.
+* 4: 2 + indices for audit-entity.
+* 4.1: 4 without the index on `AbstractAuditEntity.auditEntity`.
+  This was used to test a certain hypothesis, which involved a comparison with variation 4.
+* 5: 3 + 4
+* 6: 2 + FKs
+  * Audit entity: FK on entity-typed properties.
+  * Audit prop: FK on `auditEntity`.
+* 7: 5 + 6
 
 These are referred to as `TestDataN` with `N` varying.
 
@@ -132,5 +137,23 @@ Meaning of columns:
 | TD2_2 | 8 | 300 | 50 | random(500, 5000) | random(1, 25) | 1.83544 | 0.31807 | 0.97293 | 2.66672 | 1.44165 | 1.59609 | 1.81607 | 2.08172 | 2.25196 | 0.97293 | 0.97293 | 0.97293 | 1.83544 | 9.06915 | 5.48382 | 0.97556 | 22.93415 | 2.63081 | 4.96301 | 7.69721 | 12.75751 | 17.97806 | 0.97556 | 0.97556 | 0.97556 | 9.06915 |
 | TD2_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 3.08561 | 0.67730 | 1.15067 | 4.33253 | 2.09990 | 2.61234 | 3.30218 | 3.63099 | 3.80978 | 1.48265 | 1.48265 | 1.48265 | 3.08561 | 3.31159 | 0.79666 | 1.17499 | 6.09311 | 2.17876 | 2.76945 | 3.52880 | 3.82954 | 4.02315 | 1.49022 | 1.49022 | 1.49022 | 3.31159 |
 | TD2_2 | 50 | 300 | 50 | random(500, 5000) | random(1, 25) | 3.16714 | 0.67079 | 0.75979 | 5.58984 | 2.35628 | 2.79656 | 3.16408 | 3.54285 | 3.96311 | 2.54803 | 2.54803 | 2.54803 | 3.16714 | 3.22943 | 0.70303 | 0.77370 | 5.86904 | 2.38551 | 2.83093 | 3.22418 | 3.61134 | 4.01097 | 2.55402 | 2.55402 | 2.55402 | 3.22943 |
+| TD2_2 | 10 | 300 | 50 | random(500, 5000) | random(1, 10) | 0.99655 | 0.27129 | 0.35376 | 1.71700 | 0.60858 | 0.85308 | 1.02007 | 1.16612 | 1.33236 | 1.71700 | 1.71700 | 1.71700 | 0.99655 | 1.02157 | 0.28340 | 0.35562 | 1.72596 | 0.61095 | 0.86870 | 1.03669 | 1.19727 | 1.37129 | 1.72596 | 1.72596 | 1.72596 | 1.02157 |
+| TD2_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2.34940 | 0.79637 | 0.48519 | 4.94551 | 1.35242 | 1.83976 | 2.32185 | 2.82897 | 3.46752 | 2.31774 | 2.31774 | 2.31774 | 2.34940 | 2.56046 | 0.91356 | 0.48984 | 6.49235 | 1.37703 | 1.99579 | 2.49982 | 3.13443 | 3.71042 | 2.32052 | 2.32052 | 2.32052 | 2.56046 |
 | TD2_3 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2.02565 | 0.86504 | 0.38089 | 5.51907 | 0.94209 | 1.35068 | 2.03566 | 2.44312 | 3.19072 | 1.27018 | 1.27018 | 1.27018 | 2.02565 | 2.24226 | 0.98467 | 0.39413 | 5.56269 | 0.97925 | 1.44110 | 2.21138 | 2.71073 | 3.55811 | 1.28153 | 1.28153 | 1.28153 | 2.24226 |
+| TD3_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 3.61349 | 0.85724 | 0.69315 | 5.16838 | 2.31587 | 3.03671 | 3.85684 | 4.26242 | 4.53442 | 4.40403 | 4.40403 | 4.40403 | 3.61349 | 4.54478 | 1.32731 | 0.69908 | 9.79130 | 2.99657 | 3.76895 | 4.43212 | 5.19682 | 6.36373 | 4.41319 | 4.41319 | 4.41319 | 4.54478 |
+| TD4.1_2 | 10 | 300 | 50 | random(500, 5000) | random(1, 10) | 1.09173 | 0.40210 | 0.36390 | 1.98150 | 0.58790 | 0.73259 | 1.09350 | 1.33109 | 1.68478 | 0.46021 | 0.46021 | 0.46021 | 1.09173 | 1.11283 | 0.40618 | 0.36581 | 1.99977 | 0.60436 | 0.75044 | 1.10939 | 1.37142 | 1.70833 | 0.46242 | 0.46242 | 0.46242 | 1.11283 |
+| TD4.1_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2.28484 | 0.88349 | 0.38756 | 4.38407 | 1.06168 | 1.55508 | 2.40170 | 2.98838 | 3.40053 | 0.85788 | 0.85788 | 0.85788 | 2.28484 | 2.71752 | 1.18123 | 0.38957 | 7.86732 | 1.08583 | 1.72809 | 2.83449 | 3.45088 | 4.16601 | 0.85994 | 0.85994 | 0.85994 | 2.71752 |
+| TD4_2 | 10 | 300 | 50 | random(500, 5000) | random(1, 10) | 0.95484 | 0.30179 | 0.37919 | 2.15183 | 0.56430 | 0.71951 | 0.93805 | 1.16928 | 1.30489 | 0.45453 | 0.45453 | 0.45453 | 0.95484 | 0.97277 | 0.30994 | 0.38095 | 2.15551 | 0.56812 | 0.74069 | 0.95137 | 1.19298 | 1.32636 | 0.45635 | 0.45635 | 0.45635 | 0.97277 |
+| TD4_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2.25768 | 0.76675 | 0.38450 | 4.10739 | 1.20627 | 1.71569 | 2.21538 | 2.90543 | 3.13869 | 1.42913 | 1.42913 | 1.42913 | 2.25768 | 2.47256 | 0.96297 | 0.38683 | 5.36830 | 1.24052 | 1.77789 | 2.54089 | 3.04796 | 3.52702 | 1.43202 | 1.43202 | 1.43202 | 2.47256 |
+
+**TestData4**. 
+SQL Server crashes with 25 threads, so results could be obtained with 10 threads only.
+They show that indices for audit-entity columns do not negatively affect performance, and the
+opposite effect is observed.
+It was hypothesised that this could be explained by too little variability in the contents of
+entities being saved. 
+To test this, the size of an entity pool for each entity-typed property was increased from 100 to
+1000 (such pools are used to randomly select values for entity-typed properties).
+It was observed that this did not have a significant effect.
+Therefore, the hypothesis was rejected.
 
