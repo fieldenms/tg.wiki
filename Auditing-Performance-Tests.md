@@ -189,3 +189,7 @@ Meaning of columns:
 | TD8_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.62027 | 0.23145 | 0.13868 | 1.37268 | 0.33015 | 0.44706 | 0.60547 | 0.79090 | 0.93881 | 0.67272 | 0.67272 | 0.67272 | 0.62027 | 0.62895 | 0.23130 | 0.13949 | 1.37586 | 0.33633 | 0.45845 | 0.61798 | 0.80226 | 0.94379 | 0.67401 | 0.67401 | 0.67401 | 0.62895 |
 | TD9_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.71211 | 0.25782 | 0.09382 | 1.57428 | 0.35755 | 0.54246 | 0.71262 | 0.88674 | 1.05135 | 0.48514 | 0.48514 | 0.48514 | 0.71211 | 0.72137 | 0.26118 | 0.09464 | 1.57675 | 0.36342 | 0.54668 | 0.72182 | 0.90464 | 1.06481 | 0.48621 | 0.48621 | 0.48621 | 0.72137 |
 
+* Expectedly, auditing the modification of a persisted entity is faster than auditing the saving of a new entity, as the number of created audit-prop records is significantly lower.
+  It is around 2-4 times faster.
+* Indices and FKs do not have a significant effect on performance.
+
