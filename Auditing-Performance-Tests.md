@@ -174,6 +174,9 @@ It was observed that FKs affect performance less than indices.
 
 ### Test B, Queue Model
 
+Meaning of columns:
+* Mods -- average number of modified properties for a save operation.
+
 | Title | Threads | Warmup Iters | Iters | Delay | Group Size | Mods | Duration Mean | Duration Standard deviation | Duration Min | Duration Max | Duration 10th percentile | Duration 25th percentile | Duration 50th percentile | Duration 75th percentile | Duration 90th percentile | Duration Mean [0,25] | Duration Mean [25,50] | Duration Mean [50,75] | Duration Mean [75,100] | Response Mean | Response Standard deviation | Response Min | Response Max | Response 10th percentile | Response 25th percentile | Response 50th percentile | Response 75th percentile | Response 90th percentile | Response Mean [0,25] | Response Mean [25,50] | Response Mean [50,75] | Response Mean [75,100] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TD2_1 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.19542 | 0.07769 | 0.04718 | 0.63357 | 0.10027 | 0.14740 | 0.19155 | 0.22684 | 0.30262 | 0.26928 | 0.26928 | 0.26928 | 0.19542 | 0.20397 | 0.07790 | 0.06468 | 0.63389 | 0.11514 | 0.15849 | 0.19708 | 0.23373 | 0.31122 | 0.27139 | 0.27139 | 0.27139 | 0.20397 |
