@@ -218,3 +218,25 @@ Measurement times are given in seconds.
 
 It was observed that having an index for `auditedEntity` - the property that is searched on - improves performance but the effect is insignificant compared to the total execution time - both with and without an index, execution of an SQL query takes less than 0.1 seconds.
 
+#### Test B
+
+Property history: find all audit records that changed a given property in a given entity.
+
+| TestActivity | Audits | Changes | Mean | Std Dev | Min | Max | 10th Pctl | 25th Pctl | 50th Pctl | 75th Pctl | 90th Pctl | Mean [0,25] | Mean [25,50] | Mean [50,75] | Mean [75,100] |
+|--------------|--------|---------|----------|-------------|---------|---------|---------------|---------------|---------------|---------------|---------------|------------------|-------------------|-------------------|--------------------|
+| 110947998    | 5004 | 169     | 0.7957   | 0.2555      | 0.6490  | 1.5007  | 0.6494        | 0.6550        | 0.7156        | 0.7941        | 1.4356        | 1.5007           | 1.5007            | 1.5007            | 0.7957             |
+| 110927212    | 1004 | 30      | 0.1712   | 0.0506      | 0.1440  | 0.3129  | 0.1442        | 0.1465        | 0.1581        | 0.1664        | 0.2987        | 0.3129           | 0.3129            | 0.3129            | 0.1712             |
+| 111065032    | 504  | 13      | 0.0957   | 0.0423      | 0.0763  | 0.2150  | 0.0763        | 0.0791        | 0.0817        | 0.0876        | 0.2033        | 0.2150           | 0.2150            | 0.2150            | 0.0957             |
+| 111108897    | 104  | 3       | 0.0520   | 0.0281      | 0.0400  | 0.1306  | 0.0400        | 0.0404        | 0.0413        | 0.0479        | 0.1233        | 0.1306           | 0.1306            | 0.1306            | 0.0520             |
+
+Columns:
+* TestActivity - ID of an audited instance.
+* Audits - number of audit records for the audited instance.
+* Changes - number of entries in the property history (i.e., number of audit records that modified the property).
+
+An arbitrary audited property was chosen, as property modifications had been evenly distributed during the generation of audit data for testing.
+
+It was observed that by default no index is generated for properties typed with `PropertyDescriptor`.
+It was then hypothesised that having an index for `AbstractAuditProp.property` may improve performance for searching property history.
+An experiment showed that performance indeed improves, but insignificantly, even for audited entities with a lot of audit records (e.g., 5k audit records, 10k audit-prop records).
+
