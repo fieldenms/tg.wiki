@@ -216,3 +216,5 @@ Find all audit records for an entity.
 
 Measurement times are given in seconds.
 
+It was observed that having an index for `auditedEntity` - the property that is searched on - improves performance but the effect is insignificant compared to the total execution time - both with and without an index, execution of an SQL query takes less than 0.1 seconds.
+
