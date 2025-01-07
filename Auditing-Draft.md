@@ -34,9 +34,9 @@ Reification of the application version would enable the system to identify wheth
 
 Application version would have to be persisted. For example, entity type `ApplicationVersion` could be introduced.
 Then, a database at any given state could be identified as compatible/incompatible with any given application version.
-The compatibility of a database with an application is defined by the correspondece between the database schema and entity definitions in the application.
+The compatibility of a database with an application is defined by a correspondence between the database schema and entity definitions in the application.
 
-Combined with data auditing, first-class support for the application version would enable a newer application version to adapt an older version of the database by populating it with the missing data.
+Combined with data auditing, first-class support for application versions would enable a newer application version to adapt an older version of the database by populating it with the missing data.
 
 The updating of a persisted application version would have to be performed manually whenever the actual application version changes.
 For example, the application developer, after releasing a new application version, would launch it against the *now previous* version of the database by including a specifcic startup option (e.g., `persistNewVersion`), which would instruct the application to persist its version.
@@ -53,30 +53,30 @@ Requirements for the audit entity structure:
 
 This section describes the implementation of ad-hoc auditing in TG applications.
 
-Ad-hoc audit entities take the form of a persistent entity that extends the audited one, thereby inheriting its structure 
+Ad-hoc audit entities take the form of a persistent entity that extends the audited one, thereby inheriting its structure.
 Additionally, the audit entity's structure contains: 
 * Reference to the audited entity (its ID).
 * Audit date.
 * Descriptors of changed properties via a one-to-many association.
 
-An audit entity instance represents a particular version of an audited entity instance *after the change*.
-This means that the contents of the latest audit instance are equal to the current audited instance.
-This also requires that a *genesis* audit instance be created with the contents of the audited one at the moment of its creation (effectively recording the change from the moment of its non-existence).
+An audit entity record represents a particular version of an audited entity instance *after the change*.
+Therefore, for each audited entity instance, its contents are equal to those of its latest audit record.
+This requires a *genesis* audit record to be created with the contents of the audited entity instance at the moment of its creation (effectively recording the change from the moment of its non-existence).
 
 This structure involves a lot of redundancy as it stores values for all properties, instead of storing a *diff* (i.e., only those properties whose values changed).
-In practice, one or two properties change at once, on average (this needs to be confirmed).
+In practice, one or two properties change at once, on average.
 The practical applicability of this structure in the general case needs to be evaluated (i.e., amount of storage required and the prospects of scalability).
 
 #### Approach 1: Rectangular structure
 
-For the lack of a better term, with the rectangular structure approach audit entities have the same structure as the their audited counterparts.
+The rectangular structure approach posits that audit entities have the same structure as entities audited by them.
 This is the approach taken by ad-hoc auditing.
 
 This approach benefits from its simplicity.
-Its major limitation is its lack of evolvability - the audit entity's structure is tied to that of the audited entity.
+Its major limitation is the lack of evolvability - the audit entity's structure is tied to that of the audited entity.
 This poses a challenge: how should the audit entity's definition adapt to a change in the audited entity's definition? 
-For example, let's say a property is removed from an audited entity. 
-Since the audit entity extends the audited one, such a removal of a property affects it too, requiring the corresponding DB column to be deleted, which means the history of changes for that property will be lost.
+Say a property is removed from an audited entity. 
+Since the audit entity extends the audited one, this structural change affects it too, requiring the corresponding DB column to be deleted, which will cause the loss of history of changes for that property.
 
 ##### Evolvability: reintroduce removed properties in the audit entity 
 
@@ -90,9 +90,9 @@ With this approach, each change to the definition of an entity, which makes it i
 Effectively, the history of an entity type's definition is reflected in its corresponding audit entity types.
 
 1. For all entity types `e`, let `auditTypes(e)` be the set of its audit entity types; `currentAuditType(e)` - its currently active audit entity type; and `previousAuditTypes(e)` can be defined as `auditTypes(e) - currentAuditType(e)`.
-2. When the definition of entity type `e` is changed, its current audit entity type `a1` is replaced by a new audit entity type `a2`. Afterwards, the following holds:
-   * `a1` is a member of `previousAuditTypes(e)`;
-   * `currentAuditType(e) = a2`.
+2. When the definition of entity type `e` is changed, its current audit entity type `a_i` is replaced by a new audit entity type `a_{i+1}`. Afterwards, the following holds:
+   * `a_i` is a member of `previousAuditTypes(e)`;
+   * `currentAuditType(e) = a_{i+1}`.
 
 The following table demonstrates one possible history of entity `Vehicle` and the corresponding changes that would be applied to its audit entity types.
 
@@ -102,8 +102,8 @@ The following table demonstrates one possible history of entity `Vehicle` and th
  A new property is added  | `VehicleAudit2`    | `{VehicleAudit1}`                   |
  A property is removed  | `VehicleAudit3`    | `{VehicleAudit1, VehicleAudit2}`                   |
 
-This approach would have a hidden cost in the form of additional complexity at the platform level, which would have to manage the mapping between the audited entity type and all of its audit types.
-The effects on performance, from retrieving data from multiple tables, need to be considered as well.
+This approach has a hidden cost in the form of additional complexity at the platform level, which would have to manage a mapping between audited entity types and their audit types.
+The effects on performance from retrieving data from multiple tables need to be considered as well.
 
 The nature of changes that require the creation of a new audit type has to be defined.
 
@@ -212,7 +212,7 @@ Several strategies are applicable for the saving of an audit entity instance:
 
    In contrast to the first approach, this strategy is applicable when a failure to save an audit record is acceptable.
 
-The ability to choose a saving strategy can be provided in the form of an annotation on entity types.
+The ability to choose a saving strategy can be provided in the form of annotations on entity types.
 
 #### Deletion
 
