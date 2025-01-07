@@ -14,3 +14,12 @@
 ### Persistence of audit data
 
 * [ ] Deletion strategy for audited entities that preserves audit records.
+
+### User-facing features
+
+* [ ] History of property values.
+  Users should be able to inspect all historical values for a property in an audited entity instance.
+* [ ] Entity centre for audit records.
+  Users should be able to view and search audit records for all audited entities.
+  All existing audit-entity versions should be combined so that audit data for previously existing properties is also included.
+  This requires a synthetic entity whose model is a combination of all audit-entity versions.
