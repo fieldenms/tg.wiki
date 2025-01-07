@@ -21,7 +21,9 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
 
 These are referred to as `TestDataN` with `N` varying.
 
-### Test models
+### Insertion tests
+
+#### Test models
 
 * Batch model: operations are performed in batches over `n` iterations.
   A batch involves running `k` threads, each performing one operation.
@@ -40,12 +42,12 @@ These are referred to as `TestDataN` with `N` varying.
 
   The simulation ends after a certain number of iterations (i.e., generations).
 
-### Test categories
+#### Test categories
 
 * Test A: saving a new entity
 * Test B: saving a modified entity
 
-### Interpreting results
+#### Interpreting results
 
 *Note*: 1E9 in nanoseconds = 1 second.
 
@@ -68,7 +70,7 @@ Format of test titles: `TD{n}_{m}{suffix}?`
   * `_vt_c`: a test is using virtual threads and a concurrent version of the meta-property factory
     (see https://github.com/fieldenms/tg/commit/a5214f2dcb02e6d02fa141ddf4695f29d0b3ea80).
 
-### Test A, Batch model
+#### Test A, Batch model
 
 The following table summarises the results of tests in category A.
 Times are given in seconds.
@@ -115,7 +117,7 @@ Test `TD1_2` shows that with this variation throughput is a bit higher, but not 
 * CPU is doing less work.
 * Measured times are very similar to those measured without virtual threads.
 
-### Test A, Queue Model
+#### Test A, Queue Model
 
 The following table summarises the results of tests in category A.
 Times are given in seconds.
@@ -172,7 +174,7 @@ Therefore, the hypothesis was rejected.
 **Foreign Key constraints for audit data**.
 It was observed that FKs affect performance less than indices.
 
-### Test B, Queue Model
+#### Test B, Queue Model
 
 Meaning of columns:
 * Mods -- average number of modified properties for a save operation.
