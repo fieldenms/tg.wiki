@@ -18,6 +18,15 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
 * 7: 2 + FK on `AbstractAuditProp.auditEntity`.
 * 8: 6 + 7
 * 9: 5 + 8
+* 10: audit-entity with 2 partitions on `auditDate`:
+  * Partition 1: 1071626 records.
+  * Partition 2: 46408 records.
+  non-aligned indices for audit-entity; indices for audit-prop entity.
+* 11: audit-entity with 2 partitions on `auditDate`:
+  * Partition 1: 1071626 records.
+  * Partition 2: 46408 records.
+  aligned indices for audit-entity; indices for audit-prop entity.
+* 12: audit-prop entity with a partition for each property.
 
 These are referred to as `TestDataN` with `N` varying.
 
@@ -218,6 +227,9 @@ Measurement times are given in seconds.
 
 It was observed that having an index for `auditedEntity` - the property that is searched on - improves performance but the effect is insignificant compared to the total execution time - both with and without an index, execution of an SQL query takes less than 0.1 seconds.
 
+With test data variants 10 & 11, results differ insignificantly. 
+It is hypothesised that 1m records is not enough to observe effects of table partitioning.
+
 #### Test B
 
 Property history: find all audit records that changed a given property in a given entity.
@@ -240,3 +252,13 @@ It was observed that by default no index is generated for properties typed with 
 It was then hypothesised that having an index for `AbstractAuditProp.property` may improve performance for searching property history.
 An experiment showed that performance indeed improves, but insignificantly, even for audited entities with a lot of audit records (e.g., 5k audit records, 10k audit-prop records).
 
+TD12:
+
+| TestActivity | Audits | Changes | Mean     | Std Dev | Min     | Max     | 10th Percentile| 25th Percentile| 50th Percentile| 75th Percentile| 90th Percentile| Mean [0,25]| Mean [25,50]| Mean [50,75]| Mean [75,100]|
+|--------------|--------|---------|---------------|--------------|--------------|--------------|---------------------|---------------------|---------------------|---------------------|---------------------|-----------------|-----------------|-----------------|------------------|
+| 110947998    | 5004   | 169     | 1.7678258195  | 0.1714401277 | 1.61210575   | 2.185345713  | 1.6127773623        | 1.65547456125       | 1.724771261         | 1.82216173575       | 2.1573235287        | 2.185345713     | 2.185345713     | 2.185345713     | 1.7678258195     |
+| 110927212    | 1004   | 30      | 0.3600081033  | 0.0192209139 | 0.334059555  | 0.391536376  | 0.3346380831        | 0.34394418          | 0.3559944435        | 0.378368152         | 0.3908241508        | 0.391536376     | 0.391536376     | 0.391536376     | 0.3600081033     |
+| 111065032    | 504    | 13      | 0.1856393189  | 0.0090241008 | 0.175554324  | 0.201107194  | 0.1756175959        | 0.17711184925       | 0.1826200725        | 0.19338804475       | 0.2006649454        | 0.201107194     | 0.201107194     | 0.201107194     | 0.1856393189     |
+| 111108897    | 104    | 3       | 0.0706524952  | 0.0037340448 | 0.064060009  | 0.077542927  | 0.0644950377        | 0.06897636075       | 0.0698897055        | 0.07357801825       | 0.0772796656        | 0.077542927     | 0.077542927     | 0.077542927     | 0.0706524952     |
+
+With the table partitioned by `property`, search operations became slower.
