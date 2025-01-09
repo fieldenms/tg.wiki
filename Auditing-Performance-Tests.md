@@ -26,7 +26,9 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
   * Partition 1: 1071626 records.
   * Partition 2: 46408 records.
   aligned indices for audit-entity; indices for audit-prop entity.
-* 12: audit-prop entity with a partition for each property.
+* 12:
+  * audit-prop entity with a partition for each property;
+  * non-aligned index on (`auditEntity`) in audit-prop entity.
 
 These are referred to as `TestDataN` with `N` varying.
 
@@ -252,13 +254,15 @@ It was observed that by default no index is generated for properties typed with 
 It was then hypothesised that having an index for `AbstractAuditProp.property` may improve performance for searching property history.
 An experiment showed that performance indeed improves, but insignificantly, even for audited entities with a lot of audit records (e.g., 5k audit records, 10k audit-prop records).
 
-TD12:
+TestData12:
 
-| TestActivity | Audits | Changes | Mean     | Std Dev | Min     | Max     | 10th Pctl| 25th Pctl| 50th Pctl| 75th Pctl| 90th Pctl| Mean [0,25]| Mean [25,50]| Mean [50,75]| Mean [75,100]|
-|--------------|--------|---------|---------------|--------------|--------------|--------------|---------------------|---------------------|---------------------|---------------------|---------------------|-----------------|-----------------|-----------------|------------------|
-| 110947998    | 5004   | 169     | 1.7678258195  | 0.1714401277 | 1.61210575   | 2.185345713  | 1.6127773623        | 1.65547456125       | 1.724771261         | 1.82216173575       | 2.1573235287        | 2.185345713     | 2.185345713     | 2.185345713     | 1.7678258195     |
-| 110927212    | 1004   | 30      | 0.3600081033  | 0.0192209139 | 0.334059555  | 0.391536376  | 0.3346380831        | 0.34394418          | 0.3559944435        | 0.378368152         | 0.3908241508        | 0.391536376     | 0.391536376     | 0.391536376     | 0.3600081033     |
-| 111065032    | 504    | 13      | 0.1856393189  | 0.0090241008 | 0.175554324  | 0.201107194  | 0.1756175959        | 0.17711184925       | 0.1826200725        | 0.19338804475       | 0.2006649454        | 0.201107194     | 0.201107194     | 0.201107194     | 0.1856393189     |
-| 111108897    | 104    | 3       | 0.0706524952  | 0.0037340448 | 0.064060009  | 0.077542927  | 0.0644950377        | 0.06897636075       | 0.0698897055        | 0.07357801825       | 0.0772796656        | 0.077542927     | 0.077542927     | 0.077542927     | 0.0706524952     |
+| TestActivity | Audits | Changes | Mean| Std Dev| Min| Max| 10th Percentile| 25th Percentile| 50th Percentile| 75th Percentile| 90th Percentile| Mean [0,25]| Mean [25,50]| Mean [50,75]| Mean [75,100]|
+|--------------|--------|---------|----------|-------------|---------|---------|----------------------|----------------------|----------------------|----------------------|----------------------|------------------|-------------------|-------------------|--------------------|
+| 110947998    | 5004   | 169     | 0.808978 | 0.154522    | 0.667377 | 1.205225 | 0.668359 | 0.711426 | 0.778385 | 0.841490 | 1.169460 | 1.205225 | 1.205225 | 1.205225 | 0.808978        |
+| 110927212    | 1004   | 30      | 0.174773 | 0.012058    | 0.159202 | 0.201935 | 0.159697 | 0.166876 | 0.173322 | 0.179671 | 0.200262 | 0.201935 | 0.201935 | 0.201935 | 0.174773        |
+| 111065032    | 504    | 13      | 0.090232 | 0.007451    | 0.080934 | 0.104998 | 0.080968 | 0.084405 | 0.089210 | 0.095343 | 0.104212 | 0.104998 | 0.104998 | 0.104998 | 0.090232        |
+| 111108897    | 104    | 3       | 0.045044 | 0.002819    | 0.040394 | 0.050274 | 0.040523 | 0.043620 | 0.044892 | 0.046541 | 0.050052 | 0.044266 | 0.044266 | 0.044266 | 0.045044        |
 
-With the table partitioned by `property`, search operations became slower.
+Measured times are the same as without table partitioning, even though the search query was optimised to leverage partition elimination.
+The non-aligned index on `auditEntity` in the audit-prop entity has a significant effect on performance (2.5 times faster).
+
