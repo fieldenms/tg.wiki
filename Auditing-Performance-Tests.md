@@ -15,7 +15,7 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
   This was used to test a certain hypothesis, which involved a comparison with variation 4.
 * 5: 3 + 4
 * 6: 2 + FK on entity-typed properties of the audit-entity.
-* 7: 2 + FK on `AbstractAuditProp.auditEntity`.
+* 7: FK on `AbstractAuditProp.auditEntity`.
 * 8: 6 + 7
 * 9: 5 + 8
 * 10: audit-entity with 2 partitions on `auditDate`:
@@ -27,8 +27,16 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
   * Partition 2: 46408 records.
   aligned indices for audit-entity; indices for audit-prop entity.
 * 12:
+  * Audit-entity with 2 partitions on `auditDate`:
+    * Partition 1: 1071626 records.
+    * Partition 2: 46408 records.
+    * non-aligned indices.
+  * Audit-prop with a partition for each property.
+    * non-aligned index on (`auditEntity`) in audit-prop entity.
+* 13:
   * audit-prop entity with a partition for each property;
   * non-aligned index on (`auditEntity`) in audit-prop entity.
+
 
 These are referred to as `TestDataN` with `N` varying.
 
@@ -172,6 +180,9 @@ The two tables should be viewed independently, their contents should not be comp
 | TD6_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 1.85433 | 0.55401 | 0.42814 | 2.94196 | 1.03667 | 1.47993 | 1.95208 | 2.19146 | 2.60441 | 2.28251 | 2.28251 | 2.28251 | 1.85433 | 1.96692 | 0.60182 | 0.43533 | 3.46068 | 1.07631 | 1.56610 | 2.03751 | 2.31270 | 2.79917 | 2.29016 | 2.29016 | 2.29016 | 1.96692 |
 | TD7_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2.00165 | 0.65993 | 0.47691 | 3.67193 | 1.04696 | 1.52027 | 2.02787 | 2.54816 | 2.86524 | 0.55713 | 0.55713 | 0.55713 | 2.00165 | 2.16114 | 0.76931 | 0.48356 | 4.46787 | 1.07116 | 1.59833 | 2.15832 | 2.71775 | 3.21068 | 0.56932 | 0.56932 | 0.56932 | 2.16114 |
 | TD9_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2.11021 | 0.68284 | 0.43815 | 4.62987 | 1.17165 | 1.66020 | 2.13156 | 2.56238 | 3.00604 | 1.89079 | 1.89079 | 1.89079 | 2.11021 | 2.60402 | 1.14086 | 0.44524 | 7.77706 | 1.23651 | 1.88714 | 2.49552 | 3.13353 | 3.94732 | 1.90114 | 1.90114 | 1.90114 | 2.60402 |
+| TD10_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 1.97325 | 0.60379 | 0.44291 | 3.13974 | 1.13632 | 1.47864 | 2.04304 | 2.47729 | 2.75245 | 2.13765 | 2.13765 | 2.13765 | 1.97325 | 2.11674 | 0.61392 | 0.44898 | 3.21201 | 1.22399 | 1.64216 | 2.17461 | 2.66256 | 2.87280 | 2.14017 | 2.14017 | 2.14017 | 2.11674 |
+| TD12_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 1.90106 | 0.71306 | 0.44055 | 3.38301 | 0.96863 | 1.26036 | 1.89072 | 2.52243 | 2.81731 | 3.29192 | 3.29192 | 3.29192 | 1.90106 | 2.04752 | 0.78403 | 0.44748 | 4.53650 | 1.00037 | 1.34646 | 2.06364 | 2.74412 | 3.00817 | 3.29913 | 3.29913 | 3.29913 | 2.04752 |
+
 
 **Indices for audit data**. 
 It was observed that indices for columns in audit tables have insignificant effect on performance.
@@ -184,6 +195,9 @@ Therefore, the hypothesis was rejected.
 
 **Foreign Key constraints for audit data**.
 It was observed that FKs affect performance less than indices.
+
+**Table partitioning**.
+No significant effect on performance is observed.
 
 #### Test B, Queue Model
 
@@ -201,11 +215,13 @@ Meaning of columns:
 | TD6_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.66494 | 0.26133 | 0.05319 | 1.33691 | 0.31571 | 0.47129 | 0.66489 | 0.83864 | 1.02091 | 1.09396 | 1.09396 | 1.09396 | 0.66494 | 0.68995 | 0.28710 | 0.05424 | 1.64538 | 0.32236 | 0.47712 | 0.67253 | 0.88316 | 1.09132 | 1.09480 | 1.09480 | 1.09480 | 0.68995 |
 | TD8_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.62027 | 0.23145 | 0.13868 | 1.37268 | 0.33015 | 0.44706 | 0.60547 | 0.79090 | 0.93881 | 0.67272 | 0.67272 | 0.67272 | 0.62027 | 0.62895 | 0.23130 | 0.13949 | 1.37586 | 0.33633 | 0.45845 | 0.61798 | 0.80226 | 0.94379 | 0.67401 | 0.67401 | 0.67401 | 0.62895 |
 | TD9_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.71211 | 0.25782 | 0.09382 | 1.57428 | 0.35755 | 0.54246 | 0.71262 | 0.88674 | 1.05135 | 0.48514 | 0.48514 | 0.48514 | 0.71211 | 0.72137 | 0.26118 | 0.09464 | 1.57675 | 0.36342 | 0.54668 | 0.72182 | 0.90464 | 1.06481 | 0.48621 | 0.48621 | 0.48621 | 0.72137 |
+| TD10_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.72594 | 0.33382 | 0.10136 | 1.64948 | 0.32221 | 0.44754 | 0.71118 | 0.93286 | 1.20394 | 0.81929 | 0.81929 | 0.81929 | 0.72594 | 0.73224 | 0.33419 | 0.10209 | 1.65069 | 0.32606 | 0.45108 | 0.71766 | 0.94258 | 1.20721 | 0.82121 | 0.82121 | 0.82121 | 0.73224 |
+| TD12_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.73690 | 0.30506 | 0.07257 | 1.72641 | 0.29954 | 0.48570 | 0.75467 | 0.96293 | 1.11247 | 0.86829 | 0.86829 | 0.86829 | 0.73690 | 0.74543 | 0.30699 | 0.07387 | 1.72930 | 0.30732 | 0.49196 | 0.76644 | 0.97489 | 1.12278 | 0.86873 | 0.86873 | 0.86873 | 0.74543 |
 
 * Expectedly, auditing the modification of a persisted entity is faster than auditing the saving of a new entity, as the number of created audit-prop records is significantly lower.
   It is around 2-4 times faster.
 * Indices and FKs do not have a significant effect on performance.
-
+* Table partitioning does not have a significant effect on performance.
 
 ### Search tests
 
@@ -229,7 +245,7 @@ Measurement times are given in seconds.
 
 It was observed that having an index for `auditedEntity` - the property that is searched on - improves performance but the effect is insignificant compared to the total execution time - both with and without an index, execution of an SQL query takes less than 0.1 seconds.
 
-With test data variants 10 & 11, results differ insignificantly. 
+With test data variants 10, 11 & 12, results differ insignificantly. 
 It is hypothesised that 1m records is not enough to observe effects of table partitioning.
 
 #### Test B
@@ -254,7 +270,7 @@ It was observed that by default no index is generated for properties typed with 
 It was then hypothesised that having an index for `AbstractAuditProp.property` may improve performance for searching property history.
 An experiment showed that performance indeed improves, but insignificantly, even for audited entities with a lot of audit records (e.g., 5k audit records, 10k audit-prop records).
 
-TestData12:
+TestData13:
 
 | TestActivity | Audits | Changes | Mean| Std Dev| Min| Max| 10th Percentile| 25th Percentile| 50th Percentile| 75th Percentile| 90th Percentile| Mean [0,25]| Mean [25,50]| Mean [50,75]| Mean [75,100]|
 |--------------|--------|---------|----------|-------------|---------|---------|----------------------|----------------------|----------------------|----------------------|----------------------|------------------|-------------------|-------------------|--------------------|
@@ -266,3 +282,5 @@ TestData12:
 Measured times are the same as without table partitioning, even though the search query was optimised to leverage partition elimination.
 The non-aligned index on `auditEntity` in the audit-prop entity has a significant effect on performance (its absence leads to a slowdown of 2.5x).
 
+With test data variants 10, 11 & 12, results differ insignificantly. 
+It is hypothesised that 1m records is not enough to observe effects of table partitioning.
