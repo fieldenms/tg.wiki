@@ -264,5 +264,5 @@ TestData12:
 | 111108897    | 104    | 3       | 0.045044 | 0.002819    | 0.040394 | 0.050274 | 0.040523 | 0.043620 | 0.044892 | 0.046541 | 0.050052 | 0.044266 | 0.044266 | 0.044266 | 0.045044        |
 
 Measured times are the same as without table partitioning, even though the search query was optimised to leverage partition elimination.
-The non-aligned index on `auditEntity` in the audit-prop entity has a significant effect on performance (2.5 times faster).
+The non-aligned index on `auditEntity` in the audit-prop entity has a significant effect on performance (its absence leads to a slowdown of 2.5x).
 
