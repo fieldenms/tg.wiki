@@ -429,6 +429,7 @@ Test C, TestData5, AuditConfig2, 2025-01-15:
 #### Test D
 
 Find all audit records for an entity in a specific time period.
+The result is ordered by `auditDate` descendingly.
 
 Test D, TestData10, AuditConfig0:
 
