@@ -5,35 +5,35 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
 
 ### Variations on test data
 
-* 1: PK on `id`.
-* 2: 1 + unique index for key members.
+* TestData1: PK on `id`.
+* TestData2: 1 + unique index for key members.
   * Audit entity: UNIQUE INDEX on (`auditedVersion`, `auditedEntity`).  
   * Audit-prop: UNIQUE INDEX on (`auditEntity`, `property`).  
-* 3: 2 + index for `AbstractAuditProp.auditEntity`.
-* 4: 2 + indices for audit-entity.
+* TestData3: 2 + index for `AbstractAuditProp.auditEntity`.
+* TestData4: 2 + indices for audit-entity.
 * 4.1: 4 without the index on `AbstractAuditEntity.auditEntity`.
   This was used to test a certain hypothesis, which involved a comparison with variation 4.
-* 5: 3 + 4
-* 6: 2 + FK on entity-typed properties of the audit-entity.
-* 7: FK on `AbstractAuditProp.auditEntity`.
-* 8: 6 + 7
-* 9: 5 + 8
-* 10: audit-entity with 2 partitions on `auditDate`:
+* TestData5: 3 + 4
+* TestData6: 2 + FK on entity-typed properties of the audit-entity.
+* TestData7: FK on `AbstractAuditProp.auditEntity`.
+* TestData8: 6 + 7
+* TestData9: 5 + 8
+* TestData10: audit-entity with 2 partitions on `auditDate`:
   * Partition 1: 1071626 records.
   * Partition 2: 46408 records.
   non-aligned indices for audit-entity; indices for audit-prop entity.
-* 11: audit-entity with 2 partitions on `auditDate`:
+* TestData11: audit-entity with 2 partitions on `auditDate`:
   * Partition 1: 1071626 records.
   * Partition 2: 46408 records.
   aligned indices for audit-entity; indices for audit-prop entity.
-* 12:
+* TestData12:
   * Audit-entity with 2 partitions on `auditDate`:
     * Partition 1: 1071626 records.
     * Partition 2: 46408 records.
     * non-aligned indices.
   * Audit-prop with a partition for each property.
     * non-aligned index on (`auditEntity`) in audit-prop entity.
-* 13:
+* TestData13:
   * audit-prop entity with a partition for each property;
   * non-aligned index on (`auditEntity`) in audit-prop entity.
 
