@@ -470,3 +470,5 @@ Test D, TestData5, AuditConfig0:
 8. Intersect 2 partitions, 1 month
 9. Intersect 2 partitions, 1 year
 
+Columns:
+* Audits - limit on the result set size.
