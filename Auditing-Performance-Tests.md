@@ -257,6 +257,7 @@ Meaning of columns:
 * Test A: find all audit records for an entity using only the latest audit-entity version.
 * Test B: property history: find all audit records that changed a given property in a given entity.
 * Test C: using a synthetic audit-entity, find all audit records for a given audited entity.
+* Test D: find all audit records for an entity in a specific time period.
 
 #### Test A
 
