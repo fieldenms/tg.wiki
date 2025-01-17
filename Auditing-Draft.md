@@ -221,3 +221,51 @@ When deleting an audited entity instance, its audit records have to be taken int
 In general, users of TG applications are warned when deleting entities that have active references from other entities.
 This approach may need to be modified, as audit records will be refering to the audited entities, making the reference count always positive.
 One approach is to ignore references to audited entities from their audit entities, and allow its deletion without even issuing a warning.
+
+### Table Partitioning
+
+A partitioning strategy based on date requires manual maintenance of partitions at regular time
+intervals. This involves splitting and merging of existing partitions to migrate old records and to
+update the partitioning function so that it correctly identifies new records.
+
+Performance tests revealed that table partitioning does not significantly improve performance when
+inserting audit records or searching them. This suggests that either there was not enough test data,
+or that gains from table partitioning are to be sought elsewhere. On the latter note, the paper
+"Partitioned Table and Index Strategies Using SQL Server 2008" by Ron Talmage and Solid Quality
+Mentors provides some insights with a "sliding window" scenario, where table partitioning is
+leveraged to instantenously swap in new data and age out old data.
+
+Also, from the said paper:
+> Some  conditions that might indicate a table could benefit from partitioning are:
+> * Index maintenance on the table is costly or time-consuming and could benefit from reindexing
+>   partitions of the table rather than the whole table at once. 
+> * Data must be aged out of the table periodically, and the delete process is currently too slow or
+>   blocks users trying to query the table. 
+> * New data is loaded periodically into the table, the load process is too slow or interferes with
+>   queries on the table, and the table data lends itself to a partition column based on ascending
+>   date or time. 
+
+Another advantage for performance gained from table partitioning comes from partition elimination
+that applies to queries. If a query specifies a condition on a partitioning column, then the data
+can be accessed efficiently by considering only those partitions that satisfy the condition.
+For example, a table with a partition for each year enables efficient access to data in any range of
+years.  This is different from paging, which works by following a strict sequential order.
+
+Also, queries that enforce ordering (via `ORDER BY`) can greatly benefit from table partitioning if
+the ordering is based on the partition column.
+
+Overall, it seems that table partitioning may provide advantages when:
+* A lot of data is inserted at once, locking a table for too long due to expensive index update operations.
+* Small portions of data are inserted frequently enough to decrease throughput due to temporary table
+  locking that happens concurrently with reads.
+* Bottlenecks in queries can be addressed by partition elimination.
+* Queries use ordering based on the partition column.
+
+In the context of TG, audit-prop entity types could benefit from table partitioning, but it would make
+sense only if their tables were sufficiently large (> 10m records).  
+If audit-prop entity types are versioned like audit-entity types, then such a table is not likely to
+grow large enough.  
+On the other hand, if there was a single audit-prop entity type for all versions of a specific
+audit-entity type, then we could talk about table partitioning (using audit-entity type version as
+the partitioning column).
+
