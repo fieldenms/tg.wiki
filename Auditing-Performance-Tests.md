@@ -22,10 +22,7 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
   * Partition 1: 1071626 records.
   * Partition 2: 46408 records.
   non-aligned indices for audit-entity; indices for audit-prop entity.
-* TestData11: audit-entity with 2 partitions on `auditDate`:
-  * Partition 1: 1071626 records.
-  * Partition 2: 46408 records.
-  aligned indices for audit-entity; indices for audit-prop entity.
+* TestData11: TestData10, but **aligned** indices for audit-entity.
 * TestData12:
   * Audit-entity with 2 partitions on `auditDate`:
     * Partition 1: 1071626 records.
@@ -36,7 +33,9 @@ Let's use a new entity, `TestActivity`, whose structure resembles that of `WorkA
 * TestData13:
   * audit-prop entity with a partition for each property;
   * non-aligned index on (`auditEntity`) in audit-prop entity.
-
+* TestData14:
+  * TestData5;
+  * audit-entity with a partition for each year (2010-2024)
 
 These are referred to as `TestDataN` with `N` varying.
 
@@ -210,6 +209,8 @@ The two tables should be viewed independently, their contents should not be comp
 | TD10_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 1.97325 | 0.60379 | 0.44291 | 3.13974 | 1.13632 | 1.47864 | 2.04304 | 2.47729 | 2.75245 | 2.13765 | 2.13765 | 2.13765 | 1.97325 | 2.11674 | 0.61392 | 0.44898 | 3.21201 | 1.22399 | 1.64216 | 2.17461 | 2.66256 | 2.87280 | 2.14017 | 2.14017 | 2.14017 | 2.11674 |
 | TD12_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 1.90106 | 0.71306 | 0.44055 | 3.38301 | 0.96863 | 1.26036 | 1.89072 | 2.52243 | 2.81731 | 3.29192 | 3.29192 | 3.29192 | 1.90106 | 2.04752 | 0.78403 | 0.44748 | 4.53650 | 1.00037 | 1.34646 | 2.06364 | 2.74412 | 3.00817 | 3.29913 | 3.29913 | 3.29913 | 2.04752 |
 
+* Enabling auditing increases duration by a factor of 5.
+* Performance of TestData3 is equivalent to that of TestData2.
 
 Miscellaneous:
 
@@ -260,7 +261,7 @@ Meaning of columns:
 | TD10_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.72594 | 0.33382 | 0.10136 | 1.64948 | 0.32221 | 0.44754 | 0.71118 | 0.93286 | 1.20394 | 0.81929 | 0.81929 | 0.81929 | 0.72594 | 0.73224 | 0.33419 | 0.10209 | 1.65069 | 0.32606 | 0.45108 | 0.71766 | 0.94258 | 1.20721 | 0.82121 | 0.82121 | 0.82121 | 0.73224 |
 | TD12_2 | 25 | 300 | 50 | random(500, 5000) | random(1, 25) | 2 | 0.73690 | 0.30506 | 0.07257 | 1.72641 | 0.29954 | 0.48570 | 0.75467 | 0.96293 | 1.11247 | 0.86829 | 0.86829 | 0.86829 | 0.73690 | 0.74543 | 0.30699 | 0.07387 | 1.72930 | 0.30732 | 0.49196 | 0.76644 | 0.97489 | 1.12278 | 0.86873 | 0.86873 | 0.86873 | 0.74543 |
 
-* Expectedly, auditing the modification of a persisted entity is faster than auditing the saving of a new entity, as the number of created audit-prop records is significantly lower.
+* Expectedly, auditing a modification event is faster than auditing a save event, as the number of created audit-prop records is significantly lower.
   It is around 2-4 times faster.
 * Indices and FKs do not have a significant effect on performance.
 * Table partitioning does not have a significant effect on performance.
@@ -276,6 +277,12 @@ Meaning of columns:
 
 Find all audit records for an entity.
 
+Columns:
+* TestActivity - ID of an audited instance.
+* Audits - number of audit records for the audited instance.
+
+Measurement times are given in seconds.
+
 Test A, TestData5, AuditConfig0, 2025-01-15:
 
 | TestActivity | Audits | Mean | Std | Min | Max | 10th pctl | 25th pctl | 50th pctl | 75th pctl | 90th pctl | Mean [0,25] | Mean [25,50] | Mean [50,75] | Mean [75,100] |
@@ -288,9 +295,9 @@ Test A, TestData5, AuditConfig0, 2025-01-15:
 | 111167014 | 4 | 0.04711 | 0.0028 | 0.04441 | 0.05236 | 0.04445 | 0.04514 | 0.04642 | 0.04896 | 0.05209 | 0.04968 | 0.04968 | 0.04968 | 0.04711 |
 
 Profiling statistics (percent of total execution time):
-* ua.com.fielden.platform.entity.query.EntityFetcher.getEntitiesOnPage() : 59%
-  * ua.com.fielden.platform.entity.query.EntityFetcher.instantiateFromContainers() : 49.6%
-  * ua.com.fielden.platform.entity.query.EntityFetcher.getContainers() : 9.4%
+* `EntityFetcher.getEntitiesOnPage()` : 59%
+  * `EntityFetcher.instantiateFromContainers()` : 49.6%
+  * `EntityFetcher.getContainers()` : 9.4%
 
 ---
 
@@ -346,12 +353,6 @@ Test A, TestData11, AuditConfig0, 2025-01-15:
 
 ---
 
-Columns:
-* TestActivity - ID of an audited instance.
-* Audits - number of audit records for the audited instance.
-
-Measurement times are given in seconds.
-
 It was observed that having an index for `auditedEntity` - the property that is searched on - improves performance but the effect is insignificant compared to the total execution time - both with and without an index, execution of an SQL query takes less than 0.1 seconds.
 
 With test data variants 10, 11 & 12, results differ insignificantly. 
@@ -360,6 +361,13 @@ It is hypothesised that 1m records is not enough to observe effects of table par
 #### Test B
 
 Property history: find all audit records that changed a given property in a given entity.
+
+Columns:
+* TestActivity - ID of an audited instance.
+* Audits - number of audit records for the audited instance.
+* Changes - number of entries in the property history (i.e., number of audit records that modified the property).
+
+Test B, TestData5, AuditConfig0:
 
 | TestActivity | Audits | Changes | Mean | Std Dev | Min | Max | 10th Pctl | 25th Pctl | 50th Pctl | 75th Pctl | 90th Pctl | Mean [0,25] | Mean [25,50] | Mean [50,75] | Mean [75,100] |
 |--------------|--------|---------|----------|-------------|---------|---------|---------------|---------------|---------------|---------------|---------------|------------------|-------------------|-------------------|--------------------|
@@ -420,12 +428,14 @@ Test C, TestData5, AuditConfig1, 2025-01-15:
 
 | TestActivity | Audits | Mean | Std | Min | Max | 10th pctl | 25th pctl | 50th pctl | 75th pctl | 90th pctl | Mean [0,25] | Mean [25,50] | Mean [50,75] | Mean [75,100] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 110947998 | 5004 | 15.50312 | 0.17040 | 15.27006 | 15.82552 | 15.27113 | 15.36292 | 15.49537 | 15.62461 | 15.80802 | 15.39030 | 15.39030 | 15.39030 | 15.50312 |
-| 110927212 | 1003 | 3.56198 | 0.19150 | 3.40682 | 4.08712 | 3.40982 | 3.47836 | 3.51358 | 3.55960 | 4.03660 | 4.08712 | 4.08712 | 4.08712 | 3.56198 |
-| 111065032 | 501 | 1.89772 | 0.03167 | 1.84710 | 1.93822 | 1.84881 | 1.86426 | 1.90124 | 1.92871 | 1.93732 | 1.92855 | 1.92855 | 1.92855 | 1.89772 |
-| 111108897 | 104 | 0.47161 | 0.01773 | 0.45769 | 0.51688 | 0.45774 | 0.45923 | 0.46689 | 0.47452 | 0.51365 | 0.48455 | 0.48455 | 0.48455 | 0.47161 |
-| 111013325 | 54 | 0.27918 | 0.01173 | 0.26224 | 0.29434 | 0.26261 | 0.26800 | 0.27901 | 0.29159 | 0.29409 | 0.28335 | 0.28335 | 0.28335 | 0.27918 |
-| 111167014 | 4 | 0.06305 | 0.00246 | 0.05938 | 0.06705 | 0.05953 | 0.06147 | 0.06272 | 0.06459 | 0.06704 | 0.06094 | 0.06094 | 0.06094 | 0.06305 |
+| 110947998 | 10008 | 24.42352 | 0.47120 | 23.53045 | 25.12009 | 23.56374 | 23.99667 | 24.55000 | 24.69352 | 25.08072 | 24.55913 | 24.55913 | 24.55913 | 24.42352 |
+| 110927212 | 2008 | 5.53504 | 0.13779 | 5.31433 | 5.78735 | 5.32695 | 5.45988 | 5.49608 | 5.66167 | 5.77716 | 5.78735 | 5.78735 | 5.78735 | 5.53504 |
+| 111065032 | 1008 | 2.97290 | 0.11010 | 2.81762 | 3.22509 | 2.82561 | 2.91079 | 2.94159 | 3.03349 | 3.20628 | 2.99435 | 2.99435 | 2.99435 | 2.97290 |
+| 111108897 | 208 | 0.77300 | 0.05174 | 0.70583 | 0.86893 | 0.70839 | 0.73736 | 0.75623 | 0.82631 | 0.86553 | 0.75236 | 0.75236 | 0.75236 | 0.77300 |
+| 111013325 | 108 | 0.46174 | 0.05884 | 0.39460 | 0.57149 | 0.39485 | 0.41804 | 0.44197 | 0.51522 | 0.56729 | 0.42503 | 0.42503 | 0.42503 | 0.46174 |
+| 111167014 | 8 | 0.06752 | 0.0030 | 0.06314 | 0.07460 | 0.06338 | 0.06608 | 0.06671 | 0.06855 | 0.07410 | 0.07460 | 0.07460 | 0.07460 | 0.06752 |
+
+Expectedly, execution time is increased by a factor of 2, as there is 2 times more data in `AuditConfig1` than in `AuditConfig0`.
 
 ---
 
@@ -439,6 +449,8 @@ Test C, TestData5, AuditConfig2, 2025-01-15:
 | 111108897 | 104 | 0.47161 | 0.01773 | 0.45769 | 0.51688 | 0.45774 | 0.45923 | 0.46689 | 0.47452 | 0.51365 | 0.48455 | 0.48455 | 0.48455 | 0.47161 |
 | 111013325 | 54 | 0.27918 | 0.01173 | 0.26224 | 0.29434 | 0.26261 | 0.26800 | 0.27901 | 0.29159 | 0.29409 | 0.28335 | 0.28335 | 0.28335 | 0.27918 |
 | 111167014 | 4 | 0.06305 | 0.00246 | 0.05938 | 0.06705 | 0.05953 | 0.06147 | 0.06272 | 0.06459 | 0.06704 | 0.06094 | 0.06094 | 0.06094 | 0.06305 |
+
+This is slower than Test A under equivalent conditions, since in Test A data is retrieved only from the latest audit-entity version, but in Test C -- all audit-entity versions are used.
 
 #### Test D
 
@@ -583,15 +595,45 @@ Test D2, TestData5a, AuditConfig0:
 
 | Start | End | Audits | Mean | Std | Min | Max | 10th pctl | 25th pctl | 50th pctl | 75th pctl | 90th pctl | Mean [0,25] | Mean [25,50] | Mean [50,75] | Mean [75,100] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2013-06-01 00:00 | 2019-06-01 00:00 | 2803 | 13.07255 | 0.80707 | 12.29237 | 15.03477 | 12.31329 | 12.68478 | 12.76372 | 13.34847 | 14.91665 | 12.75585 | 12.75585 | 12.75585 | 13.07255 |
-| 2017-01-01 00:00 | 2017-12-31 00:00 | 465 | 2.26965 | 0.11505 | 2.13746 | 2.48522 | 2.13884 | 2.17530 | 2.24214 | 2.36755 | 2.47540 | 2.48522 | 2.48522 | 2.48522 | 2.26965 |
+| 2013-06-01 | 2019-06-01 | 2803 | 13.07255 | 0.80707 | 12.29237 | 15.03477 | 12.31329 | 12.68478 | 12.76372 | 13.34847 | 14.91665 | 12.75585 | 12.75585 | 12.75585 | 13.07255 |
+| 2017-01-01 | 2017-12-31 | 465 | 2.26965 | 0.11505 | 2.13746 | 2.48522 | 2.13884 | 2.17530 | 2.24214 | 2.36755 | 2.47540 | 2.48522 | 2.48522 | 2.48522 | 2.26965 |
 
 Test D2, TestData14, AuditConfig0:
 
 | Start | End | Audits | Mean | Std | Min | Max | 10th pctl | 25th pctl | 50th pctl | 75th pctl | 90th pctl | Mean [0,25] | Mean [25,50] | Mean [50,75] | Mean [75,100] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2013-06-01 00:00 | 2019-06-01 00:00 | 2803 | 12.71182 | 0.21507 | 12.50013 | 13.01757 | 12.50230 | 12.52388 | 12.59646 | 12.94365 | 13.01382 | 12.98006 | 12.98006 | 12.98006 | 12.71182 |
-| 2017-01-01 00:00 | 2017-12-31 00:00 | 465 | 2.04328 | 0.09335 | 1.91365 | 2.18574 | 1.91826 | 1.97719 | 2.01266 | 2.12388 | 2.18505 | 2.18574 | 2.18574 | 2.18574 | 2.04328 |
+| 2013-06-01 | 2019-06-01 | 2803 | 12.71182 | 0.21507 | 12.50013 | 13.01757 | 12.50230 | 12.52388 | 12.59646 | 12.94365 | 13.01382 | 12.98006 | 12.98006 | 12.98006 | 12.71182 |
+| 2017-01-01 | 2017-12-31 | 465 | 2.04328 | 0.09335 | 1.91365 | 2.18574 | 1.91826 | 1.97719 | 2.01266 | 2.12388 | 2.18505 | 2.18574 | 2.18574 | 2.18574 | 2.04328 |
 
 According to the results of this test, the hypothesis is rejected, as both test data variations produce equivalent results.
 
+### Conclusion
+
+#### Saving audited entities
+
+* Table partitioning does not have a significant effect on throughput.
+* Existence of indices and FKs does not have a significant effect on throughput.
+
+It is hypothesised that 1 million audit records is not enough to raise concerns about the effects of
+indices, FKs and table partitioning on performance.
+
+#### Modifying audited entities
+
+* Expectedly, auditing a modification event is faster than auditing a save event, as the number of created audit-prop records is significantly lower.
+  It is around 2-4 times faster.
+* Indices and FKs do not have a significant effect on performance.
+* Table partitioning does not have a significant effect on performance.
+
+#### Searching audit data
+
+Searching audit data is faster with table partitioning when search queries leverage partition elimination. 
+Specifically, when `auditDate` is used in filtering conditions.
+
+On the other hand, the same performance improvement can be achieved without table partitioning by using an index on `auditDate.`
+
+In theory, table partitioning is more efficient when accessing data that would require multiple steps to reach using an index.
+The conducted tests did not confirm this, and it is hypothesised that the reason is not enough test data.
+
+---
+
+[Further thoughts on table partitioning]().
