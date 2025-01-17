@@ -636,4 +636,4 @@ The conducted tests did not confirm this, and it is hypothesised that the reason
 
 ---
 
-[Further thoughts on table partitioning]().
+[Further thoughts on table partitioning](https://github.com/fieldenms/tg/wiki/Auditing-Draft#table-partitioning).
