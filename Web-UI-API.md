@@ -1,43 +1,48 @@
 # Java Web UI API Guidelines
 
-This page provides an outline of the Java API targeted at creating Web IU. Later it may also include detailed description of specific API with application examples.
+This page provides an outline of the Java API targeted at creating Web UI. Later it may also include detailed description of specific API with application examples.
 
 ## Web UI API background
 
-Web UI API is a concept that combines several different APIs that are targeted at specific Web UI construction needs. The main idea behind Web UI API is to utilise composition and progressive interfaces (aka fluent interfaces) in order to build a Java embedded domain specific language for construction of application UI. This is in contrast to having multiple classes that need to be created in the current Swing UI or similar pure OOP approaches that explicitly rely on the MVC design pattern. 
+Web UI API is a concept that combines several different APIs that are targeted at specific Web UI construction needs. 
+The main idea behind Web UI API is a domain-specific language embedded in Java that facilitates the construction of application UI.
+This is in contrast to having multiple classes that need to be created in the current Swing UI or similar pure OOP approaches that explicitly rely on the MVC design pattern. 
 
 It is paramount to understand that the proposed Web UI API is strictly applicable to the TG development model based on the Fractal Objects pattern. The TG model directly influences choices for the building blocks of this API.
 
 ## Web UI API composition
 
-There four main groups within Web UI API (this may change in the future by introduction of additional groups). 
+There are four main groups within the Web UI API (this may change in the future by introduction of additional groups). 
 
  * **MainMenu API**
 
-   Provides a way to specify the main application menu that is accessible via FAB (Floating Action Button). Main menu items can be provided with a title, an image and a corresponding view that gets activated upon item selection. Some of the menu items are provided out-of-the-box, such as `Logout`.
+   Provides a way to specify the main application menu that is accessible via FAB (Floating Action Button). 
+   Main menu items can be provided with a title, an image and a corresponding view that gets activated upon item selection. 
+   Some of the menu items are provided out-of-the-box, such as `Logout`.
 
  * **View API**
    
    A set of APIs targeted at constructing views that may or may not contain a menu, and could either be associated with a main menu item, a menu item of another view with menu, or be a "floating" view in a dialog or not-dialog mode. 
    
-   An example of a "floating" view could be an entity master such as Work Activity Master that got open by tapping some work activity in Work Activity Centre.
+   An example of a "floating" view could be an entity master such as Work Activity Master that is opened by tapping some work activity in Work Activity Centre.
 
-   View API consists of several more specialised APIs:
+   The View API consists of several more specialised APIs:
    * **Entity Centre API** -- for construction of context-free entity centres.
 
    * **Context Entity Centre API**  -- for construction of in-context entity centres such as "active work activities" as part of Vehicle Master; it is also envisaged that potentially one-to-many and even one-to-one associations could be represented using the same context entity centre approach. 
 
-   * **Entity Master API** -- for construction of entity masters, which includes support for composite masters with a menu; it is important to understand that any entity could be used as the basis for an Entity Master, be that a persistent, functional or synthesised entity.
+   * **Entity Master API** -- for construction of entity masters, which includes support for composite masters with a menu; it is important to understand that any entity could be used as the basis for an Entity Master, be that a persistent, functional or synthetic entity.
 
-   * **Menu API** -- for menu construction that could be used either as part of Entity Masters (in this case navigation between items is governed by entity master states) or for composing seemingly independent views on a single view (no restriction for navigation between menu items, useful for making hight level views that are accessed directly from the main menu and many combine various Entity Centres and Masters).
+   * **Menu API** -- for menu construction that could be used either as part of Entity Masters (in this case navigation between items is governed by entity master states) or for composing seemingly independent views on a single view (no restriction for navigation between menu items, useful for making high-level views that are accessed directly from the main menu and may combine various Entity Centres and Masters).
    
  * **Layout API**
 
-   An API for layouting UI widgets as part of any view such as Entity Masters or Entity Centres (e.g. selection criteria panel); it provides a way to specify different layout configurations for desktop, tablet and mobile phone devices.   
+   An API for specifying a layout of UI widgets as part of any view such as Entity Masters or Entity Centres (e.g. selection criteria panel); it is possible to specify different layout configurations for desktop, tablet and mobile phone devices.   
 
  * **Action API**
    
-   An API for constructing actions that can be invoked either by users via a direct interaction with UI widgets such as buttons, or programmatically via an appropriate client-side API support. There should be a number of out-of-the-box actions (e.g. `SaveAction`, `RefreshAction` for Entity Masters), but also the ability to construct custom actions that are associated with functional entities that provides a flexible and consistent way of executing server-side logic.
+   An API for constructing actions that can be invoked either by users via a direct interaction with UI widgets such as buttons, or programmatically via an appropriate client-side API support. 
+   There should be a number of out-of-the-box actions (e.g. `SaveAction`, `RefreshAction` for Entity Masters), but also the ability to construct custom actions that are associated with functional entities, enabling a flexible and consistent method of executing server-side logic.
 
 A more detailed description for each of the above API is provided below. 
 

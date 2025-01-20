@@ -14,23 +14,34 @@ Everything in TG is modelled by means of fractal objects -- an entity and its co
 
 ## Kinds of Entity Masters
 
-There are two kinds of Entity Master, each operating in their well defined and very specific way.
+There are two kinds of Entity Master, each operating in their well-defined and very specific way.
 
 ### Simple Entity Master
 
-Simple Entity Masters should be used to represent an entity without dependent entities or a dependent entity itself. For example, a majority of table code entities have no dependent entities and can be conveniently represented using a Simple Entity Master (e.g. entity `Address` or `Rego`). 
+Simple Entity Masters are used to represent an entity without dependent entities or a dependent entity itself. 
+For example, a majority of table code entities have no dependent entities and can be conveniently represented using a Simple Entity Master (e.g. entity `Address` or `Rego`). 
 
-At the same time simple dependent entities can also be represented using Simple Entity Masters. For example, `WaDirectCharge` is an entity that attains its meaning strictly in the context of some `WorkActivity`, has no dependent entities and can be conveniently represented as a Simple Entity Master. However, in this case the master should carry the information about a corresponding master entity (`Work Activity` in this case). This information is critical for both validation and persistence of dependent entities.
+At the same time, simple dependent entities can also be represented using Simple Entity Masters. 
+For example, `WaDirectCharge` is an entity that attains its meaning strictly in the context of some `WorkActivity`, has no dependent entities, and can be conveniently represented as a Simple Entity Master. 
+However, in this case the master carries information about a corresponding master entity (`Work Activity`), which is critical for both validation and persistence of dependent entities.
 
-Simple Entity Masters could be displayed either in a modal or normal way. The modal way usually has a very specific purpose of either providing a quick preview of some entity or create a simple entity ad-hoc, or provide data for some action (and thus execute that action). A Simple Entity Master in a dialog form should only have two buttons -- `CANCEL` and `OK` -- and should always be displayed in the `EDIT` state. The `OK` button should correspond to action `Save` with appropriately defined `POST-SAVE` action. The `CANCEL` button, should simply close the dialog and fire the `POST-CANCEL` event. 
+Simple Entity Masters could be displayed either in a modal or normal way. 
+The modal way usually has a very specific purpose of either providing a quick preview of some entity or create a simple entity ad-hoc, or provide data for some action (and thus execute that action). 
+A Simple Entity Master in a dialog form should only have two buttons -- `CANCEL` and `OK` -- and should always be displayed in the `EDIT` state. 
+The `OK` button should correspond to action `Save` with appropriately defined `POST-SAVE` action. 
+The `CANCEL` button, should simply close the dialog and fire the `POST-CANCEL` event. 
 
 ### Compound Entity Master 
 
-Compound Entity Master should be used to represent complex entities -- those that have a master role in one-2-one and one-2-many associations. Such masters are equipped with a menu that provides a way to navigate between their compound parts. The depth of the menu should be limited to one, consisting of the top level and the level below at the maximum. This constraint will ensure simplicity of the navigation system from the user perspective under assumption that it should always be possible to arrange Entity Master menu in this way.
+Compound Entity Masters are used to represent complex entities -- those that have a master role in one-2-one and one-2-many associations. 
+Such masters are equipped with a menu to navigate between their compound parts. 
+The depth of the menu should be limited to one, consisting of the top level and the level below at the maximum. 
+This constraint ensures the simplicity of the navigation system from the user perspective, assuming that it should always be possible to arrange Entity Master menu in this way.
 
-The way to represent one-2-one association should be as per Swing UI, where a separate menu entry is associated with panel with located on it editors for properties of the dependent entity. It can be thought of as an embedded simple master, provisioning for standard and custom actions. 
+The way to represent one-2-one association should be as per Swing UI, where a separate menu entry is associated with panel with located on it editors for properties of the dependent entity. 
+It can be thought of as an embedded simple master, provisioning for standard and custom actions. 
 
-The one-2-many association should be represented by a Custom Entity Centre with ability to edit and add new dependent entity instances by invoking a corresponding Simple Entity Master in a dialog mode. 
+A one-2-many association should be represented by a Custom Entity Centre with the ability to edit and add new dependent entities by invoking a corresponding Simple Entity Master in a dialog mode. 
 
 [[web_api/compound-master-one-2-many.png]]
 

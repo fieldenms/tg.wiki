@@ -1,10 +1,10 @@
 # Layout API
 
-This page describes layouting technic for Web UI, which includes general concepts, layout examples and the use of Layout API in the Java language.
+This page describes the layout API for the Web UI, including general concepts, layout examples and the use of Layout API in Java.
 
 ## TG Flex Layout
 
-TG Flex Layout -- it is a layout manager (similar to layout managers in Swing like Flow Layout, Mig Layout etc.). This layout manager is based on CSS Flex Box layout (more information here: [A Complete Guide to Flexbox](http://css-tricks.com/snippets/css/a-guide-to-flexbox/)) and polymer's layout classes. TG Flex Layout also provides fluent java API to specify element placement and their styles. The layout specification looks like this:
+TG Flex Layout -- a layout manager (similar to layout managers in Swing like Flow Layout, Mig Layout etc.). This layout manager is based on CSS Flex Box layout (more information here: [A Complete Guide to Flexbox](http://css-tricks.com/snippets/css/a-guide-to-flexbox/)) and polymer's layout classes. TG Flex Layout also provides fluent java API to specify element placement and their styles. The layout specification looks like this:
  
 `"['center', 'start-justified', ['margin-left:20px'],[]]"`.
 
