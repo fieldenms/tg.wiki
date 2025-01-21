@@ -45,6 +45,10 @@ These are referred to as `TestDataN` with `N` varying.
 * 1 audit-entity.
 * Audit-entity 1 has 1,118,030 records.
 
+`AuditConfig0a`:
+* 1 audit-entity.
+* Audit-entity 1 has ~10 million records.
+
 `AuditConfig1`:
 * 2 audit-entities with change history:
   * Add property `prop1 : String`.
