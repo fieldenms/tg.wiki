@@ -51,5 +51,6 @@
 * [Compile-time mechanisms](https://github.com/fieldenms/tg/wiki/Compile-time-mechanisms)
 * Work in progress
   * [Auditing (Draft)](https://github.com/fieldenms/tg/wiki/Auditing-Draft)
+    * [Guide to Auditing](https://github.com/fieldenms/tg/wiki/Guide-to-Auditing)
     * [Auditing Roadmap](https://github.com/fieldenms/tg/wiki/Auditing-Roadmap)
     * [Auditing Performance Tests](https://github.com/fieldenms/tg/wiki/Auditing-Performance-Tests)
