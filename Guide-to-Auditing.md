@@ -100,8 +100,8 @@ Evolution of audit types may occur in several forms:
    Given the hierarchical model of audit-entity types, modification of a property in the audit-entity type that declares it propagates to all subsequent type versions (its subclasses).
    However, one should also be aware of edge cases, some of which are described in the evolutionary scenarios section of this document.
 
-   > [!IMPORTANT]
-   > After modifying a property in an audit-entity type, it is necessary to perform corresponding modifications in the synthetic audit-entity type.
+> [!IMPORTANT]
+> After modifying a property in an audit-entity type, it is necessary to perform corresponding modifications in the synthetic audit-entity type.
 
 #### Evolutionary scenarios
 
