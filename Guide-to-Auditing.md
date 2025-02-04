@@ -58,6 +58,8 @@ In this section, the structure of persistent audit-entity types is described in 
 Persistent audit-entity types form a hierarchy, where the latest audit-entity type is at the bottom.
 Formally, for an audited entity type `E` with `n` audit-type versions, its persistent audit-entity types satisfy `AE_1 > ... > AE_n`, where `a > b` means "a is a superclass of b".
 
+To support removal of properties, an audit-entity type declares the removed property as non-persistent, effectively hiding the inherited persisted one.
+
 This hierarchical model has the following properties:
 1. Uniqueness of an audit-property is determined by its name and type. All audit-properties must be unique.
 
