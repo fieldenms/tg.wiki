@@ -1,3 +1,10 @@
+## Table of contents
+
+* [Resolution of component-typed properties](#Resolution-of-component-typed-properties)
+* [Yielding component-typed properties](#Yielding-component-typed-properties)
+* [Source queries](#Source-queries)
+* [Other topics](#Other-topics)
+
 ### Resolution of component-typed properties
 
 When a component-typed property is used as an operand (e.g., comparison condition, yield operand), it has to be resolved against the source of the query.
@@ -117,3 +124,8 @@ A query that contains source queries is subject to the following constraints:
          .modelAsEntity(ReTransaction.class)
      )
      ```
+
+### Other topics
+
+* [Auto-escaping of special characters in `like` clauses](https://github.com/fieldenms/tg/issues/2377).
+
