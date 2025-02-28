@@ -1,10 +1,10 @@
 ### I. Elimination of dependencies on EQL2 metadata and its removal.
 
-~~ - [ ] 1. Migrate IRetrievalModel to EQL3 metadata. ~~
-     ~~- Separate issues/sub-tasks can be created for each of the seven fetch categories + one for `populateProxies()`. ~~
-~~ - [ ] 2. Migrate EntityContainerEnhancer to EQL3 metadata. ~~
-~~ - [ ] 3. Migrate DbCreator(s) to EQL3 metadata. ~~
-~~ - [ ] 4. Removal of EQL2 metadata and the related adjustments. ~~
+~~- [ ] 1. Migrate IRetrievalModel to EQL3 metadata.~~
+    ~~- Separate issues/sub-tasks can be created for each of the seven fetch categories + one for `populateProxies()`.~~
+~~- [ ] 2. Migrate EntityContainerEnhancer to EQL3 metadata.~~
+~~- [ ] 3. Migrate DbCreator(s) to EQL3 metadata.~~
+~~- [ ] 4. Removal of EQL2 metadata and the related adjustments.~~
 
 EQL2, EQL3 metadata were removed in favor of typeful [metadata](https://github.com/fieldenms/tg/issues/2258).
 
