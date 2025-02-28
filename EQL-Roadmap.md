@@ -5,6 +5,8 @@
 - [ ] 3. Migrate DbCreator(s) to EQL3 metadata.
 - [ ] 4. Removal of EQL2 metadata and the related adjustments.
 
+EQL2, EQL3 metadata were removed in favor of typeful [metadata](https://github.com/fieldenms/tg/issues/2258).
+
 ### II. Other refactorings and adjustments that have been postponed to past convergence stage.
 - [ ] 5. Entity Query Progressive Interfaces (aka fluent interfaces) + Stage 0 to 1 transformation creation patterns understanding/refactoring.
     - This is critical for efficient (shorter and more accurate time estimates) enhancing of EQL with new operations (adding TOP, HAVING, CTEs, window functions, usual functions) and fixing the existing defect (caseWhen with complex conditions).
