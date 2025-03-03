@@ -3,7 +3,7 @@ This document is a guide to using the **RichText data migration tool**.
 The tool's purpose is to automate some parts of the data migration process specifically for RichText data.
 Scenarios in which the tool is applicable:
 * An entity property changes type from `String` to `RichText`.
-* An entity property of type `String` is replaced by a property of type `RichText`.
+* An entity property typed with `String` is replaced by a property typed with `RichText`.
 
 The tool, given a description of data migration, generates SQL that performs the migration.
 
