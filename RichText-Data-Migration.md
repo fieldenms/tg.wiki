@@ -46,7 +46,7 @@ public class TgAirStringToRichTextMigration {
         }
 
         final var config = new DataPopulationConfig(props);
-
+  
         LOGGER.info("Running the RichText data migration tool.");
         final var tool = config.getInstance(StringToRichTextMigration.class);
         final var sql = tool.migrateToNewProperty(WorkActivity.class, "desc", "note")
@@ -58,3 +58,21 @@ public class TgAirStringToRichTextMigration {
 ```
 
 To futher understand the tool's operation and the kinds of input it accepts, please refer to its JavaDoc.
+
+## Migration of `desc`
+
+Given the special role of property `desc`, it cannot be modelled with `RichText` directly (its type can only be `String`).
+There are plans to remove `desc` from `AbstractEntity` and lift the restriction on its type.
+Meanwhile, the following approach should be followed to migrate `desc` to `RichText`.
+
+1. Introduce new persistent property `richDesc : RichText`.
+2. Generate SQL migration scripts, as usual, using `StringToRichTextMigration`.
+3. Make `desc` calculated. The expression should be `richDesc.coreText`.
+4. Adjust uses of `desc` where necessary. Primarily, in the Web UI, by replacing it with `richDesc`.
+
+### Fetch models
+
+Property `desc` is fetched implicitly, even when it is calculated, so it is not necessary to fetch it explicitly.
+For more details see [Issue 2381](https://github.com/fieldenms/tg/issues/2381).
+
+Needless to say, `richDesc` should be fetched explicitly where necessary.
