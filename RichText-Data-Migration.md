@@ -68,7 +68,7 @@ Meanwhile, the following approach should be followed to migrate `desc` to `RichT
 1. Introduce new persistent property `richDesc : RichText`.
 2. Generate SQL migration scripts, as usual, using `StringToRichTextMigration`.
 3. Make `desc` calculated. The expression should be `richDesc.coreText`.
-4. Adjust uses of `desc` where necessary. Primarily, in the Web UI, by replacing it with `richDesc`.
+4. Adjust usages of `desc` where necessary. Primarily, in Web UI configurations, by replacing it with `richDesc`.
 
 ### Fetch models
 
