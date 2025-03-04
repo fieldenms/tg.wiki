@@ -12,7 +12,7 @@ Since a property is a single-valued (scalar) operand, and a component type may h
 
 As of TG version 2.0.0, the following implicit representations are used:
 * `Money` - sub-property `amount`.
-* `RichText` - sub-property `coreText`.
+* `RichText` - sub-property `searchText`.
 
 For example, the following yields can be used interchangeably:
 
@@ -47,26 +47,40 @@ class Invoice extends AbstractEntity {
 }
 ```
 
-The following yields use standalone component-typed properties as aliases, and are valid only in a source query:
+Properties `comment` and `fee` are modelled with component types, which means they cannot be directly yielded in a top-level query.
+Instead, each component sub-property must be yielded explicitly.
 
 ```java
-yield().X.as("fee")
-yield().X.as("comment")
+// Invalid query
+q1 = select(Invoice.class)
+  // equivalent to yield().prop("comment.searchText").as("comment")
+  .yield().prop("comment").as("comment")
+  .model();
+
+// Valid query
+q2 = select(Invoice.class)
+  .yield().prop("comment.formattedText").as("comment.formattedText")
+  .yield().prop("comment.coreText").as("comment.coreText")
+  .yield().prop("comment.searchText").as("comment.searchText")
+  .model();
 ```
 
-An outer query that uses a source query with such yields can refer to them via `prop` as-is. I.e., property resolution works as expected in such cases.
+Entities retrieved with query `q2` will have property `comment` correctly initialised.
+
+Component-typed properties can be directly used as aliases only in a source query.
+An outer query that uses a source query with such yields can refer to them via `prop` as is. I.e., property resolution works as expected in such cases.
 
 ```java
 sourceQ = select().
   yield().X.as("fee"). // (1)
-  modelAsEntity(Note.class);
+  modelAsEntity(Invoice.class);
 q = select(sourceQ).
   yield().beginExpr().prop("fee").mult().val(2).endExpr().as("fee.amount"). // (2)
   modelAsEntity(Note.class);
 ```
 
-In the query above, the source query doesn't need to include `.amount` in the alias (1), and its enclosing query can refer to `fee` (recall that `prop("fee")` will expand to `prop("fee.amount")`).
-However, the top-level query must specify the full component sub-property path (2) in the yield alias.
+Source query `sourceQ` doesn't need to include `.amount` in the alias (1), and its enclosing query `q` can refer to `fee` (recall that `prop("fee")` will expand to `prop("fee.amount")`).
+The top-level query `q`, on the other hand, must specify the full component sub-property path (2) in the yield alias.
 
 This limited form of support is useful for working with synthetic entities. 
 **Synthetic entity models are always interpreted as source queries**, enabling the use of alias shortcuts described in this section.
