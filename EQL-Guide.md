@@ -76,7 +76,7 @@ sourceQ = select().
   modelAsEntity(Invoice.class);
 q = select(sourceQ).
   yield().beginExpr().prop("fee").mult().val(2).endExpr().as("fee.amount"). // (2)
-  modelAsEntity(Note.class);
+  modelAsEntity(Invoice.class);
 ```
 
 Source query `sourceQ` doesn't need to include `.amount` in the alias (1), and its enclosing query `q` can refer to `fee` (recall that `prop("fee")` will expand to `prop("fee.amount")`).
