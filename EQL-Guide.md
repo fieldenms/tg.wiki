@@ -30,8 +30,11 @@ The treatment of component-typed properties as yield operands is the same as in 
 #### TG version 2.0.0
 
 Support for component-typed properties in yield aliases is limited.
-Such properties can be used standalone in yield aliases **only in a source query**.
+Such properties can be used standalone as a yield alias **only in a source query**.
 In all other kinds of queries, component sub-properties must be yielded explicitly.
+
+Yielding a component-typed property directly is supported for:
+* `Money` - sub-property `amount` is implicitly yielded instead.
 
 For the sake of demonstration, assume the following entity:
 
@@ -47,7 +50,7 @@ class Invoice extends AbstractEntity {
 }
 ```
 
-Properties `comment` and `fee` are modelled with component types, which means they cannot be directly yielded in a top-level query.
+Properties `comment` and `fee` are modelled with component types, which means they cannot be directly yielded in a **top-level query.**
 Instead, each component sub-property must be yielded explicitly.
 
 ```java
@@ -55,25 +58,33 @@ Instead, each component sub-property must be yielded explicitly.
 q1 = select(Invoice.class)
   // equivalent to yield().prop("comment.searchText").as("comment")
   .yield().prop("comment").as("comment")
+  // equivalent to yield().prop("fee.amount").as("fee")
+  .yield().prop("fee").as("fee")
   .model();
 
 // Valid query
 q2 = select(Invoice.class)
+
   .yield().prop("comment.formattedText").as("comment.formattedText")
   .yield().prop("comment.coreText").as("comment.coreText")
+  // Yielding searchText is optional
   .yield().prop("comment.searchText").as("comment.searchText")
+
+  .yield().prop("fee.amount").as("fee.amount")
+
   .model();
 ```
 
-Entities retrieved with query `q2` will have property `comment` correctly initialised.
+Entities retrieved with query `q2` will have properties `comment` and `fee` correctly initialised.
 
-Component-typed properties can be directly used as aliases only in a source query.
+As described above, some component types have special support for being used as yield aliases directly.
 An outer query that uses a source query with such yields can refer to them via `prop` as is. I.e., property resolution works as expected in such cases.
 
 ```java
 sourceQ = select().
   yield().X.as("fee"). // (1)
   modelAsEntity(Invoice.class);
+
 q = select(sourceQ).
   yield().beginExpr().prop("fee").mult().val(2).endExpr().as("fee.amount"). // (2)
   modelAsEntity(Invoice.class);
