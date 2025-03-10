@@ -3,6 +3,7 @@
 * [Resolution of component-typed properties](#Resolution-of-component-typed-properties)
 * [Yielding component-typed properties](#Yielding-component-typed-properties)
 * [Source queries](#Source-queries)
+* [Values and parameters](#Values-and-parameters)
 * [Other topics](#Other-topics)
 
 ### Resolution of component-typed properties
@@ -149,6 +150,16 @@ A query that contains source queries is subject to the following constraints:
          .modelAsEntity(ReTransaction.class)
      )
      ```
+
+### Values and parameters
+
+EQL queries can contain values (`val()`) and parameters (`param()`).
+
+The set of types that can be used for values and parameters is limited.
+
+The following rules to apply to component types:
+* `Money` -- expanded to `amount`.
+* `RichText` -- cannot be used. One of its components should be used instead.
 
 ### Other topics
 
