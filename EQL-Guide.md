@@ -155,7 +155,7 @@ A query that contains source queries is subject to the following constraints:
 
 EQL queries can contain values (`val()`) and parameters (`param()`).
 
-The set of types that can be used for values and parameters is limited.
+The set of types that can be used for values and parameters is constrained.
 
 The following rules to apply to component types:
 * `Money` -- expanded to `amount`.
