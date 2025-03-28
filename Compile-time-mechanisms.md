@@ -1,7 +1,7 @@
 # Compile-time mechanisms
 
 ## Annotation processing
-- [Meta-models](Meta-models)
+- [Meta-models](Metamodels)
 - [Model verification](Model-verification)
 - [Application Domain generation](Application-Domain-generation)
 - [Using annotation processors](Using-annotation-processors)
