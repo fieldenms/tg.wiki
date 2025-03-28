@@ -300,42 +300,42 @@ Due to the scope of work, it is not envisaged that all string-based property ref
 
 ### Annotations
 
-Up to a point, meta-models can be used in annotations in entity definitions, such as `@Dependent`, as these references are almost always a simple string property name in the same entity.
+Meta-models can also be used in annotations, but in limited form.
+In Java, values of annotation members must be compile-time constants, but the usual meta-model property references are runtime values, and therefore cannot be used. 
 
-Such meta-model property names are referenced statically via a meta-model class name rather than an instance name.
+The only way to use meta-models in such restrictive context is through static final fields declared by each meta-model type.
+Each such field is typed with `String`, and denotes the simple name of a property of a corresponding entity type.
 
-For example, in entity `OperationCheck` there is property `checkStartDate`, which has dependent property `checkFinishDate`, which could be declared like this:
+For example, entity type `OperationCheck` has property `checkStartDate` that has dependent property `checkFinishDate`, which could be declared using a meta-model as follows.
 
 ```java
 import static fielden.fleet.meta.OperationCheckMetaModel.checkFinishDate_;
 
-    [...]
-
-    @IsProperty
-    @MapTo
-    @DateOnly
-    @Dependent(checkFinishDate_) // compile-time constant value
-    @Title(value = "Check Start Date", desc = "The date when the operation check started.")
-    private Date checkStartDate;
+@IsProperty
+@Dependent(checkFinishDate_) // compile-time constant value
+private Date checkStartDate;
 ```
 
-This is considered the only valid use of String-type meta-model property references - all other references should use the `IConvertableToPath` form e.g. `OperationCheck_.checkFinishDate()` (followed by `.toPath()` if absolutely necessary).
+This is considered the only valid use of _primitive_ meta-model property references. 
+In more liberal contexts, the standard use of meta-models should be preferred.
+E.g., `OperationCheck_.checkFinishDate()` (followed by `.toPath()` if a string is needed).
 
-### Non-persistent entities
+### Non-persistent entity types
 
-Meta-models are generated for all domain entities at the application level.
-However, they are not generated for some kinds of entities, including synthetic and union entities.
+Meta-models are generated for all _domain entity types_ at the application level.
+However, they are not generated for some kinds of entity types, including synthetic and union entities.
 
-In order to generate meta-models for such entities, annotate them with `@DomainEntity` or `@WithMetaModel`, i.e. add one of these annotations just above the top of the class definition, where other annotations like `@EntityTitle` are declared.
-`@DomainEntity` is intended for synthetic and union entities, which can be considered to be a part of the domain.  Conversely, `@WithMetaModel` should be used for non-domain entities, such as locators or functional entities (aka actions).
+To enable meta-model generation for such entity types, annotate them with `@DomainEntity` or `@WithMetaModel`.
+`@DomainEntity` is intended for synthetic and union entity types, which can be considered to be a part of the domain.
+Conversely, `@WithMetaModel` should be used for non-domain entity types, such as locators or functional entity types (aka actions).
 
 Note that typing the annotation and saving the file should trigger automatic re-generation of meta-models, now including the one just annotated.
 
-For entities defined at the platform level, such as `User` and `Attachment`, the use of `@DomainEntity` is required irrespective of whether the entities are persistent or not.
-This was a design decision due to existence of a large number of various "test" entities at the platform level that would otherwise pollute meta-models at the application level.
+For entity types defined at the platform level, such as `User` and `Attachment`, the use of `@DomainEntity` is required irrespective of whether an entity type is persistent or not.
+This was a design decision due to existence of a large number of various "test" entity types at the platform level that would otherwise pollute meta-models at the application level.
 
-Type `Money` is a special case that does not have a meta-model, but it might at times be required to access `.amount`.
-If the need or a benefit is identified for having a meta-model for `Money`, the annotation processor can always be enhanced to generate one.
+Meta-models for composite types are currently not supported, but it might at times be required to reference their sub-properties.
+If the need or a benefit is identified for having meta-models for composite types, the meta-model generator can always be enhanced to generate one.
 
 ### Viewing progress in Eclipse
 
