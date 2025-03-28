@@ -8,7 +8,7 @@
    1. [Introduction](#introduction)
    1. [Dot notation](#dot-notation)
    1. [Annotations](#annotations)
-   1. [Non-persistent entities](#non-persistent-entities)
+   1. [Non-persistent entity types](#non-persistent-entity-types)
    1. [Viewing progress in Eclipse](#viewing-progress-in-eclipse)
 1. [Further reading](#further-reading)
 1. [TODO](#todo)
