@@ -1,6 +1,4 @@
-# Meta-Models, Annotation Processing and m2e
-
-## Contents
+## Table of Contents
 
 1. [Abstract](#abstract)
 1. [Background](#background)
