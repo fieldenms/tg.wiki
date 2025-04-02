@@ -2,115 +2,147 @@
 
 ## Overview of auditing
 
-Annotating an entity type with `@Audited` makes the platform recognise it as such, which enables automatic auditing.
-Every save operation on an instance of an audited entity type creates an audit record, which is represented by an instance of a corresponding audit-entity type and one or more instances of an audit-prop type.
+Annotating an entity type with `@Audited` makes the platform recognise it as such, which enables automatic auditing (but see "Auditing Modes" below).
+Saving an audited entity instance creates an audit record, which is represented by an instance of a corresponding audit-entity type and one or more instances of an audit-prop type.
 
 This procedure is comprised of the following steps:
 1. `E`, instance of an audited entity type, is saved.
-2. `AE`, instance of an audit-entity, is created, filled with the contents of `E`, and saved.
-3. For each modified (dirty) property of `E`, an instance of an audit-prop type is created, its many-to-one relationship to `AE` is captured, and it is saved.
+2. `AE`, audit-entity instance, is created, filled with the contents of `E`, and saved.
+3. For each dirty property of `E`, an audit-prop instance is created, its many-to-one relationship to `AE` is captured, and it is saved.
 
-Audit types need not be created by hand. Instead, their source code should be generated as described in this document.
+The source code for audit types should be generated as described in this document.
 
-For each audited entity type, there must exist the following audit types:
-* **Persistent audit-entity type** (_the audit-entity type_), which reflects the structure of its corresponding audited entity type at the time of its generation.
+For each audited entity type, there are the following _audit types_:
+
+* **Persistent audit-entity type** (or just _audit-entity type_), which reflects the structure of the audited entity type at the time of generation.
   
-  Its structure is comprised of common service properties and *audit-properties* that correspond to persistent properties of a respective audited entity type.
+  It contains common service properties and *audit-properties* that correspond to persistent properties of the audited entity type.
 
   The naming scheme for such types is `{Entity}_a3t_{n}`, where `{Entity}` is the audited entity type's name and `{n}` is the *type version* (more on this later).
 
-* **Persistent audit-prop type**, which is the "many" side of the one-to-many relationship with a corresponding audit-entity type.
+  The abstract type is `AbstractAuditEntity`.
+
+* **Persistent audit-prop type** (or just _audit-prop type_), which is the "many" side of the one-to-many relationship with a corresponding audit-entity type.
 
   This entity type is used to model changes to values of audited properties.
 
   The naming scheme for such types is `{Entity}_a3t_{n}_Prop`.
 
-* **Synthetic audit-entity type**, which combines all versions of audit-entity types for a particular audited entity type.
+  The abstract type is `AbstractAuditProp`.
+
+* **Synthetic audit-entity type**, which combines all versions of persistent audit-entity types.
 
   This entity type is used to aggregate all audit data.
   Web UI configuration can be dynamically generated for such types.
 
   The naming scheme for such types is `Re{Entity}_a3t`.
 
-* **Synthetic audit-prop type**, which combines all versions of audit-prop types for a particular audited entity type.
+  The abstract type is `AbstractSynAuditEntity`.
+
+* **Synthetic audit-prop type**, which combines all versions of audit-prop types.
 
   This type is the "many" side of the one-to-many relationship with a corresponding synthetic audit-entity type.
 
   The naming scheme for such types is `Re{Entity}_a3t_Prop`.
 
-Audit-entity types should not be referenced directly, as generated code is prone to change.
-Instead, abstract base types should be used:
-* `AbstractAuditEntity` -- audit-entity type;
-* `AbstractAuditProp` -- audit-prop type;
-* `AbstractSynAuditEntity` -- synthetic audit-entity type;
-* `AbstractSynAuditProp` -- synthetic audit-prop type.
+  The abstract type is `AbstractSynAuditProp`.
 
-Audit types can be found using `IAuditTypeFinder`.
+### Using audit types
 
-`IAuditEntityDao` is an interface for audit-entity companions that provides various operations on audit-entities.
+**Audit types should not be used directly**, as generated code is prone to changes. Instead, abstract types should be used.
+
+Audit types can be obtained using `IAuditTypeFinder`. That is, `Class` objects that represent audit types.
+
+The only exception to this rule is synthetic audit-entity types. Sometimes one cannot avoid using them.
+For example, as a class reference in "open-master-action" entity types or menu items, or when generating code with IDE plugins.
+Meta-models are also generated for synthetic audit-entity types.
+Nevertheless, prefer the abstract type if possible.
+
+`ISynAuditEntityDao` is an interface for audit-entity companions that provides various operations on audit-entities.
+
+`AuditUtils` is a collection of utilities that may come in handy when working with auditing.
 
 ### Structure of audit-entity types
 
 Effective and correct evolution of audit types requires an understanding of their structure.
-A general overview of audit types is outlined above in this document.
-In this section, the structure of persistent audit-entity types is described in more detail.
+In this section, the structure of persistent audit-entity types is described in detail.
 
-Persistent audit-entity types form a hierarchy, where the latest audit-entity type is at the bottom.
-Formally, for an audited entity type `E` with `n` audit-type versions, its persistent audit-entity types satisfy `AE_1 > ... > AE_n`, where `a > b` means "a is a superclass of b".
+Persistent audit-entity types form a hierarchy, where the latest audit-entity type (with the greatest version) is at the bottom (is the most specific type).
 
-To support removal of properties, an audit-entity type declares the removed property as non-persistent, effectively hiding the inherited persisted one.
+For an audited entity type `E` with `n` audit type versions, its persistent audit-entity types satisfy `AE_1 > ... > AE_n`, where `a > b` means "`a` is a superclass of `b`".
 
-This hierarchical model has the following properties:
-1. Uniqueness of an audit-property is determined by its name and type. All audit-properties must be unique.
+To support removal of properties, an audit-entity type declares the removed property as inactive, effectively hiding the inherited active one.
+
+When speaking of audit-entity types of some entity `E`, the term "current audit-entity type" or "latest audit-entity type" may be used to denote the audit-entity type with the greatest version, but one may also simply say "audit-entity type".
+The term "prior" should be used to refer to audit type versions that are less than the latest one.
+The same applies to persistent audit-prop types, which are versioned just like audit-entity types are. Therefore, for each audit type version there is a separate one-to-many association.
+
+From the perspective of actual data auditing, only the latest audit type version is relevant.
+That is, when creating an audit record, only the latest audit-entity type and its audit-prop are used.
+Prior audit types are never used to create new data, so the existing data associated with them can be said to be historical.
+
+<!-- This hierarchical model has the following properties: -->
+<!-- 1. Uniqueness of an audit-property is determined by its name and type. All audit-properties must be unique. -->
+
+### Structure of synthetic audit-entity types
+
+Synthetic audit types are not versioned. Their role lies in accumulating data from all versions of persistent audit-entity types.
+
+The structure of a synthetic audit-entity type is a combination of all versions of persistent audit-entity types.
+Audit-properties from all versions of persistent audit-entity types are declared.
+In terms of the data model, a synthetic audit-entity is a union.
+The nature of union requires structural differences between versions of persistent audit-entity types to be resolved so that a rectangular structure is obtained.
+
+An example of a structural difference is when a new audit-entity type is generated with a new property, meaning that the new property is absent in all prior audit-entity types.
+
+To satisfy the requirements of union, "holes" are filled in with empty values -- typically, `null`, but for `boolean` properties -- `false`.
 
 ### Evolution of audit-entity types (type versions)
 
 Audit-entity types should evolve along their audited entity types.
 The responsibility for this lies with application developers.
 
-For a TG application to be in a correct state, each audit-entity type's structure should accurately reflect the structure of its corresponding audited entity type.
-Therefore, when an audited entity type's structure is changed, the structure of its audit-entity type should be synchronised.
+For a TG application to be in a correct state, each audit-entity type's structure should accurately reflect that of its corresponding audited entity type.
+Therefore, when an audited entity type's structure is changed, the structure of its audit-entity types should be synchronised.
 At the same time, destructive changes that could lead to a loss of audit data should be avoided.
 
-For example, if `Vehicle` is audited and its property `checkupDate` is removed as part of
-application evolution, then removing a corresponding property from its audit-entity type would lead
-to the loss of audit data for that property.
+For example, if `Vehicle` is audited and its property `checkupDate` is removed, then removing a corresponding property from its audit-entity type would lead to the loss of audit data for that property.
 
 This challenge is addressed by having multiple versions of an audit-entity type exist simultaneously.
 This model also introduces the concept of a *current audit-entity type*, which is an audit-entity type with the greatest (current) version.
 
 For each audited entity type, its current audit-entity type must accurately reflects its structure.
 
-Automatic auditing during save operations always uses the current audit-entity type.
-
-In practice this means that application developers should generate a new audit-entity type when the structure of a corresponding audited entity type is changed.
-However, in some cases the change may be insignificant, and it may be desirable to modify generated audit types by hand.
+In practice, this means that in most cases application developers should generate a new audit-entity type when the structure of a corresponding audited entity type is changed.
+However, in some cases the change may be insignificant, and it may be more practical to modify existing audit types.
 
 Evolution of audit types may occur in several forms:
 
 1. A new audit type version.
 
-   The application developer uses the generator, which results in:
+   An application developer runs the generator, which results in:
    * persistent audit-entity type with version `n + 1` is generated;
    * persistent audit-prop type with version `n + 1` is generated;
-   * synthetic audit-entity type is regenerated;
-   * synthetic audit-prop type is regenerated.
+   * synthetic audit-entity type may be regenerated;
+   * synthetic audit-prop type may be regenerated.
+
+   Afterwards, the standard procedure for adding new persistent entity types should be followed: generate a piece of DDL for new persistent audit types and prepare corresponding SQL scripts.
 
 2. Refactoring of existing audit types.
 
    An application developer modifies existing audit types to synchronise their structure with that of the audited entity type.
-   Given the hierarchical model of audit-entity types, modification of a property in the audit-entity type that declares it propagates to all subsequent type versions (its subclasses).
+   Given the hierarchical model of audit-entity types, modification of a property definition in the audit-entity type that declares it propagates to all subsequent type versions (its subclasses).
    However, one should also be aware of edge cases, some of which are described in the evolutionary scenarios section of this document.
 
 > [!IMPORTANT]
-> After modifying a property in an audit-entity type, it is necessary to perform corresponding modifications in the synthetic audit-entity type.
+> After modifying a property definition in an audit-entity type, it is necessary to perform corresponding modifications in the synthetic audit-entity type.
 
 #### Evolutionary scenarios
 
 Below, several common evolutionary scenarios are presented with a recommended plan of action for each.
-Scenarios are mutually independent, unless stated otherwise.
 Each scenario begins in some evolutionary stage of audited entity `Vehicle`.
-Assume that `Vehicle` already exists, declares no properties, has a single audit type version (`Vehicle_a3t_1`).
+Assume that `Vehicle` already exists, declares no properties, and has a single audit type version (`Vehicle_a3t_1`).
+Each scenario contains a brief outcome description that takes into account only changes to persistent audit-entity types.
 
 1. A new property is added.
 
@@ -138,6 +170,7 @@ Assume that `Vehicle` already exists, declares no properties, has a single audit
    2. Rename `license` to `permit`.
 
    In this scenario, there are 2 actions:
+
    * Action A: generate a new audit-entity type. 
 
      Outcome: `Vehicle_a3t_3` is generated, hiding audit-property for `license` and declaring audit-property for `permit`.
@@ -158,13 +191,13 @@ Assume that `Vehicle` already exists, declares no properties, has a single audit
 
      Outcome: `Vehicle_a3t_2` and `ReVehicle_a3t` are modified by changing the type of the corresponding properties.
 
-     Note that it would be incorrect to generate a new audit-entity type due to **property 1** of audit-entity structure.
+     Note that it would be incorrect to generate a new audit-entity type as that would lead to the existence of two properties with the same name (an invalid class definition).
 
 5. Property title is changed.
 
    This scenario is similar to changing property name, and it is recommended to refactor existing audit types.
 
-##### Edge case
+##### An edge case
 
 When refactoring audit-entity types, be aware of hidden audit-properties.
 Specifically, when modifying an audit-property `p` in audit-entity type version `n`, be aware of properties that hide `p` in versions `> n`.
@@ -176,17 +209,17 @@ For example, consider the following evolution of audited entity `Vehicle`:
 
 In the resulting audit-entity types, there are 3 separate properties named `license`:
 1. `Vehicle_a3t_1.license`.
-2. `Vehicle_a3t_2.license` hides the previous one.
-3. `Vehicle_a3t_3.license`.
+2. `Vehicle_a3t_2.license` hides the previous one to effectively remove it.
+3. `Vehicle_a3t_3.license` represents a new property, effectively hiding the previous one.
 
-Therefore, any modification to `license` (e.g., renaming) must be performed in all 3 audit types.
+Any modification to `license` (e.g., renaming) must be performed in all 3 audit entity-types.
 
 ## Application configuration
 
 1. Create and configure a source root for generated audit sources.
 
    The standard location for generated audit sources is a standalone source root in the `pojo-bl` module of a TG application.
-   A source root that is separate from `src/main/java` is used for convenience (logical separation of generated and handwritten sources) and to enable some optimisations (disable annotation processing for audit sources).
+   A source root that is separate from `src/main/java` is used for convenience (logical separation of generated and handwritten sources).
 
    In Maven, extra source roots can be configured with a plugin. This configuration should be picked up automatically by IntelliJ IDEA.
 
@@ -215,42 +248,46 @@ Therefore, any modification to `license` (e.g., renaming) must be performed in a
    </plugin>
    ```
 
-2. Set the *audit path* application property.
+2. Set the *audit path*.
 
-   Property `audit.path` defines the location of class files for audit types.
+   Application property `audit.path` defines the location of class files for audit types.
    Its value depends on the location of generated audit sources. The default is `app-pojo-bl/target/classes/`.
    It is used to discover audit types during application startup.
 
    This property is required and must be specified in all application configurations. For example:
-   * `application.properties` file -- for the web server;
-   * test configuration -- for test applications (specified in implementations of `ua.com.fielden.platform.test.IDomainDrivenTestCaseConfiguration`).
+   * `application.properties` file for the web server.
+   * Test configuration (specified by implementations of `ua.com.fielden.platform.test.IDomainDrivenTestCaseConfiguration`).
 
    As a rule of thumb, wherever `tokens.path` is specified, `audit.path` should be specified as well.
 
-   For deployed applications, the value of this property should be set to a path to a corresponding JAR file, similarly to `tokens.path`.
+   For deployed applications, the value of this property should be set to the path to a corresponding JAR file, similarly to `tokens.path`.
+
+### Auditing Modes
+
+A TG application can be launched in one of the auditing modes defined in `AuditingMode`. The default mode enables auditing.
+
+The auditing mode can be set via an IoC configuration. See `AuditingIocModule.withAuditingMode`.
+
+Auditing can be disabled simply by setting the corresponding auditing mode.
+In this mode, audit records are not created and auditing facilities (all the relevant interfaces) cannot be used (refer to the documentation for more details).
 
 ## Generating audit sources
 
-For generation of audit sources, a standalone utility class, akin to `GenDdl`, should be created in a TG application.
+For generation of audit sources, a standalone utility class, akin to `GenDdl`, should be created in TG applications.
 
 An example of such a class is presented below.
 
-`AuditEntityGenerator` is the interface providing audit-entity source generation capabilities.
-Please refer to its documentation for details.
+`AuditEntityGenerator` is the interface providing source generation capabilities.
+Refer to its documentation for details.
 
-When generating a synthetic audit-entity, corresponding persistent audit-entity types must already exist (the generator expects their classes to be present at runtime).
-This means that **one cannot generate both persistent and synthetic audit-entity types at the same time**.
-Instead, persistent audit-entity types must be generated first, followed by another execution of `GenAudit` that generates synthetic types.
+The generator offers several strategies for choosing the version of generated audit types, which are described in the documentation.
 
-The generator offers several strategies for choosing the version of generated audit-entity types, which are described in the documentation.
-
-Application developers using this utility should ensure that the destination for generated sources (`../ttgams-pojo-bl/src/audit/java` in the example) matches the value of the `audit.path` application property.
+Application developers using this utility should ensure that the destination for generated sources (`../ttgams-pojo-bl/src/audit/java` in the example) is compatible with the value of the `audit.path` application property.
 In other words, sources of audit types should be generated in the same Maven module where their class files are expected to be found at runtime.
 
 ```java
 package fielden.dev_mod.util;
 
-import fielden.work.TestActivity;
 import org.apache.logging.log4j.Logger;
 import ua.com.fielden.platform.audit.AuditEntityGenerator;
 
@@ -265,12 +302,10 @@ import static org.apache.logging.log4j.LogManager.getLogger;
 import static ua.com.fielden.platform.audit.AuditEntityGenerator.VersionStrategy.NEW;
 
 /**
- * This is a helper class, which generates audit-entities.
- *
- * @author TG Team
+ * This is a helper class that generates audit sources.
  */
 public class GenAudit {
-    private static final Logger LOGGER = getLogger(GenAudit.class);
+    private static final Logger LOGGER = getLogger();
 
     public static void main(final String[] args) throws Exception {
         LOGGER.info("Initialising ...");
@@ -283,36 +318,78 @@ public class GenAudit {
         final var config = new AuditGenerationConfig(props);
         LOGGER.info("Generating audit-entities ...");
 
-        // Generate audit-entities
-        {
-            final var result = config.getInstance(AuditEntityGenerator.class)
-                    // Specify audited entities
-                    .generate(Set.of(TestActivity.class),
-                              Path.of("../ttgams-pojo-bl/src/audit/java"),
-                              NEW);
-            LOGGER.info(format("Generated audit-entities:\n%s",
-                               result.stream().map(p -> p.toAbsolutePath().normalize().toString()).collect(joining("\n"))));
-        }
+        // Generate audit types
+        final var generator = config.getInstance(AuditEntityGenerator.class);
+        final var result = generator.generate(Set.of(WorkActivity.class),
+                                              // Location of audit sources
+                                              Path.of("../ttgams-pojo-bl/src/audit/java"),
+                                              AuditEntityGenerator.VersionStrategy.NEW);
+        LOGGER.info(format("Generated audit-entities:\n%s", 
+                           result.stream().map(p -> p.toAbsolutePath().normalize().toString()).collect(joining("\n"))));
+    }
+}
+```
 
-        // Generate synthetic audit-entities.
-        // Persistent audit-entities must already exist.
-        {
-            final var result = config.getInstance(AuditEntityGenerator.class)
-                    .generateSyn(TestActivity.class,
-                                 Path.of("../ttgams-pojo-bl/src/audit/java"));
-            LOGGER.info(format("Generated synthetic audit-entity:\n%s", result));
-        }    
+The example `GenAudit` uses a separate configuration -- `AuditGenerationConfig`, which sould be created alongside (`DataPopulationConfig` may be used as a reference).
+
+```java
+package fielden.dev_mod.util;
+
+import com.google.inject.Injector;
+import fielden.config.ApplicationDomain;
+import fielden.ioc.EmailSenderTestIocModule;
+import fielden.ioc.WebApplicationServerIocModule;
+import ua.com.fielden.platform.basic.config.Workflows;
+import ua.com.fielden.platform.ioc.ApplicationInjectorFactory;
+import ua.com.fielden.platform.ioc.NewUserEmailNotifierTestIocModule;
+import ua.com.fielden.platform.test.IDomainDrivenTestCaseConfiguration;
+
+import java.util.Properties;
+
+import static ua.com.fielden.platform.audit.AuditingIocModule.withAuditingMode;
+import static ua.com.fielden.platform.audit.AuditingMode.GENERATION;
+
+public final class AuditGenerationConfig implements IDomainDrivenTestCaseConfiguration {
+    private final Injector injector;
+
+    public AuditGenerationConfig(final Properties props) {
+        try {
+            // Application properties
+            // ...
+            props.setProperty("audit.path", "../ttgams-pojo-bl/target/classes");
+
+            final var module = new WebApplicationServerIocModule(
+                    new ApplicationDomain(),
+                    ApplicationDomain.domainTypes(),
+                    props);
+            injector = new ApplicationInjectorFactory(Workflows.valueOf(props.getProperty("workflow", "development")))
+                    .add(module)
+                    .add(new NewUserEmailNotifierTestIocModule())
+                    .add(new EmailSenderTestIocModule())
+                    // Set the auditing mode
+                    .add(withAuditingMode(GENERATION))
+                    .getInjector();
+        } catch (final Exception ex) {
+            throw new IllegalStateException("Could not create configuration.", ex);
+        }
+    }
+
+    @Override
+    public <T> T getInstance(final Class<T> type) {
+        return injector.getInstance(type);
     }
 }
 ```
 
 ## Web UI configuration for audit types
 
-### Standalone centres for audit types
+The platform provides dynamically generated Web UI configurations for synthetic audit-entity types.
 
-Entity centres for audit types are registered as usual.
+### Standalone centre
 
-Such centres are generated at runtime via `AuditWebUiConfigFactory`.
+Entity centres for synthetic audit-entity types are registered as usual.
+
+Such centres can be generated at runtime using `IAuditWebUiConfigFactory`.
 
 The following example shows one way of registering an entity centre for `Vehicle` audit.
 
@@ -322,30 +399,25 @@ class WebUiConfig {
     ...
     var builder = configApp();
     ...
-    var auditConfigFactory = injector().getInstance(AuditWebUiConfigFactory.class);
-    var vehicle_a3t_config = auditConfigFactory.create(Vehicle.class, builder);
+    var auditConfigFactory = injector().getInstance(IAuditWebUiConfigFactory.class);
+    var vehicleAuditConfig = auditConfigFactory.create(Vehicle.class, builder);
     ...
     configDesktopMainMenu()
-      .addModule(FLEET.title)
-          .description(FLEET.desc)
-          .icon(FLEET.icon)
-          .detailIcon(FLEET.icon)
-          .bgColor(FLEET.bgColour)
-          .captionBgColor(FLEET.captionBgColour).menu()
-                // Vehicle
-               .addMenuItem(makeMenuItemTitle(Vehicle.class)).description(makeMenuItemDesc(Vehicle.class)).centre(vehicleWebUiConfig.centre).done()
-                // Vehicle audit
-               .addMenuItem(makeMenuItemTitle(vehicle_a3t_config.auditType())).description(makeMenuItemDesc(vehicle_a3t_config.auditType())).centre(vehicle_a3t_config.centre()).done()
+      .addModule(APP.title)
+          ...
+          .menu()
+              .addMenuItem(makeMenuItemTitle(vehicleAuditConfig.auditType()))
+                  .description(makeMenuItemDesc(vehicleAuditConfig.auditType()))
+                  .centre(vehicleAuditConfig.centre())
+                  .done()
     ...
   }
 }
 ```
 
-### Embedded centres for audit types
+### Embedded centre
 
-1. Following the established procedure of creating a compound master/centre, via the TG plugin,
-   create one for the audited entity `Vehicle`, choosing the corresponding synthetic audit-entity
-   type `ReVehicle_a3t` as a detail entity with a centre.
+1. Following the established procedure of creating a compound master/centre, via the TG plugin, create one for the audited entity `Vehicle`, choosing the corresponding synthetic audit-entity type `ReVehicle_a3t` as a detail entity with a centre.
 
 2. Adjust the generated code.
 
@@ -355,8 +427,7 @@ class WebUiConfig {
 
    * `ReVehicle_a3t_Producer`: remove.
 
-     Producers for synthetic audit-entities are of no use, as audit records cannot be created by
-     users, and therefore there are no entity masters for audit types.
+     Producers for synthetic audit-entities are of no use, as audit records cannot be created by users, and therefore there are no entity masters for audit types.
 
    * `MiVehicleMaster_ReVehicle_a3t`: remove.
 
@@ -364,20 +435,17 @@ class WebUiConfig {
 
    * Replace the generated definition of an embedded centre by a call to `injector.getInstance(AuditWebUiConfigFactory.class).createEmbeddedCentre(Vehicle.class)`.
 
-     The platform takes care of embedded centres for audit types by generating them at runtime.
+     The platform takes care of embedded centres for synthetic audit-entity types by generating them at runtime.
 
-The resulting Web UI configuration should look as follows (snippet includes only essential parts):
+The resulting Web UI configuration should look roughly as follows:
 
 ```java
 public class VehicleWebUiConfig {
 
     private final Injector injector;
-    ...
     public final EntityMaster<OpenVehicleMasterAction> compoundMaster;
 
     private VehicleWebUiConfig(final Injector injector, final IWebUiBuilder builder) {
-        ...
-        
         compoundMaster = CompoundMasterBuilder.<Vehicle, OpenVehicleMasterAction>create(injector, builder)
                 // Main master
                 .forEntity(OpenVehicleMasterAction.class)
@@ -399,18 +467,14 @@ public class VehicleWebUiConfig {
         builder.register(compoundMaster);
     }
 
-    ...
 }
 ```
 
-## Customisation
-
-### Security Tokens
+## Security Tokens
 
 Security tokens for audit types are generated at runtime.
 They are generated only for synthetic audit-entity types.
 
-Application developers can customise the token generation process by implementing a custom
-`ISecurityTokenProvider` which should extend `SecurityTokenProvider`. The latter provides methods
-that can be overriden for the purpose of customisation.
+Application developers can customise the token generation process by implementing a custom `ISecurityTokenProvider` which should extend `SecurityTokenProvider`. 
+The latter provides methods that can be overriden for the purpose of customisation.
 
