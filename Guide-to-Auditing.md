@@ -1,5 +1,3 @@
-# Guide to Auditing for Application Developers
-
 # Table of Contents
 
 1. [Overview of auditing](#overview-of-auditing) 
