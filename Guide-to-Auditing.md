@@ -1,5 +1,23 @@
 # Guide to Auditing for Application Developers
 
+# Table of Contents
+
+1. [Overview of auditing](#overview-of-auditing) 
+   1. [Using audit types](#using-audit-types) 
+   1. [Structure of audit-entity types](#structure-of-audit-entity-types) 
+   1. [Structure of synthetic audit-entity types](#structure-of-synthetic-audit-entity-types) 
+   1. [Evolution of audit-entity types (type versions)](#evolution-of-audit-entity-types-(type-versions)) 
+      1. [Evolutionary scenarios](#evolutionary-scenarios) 
+         1. [An edge case](#an-edge-case) 
+1. [Application configuration](#application-configuration) 
+   1. [Auditing Modes](#auditing-modes) 
+1. [Generating audit sources](#generating-audit-sources) 
+1. [Web UI configuration for audit types](#web-ui-configuration-for-audit-types) 
+   1. [Standalone centre](#standalone-centre) 
+   1. [Embedded centre](#embedded-centre) 
+1. [Security Tokens](#security-tokens) 
+
+
 ## Overview of auditing
 
 Annotating an entity type with `@Audited` makes the platform recognise it as such, which enables automatic auditing (but see "Auditing Modes" below).
@@ -477,4 +495,5 @@ They are generated only for synthetic audit-entity types.
 
 Application developers can customise the token generation process by implementing a custom `ISecurityTokenProvider` which should extend `SecurityTokenProvider`. 
 The latter provides methods that can be overriden for the purpose of customisation.
+
 
