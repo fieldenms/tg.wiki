@@ -280,9 +280,11 @@ Any modification to `license` (e.g., renaming) must be performed in all 3 audit 
 
 ### Auditing Modes
 
-A TG application can be launched in one of the auditing modes defined in `AuditingMode`. The default mode enables auditing.
+TG applications can be launched in one of the auditing modes defined in `AuditingMode`. The default mode enables auditing.
 
-The auditing mode can be set via an IoC configuration. See `AuditingIocModule.withAuditingMode`.
+There are several ways of configuring the auditing mode, ordered from highest priority to lowest:
+1. System property `audit.mode`.
+2. Application property `audit.mode`.
 
 Auditing can be disabled simply by setting the corresponding auditing mode.
 In this mode, audit records are not created and auditing facilities (all the relevant interfaces) cannot be used (refer to the documentation for more details).
