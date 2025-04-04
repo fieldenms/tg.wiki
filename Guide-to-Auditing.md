@@ -70,7 +70,7 @@ For each audited entity type, there are the following _audit types_:
 Audit types can be obtained using `IAuditTypeFinder`. That is, `Class` objects that represent audit types.
 
 The only exception to this rule is synthetic audit-entity types. Sometimes one cannot avoid using them.
-For example, as a class reference in "open-master-action" entity types or menu items, or when generating code with IDE plugins.
+For example, as a class reference in "open-master-action" entity types or menu items, or in EQL queries, or when generating code with IDE plugins.
 Meta-models are also generated for synthetic audit-entity types.
 Nevertheless, prefer the abstract type if possible.
 
