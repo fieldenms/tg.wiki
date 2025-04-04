@@ -295,7 +295,7 @@ For generation of audit sources, a standalone utility class, akin to `GenDdl`, s
 
 An example of such a class is presented below.
 
-`AuditEntityGenerator` is the interface providing source generation capabilities.
+`IAuditEntityGenerator` is the interface providing source generation capabilities.
 Refer to its documentation for details.
 
 The generator offers several strategies for choosing the version of generated audit types, which are described in the documentation.
@@ -307,7 +307,7 @@ In other words, sources of audit types should be generated in the same Maven mod
 package fielden.dev_mod.util;
 
 import org.apache.logging.log4j.Logger;
-import ua.com.fielden.platform.audit.AuditEntityGenerator;
+import ua.com.fielden.platform.audit.IAuditEntityGenerator;
 
 import java.io.FileInputStream;
 import java.nio.file.Path;
@@ -317,7 +317,7 @@ import java.util.Set;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.joining;
 import static org.apache.logging.log4j.LogManager.getLogger;
-import static ua.com.fielden.platform.audit.AuditEntityGenerator.VersionStrategy.NEW;
+import static ua.com.fielden.platform.audit.IAuditEntityGenerator.VersionStrategy.NEW;
 
 /**
  * This is a helper class that generates audit sources.
@@ -337,11 +337,11 @@ public class GenAudit {
         LOGGER.info("Generating audit-entities ...");
 
         // Generate audit types
-        final var generator = config.getInstance(AuditEntityGenerator.class);
+        final var generator = config.getInstance(IAuditEntityGenerator.class);
         final var result = generator.generate(Set.of(WorkActivity.class),
                                               // Location of audit sources
                                               Path.of("../ttgams-pojo-bl/src/audit/java"),
-                                              AuditEntityGenerator.VersionStrategy.NEW);
+                                              IAuditEntityGenerator.VersionStrategy.NEW);
         LOGGER.info(format("Generated audit-entities:\n%s", 
                            result.stream().map(p -> p.toAbsolutePath().normalize().toString()).collect(joining("\n"))));
     }
@@ -365,31 +365,24 @@ import ua.com.fielden.platform.test.IDomainDrivenTestCaseConfiguration;
 import java.util.Properties;
 
 import static ua.com.fielden.platform.audit.AuditingIocModule.withAuditingMode;
+import static ua.com.fielden.platform.audit.AuditingIocModule.AUDIT_MODE;
+import static ua.com.fielden.platform.audit.AuditingIocModule.AUDIT_PATH;
 import static ua.com.fielden.platform.audit.AuditingMode.GENERATION;
 
 public final class AuditGenerationConfig implements IDomainDrivenTestCaseConfiguration {
     private final Injector injector;
 
     public AuditGenerationConfig(final Properties props) {
-        try {
-            // Application properties
-            // ...
-            props.setProperty("audit.path", "../ttgams-pojo-bl/target/classes");
+        // Application properties
+        // ...
+        props.setProperty(AUDIT_PATH, "../ttgams-pojo-bl/target/classes");
+        props.setProperty(AUDIT_MODE, GENERATION.name());
 
-            final var module = new WebApplicationServerIocModule(
-                    new ApplicationDomain(),
-                    ApplicationDomain.domainTypes(),
-                    props);
-            injector = new ApplicationInjectorFactory(Workflows.valueOf(props.getProperty("workflow", "development")))
-                    .add(module)
-                    .add(new NewUserEmailNotifierTestIocModule())
-                    .add(new EmailSenderTestIocModule())
-                    // Set the auditing mode
-                    .add(withAuditingMode(GENERATION))
-                    .getInjector();
-        } catch (final Exception ex) {
-            throw new IllegalStateException("Could not create configuration.", ex);
-        }
+        final var module = new WebApplicationServerIocModule(
+                new ApplicationDomain(),
+                ApplicationDomain.domainTypes(),
+                props);
+        injector = ...
     }
 
     @Override
@@ -451,7 +444,7 @@ class WebUiConfig {
 
      All necessary Mi-types for audit types are generated at runtime.
 
-   * Replace the generated definition of an embedded centre by a call to `injector.getInstance(AuditWebUiConfigFactory.class).createEmbeddedCentre(Vehicle.class)`.
+   * Replace the generated definition of an embedded centre by a call to `injector.getInstance(IAuditWebUiConfigFactory.class).createEmbeddedCentre(Vehicle.class)`.
 
      The platform takes care of embedded centres for synthetic audit-entity types by generating them at runtime.
 
@@ -479,7 +472,7 @@ public class VehicleWebUiConfig {
                     .icon("icons:view-module")
                     .shortDesc(OpenVehicleMasterAction.REVEHICLE_A3TS)
                     .longDesc(Vehicle.ENTITY_TITLE + " " + OpenVehicleMasterAction.REVEHICLE_A3TS)
-                    .withView(injector.getInstance(AuditWebUiConfigFactory.class)
+                    .withView(injector.getInstance(IAuditWebUiConfigFactory.class)
                                       .createEmbeddedCentre(Vehicle.class))
                 .done();
         builder.register(compoundMaster);
