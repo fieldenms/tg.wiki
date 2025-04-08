@@ -14,7 +14,7 @@
    1. [Standalone centre](#standalone-centre) 
    1. [Embedded centre](#embedded-centre) 
 1. [Security Tokens](#security-tokens) 
-
+1. [Auditing external entity types](#auditing-external-entity-types) 
 
 ## Overview of auditing
 
@@ -489,4 +489,7 @@ They are generated only for synthetic audit-entity types.
 Application developers can customise the token generation process by implementing a custom `ISecurityTokenProvider` which should extend `SecurityTokenProvider`. 
 The latter provides methods that can be overriden for the purpose of customisation.
 
+## Auditing external entity types
+
+Auditing of external entity types, such as `User` from the TG platform, is currently unsupported.
 
