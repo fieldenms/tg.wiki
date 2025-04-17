@@ -275,7 +275,7 @@ caseWhen().prop("amount").eq().val(54).then().val(null).endAsInt();
 
 * _Subchaining_ -- a style of fluent API design that passes a chain to a method call in another chain as its argument. 
 
-  `select(X).where( prop("x").gt(5) )`
+  `select(X, where( prop("x").gt(5) ))`
 
 * _Non-subchaining_ -- style of fluent API design that is the opposite _subchaining_ -- all methods must be called sequentially. 
 
