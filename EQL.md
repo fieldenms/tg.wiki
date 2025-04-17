@@ -1,37 +1,29 @@
-**EQL** - Entity Query Language.
+**EQL** -- Entity Query Language.
 
-Think of EQL as an internal DSL[1], i.e., a language inside another, *host* language. An internal
-language is written using the constructs of its host language, rather than text. Consequently, the
-act of writing "code" in an internal language is equivalent to building an AST for that code.
-Therefore, there is no need for parsing, unlike in *standalone* languages which are written in text.
-
+EQL is a Java DSL that compiles to SQL.
 EQL is an expression-based language -- everything is an expression.
+EQL expressions are written using a Fluent API.
 
-EQL's host language is Java. EQL expressions are written using a fluent interface defined in Java.
+An EQL expression is represented by a *query model*, which is a sequence of tokens that represents a method call chain in the Fluent API.
+A query model is the equivalent of the output of a *tokenizer* for a standalone programming language (e.g., SQL).
 
-An EQL expression is represented by a *query model*, which is just a sequence of tokens that
-correspond to method calls on a fluent interface. A query model is the equivalent of the output of a
-*tokenizer* in a text-based language.
-
-Transformation happens in stages where the input is a query model and the result is composed of: 
-* an SQL expression corresponding to the input EQL expression;
+Compilation to SQL is performed in stages.
+The input of the initial stage is a query model and the result of the last stage is: 
+* an SQL statement;
 * information required to transform the raw results of executing the SQL into meaningful results (entity instances).
-
----
-
-[1] [Martin Fowler](https://martinfowler.com/dsl.html): "Internal DSLs are particular ways of using a host language to give the host language the feel of a particular language".
 
 ## Grammar
 
-A variant of Backus-Naur Form is employed with the following extensions:
-* `{ s1, ..., sn }` - grouping of symbols
-* `{ ... }?` - optional (none or one)
-* `{ ... }*` - repetition (none or more)
-* `{ ... }+` - one or more
-* `s(<Type1>, ..., <Typen>)` - parameterisation of a symbol; the corresponding Java method will declare `n` parameters with respective types
-* `s(..., <Typen>*)` - parameterisation of a symbol with variable arity in the last parameter
+A variant of the Backus-Naur Form (BNF) is employed with the following extensions:
 
-Terminals start with a lowercase letter, non-terminals - with an uppercase.
+* `{ s1, ..., sn }` -- grouping of symbols
+* `{ ... }?` -- optional (none or one)
+* `{ ... }*` -- repetition (none or more)
+* `{ ... }+` -- one or more
+* `s(<Type1>, ..., <Typen>)` -- parameterisation of a symbol; the corresponding Java method will declare `n` parameters with respective types
+* `s(..., <Typen>*)` -- parameterisation of a symbol with variable arity in the last parameter
+
+Terminals start with a lowercase letter, non-terminals -- with an uppercase letter.
 
 ```
 Query = Select
@@ -279,7 +271,12 @@ caseWhen().prop("amount").eq().val(54).then().val(null).end();
 caseWhen().prop("amount").eq().val(54).then().val(null).endAsInt();
 ```
 
-## Glossary of terms
+## Glossary
 
-* _Subchaining_ -- a style of fluent API design that passes a chain to a method call in another chain as its argument. E.g., `select(X).where(prop("x").gt(5))`
-* _Non-subchaining_ -- style of fluent API design that is the opposite _subchaining_ -- all methods must be called sequentially. E.g., `select(X).where().prop("x").gt(5)`
+* _Subchaining_ -- a style of fluent API design that passes a chain to a method call in another chain as its argument. 
+
+  `select(X).where( prop("x").gt(5) )`
+
+* _Non-subchaining_ -- style of fluent API design that is the opposite _subchaining_ -- all methods must be called sequentially. 
+
+  `select(X).where().prop("x").gt(5)`
