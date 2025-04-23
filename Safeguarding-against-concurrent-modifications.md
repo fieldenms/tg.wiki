@@ -24,7 +24,7 @@ Examples of such entities:
 
   - `InventoryIssue`
 
-  - `<R extends AbstractReceipt<R, ?>`
+  - `<R extends AbstractReceipt<R, ?>>`
 
   - `PositionAllocation`
 
@@ -32,7 +32,7 @@ Examples of such entities:
 
 ### Safeguarding mechanism
 
-In case the “one” side has a persistent property that represents some kind of aggregation of the “many” side, it can be used for synchronisation of the “many” side.
+If the “one” side has a persistent property that represents some kind of aggregation of the “many” side, it can be used for synchronisation of the “many” side.
 To activate such synchronisation, it is necessary to turn the automatic conflict resolution off for such persistent property by setting the `autoConflictResolution` parameter to `false` for the `@MapTo` annotation:
 
 ```
@@ -65,7 +65,7 @@ public WorkActivityRepairPeriod save(final WorkActivityRepairPeriod repairPeriod
 
 For the complete implementation, please refer to [RMS Issue-#599](https://github.com/fieldenms/rms/tree/Issue-%23599) if it still exists, otherwise `develop`.
 
-In case the “one” side has a property that represents some kind of aggregation of the “many” side, but it is a `@Calculated` property, it will need to be converted into a persistent property, similar to `WorkActivity.actualDuration` illustrated above. Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Extra care should be taken if `batchDelete(final EntityResultQueryModel<T> model)` version of `batchDelete()` exists, as it does not invoke `batchDelete(final Collection<Long> entitiesIds)`, unlike `public int batchDelete(List<T> entities)`.
+If the “one” side has a property that represents some kind of aggregation of the “many” side, but it is a `@Calculated` property, it will need to be converted into a persistent property, similar to `WorkActivity.actualDuration` illustrated above. Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Extra care should be taken if `batchDelete(final EntityResultQueryModel<T> model)` version of `batchDelete()` exists, as it does not invoke `batchDelete(final Collection<Long> entitiesIds)`, unlike `public int batchDelete(List<T> entities)`.
 
 In a rare case when the “one” side does not already have a property that represents some kind of aggregation of the “many” side, it will need a separate property added just for synchronisation purposes. This property could be a simple `Integer` version counter:
 
@@ -76,4 +76,4 @@ In a rare case when the “one” side does not already have a property that rep
 
 It will only need to be updated on save of the “many” side, not the deletion. 
 
-In an unlikely extreme case, if very many such helper properties are required, a separate One-2-One synchronisation entity should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity.
+In the unlikely extreme case where many such helper properties are required, a separate One-2-One synchronisation entity `WorkActivitySync` should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
