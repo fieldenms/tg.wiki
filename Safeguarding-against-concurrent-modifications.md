@@ -1,8 +1,8 @@
 ### Overview
 
-This wiki does not apply to concurrent modifications of any single entity. This aspect is already well handled by the TG Platform through versioning and the conflict resolution mechanism.
+This wiki does not apply to concurrent modifications of any single entity. This aspect is already well handled by the TG platform automatically through versioning and the conflict resolution mechanism.
 
-This wiki covers One-2-Many entity relationships, and specifically the concurrent modifications of the “many” side of the relationship, which either affect the “one” side or each other.
+This wiki covers one-2-many entity relationships, and specifically the concurrent modifications of the “many” side of the relationship, which either affect the “one” side or each other.
 
 ### Potentially vulnerable entities
 
@@ -18,7 +18,7 @@ Examples of such entities:
 
 In all these cases, concurrency issues are prevented by the model, specifically — by the business key.
 
-The need for safeguarding against concurrent modifications, therefore, should be carefully considered for entities which include a `Date` property or other automatically assigned value as one of their key members.
+The need for safeguarding against concurrent modifications, therefore, should be carefully considered for entities which include a `Date` property, a `User` property, or other automatically assigned value as one of their key members.
 
 Examples of such entities:
 
@@ -65,9 +65,9 @@ public WorkActivityRepairPeriod save(final WorkActivityRepairPeriod repairPeriod
 
 For the complete implementation, please refer to [RMS Issue-#599](https://github.com/fieldenms/rms/tree/Issue-%23599) if it still exists, otherwise `develop`.
 
-If the “one” side has a property that represents some kind of aggregation of the “many” side, but it is a `@Calculated` property, it will need to be converted into a persistent property, similar to `WorkActivity.actualDuration` illustrated above. Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Extra care should be taken if `batchDelete(final EntityResultQueryModel<T> model)` version of `batchDelete()` exists, as it does not invoke `batchDelete(final Collection<Long> entitiesIds)`, unlike `public int batchDelete(List<T> entities)`.
+If the “one” side has a property that represents some kind of aggregation of the “many” side, but it is a `@Calculated` property, it will need to be converted into a persistent property, similar to `WorkActivity.actualDuration` illustrated above. Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Care should be taken to make sure that **all overridden** `batchDelete*` methods are adjusted to perform recalculation in each.
 
-In a rare case when the “one” side does not already have a property that represents some kind of aggregation of the “many” side, it will need a separate property added just for synchronisation purposes. This property could be a simple `Integer` version counter:
+In a rare case where the “one” side does not already have a property that represents some kind of aggregation of the “many” side, it will need a separate property added just for synchronisation purposes. This property could be a simple `Integer` version counter:
 
 ```
     @MapTo(autoConflictResolution = false)
@@ -76,4 +76,4 @@ In a rare case when the “one” side does not already have a property that rep
 
 It will only need to be updated on save of the “many” side, not the deletion. 
 
-In the unlikely extreme case where many such helper properties are required, a separate One-2-One synchronisation entity `WorkActivitySync` should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
+In the unlikely extreme case where many such helper properties are required, a separate one-2-one synchronisation entity `WorkActivitySync` should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
