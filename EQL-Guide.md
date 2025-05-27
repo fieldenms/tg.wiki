@@ -4,6 +4,7 @@
 * [Yielding component-typed properties](#Yielding-component-typed-properties)
 * [Source queries](#Source-queries)
 * [Values and parameters](#Values-and-parameters)
+* [Crit-condition](#Crit-condition)
 * [Other topics](#Other-topics)
 
 ### Resolution of component-typed properties
@@ -160,6 +161,29 @@ The set of types that can be used for values and parameters is constrained.
 The following rules to apply to component types:
 * `Money` -- expanded to `amount`.
 * `RichText` -- cannot be used. One of its components should be used instead.
+
+### Crit-condition
+
+Crit-condition is a special construct in EQL that enables concise expression of conditions on crit-only properties.
+
+#### Entity-typed criteria
+
+This section focuses on crit-conditions that are applied to entity-typed crit-only properties.
+They have the following form: `critCondition(prop, crit)`, where:
+* `prop` -- a retrievable property against which the conditions are applied.
+* `crit` -- a crit-only property that provides the basis for building conditions.
+
+When `crit` is entity-typed, `prop` must be a path ending with `key`.
+For example, if `crit` refers to `vehicleCrit`, then `prop` must refer to `vehicle.key`.
+This means that refering to individual composite key members in `prop` is currently unsupported.
+
+Violation of this requirement has the following consequences (in the context of the `vehicle` example): 
+* If `prop` refers to `vehicle`, wildcard search will not work as expected.
+* If `prop` refers to a composite key member (e.g., `vehicle.number`), the resulting SQL query will be invalid.
+
+#### References
+
+* https://github.com/fieldenms/tg/issues/947
 
 ### Other topics
 
