@@ -79,6 +79,8 @@ Violation of this requirement has the following consequences (in the context of 
 * If `prop` refers to `vehicle`, wildcard search will not work as expected.
 * If `prop` refers to a composite key member (e.g., `vehicle.number`), the resulting SQL query will be invalid.
 
+All of this also applies to collectional crit-conditions.
+
 ## Synthetic entities
 
 ### With @CritOnly properties
