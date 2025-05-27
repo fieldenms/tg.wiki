@@ -1,10 +1,12 @@
 ## Abstract
+
 This wiki discusses how EQL operator `critCondition` (issue [#947](https://github.com/fieldenms/tg/issues/947)) can and should be used, where is it applicable and what advantages does it provide to developers and end users.
 
 ## Table of contents
 
 1. [Mnemonics for @CritOnly properties](#mnemonics-for-critonly-properties)
 1. [Generated entities](#generated-entities)
+1. [Usage](#Usage)
 1. [Synthetic entities](#synthetic-entities)
    1. [With @CritOnly properties](#with-critonly-properties)
       1. [In application to non-collectional properties](#in-application-to-non-collectional-properties)
@@ -24,11 +26,10 @@ However, following the implementation of #947 mnemonics are supported for `@Crit
 By default, `@CritOnly` properties of type `RANGE` and `MULTI` have mnemonics enabled, while `SINGLE` -- disabled.
 These defaults can be overridden using `mnemonics` attribute, e.g.
 
-```Java
-    @IsProperty
-    @CritOnly(value = MULTI, mnemonics = WITHOUT)
-    @Title("Search Word(s), comma separated")
-    private String searchWord;
+```java
+@IsProperty
+@CritOnly(value = MULTI, mnemonics = WITHOUT)
+String searchWord;
 ```
 
 Attributes of `@CritOnly` are applied in cases where subproperties are of a `@CritOnly` property are used. This includes configurations `WITH` / `WITHOUT`. The use of subproperties can be very convenient for providing additional selection criteria without actually creating additional `@CritOnly` properties.
@@ -36,27 +37,47 @@ Attributes of `@CritOnly` are applied in cases where subproperties are of a `@Cr
 ## Generated entities
 
 Entity generation logic was previously using `@CritOnly` properties in the following manner (very much the same as for synthetic entities):
-```Java
-    .where().prop("workActivity.waType.key").iLike().anyOfIParams("waTypeCrit")
+
+```java
+.where().prop("workActivity.waType.key").iLike().anyOfIParams("waTypeCrit")
 ```
+
 This was an imperative approach that required developers to express condition explicitly and did not have the ability to take into account any mnemonics.
 
 The new API enables developers to simply write:
-```Java
-    .where().critCondition("workActivity.waType.key", "waTypeCrit")
-```
-Operator `critCondition` is responsible for expanding the query automatically, taking into account values and mnemonics entered by users or specified by execution parameters programatically (see further below).
 
-**N.B.** Please note that the use of `.key` is required to correctly generate and apply crit-conditions. It may represent a real or a virtual property `key`, which transforms key values to `String` for use in crit-conditions.
+```java
+.where().critCondition("workActivity.waType.key", "waTypeCrit")
+```
+
+`critCondition` is responsible for expanding the query automatically, taking into account values and mnemonics entered by users or specified by execution parameters programatically (see further below).
 
 This operator applicable to `@CritOnly` properties of any Type (attribute `value`) -- `SINGLE`, `MULTI` and `RANGE`, any Mnemonics (attribute `mnemonics`) -- `WITH` and `WITHOUT`, and any property type.
 
 EQL models that use operator `critCondition` should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
 
-```Java
-    final Map<String, Object> queryParams = EntityQueryUtils.extractExactParams(params);
+```java
+Map<String, Object> queryParams = EntityQueryUtils.extractExactParams(params);
 ```
+
 This transformation is required to include parameters to capture mnemonics.
+
+## Usage
+
+### Entity-typed criteria
+
+This section focuses on crit-conditions that are applied to entity-typed crit-only properties.
+They have the following form: `critCondition(prop, crit)`, where:
+* `prop` -- a retrievable property against which the conditions are applied.
+* `crit` -- a crit-only property that provides the basis for building conditions.
+
+When `crit` is entity-typed, `prop` must be a path ending with `key`, irrespective of the key's nature (simple or composite).
+For example, if `crit` refers to `vehicleCrit`, then `prop` must refer to `vehicle.key`.
+This means that refering to individual composite key members in `prop` is currently unsupported.
+
+Violation of this requirement has the following consequences (in the context of the `vehicle` example): 
+* If `prop` refers to `vehicle`, wildcard search will not work as expected.
+* If `prop` refers to a composite key member (e.g., `vehicle.number`), the resulting SQL query will be invalid.
 
 ## Synthetic entities
 
