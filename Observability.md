@@ -94,6 +94,15 @@ To configure the web server to serve metrics:
 
    In this snippet, `/metrics`, as expected by Prometheus, is used to serve metrics.
 
+3. Enable authentication.
+
+   For authentication (`MetricsAuthenticator`) to be used, a corresponding IoC module needs to be installed.
+   Typically, `app-web-server` contains IoC module `WebApplicationServerIocModule extends ApplicationServerIocModule`, which needs to install the authentication module like so:
+
+   ```java
+   install(new MetricsAuthenticationIocModule());
+   ```
+
 ### Web server metrics
 
 This section describes how to add metrics that are specific to the web server of a TG application.
