@@ -68,7 +68,6 @@ To configure the web server to serve metrics:
    ```xml
    <dependency>
      <groupId>fielden</groupId>
-     <artifactId>platform-metrics</artifactId>
      <artifactId>platform-metrics-web-server</artifactId>
      <version>${platform.version}</version>
    </dependency>
