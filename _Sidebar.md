@@ -47,6 +47,7 @@
 * [Deployment recipes](https://github.com/fieldenms/tg/wiki/Deployment-Recipes)
   * [Docker](https://github.com/fieldenms/tg/wiki/Docker-deployment)
 * [Application Configuration](https://github.com/fieldenms/tg/wiki/Application-Configuration)
+* [Observability](https://github.com/fieldenms/tg/wiki/Observability)
 * [JRebel Installation and Integration](https://github.com/fieldenms/tg/wiki/JRebel-installation-and-integration)
 * [Compile-time mechanisms](https://github.com/fieldenms/tg/wiki/Compile-time-mechanisms)
 * Work in progress
