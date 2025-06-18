@@ -26,7 +26,62 @@ Such configuration entity would have a property of type `PropertyDescriptor`, wh
 
 #### Union Entities
 
-Union Entities model [sum types or tagged union](https://en.wikipedia.org/wiki/Tagged_union). Their purpose is to hold a value that could take on several different, but fixed, persistent entity types. 
-Only one of the entity types can be in use at any one time, and an _active_ property explicitly indicates, which entity type is in use. All union entities must extend `AbstractUnionEntity`.
+Union Entities model [sum types or tagged union](https://en.wikipedia.org/wiki/Tagged_union). Their
+purpose is to hold a value that could take on several different, but fixed, persistent entity types, which are called _union members_.
+Only one union member can be in use at any one time, and an _active_ property explicitly indicates, which member is in use. All union entity types must extend `AbstractUnionEntity`.
 
 For example, domain entity `Rotable` can be in several "kinds" of locations – `Workshop` or `Vehicle`. This can be modelled as union entity `Location` with two properties: `workshop: Workshop` and `vehicle: Vehicle`, and the platform would guarantee that only one of those properties could have a value at the same time, and other kinds of support, such as EQL support, UI support, etc.
+
+##### Limitations
+
+###### Different key types in union members
+
+All members of a union must have key types that are _compatible_ from the EQL perspective.
+If this requirement is violated, a runtime exception during query execution should be expected.
+
+For example, consider the following entity types:
+
+```
+class Vehicle extends AbstractEntity<...>
+  Union union;
+
+class Union extends AbstractUnionEntity
+  Entity1 one;
+  Entity2 two;
+
+class Entity1 extends AbstractEntity<String>
+  String key;
+
+class Entity2 extends AbstractEntity<Integer>
+  Integer key;
+```
+
+The following EQL query:
+
+```java
+select(Vehicle.class).where().prop("union.key").isNull()
+```
+
+is expected to fail with:
+
+```
+ERROR: CASE types character varying and integer cannot be matched
+```
+
+which is due to the difference in key types in members of `Union`.
+I.e., `Entity1.key : String` is not compatible with `Entity2.key : Integer`.
+
+In this context, _compatibility_ of a set of types is defined as the existence of a common type such that each type in the set can be converted to.
+
+Compatibilty can also be defined with the following relations:
+
+```
+<T> compatible(T, T)
+<A, B> compatible(A, B) <=> compatible(B, A)
+compatible(String, DynamicEntityKey)
+<E extends AbstractEntity<KEY>, KEY> compatible(String, KEY) => compatible(String, E)
+<E extends AbstractEntity<KEY>, KEY> compatible(DynamicEntityKey, KEY) => compatible(DynamicEntityKey, E)
+```
+
+On the other hand, if `DynamicEntityKey` is consistently used as the key type where possible, this limitation should never manifest.
+
