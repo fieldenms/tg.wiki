@@ -18,6 +18,7 @@
 * [TG Development Guidelines](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Guidelines)
   * [TLS and HAProxy for development](https://github.com/fieldenms/tg/wiki/TLS-and-HAProxy-for-development)
   * [TG Development Checklist](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Checklist)
+  * [Entity](https://github.com/fieldenms/tg/wiki/Entity)
   * [Entities and their validation](https://github.com/fieldenms/tg/wiki/Entities-and-their-validation)
   * [Entity Properties](https://github.com/fieldenms/tg/wiki/Entity-Properties)
     * [Property definitions](https://github.com/fieldenms/tg/wiki/Property-definitions)
