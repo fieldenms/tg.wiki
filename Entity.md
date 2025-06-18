@@ -1,3 +1,14 @@
+# Table of Contents
+
+1. [Introduction](#introduction)
+1. [Domain Entities](#domain-entities) 
+1. [Value Entities](#value-entities) 
+   1. [`PropertyDescriptor`](#`propertydescriptor`) 
+   1. [Union Entities](#union-entities) 
+      1. [Limitations](#limitations) 
+         1. [Different key types in union members](#different-key-types-in-union-members) 
+
+## Introduction
 
 Technically speaking, any class that extends `AbstractEntity` is an entity type.
 
@@ -84,4 +95,5 @@ compatible(String, DynamicEntityKey)
 ```
 
 On the other hand, if `DynamicEntityKey` is consistently used as the key type where possible, this limitation should never manifest.
+
 
