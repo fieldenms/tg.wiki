@@ -1,12 +1,13 @@
 ## Table of Contents
 
-1. [Resolution of component-typed properties](#resolution-of-component-typed-properties) 
-1. [Yielding component-typed properties](#yielding-component-typed-properties) 
-   1. [TG version 2.0.0](#tg-version-2.0.0) 
-1. [Source queries](#source-queries) 
-1. [Values and parameters](#values-and-parameters) 
-1. [(Order by | Group by) `key`](#(order-by-|-group-by)-`key`) 
-1. [Other topics](#other-topics) 
+1. [Table of Contents](#table-of-contents) 
+   1. [Resolution of component-typed properties](#resolution-of-component-typed-properties) 
+   1. [Yielding component-typed properties](#yielding-component-typed-properties) 
+      1. [TG version 2.0.0](#tg-version-2.0.0) 
+   1. [Source queries](#source-queries) 
+   1. [Values and parameters](#values-and-parameters) 
+   1. [(Order by | Group by) `key`](#order-by--group-by-key) 
+   1. [Other topics](#other-topics) 
 
 ### Resolution of component-typed properties
 
@@ -236,5 +237,6 @@ What is important is that the date format affects the ordering.
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).
 * [Auto-escaping of special characters in `like` clauses](https://github.com/fieldenms/tg/issues/2377).
+
 
 
