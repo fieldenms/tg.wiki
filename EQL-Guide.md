@@ -199,6 +199,8 @@ A transformation of similar nature applies to `groupBy`.
 
 This transformation also applies to property paths that end with a composite key.
 
+#### Order by
+
 This transformation enables preservation of ordering semantics for composite keys.
 The semantics of ordering by each key member is different from that of ordering by a concatenated representation.
 For example, consider the following dataset for `Request`:
@@ -232,6 +234,20 @@ This is because the order is based on a string representation (`02 < 12`).
 
 Note that a specific date format was used, but its choice is arbitrary.
 What is important is that the date format affects the ordering.
+
+#### Group by
+
+The expanded form of `groupBy` is equivalent to the original form if and only if the concatenated representation of a composite key preserves its uniqueness property.
+
+For example, when all key members have type `String`, their concatenation preserves the uniqueness property.
+
+However, if there is a `Date` key member, and the date format is not precise enough, the uniqueness property may be lost.
+For example:
+
+| `user.key` | `date` (milliseconds since the Epoch)   | `key`   |
+| -------- | ----------------------------------------- | ----------- |
+| SU       | 1750318210583                             | SU 19/06/2025 10:30:10    |
+| SU       | 1750318210612                             | SU 19/06/2025 10:30:10   |
 
 ### Other topics
 
