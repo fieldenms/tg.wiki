@@ -161,11 +161,6 @@ The following rules to apply to component types:
 * `Money` -- expanded to `amount`.
 * `RichText` -- cannot be used. One of its components should be used instead.
 
-### Crit-condition
-
-Crit-condition is a special construct in EQL that enables concise expression of conditions on crit-only properties.
-
-
 ### Other topics
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).

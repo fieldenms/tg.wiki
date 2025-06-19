@@ -5,40 +5,33 @@ Refer to the javadoc of package `ua.com.fielden.platform.eql` in `platform-dao`.
 ### Transformation of EQL expressions
 
 ```
-EQL expression (fluent interface)
+EQL expression (fluent API)
         |
-        | tokenisation
-        |
-        v
-Abstract Model (tokens)
-        |
-        | stage 0
+        | Collect tokens
         |
         v
-Abstract Query 1 (AST level 1)
+      Tokens
         |
-        | stage 1
-        |
-        v
-Abstract Query 2 (AST level 2)
-        |
-        | stage 2
+        | Stage 0: Parsing
         |
         v
-Abstract Query 3 (AST level 3)
+  AST level 1
         |
-        | stage 3
+        | Stage 1
         |
         v
-Transformation result (SQL + information to interpret results)
+  AST level 2
+        |
+        | Stage 2
+        |
+        v
+  AST level 3
+        |
+        | Stage 3
+        |
+        v
+       SQL
 ```
-
-A fluent interface (EQL progressive interfaces) is currently used to write EQL expressions. The
-*tokenisation* stage has the disadvantage of losing some context-sensitive information in the
-process (TODO need examples). Also, the logic encoding the rules of the language (i.e., its grammar)
-needs to be synchronised between "tokenisation" and "stage 0" processes. This could be improved by
-merging these processes into a single one, which would be performed by the implementation of the
-fluent interface.
 
 ### Yielding in entity queries
 
@@ -48,3 +41,10 @@ value.
 
 [^1]: if the yielded value is a scalar, equality is used; in case of a set, membership test is used.
 
+
+### Discussion
+
+* Parameterised entities
+* Built-in conditioning
+* Entity specific user-data-filtering
+* Yielding of value type properties
