@@ -161,6 +161,75 @@ The following rules to apply to component types:
 * `Money` -- expanded to `amount`.
 * `RichText` -- cannot be used. One of its components should be used instead.
 
+### (Order by | Group by) `key`
+
+The `orderBy` and `groupBy` clauses have special interpretation of composite keys.
+Recall that EQL interprets a composite key as a string -- concatenation of key members.
+In these clauses, however, a composite key is recursively expanded into its key members.
+
+For example, consider the following entity type:
+
+```
+class Request
+  @CompositeKeyMember(1)
+  User user;
+  @CompositeKeyMember(2)
+  Date date;
+
+class User
+  String key;
+```
+
+The special interpretation of composite keys would result in the following transformation:
+
+```
+select(Request.class).
+orderBy().prop("key").asc()
+=>
+select(Request.class).
+orderBy().prop("user.key").asc().prop("date").asc()
+```
+
+The ascending/descending order is inherited by each key member.
+
+A transformation of similar nature applies to `groupBy`.
+
+This transformation also applies to property paths that end with a composite key.
+
+This transformation enables preservation of ordering semantics for composite keys.
+The semantics of ordering by each key member is different from that of ordering by a concatenated representation.
+For example, consider the following dataset for `Request`:
+
+| `id`  | `user.key` | `date`  |
+| ----- | ------ | ------- |
+| 106   | SU     | 2025-01-01 00:00:00 |
+| 107   | TEST   | 2023-12-12 00:00:00 |
+| 108   | TEST   | 2024-02-02 00:00:00 |
+
+Column `user.key` is a shorthand so that all data can be represented by a single table.
+
+1. The result of ordering by each key member in ascending order:
+
+| `id`  | `user.key` | `date`  |
+| ----- | ------ | ------- |
+| 106   | SU     | 2025-01-01 00:00:00 |
+| 107   | TEST   | 2023-12-12 00:00:00 |
+| 108   | TEST   | 2024-02-02 00:00:00 |
+
+2. The result of ordering by the concatenated representation in ascending order (for demonstration, column `key` contains the concatenated representation):
+
+| `id`  | `user.key` | `date`              | `key` |
+| ----- | ------ | ------------------- | ----- |
+| 106   | SU     | 2025-01-01 00:00:00 | SU 01/01/2025 00:00:00
+| 108   | TEST   | 2024-02-02 00:00:00 | TEST 02/02/2024 00:00:00
+| 107   | TEST   | 2023-12-12 00:00:00 | TEST 12/12/2023 00:00:00
+
+Here, the later date `02/02/2024` comes before the earlier date `12/12/2023`, despite the ascending order.
+This is because the order is based on a string representation (`02 < 12`).
+
+Note that a specific date format was used, but its choice is arbitrary.
+What is important is that the date format affects the ordering.
+
 ### Other topics
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).
