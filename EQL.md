@@ -25,6 +25,8 @@ A variant of the Backus-Naur Form (BNF) is employed with the following extension
 
 Terminals start with a lowercase letter, non-terminals -- with an uppercase letter.
 
+[HTML version](https://github.com/fieldenms/tg/wiki/EQL-Grammar.html).
+
 ```
 Query = Select
       | StandaloneExpression
