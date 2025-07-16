@@ -27,57 +27,56 @@ Terminals start with a lowercase letter, non-terminals -- with an uppercase lett
 
 ```
 Query = Select
-      | Expression;
+      | StandaloneExpression
+      | StandaloneCondExpr
+      | StandaloneOrderBy;
 
-Select = select(<Class>) { as(<String>) }? { Join }? { Where }? { GroupBy }? FirstYield
-       | select(<Class>) { as(<String>) }? { Join }? { Where }? { GroupBy }? Model;
+SourcelessSelect = select {GroupBy}? SelectEnd;
+
+SelectEnd = Model
+          | AnyYield;
 
 Where = where Condition;
 
 Condition = Predicate
-          | Condition and Condition
-          | Condition or Condition
-          | begin Condition end;
+          | AndCondition
+          | OrCondition
+          | CompoundCondition
+          | NegatedCompoundCondition;
 
-Predicate = Operand UnaryComparisonOperator
-          | Operand ComparisonOperator ComparisonOperand
-          | Operand QuantifiedComparisonOperator QuantifiedOperand
-          | Operand MembershipOperator MembershipOperand
+Predicate = UnaryPredicate
+          | ComparisonPredicate
+          | QuantifiedComparisonPredicate
+          | LikePredicate
+          | MembershipPredicate
           | SingleConditionPredicate;
 
 UnaryComparisonOperator = isNull
                         | isNotNull;
 
-ComparisonOperator = like
-                   | iLike
-                   | likeWithCast
-                   | iLikeWithCast
-                   | notLike
-                   | notLikeWithCast
-                   | notILikeWithCast
-                   | notILike;
+LikeOperator = like
+             | iLike
+             | likeWithCast
+             | iLikeWithCast
+             | notLike
+             | notLikeWithCast
+             | notILikeWithCast
+             | notILike;
 
 ComparisonOperand = SingleOperand
-                  | Expr
                   | MultiOperand;
 
-QuantifiedComparisonOperator = eq
-                             | gt
-                             | lt
-                             | ge
-                             | le
-                             | ne;
+ComparisonOperator = eq
+                   | gt
+                   | lt
+                   | ge
+                   | le
+                   | ne;
 
 QuantifiedOperand = all(<SingleResultQueryModel>)
-                  | any(<SingleResultQueryModel>)
-                  | ComparisonOperand;
+                  | any(<SingleResultQueryModel>);
 
-Expr = beginExpr ExprBody endExpr;
-
-ExprBody = SingleOperandOrExpr { ArithmeticalOperator SingleOperandOrExpr }*;
-
-SingleOperandOrExpr = SingleOperand
-                    | Expr;
+ExprBody = SingleOperand {ArithmeticalOperator SingleOperand}*;
 
 ArithmeticalOperator = add
                      | sub
@@ -85,7 +84,8 @@ ArithmeticalOperator = add
                      | mult
                      | mod;
 
-SingleOperand = AnyProp
+SingleOperand = Prop
+              | ExtProp
               | Val
               | Param
               | expr(<ExpressionModel>)
@@ -97,9 +97,8 @@ SingleOperand = AnyProp
               | DateAddInterval
               | Round
               | Concat
-              | CaseWhen;
-
-UnaryFunction = UnaryFunctionName SingleOperandOrExpr;
+              | CaseWhen
+              | Expr;
 
 UnaryFunctionName = upperCase
                   | lowerCase
@@ -113,31 +112,12 @@ UnaryFunctionName = upperCase
                   | absOf
                   | dateOf;
 
-IfNull = ifNull SingleOperandOrExpr then SingleOperandOrExpr;
-
-DateDiffInterval = count DateDiffIntervalUnit between SingleOperandOrExpr and SingleOperandOrExpr;
-
-DateDiffIntervalUnit = seconds
-                     | minutes
-                     | hours
-                     | days
-                     | months
-                     | years;
-
-DateAddInterval = addTimeIntervalOf SingleOperandOrExpr DateAddIntervalUnit to SingleOperandOrExpr;
-
-DateAddIntervalUnit = seconds
-                    | minutes
-                    | hours
-                    | days
-                    | months
-                    | years;
-
-Round = round SingleOperandOrExpr to(<Integer>);
-
-Concat = concat SingleOperandOrExpr { with SingleOperandOrExpr }* end;
-
-CaseWhen = caseWhen Condition then SingleOperandOrExpr { when Condition then SingleOperandOrExpr }* { otherwise SingleOperandOrExpr }? CaseWhenEnd;
+DateIntervalUnit = seconds
+                 | minutes
+                 | hours
+                 | days
+                 | months
+                 | years;
 
 CaseWhenEnd = end
             | endAsInt
@@ -145,35 +125,14 @@ CaseWhenEnd = end
             | endAsStr(<Integer>)
             | endAsDecimal(<Integer>, <Integer>);
 
-AnyProp = Prop
-        | ExtProp;
-
-Prop = prop(<String>)
-     | prop(<IConvertableToPath>)
-     | prop(<Enum>);
-
-ExtProp = extProp(<String>)
-        | extProp(<IConvertableToPath>)
-        | extProp(<Enum>);
-
-Val = val(<Object>)
-    | iVal(<Object>);
-
-Param = param(<String>)
-      | param(<Enum>)
-      | iParam(<String>)
-      | iParam(<Enum>);
-
-MultiOperand = anyOfProps(<String>*)
-             | anyOfProps(<IConvertableToPath>*)
-             | allOfProps(<String>*)
-             | allOfProps(<IConvertableToPath>*)
+MultiOperand = anyOfProps(<CharSequence>*)
+             | allOfProps(<CharSequence>*)
              | anyOfValues(<Object>*)
              | allOfValues(<Object>*)
-             | anyOfParams(<String>*)
-             | anyOfIParams(<String>*)
-             | allOfParams(<String>*)
-             | allOfIParams(<String>*)
+             | anyOfParams(<CharSequence>*)
+             | anyOfIParams(<CharSequence>*)
+             | allOfParams(<CharSequence>*)
+             | allOfIParams(<CharSequence>*)
              | anyOfModels(<PrimitiveResultQueryModel>*)
              | allOfModels(<PrimitiveResultQueryModel>*)
              | anyOfExpressions(<ExpressionModel>*)
@@ -183,26 +142,12 @@ MembershipOperator = in
                    | notIn;
 
 MembershipOperand = values(<Object>*)
-                  | props(<String>*)
-                  | props(<IConvertableToPath>*)
-                  | params(<String>*)
-                  | iParams(<String>*)
+                  | props(<CharSequence>*)
+                  | params(<CharSequence>*)
+                  | iParams(<CharSequence>*)
                   | model(<SingleResultQueryModel>);
 
-SingleConditionPredicate = exists(<QueryModel>)
-                         | notExists(<QueryModel>)
-                         | existsAnyOf(<QueryModel>*)
-                         | notExistsAnyOf(<QueryModel>*)
-                         | existsAllOf(<QueryModel>*)
-                         | notExistsAllOf(<QueryModel>*)
-                         | critCondition(<String>, <String>)
-                         | critCondition(<IConvertableToPath>, <IConvertableToPath>)
-                         | critCondition(<ICompoundCondition0>, <String>, <String>)
-                         | critCondition(<ICompoundCondition0>, <String>, <String>, <Object>)
-                         | condition(<ConditionModel>)
-                         | negatedCondition(<ConditionModel>);
-
-Join = JoinOperator { as(<String>) }? JoinCondition { Join }?;
+Join = JoinOperator {as(<CharSequence>)}? JoinCondition {Join}?;
 
 JoinOperator = join(<Class>)
              | join(<EntityResultQueryModel>)
@@ -213,18 +158,20 @@ JoinOperator = join(<Class>)
 
 JoinCondition = on Condition;
 
-GroupBy = groupBy SingleOperandOrExpr { GroupBy }?;
+GroupBy = {groupBy SingleOperand}+;
 
-FirstYield = yield YieldOperand modelAsEntity(<Class>)
-           | yield YieldOperand modelAsPrimitive
-           | yieldAll SubsequentYield
-           | yield YieldOperand YieldAlias SubsequentYield;
+AnyYield = YieldAll
+         | YieldSome;
 
-YieldOperand = SingleOperandOrExpr
+YieldTail = Yield1Tail
+          | YieldManyTail;
+
+AliasedYield = yield YieldOperand YieldAlias;
+
+YieldOperand = SingleOperand
+             | YieldOperandExpr
              | countAll
              | YieldOperandFunction;
-
-YieldOperandFunction = YieldOperandFunctionName SingleOperandOrExpr;
 
 YieldOperandFunctionName = maxOf
                          | minOf
@@ -235,22 +182,135 @@ YieldOperandFunctionName = maxOf
                          | countOfDistinct
                          | avgOfDistinct;
 
-YieldAlias = as(<String>)
+YieldAlias = as(<CharSequence>)
            | as(<Enum>)
-           | as(<IConvertableToPath>)
-           | asRequired(<String>)
-           | asRequired(<Enum>)
-           | asRequired(<IConvertableToPath>);
+           | asRequired(<CharSequence>)
+           | asRequired(<Enum>);
 
-SubsequentYield = yield YieldOperand YieldAlias SubsequentYield
-                | modelAsEntity(<Class>)
-                | modelAsAggregate;
+Yield1Model = modelAsEntity(<Class>)
+            | modelAsPrimitive;
+
+YieldManyModel = modelAsEntity(<Class>)
+               | modelAsAggregate;
 
 Model = model
       | modelAsEntity(<Class>)
       | modelAsAggregate;
 
-Expression = expr model;
+StandaloneCondition = Predicate
+                    | AndStandaloneCondition
+                    | OrStandaloneCondition;
+
+OrderBy = orderBy {OrderByOperand}+ {Limit}? {Offset}?;
+
+OrderByOperand = OrderByOperand_Single
+               | OrderByOperand_Yield
+               | OrderByOperand_OrderingModel;
+
+Order = asc
+      | desc;
+
+Select = SelectFrom
+       | SourcelessSelect;
+
+SelectFrom = SelectSource {as(<CharSequence>)}? {Join}? {Where}? {GroupBy}? {OrderBy}? SelectEnd;
+
+SelectSource = select(<Class>)
+             | select(<EntityResultQueryModel>*)
+             | select(<AggregatedResultQueryModel>*);
+
+StandaloneExpression = expr YieldOperand {ArithmeticalOperator YieldOperand}* model;
+
+StandaloneCondExpr = cond StandaloneCondition model;
+
+StandaloneOrderBy = orderBy {OrderByOperand}+ {Limit}? {Offset}? model;
+
+AndCondition = Condition and Condition;
+
+OrCondition = Condition or Condition;
+
+CompoundCondition = begin Condition end;
+
+NegatedCompoundCondition = notBegin Condition end;
+
+UnaryPredicate = ComparisonOperand UnaryComparisonOperator;
+
+ComparisonPredicate = ComparisonOperand ComparisonOperator ComparisonOperand;
+
+QuantifiedComparisonPredicate = ComparisonOperand ComparisonOperator QuantifiedOperand;
+
+LikePredicate = ComparisonOperand LikeOperator ComparisonOperand;
+
+MembershipPredicate = ComparisonOperand MembershipOperator MembershipOperand;
+
+SingleConditionPredicate = exists(<QueryModel>)
+                         | notExists(<QueryModel>)
+                         | existsAnyOf(<QueryModel>*)
+                         | notExistsAnyOf(<QueryModel>*)
+                         | existsAllOf(<QueryModel>*)
+                         | notExistsAllOf(<QueryModel>*)
+                         | critCondition(<CharSequence>, <CharSequence>)
+                         | critCondition(<ICompoundCondition0>, <CharSequence>, <CharSequence>)
+                         | critCondition(<ICompoundCondition0>, <CharSequence>, <CharSequence>, <Object>)
+                         | condition(<ConditionModel>)
+                         | negatedCondition(<ConditionModel>);
+
+Prop = prop(<CharSequence>)
+     | prop(<Enum>);
+
+ExtProp = extProp(<CharSequence>)
+        | extProp(<Enum>);
+
+Val = val(<Object>)
+    | iVal(<Object>);
+
+Param = param(<CharSequence>)
+      | param(<Enum>)
+      | iParam(<CharSequence>)
+      | iParam(<Enum>);
+
+UnaryFunction = UnaryFunctionName SingleOperand;
+
+IfNull = ifNull SingleOperand then SingleOperand;
+
+DateDiffInterval = count DateIntervalUnit between SingleOperand and SingleOperand;
+
+DateAddInterval = addTimeIntervalOf SingleOperand DateIntervalUnit to SingleOperand;
+
+Round = round SingleOperand to(<Integer>);
+
+Concat = concat SingleOperand {with SingleOperand}* end;
+
+CaseWhen = caseWhen Condition then SingleOperand {when Condition then SingleOperand}* {otherwise SingleOperand}? CaseWhenEnd;
+
+Expr = beginExpr ExprBody endExpr;
+
+YieldAll = yieldAll {AliasedYield}* YieldManyModel;
+
+YieldSome = yield YieldOperand YieldTail;
+
+Yield1Tail = Yield1Model;
+
+YieldManyTail = YieldAlias {AliasedYield}* YieldManyModel;
+
+YieldOperandFunction = YieldOperandFunctionName SingleOperand;
+
+YieldOperandExpr = beginExpr YieldOperand {ArithmeticalOperator YieldOperand}* endExpr;
+
+AndStandaloneCondition = StandaloneCondition and StandaloneCondition;
+
+OrStandaloneCondition = StandaloneCondition or StandaloneCondition;
+
+OrderByOperand_Single = SingleOperand Order;
+
+OrderByOperand_Yield = yield(<CharSequence>) Order;
+
+OrderByOperand_OrderingModel = order(<OrderingModel>);
+
+Limit = limit(<long>)
+      | limit(<Limit>);
+
+Offset = offset(<long>);
 ```
 
 ## Reference
