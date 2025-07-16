@@ -164,6 +164,84 @@ The following rules to apply to component types:
 * `Money` -- expanded to `amount`.
 * `RichText` -- cannot be used. One of its components should be used instead.
 
+#### Interpretation of nulls
+
+There are two ways of specying a literal value in a query: `val` and `iVal`.
+They differ in their interpretation of `null` values.
+* When `val(null)` is used, the result is determined by the rules of the enclosing predicate.
+* When `iVal(null)` is used, it informs EQL that this value can be ignored, implying that the enclosing predicate can be ignored as well.
+
+For example, consider the following comparison predicate:
+
+```java
+prop("id").eq().val(null)
+```
+
+The resulting SQL will be:
+
+```sql
+id <> NULL
+```
+
+`<>` is a standard SQL equality operator, which evaluates to null if either of the operands is null (or both are null).
+This is also true when both operands are expressions other than `NULL` (e.g., `a <> b`, where both or one of the columns contains null).
+On the other hand, if `iVal` was used, the comparison predicate would be ignored alltogether, and no SQL would be generated for it.
+
+This kind of transformation (ignoring predicates when `iVal(null)` is used) applies to most types of predicates:
+
+* `ComparisonPredicate = ComparisonOperand ComparisonOperator ComparisonOperand`
+
+  If at least one of the operands is `null`, the predicate is ignored.
+
+* `MembershipPredicate = ComparisonOperand MembershipOperator MembershipOperand`
+
+  If the scalar operand is `null`, the predicate is ignored.
+
+* `QuantifiedComparisonPredicate = ComparisonOperand ComparisonOperator QuantifiedOperand`
+
+  If the scalar operand is `null`, the predicate is ignored.
+
+* `LikePredicate = ComparisonOperand LikeOperator ComparisonOperand`
+
+  If at least one of the operands is `null`, the predicate is ignored.
+
+* "Exists" predicates in `SingleConditionPredicate`.
+
+  Does not apply.
+
+* `UnaryPredicate = ComparisonOperand UnaryComparisonOperator` 
+
+  If operand is `null`, the predicate is ignored.
+
+The same rules apply to parameters, which can be specified with `param` and `iParam`.
+
+EQL does not provide an operator with the semantics of PostgreSQL's `IS [NOT] DISTINCT FROM`.
+
+##### Example
+
+Here is an example where `iVal` is useful:
+
+```java
+WorkActivity wa = ...
+
+select(WorkActivity.class).where()
+  .prop("id").neq().iVal(wa)
+  .and().prop("startDate").gt().val(date)
+  ...
+```
+
+Assume that `wa != null`, and recall that entity-typed values are interpreted as their IDs, so in this case `iVal(wa)` is the same as `iVal(wa.getId())`.
+
+With this query, we want to select all Work Activities that are distinct from `wa`.
+If we were to use `val(wa)`, and `wa.getId() == null` (new, not yet persisted Work Activity), then the whole `where` clause would evaluate to false, yielding no results, which is not desired.
+Therefore, `iVal(wa)` is used -- if `wa.getId() == null`, then the query becomes equivalent to:
+
+```java
+select(WorkActivity.class).where()
+  .prop("startDate").gt().val(date)
+  ...
+```
+
 ### (Order by | Group by) `key`
 
 The `orderBy` and `groupBy` clauses have special interpretation of composite keys.
