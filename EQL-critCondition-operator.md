@@ -71,14 +71,14 @@ They have the following form: `critCondition(prop, crit)`, where:
 * `prop` -- a retrievable property against which the conditions are applied.
 * `crit` -- a crit-only property that provides the basis for building conditions.
 
-When `crit` is entity-typed, `prop` must be a path ending with `key`, irrespective of the key's nature (simple or composite).
-(**TODO**: After [Issue #2462](https://github.com/fieldenms/tg/issues/2462) this is no longer true.)
-For example, if `crit` refers to `vehicleCrit`, then `prop` must refer to `vehicle.key`.
-This means that refering to individual composite key members in `prop` is currently unsupported.
+When `crit` is entity-typed, `prop` must denote one of:
+1. an entity-typed property, such that its type is compatible with the type of `crit`;
+2. 1. + `.key`. This denotation is supported for backwards compatibility.
+
+For example, if `crit` refers to `vehicleCrit`, then `prop` must be one of (`...vehicle`, `...vehicle.key`).
+Refering to individual composite key members in `prop` is currently unsupported.
 
 Violation of this requirement has the following consequences (in the context of the `vehicle` example): 
-* If `prop` refers to `vehicle`, wildcard search will not work as expected.
-  **TODO**: After [Issue #2462](https://github.com/fieldenms/tg/issues/2462) this is no longer true.
 * If `prop` refers to a composite key member (e.g., `vehicle.number`), the resulting SQL query will be invalid.
 
 All of this also applies to collectional crit-conditions.
