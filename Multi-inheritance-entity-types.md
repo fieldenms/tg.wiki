@@ -215,6 +215,23 @@ select(Vehicle.class)
 
 It is an error if a property annotated with `@AutoYield` cannot be yielded from any of the types in `@Extends` (either due to exclusion or non-existence).
 
+## Companion and token generation
+
+Companion object types for generated entity types, such as `ReAsset`, are generated at runtime, which is indicated by `@CompanionIsGenerated`.
+Therefore, `ReAssetCo` need not exist in source code.
+
+Security tokens are also generated at runtime.
+Specifically, tokens `READ` and `READ_MODEL` are generated for generated entity types, such as `ReAsset`.
+The parent token type of generated tokens can be specified with `@Extends.parentToken`.
+
+## `@EntityTypeCarrier` property
+
+A generated entity type will always declare an additional property annotated with `@EntityTypeCarrier`.
+The name of this property can be controlled with `@Extends.entityTypeCarrierProperty`.
+
+The purpose of this property is to support navigation between _Compound Masters_ of different entity types.
+During EQL model generation, a yield for this property will be inserted, which will use the type of a corresponding type in `@Extends` for the yielded value.
+
 ## Recommended practices
 
 * Specification entity types should be declared abstract, since their sole purpose is to provide input to the generator -- they will not be considered "domain types", hence will not have corresponding companion objects.
