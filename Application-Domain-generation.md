@@ -54,8 +54,6 @@ To be able to use annotations that can control the processor (explained below), 
 </dependency>
 ```
 
-**WARNING:** _Although documentation states that property `${platform.version}` should be used for both the configuration of the `maven-compiler-plugin` and as a dependency, for the time being it is required to use version `1.4.6.1-SNAPSHOT` to enable application domain generation. This is necessary to support TG-based applications that have not been yet converted to the automated `ApplicationDomain` generation._
-
 To make the transition from a manual `ApplicationDomain` seamless, the generated one must reside in the same package.
 For Fielden, the `ApplicationDomain` class is generated in package `fielden.config`, which is also assumed by the processor as the default. However, this is configurable through processor option `appDomainPkg`.
 
