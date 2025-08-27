@@ -67,7 +67,7 @@ class Equipment extends AbstractEntity<DynamicEntityKey> {
 @Extends(value = {@Entity(Building.class, exclude = {"status"}),
                   @Entity(value = Equipment.class, exclude = {"status", "constructionDate"})},
          name = "ReAsset")
-class ReAsset_Spec extends AbstractEntity<NoKey> {
+abstract class ReAsset_Spec extends AbstractEntity<NoKey> {
 
   @IsProperty
   @Title("Asset Number")
@@ -214,3 +214,22 @@ select(Vehicle.class)
 ```
 
 It is an error if a property annotated with `@AutoYield` cannot be yielded from any of the types in `@Extends` (either due to exclusion or non-existence).
+
+## Recommended practices
+
+* Specification entity types should be declared abstract, since their sole purpose is to provide input to the generator -- they will not be considered "domain types", hence will not have corresponding companion objects.
+  
+  This will also have the desired effect of excluding specification entity types from being registered in the `ApplicationDomain`.
+  If a specification entity type cannot be declared abstract, it should be annotated with `@SkipEntityRegistration`.
+
+* Specification entity types may have an arbitrary key type, depending on the nature and structure of their supertypes.
+  
+  The recommended practice is to declare an optional composite key member for each supertype, and specify corresponding yields for EQL sub-models.
+  This will improve the user experience of using search criteria -- each key member could be used for autocompletion.
+
+  In situations where the key has no meaning, the key type should be declared as `NoKey`.
+
+  If there is a clear set of common properties in the extended entity types that could be used as a key, a composite key should be declared with the corresponding members defined explicitly, with the EQL submodels for each extended entity type yielding their values. 
+  For example, entity `Equipment` might have single composite key member `name: String`, while entity `Vehicle` has key member `number: String`. 
+  The spec-entity type could then declare a single composite key member `number: String`, and yield `name` as `number` in the EQL submodel for `Equipment` and `number` as `number` in the EQL submodel for `Vehicle`.
+
