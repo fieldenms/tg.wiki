@@ -4,6 +4,7 @@
 - [Meta-models](Metamodels)
 - [Model verification](Model-verification)
 - [Application Domain generation](Application-Domain-generation)
+- [Multi-inheritance entity types](Multi-inheritance-entity-types)
 - [Using annotation processors](Using-annotation-processors)
 
 ## Insights

@@ -1,0 +1,215 @@
+## Introduction
+
+This document describes the feature of _structural_ multi-inheritance in TG.
+
+The object model of the Java language is limited to single inheritance.
+A class may have at most one superclass.
+
+In the context of TG, this means that an entity type may extend at most one other entity type, in the sense of Java's `extends`.
+
+The single inheritance in Java presents a limitation, which in practice makes modelling with Synthetic Entities laborious in case where more than one entity type is used for the construction.
+
+Synthetic entities are underpinned by an EQL model. 
+As with any kind of entities, properties of synthetic entities define their structure, and the EQL model yields data into this structure.
+
+In the most general case, it is required to explicitly define all the necessary properties for a synthetic entity and to make sure that the underlying EQL model yields values for all those properties. 
+Properties can be omitted from the yield, but those that are yielded must be defined.
+
+If a synthetic entity extends a persistent one (e.g. `ReWorkActivity` extends `WorkActivity`), the structure of the synthetic entity inherits all the properties from the persistent entity. 
+And so, there is no need to define those properties explicitly, and EQL provides a convenient operation `yieldAll()`, which tells the EQL engine to yield all inherited properties. 
+This is a simple example of the automatic structure definition, where the properties are inherited, and thus are present at the level of the Java class that defines the Synthetic Entity.
+
+## Structural multi-inheritance
+
+To overcome the limitation of single inheritance in Java, TG provides an annotation processor that supports _structural_ multi-inheritance.
+This kind of inheritance enables the combination of structures of multiple entity types into one.
+The resulting entity type, however, is not a subtype of those entity types -- only the structure is inherited.
+
+The following running example is used:
+
+```java
+class Building extends AbstractEntity<DynamicEntityKey> {
+  @IsProperty
+  @CompositeKeyMember(1)
+  @Title("Building Number")
+  @MapTo
+  String number;
+
+  @IsProperty
+  @MapTo
+  @Title(value = "Status", desc = "Status of the Building.")
+  String status;
+
+  @IsProperty
+  @Title("Address")
+  @MapTo
+  String address;
+
+  @IsProperty
+  @MapTo
+  Date constructionDate;
+
+}
+
+class Equipment extends AbstractEntity<DynamicEntityKey> {
+  @IsProperty
+  @CompositeKeyMember(1)
+  @Title("Equipment Number")
+  @MapTo
+  String number;
+
+  @IsProperty
+  @MapTo
+  @Title(value = "Status", desc = "Status of the Equipment.")
+  EquipmentStatus status;
+}
+
+@Extends(value = {@Entity(Building.class, exclude = {"status"}),
+                  @Entity(value = Equipment.class, exclude = {"status", "constructionDate"})},
+         name = "ReAsset")
+class ReAsset_Spec extends AbstractEntity<NoKey> {
+
+  @IsProperty
+  @Title("Asset Number")
+  @AutoYield
+  String number;
+
+  @IsProperty
+  @MapTo
+  @Title(value = "Status", desc = "Status of the Asset.")
+  String status;
+
+  private static <E extends AbstractEntity<?>> ISubsequentCompletedAndYielded<E> modelFor(final Class<? extends AbstractEntity<?>> type, final IFromAlias<E> source) {
+    final ISubsequentCompletedAndYielded<E> part0;
+    if (type == Building.class) {
+      part0 = source.yield().prop(Building_.status()).as(ReAsset_.status());
+    }
+    else if (type == Equipment.class) {
+      part0 = source.yield().prop(Equipment_.status().key()).as(ReAsset_.status());
+    }
+    else {
+      throw new InvalidStateException();
+    }
+    return part0;
+  }
+
+}
+
+@SpecifiedBy(ReAsset_Spec.class)
+@CompanionIsGenerated
+class ReAsset extends ReAsset_Spec {
+
+  private static List<EntityResultQueryModel> models_;
+
+  @IsProperty
+  @Title("Address")
+  String address;
+
+}
+```
+
+`ReAsset_Spec` is a _multi-inheritance specification entity type_, or _spec-entity type_ for short.
+Annotation `@Extends` specifies the entity types whose structure should be inherited.
+The result of processing this declaration is a generated synthetic entity type `ReAsset`, as specified in `@Extends.name`.
+
+### Property inheritance rules
+
+As a prerequisite, it is important to understand the concept of _property presence_.
+Property `p` is present in entity type `T` iff it is declared by `T` or is present in the superclass of `T`.
+
+For each entity type specified in `@Extends`, the following properties are inherited:
+
+* All persistent properties but for the exceptions described below.
+
+* These properties are never inherited: `key`, `version`, `AbstractPersistentEntity.created*` properties, `AbstractPersistentEntity.lastUpdated*` properties, `refCount`.
+
+<!-- * If an extended entity type is synthetic, `id` is inherited iff it is declared explicitly by the -->
+<!--   the synthetic type or the synthetic type extends a persistent type. -->
+
+* `desc` is inherited iff the spec-entity type has `desc` (i.e., `@DescTitle` is present or `desc` is declared explicitly).
+
+* Properties that are excluded with `@Extends.Entity.exclude` are not inherited.
+
+
+All inherited properties are declared in the generated entity type, except for:
+
+* Properties present in the spec-entity type that are annotated with `@AutoYield`.
+
+  This avoids declaring an equivalent property in the generated entity type, when it can be inherited from the
+  spec-entity type via Java `extends`.
+
+* Property `desc`, which is conditionally inherited from the spec-entity type.
+
+  Be aware of modelling scenarios where the spec-entity type has `desc`, but none of the extended types do (or `desc` is excluded for all of them).
+  The resulting generated type will contain `desc`, but the generated EQL model will contain no yields for `desc`.
+  In such a case, the developer should adjust the definition.
+
+#### EQL model generation
+
+Entity types generated by the processor are synthetic and thus require an EQL model.
+As can be seen from the definition of `ReAsset`, its EQL model is not statically assigned.
+Instead, it is generated at runtime, using the information from `ReAsset_Spec`.
+The resulting EQL model is a union of sub-models for entity types in `@Extends`.
+Therefore, the resulting EQL model has a rectangular shape.
+
+If a property is inherited, it will be yielded in the generated EQL model.
+E.g., `ReAsset.address` is inherited from `Building.address`, but not from `Equipment.address`.
+The generated EQL model will contain the following:
+
+```java
+select(Building.class)
+  ...
+  yield().prop("address").as().prop("address")
+  ...
+
+select(Equipment.class)
+  ...
+  yield().val(null).as().prop("address")
+  ...
+```
+
+Since `address` is absent in `Equipment`, it had to be filled with a default value, which is `null` for all property types except for `boolean`, for which `false` is used.
+
+##### Customisation of the EQL model
+
+To provide control over the resulting EQL model, a spec-entity type may define the following static method:
+
+```java
+static <E extends AbstractEntity<?>> ISubsequentCompletedAndYielded<E> modelFor(final Class<E> type, final IFromAlias<E> source)
+```
+
+This method will then be called during EQL model generation for each entity type in `@Extends`.
+E.g., for `ReAsset_Spec` this method will be called as `modelFor(Building.class, select(Building.class))` and similary for `Equipment`.
+
+A spec-entity type may declare its own properties, which should then be yielded in the `modelFor` method.
+E.g., `ReAsset_Spec` declares `status : String` to reconcile `Building.status` and `Equipment.status` that have different types, with corresponding yields in the `modelFor` method.
+
+After `modelFor` has returned, the generation logic will proceed to yield inherited properties.
+
+#### `@AutoYield`
+
+Properties present in the spec-entity and annotated with `@AutoYield` will be automatically yielded during EQL model generation.
+
+E.g., `ReAsset_Spec.number` hides `Building.number` and `Equipment.number`, and the generated EQL model will contain the following:
+
+```java
+select(Building.class)
+  ...
+  yield().prop("number").as().prop("number")
+  ...
+
+select(Equipment.class)
+  ...
+  yield().prop("number").as().prop("number")
+  ...
+```
+
+If there was another extended entity, such as `Vehicle`, and it did not have `number`, then `null` would be yielded for its sub-model:
+
+```java
+select(Vehicle.class)
+  ...
+  yield().val(null).as().prop("number")
+  ...
+```
+
