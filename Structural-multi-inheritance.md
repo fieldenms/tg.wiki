@@ -7,22 +7,22 @@ A class may have at most one superclass.
 
 In the context of TG, this means that an entity type may extend at most one other entity type, in the sense of Java's `extends`.
 
-The single inheritance in Java presents a limitation, which in practice makes modelling with Synthetic Entities laborious in case where more than one entity type is used for the construction.
+Single inheritance in Java presents a limitation, which in practice makes modelling with Synthetic Entities laborious in case where more than one entity type is used for model construction.
 
 Synthetic entities are underpinned by an EQL model. 
 As with any kind of entities, properties of synthetic entities define their structure, and the EQL model yields data into this structure.
 
 In the most general case, it is required to explicitly define all the necessary properties for a synthetic entity and to make sure that the underlying EQL model yields values for all those properties. 
-Properties can be omitted from the yield, but those that are yielded must be defined.
+Properties can be omitted in yields, but those that are yielded must be present.
 
-If a synthetic entity extends a persistent one (e.g. `ReWorkActivity` extends `WorkActivity`), the structure of the synthetic entity inherits all the properties from the persistent entity. 
-And so, there is no need to define those properties explicitly, and EQL provides a convenient operation `yieldAll()`, which tells the EQL engine to yield all inherited properties. 
-This is a simple example of the automatic structure definition, where the properties are inherited, and thus are present at the level of the Java class that defines the Synthetic Entity.
+If a synthetic entity type extends a persistent one (e.g. `ReWorkActivity` extends `WorkActivity`), the structure of the synthetic type inherits all properties from the persistent type. 
+And so, there is no need to declare those properties explicitly, and EQL provides a convenient operation `yieldAll()`, which tells the EQL engine to yield all inherited properties. 
+This is a simple example of automatic structure definition, where properties are inherited, and thus are present at the level of the Java class that defines the Synthetic Entity.
 
 ## Structural multi-inheritance
 
 To overcome the limitation of single inheritance in Java, TG provides an annotation processor that supports _structural_ multi-inheritance.
-This kind of inheritance enables the combination of structures of multiple entity types into one.
+This kind of inheritance enables the combination of structures from multiple entity types into one.
 The resulting entity type, however, is not a subtype of those entity types -- only the structure is inherited.
 
 The following running example is used:
@@ -109,8 +109,8 @@ class ReAsset extends ReAsset_Spec {
 ```
 
 `ReAsset_Spec` is a _multi-inheritance specification entity type_, or _spec-entity type_ for short.
-Annotation `@Extends` specifies the entity types whose structure should be inherited.
-The result of processing this declaration is a generated synthetic entity type `ReAsset`, as specified in `@Extends.name`.
+`@Extends` specifies the entity types whose structure should be inherited.
+The result of processing this declaration is a generated synthetic entity type `ReAsset`, whose name is determined by `@Extends.name`.
 
 ### Property inheritance rules
 
