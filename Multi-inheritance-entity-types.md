@@ -168,7 +168,7 @@ select(Equipment.class)
   ...
 ```
 
-Since `address` is absent in `Equipment`, it had to be filled with a default value, which is `null` for all property types except for `boolean`, for which `false` is used.
+Since `address` is absent in `Equipment`, it has to be filled with a default value, which is `null` for all property types except for `boolean`, for which `false` is used.
 
 ##### Customisation of the EQL model
 
@@ -188,7 +188,7 @@ After `modelFor` has returned, the generation logic will proceed to yield inheri
 
 #### `@AutoYield`
 
-Properties present in the spec-entity and annotated with `@AutoYield` will be automatically yielded during EQL model generation.
+Properties present in the spec-entity type and annotated with `@AutoYield` will be automatically yielded during EQL model generation.
 
 E.g., `ReAsset_Spec.number` hides `Building.number` and `Equipment.number`, and the generated EQL model will contain the following:
 
@@ -213,3 +213,4 @@ select(Vehicle.class)
   ...
 ```
 
+It is an error if a property annotated with `@AutoYield` cannot be yielded from any of the types in `@Extends` (either due to exclusion or non-existence).
