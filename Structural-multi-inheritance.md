@@ -250,3 +250,32 @@ During EQL model generation, a yield for this property will be inserted, which w
   For example, entity `Equipment` might have single composite key member `name: String`, while entity `Vehicle` has key member `number: String`. 
   The spec-entity type could then declare a single composite key member `number: String`, and yield `name` as `number` in the EQL submodel for `Equipment` and `number` as `number` in the EQL submodel for `Vehicle`.
 
+## Configuration 
+
+The processor is packaged alongside other processors in `platform-annotation-processors`, so the configuration is similar as with other processors.
+To enable the processor, it must be specified in the `pom.xml` of the `*-pojo-bl` project:
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.11.0</version>
+    <configuration>
+        <showWarnings>true</showWarnings>
+        <!-- source output directory -->
+        <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
+        <annotationProcessorPaths>
+            <path>
+                <groupId>fielden</groupId>
+                <artifactId>platform-annotation-processors</artifactId>
+                <version>${platform.version}</version>
+                <classifier>uber</classifier>
+            </path>
+        </annotationProcessorPaths>
+        <annotationProcessors>
+            <annotationProcessor>ua.com.fielden.platform.processors.minheritance.MultiInheritanceProcessor</annotationProcessor>
+            <!-- Other processors follow -->
+        </annotationProcessors>
+    </configuration>
+</plugin>
+```
