@@ -252,7 +252,7 @@ During EQL model generation, a yield for this property will be inserted, which w
 
 ## Configuration 
 
-The processor is packaged alongside other processors in `platform-annotation-processors`, so the configuration is similar as with other processors.
+The processor is packaged alongside other processors in `platform-annotation-processors`.
 To enable the processor, it must be specified in the `pom.xml` of the `*-pojo-bl` project:
 
 ```xml
