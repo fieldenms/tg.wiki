@@ -1,6 +1,6 @@
 ## Introduction
 
-This document describes the feature of _structural_ multi-inheritance in TG.
+This document describes the feature of _structural multi-inheritance_ in TG.
 
 The object model of the Java language is limited to single inheritance.
 A class may have at most one superclass.
