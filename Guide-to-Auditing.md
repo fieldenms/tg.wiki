@@ -181,6 +181,7 @@ Each scenario contains a brief outcome description that takes into account only 
 
       4a. Generate `Vehicle_a3t_3`, which will hide the audit-property for `license` and will declare an audit-property for `permit`.
           This can be viewed as removing property `license` and adding property `permit`.
+
       4b. Refactor existing audit types.
           `Vehicle_a3t_2` and `ReVehicle_a3t` are modified by renaming the corresponding properties.
 
