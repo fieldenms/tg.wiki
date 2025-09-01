@@ -83,6 +83,13 @@ Nevertheless, prefer the abstract type if possible.
 Effective and correct evolution of audit types requires an understanding of their structure.
 In this section, the structure of persistent audit-entity types is described in detail.
 
+When an audit-entity type is generated, it will contain all _auditable_ properties of the audited entity type.
+
+The following rules are used to determine whether a property is auditable:
+* Only persistent properties are auditable.
+* Properties annotated with `@DisableAuditing` are not auditable.
+* There are special properties that are not auditable at all or are indirectly auditable: `id` (reference to the audited entity is modelled with property `auditedEntity`) ,(`version` is modelled with `auditedVersion`), the `created*` group, the `lastUpdated*` group, `refCount`.
+
 Persistent audit-entity types form a hierarchy, where the latest audit-entity type (with the greatest version) is at the bottom (is the most specific type).
 
 For an audited entity type `E` with `n` audit type versions, its persistent audit-entity types satisfy `AE_1 > ... > AE_n`, where `a > b` means "`a` is a superclass of `b`".
