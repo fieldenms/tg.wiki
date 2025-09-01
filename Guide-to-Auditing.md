@@ -86,8 +86,13 @@ In this section, the structure of persistent audit-entity types is described in 
 When an audit-entity type is generated, it will contain all _auditable_ properties of the audited entity type.
 
 The following rules are used to determine whether a property is auditable:
+
 * Only persistent properties are auditable.
+
 * Properties annotated with `@DisableAuditing` are not auditable.
+
+  To apply this annotation to `key` or `desc`, the property should be explicitly redeclared first.
+
 * There are special properties that are not auditable at all or are indirectly auditable: `id` (reference to the audited entity is modelled with property `auditedEntity`) ,(`version` is modelled with `auditedVersion`), the `created*` group, the `lastUpdated*` group, `refCount`.
 
 Persistent audit-entity types form a hierarchy, where the latest audit-entity type (with the greatest version) is at the bottom (is the most specific type).
