@@ -162,56 +162,44 @@ Each scenario contains a brief outcome description that takes into account only 
 
 1. A new property is added.
 
-   Evolution of `Vehicle`:
-   1. Add `license : String`. (`Vehicle_a3t_2`)
-
-   Action: generate a new audit-entity type.
-
-   Outcome: `Vehicle_a3t_2` is generated, declaring audit-property for `license`.
+   1. Add `license : String` to `Vehicle`.
+   2. Generate `Vehicle_a3t_2`, which will declare an audit-property for `license`.
 
 2. A property is removed.
 
-   Evolution of `Vehicle`:
-   1. Add `license : String`. (`Vehicle_a3t_2`)
-   2. Remove `license : String`.
+   1. Add `license : String` to `Vehicle`.
+   2. Generate `Vehicle_a3t_2`, which will declare an audit-property for `license`.
+   3. Remove `license : String` from `Vehicle`.
+   4. Generate `Vehicle_a3t_3`, which will hide the audit-property for `license`.
   
-   Action: generate a new audit-entity type.
-
-   Outcome: `Vehicle_a3t_3` is generated, hiding audit-property for `license`.
-
 3. Property name is changed.
 
-   Evolution of `Vehicle`:
-   1. Add `license : String`. (`Vehicle_a3t_2`)
-   2. Rename `license` to `permit`.
+   1. Add `license : String` to `Vehicle`.
+   2. Generate `Vehicle_a3t_2`, which will declare an audit-property for `license`.
+   3. Rename `Vehicle.license` to `permit`.
+   4. Two actions are possible:
 
-   In this scenario, there are 2 actions:
+      4a. Generate `Vehicle_a3t_3`, which will hide the audit-property for `license` and will declare an audit-property for `permit`.
 
-   * Action A: generate a new audit-entity type. 
+          This can be viewed as removing property `license` and adding property `permit`.
+      4b. Refactor existing audit types.
 
-     Outcome: `Vehicle_a3t_3` is generated, hiding audit-property for `license` and declaring audit-property for `permit`.
-
-     This scenario can be viewed as removing property `license` and adding property `permit`.
-
-   * Action B: refactor existing audit types.
-
-     Outcome: `Vehicle_a3t_2` and `ReVehicle_a3t` are modified by renaming the corresponding properties.
+          `Vehicle_a3t_2` and `ReVehicle_a3t` are modified by renaming the corresponding properties.
 
 4. Property type is changed.
 
-   Evolution of `Vehicle`:
-   1. Add `license : String`. (`Vehicle_a3t_2`)
-   2. Change type of `license` to `License`.
+   1. Add `license : String` to `Vehicle`.
+   2. Generate `Vehicle_a3t_2`, which will declare an audit-property for `license`.
+   3. Change the type of `license` to `License`.
+   4. Refactor existing audit types.
 
-   * Action: refactor existing audit types.
+      `Vehicle_a3t_2` and `ReVehicle_a3t` are modified by changing the types of the corresponding properties.
 
-     Outcome: `Vehicle_a3t_2` and `ReVehicle_a3t` are modified by changing the type of the corresponding properties.
-
-     Note that it would be incorrect to generate a new audit-entity type as that would lead to the existence of two properties with the same name (an invalid class definition).
+   Note that it would be incorrect to generate a new audit-entity type, as that would lead to the existence of two properties with the same name (`license : String` and `license : License`).
 
 5. Property title is changed.
 
-   This scenario is similar to changing property name, and it is recommended to refactor existing audit types.
+   This scenario is similar to changing a property's name, and it is recommended to refactor existing audit types.
 
 ##### An edge case
 
