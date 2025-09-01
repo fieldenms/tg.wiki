@@ -4,7 +4,7 @@
    1. [Using audit types](#using-audit-types) 
    1. [Structure of audit-entity types](#structure-of-audit-entity-types) 
    1. [Structure of synthetic audit-entity types](#structure-of-synthetic-audit-entity-types) 
-   1. [Evolution of audit-entity types (type versions)](#evolution-of-audit-entity-types-(type-versions)) 
+   1. [Evolution of audit-entity types (type versions)](#evolution-of-audit-entity-types-type-versions) 
       1. [Evolutionary scenarios](#evolutionary-scenarios) 
          1. [An edge case](#an-edge-case) 
 1. [Application configuration](#application-configuration) 
