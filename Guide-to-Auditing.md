@@ -189,7 +189,7 @@ Each scenario contains a brief outcome description that takes into account only 
 
    1. Add `license : String` to `Vehicle`.
    2. Generate `Vehicle_a3t_2`, which will declare an audit-property for `license`.
-   3. Change the type of `license` to `License`.
+   3. Change the type of `Vehicle.license` to `License`.
    4. Refactor existing audit types.
 
       `Vehicle_a3t_2` and `ReVehicle_a3t` are modified by changing the types of the corresponding properties.
