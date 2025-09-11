@@ -1,5 +1,7 @@
 All Web UI dependency transformations can be found by `/*TG #issue_number*/` markers in the code. In IntelliJ, search globally by a string of `\/\*TG`. Currently there are markers `/*TG #2329*/` (many), but also `/*TG #185*/` and `/*TG #2368*/`.
 
+See also `...Lib transform...` commits in TG git history.
+
 --------------------------
 
 Not in `package.json` infrastructure:
