@@ -1,9 +1,24 @@
 All Web UI dependency transformations can be found by `/*TG #xxxx*/` or `/*TG #xxx*/` markers in the code. In IntelliJ, search globally by a string of `\/\*TG`.
 
+--------------------------
+
 Not in `package.json` infrastructure:
 
 `leaflet`: `leaflet-src.js`
 
+--------------------------
+
 In `package.json` infrastructure:
 
 `"@polymer/app-route": "^3.0.2"`: `app-location.js`
+`"@polymer/iron-location": "^3.0.2"`: `iron-location.js`
+`"@polymer/iron-overlay-behavior": "^3.0.3"`: `iron-overlay-manager.js`
+`"@polymer/iron-resizable-behavior": "^3.0.1"`: `iron-resizable-behavior.js`
+`"@polymer/paper-checkbox": "^3.1.0"`: `paper-checkbox.js`
+`"@polymer/paper-input": "^3.2.1"`: `paper-input-error.js`
+`"@toast-ui/editor": "^3.2.2"`: `index.js`
+`"@webcomponents/shadycss": "^1.11.2"`: `apply-shim.js`
+
+Development only:
+
+"wct-browser-legacy": "1.0.2"
