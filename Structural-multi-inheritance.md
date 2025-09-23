@@ -7,7 +7,7 @@ A class may have at most one superclass.
 
 In the context of TG, this means that an entity type may extend at most one other entity type, in the sense of Java's `extends`.
 
-Single inheritance in Java presents a limitation, which in practice makes modelling with Synthetic Entities laborious in case where more than one entity type is used for model construction.
+Single inheritance in Java presents a limitation, which in practice makes modelling with Synthetic Entities laborious in cases where more than one entity type is used for model construction.
 
 Synthetic entities are underpinned by an EQL model. 
 As with any kind of entities, properties of synthetic entities define their structure, and the EQL model yields data into this structure.
