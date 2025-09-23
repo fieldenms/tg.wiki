@@ -79,7 +79,9 @@ abstract class ReAsset_Spec extends AbstractEntity<NoKey> {
   @Title(value = "Status", desc = "Status of the Asset.")
   String status;
 
-  private static <E extends AbstractEntity<?>> ISubsequentCompletedAndYielded<E> modelFor(final Class<? extends AbstractEntity<?>> type, final IFromAlias<E> source) {
+  private static <E extends AbstractEntity<?>> ISubsequentCompletedAndYielded<E>
+  modelFor(final Class<? extends AbstractEntity<?>> type, final IFromAlias<E> source)
+  {
     final ISubsequentCompletedAndYielded<E> part0;
     if (type == Building.class) {
       part0 = source.yield().prop(Building_.status()).as(ReAsset_.status());
