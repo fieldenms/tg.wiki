@@ -64,9 +64,12 @@ class Equipment extends AbstractEntity<DynamicEntityKey> {
   EquipmentStatus status;
 }
 
-@Extends(value = {@Entity(Building.class, exclude = {"status"}),
-                  @Entity(value = Equipment.class, exclude = {"status", "constructionDate"})},
-         name = "ReAsset")
+@Extends(name = "ReAsset",
+         parentToken = AssetModuleToken.class,
+         value = {
+             @Entity(value = Equipment.class, exclude = {"status"}),
+             @Entity(value = Building.class,  exclude = {"status", "constructionDate"})
+         })
 abstract class ReAsset_Spec extends AbstractEntity<NoKey> {
 
   @IsProperty
