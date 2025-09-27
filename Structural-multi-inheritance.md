@@ -64,6 +64,8 @@ class Equipment extends AbstractEntity<DynamicEntityKey> {
   EquipmentStatus status;
 }
 
+@EntityTitle(value = ReAsset_Spec.ENTITY_TITLE, desc = ReAsset_Spec.ENTITY_DESC)
+@KeyTitle(value = ReAsset_Spec.ENTITY_TITLE, desc = ReAsset_Spec.ENTITY_DESC)
 @KeyType(DynamicEntityType.class)
 @Extends(name = "ReAsset",
          parentToken = AssetModuleToken.class,
@@ -71,7 +73,10 @@ class Equipment extends AbstractEntity<DynamicEntityKey> {
              @Entity(value = Equipment.class, exclude = {"status"}),
              @Entity(value = Building.class,  exclude = {"status", "constructionDate"})
          })
-abstract class ReAsset_Spec extends AbstractEntity<DynamicEntityKey> {
+abstract class ReAsset_Spec extends ActivatableAbstractEntity<DynamicEntityKey> {
+
+  public static final String ENTITY_TITLE = "Asset";
+  public static final String ENTITY_DESC = "Assets belongs to one of the categories: Equipment or Building.";
 
   @AutoYield
   @IsProperty
@@ -115,9 +120,14 @@ class ReAsset extends ReAsset_Spec {
 }
 ```
 
-`ReAsset_Spec` is a _multi-inheritance specification entity type_, or _spec-entity type_ for short.
+`ReAsset_Spec` is a _multi-inheritance specification entity type_, or _spec-entity_ for short.
 `@Extends` specifies the entity types whose structure should be inherited.
 The result of processing this declaration is a generated synthetic entity type `ReAsset`, whose name is determined by `@Extends.name`.
+
+If the resultant synthetic entity is expected to have activatable nature, it is important for the spec entity to `extend ActivatableAbstractEntity`.
+If not all extended entities have activatable nature, it is required to declare property `active` explicitly and implement `modelFor` for yielding `active` for all extended entities (`active` would need to be excluded from inheritance for activatable entities).
+
+As per the established practice, it also recommended to declare `ENTITY_TITLE` and `ENTITY_DESC`, and use them in annotations `@KeyTitle` and `@EntityTile`.
 
 ### Property inheritance rules
 
