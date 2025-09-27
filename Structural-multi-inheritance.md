@@ -64,17 +64,19 @@ class Equipment extends AbstractEntity<DynamicEntityKey> {
   EquipmentStatus status;
 }
 
+@KeyType(DynamicEntityType.class)
 @Extends(name = "ReAsset",
          parentToken = AssetModuleToken.class,
          value = {
              @Entity(value = Equipment.class, exclude = {"status"}),
              @Entity(value = Building.class,  exclude = {"status", "constructionDate"})
          })
-abstract class ReAsset_Spec extends AbstractEntity<NoKey> {
+abstract class ReAsset_Spec extends AbstractEntity<DynamicEntityKey> {
 
+  @AutoYield
   @IsProperty
   @Title("Asset Number")
-  @AutoYield
+  @CompositeKeyMember(1)
   String number;
 
   @IsProperty
@@ -248,6 +250,8 @@ During EQL model generation, a yield for this property will be inserted, which w
   
   The recommended practice is to declare an optional composite key member for each supertype, and specify corresponding yields for EQL sub-models.
   This will improve the user experience of using search criteria -- each key member could be used for autocompletion.
+
+  However, if there is a natural candidate for a key that is shared by all extended entities, it is best to use that key for the synthetic entity. For example, if `Building` and `Equipment` are uniquely identified by their property `number: String`, then simply declare `number` as a composite key member in the spec with `@AutoYield` and use `DynamicEntityKey` as the key type parameter.
 
   In situations where the key has no meaning, the key type should be declared as `NoKey`.
 
