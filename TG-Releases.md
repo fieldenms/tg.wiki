@@ -2,7 +2,8 @@
 
 This page covers the details of how to perform TG releases and the reasoning behind version increases.
 
-1. [TG Releases and Versions Plugin](#tg-releases-and-versions-plugin)
+1. [TG Releases and Versions Plugin](#tg-releases-and-versions-plugin) 
+1. [Determining a release version](#determining-a-release-version) 
 
 ## TG Releases and Versions Plugin
 
@@ -32,3 +33,4 @@ Additionally, the following rules should be consulted:
 
   For example, adding new functionality that requires a dependency of the platform (e.g., Guice) to be upgraded necessitates a MAJOR release, because upgrading end-applications may require changing not only the platform version, but also the corresponding dependency version.
   For consistency, this rule should be followed even if it is known that no end-applications explicitly declare the dependency of the platform whose version changed (e.g., Guice).
+
