@@ -126,7 +126,7 @@ public class MeterReadingDao ...
         // (This could be wrapped with try/catch to show a user-friendly message.)
         co$(Equipment.class).save(equipment$);
 
-        return savedPeriod;
+        return savedReading;
     }
 ```
 
