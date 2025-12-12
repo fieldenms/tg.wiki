@@ -44,18 +44,17 @@ public class WorkActivity ...
     private BigDecimal actualDuration;
 ```
 
-It is also important that the instance of the “one” side, which needs to be modified as the result of saving the “many” side, must be retrieved **before** saving the “many” side:
+It is also important that the instance of the “one” side, which needs to be modified as the result of saving the “many” side, must be retrieved **before** validating and saving the “many” side:
 
 ```java
 public class WorkActivityRepairPeriodDao ...
 
     public WorkActivityRepairPeriod save(final WorkActivityRepairPeriod repairPeriod) {
-
-        ... // misc validation and processing
-
         // To safeguard against concurrent modifications, it is necessary to re-fetch an instrumented instance of master WorkActivity first, before saving `repairPeriod`. 
         // recalcWaDuration() will then update the instrumented WorkActivity instance.
         final WorkActivity wa$ = co$(WorkActivity.class).findByEntityAndFetch(WorkActivityCo.FETCH_MODEL_FOR_EDITING, repairPeriod.getWorkActivity());
+
+        ... // misc validation and processing
 
         final var savedPeriod = super.save(repairPeriod);
 
