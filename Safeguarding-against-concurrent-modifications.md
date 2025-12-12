@@ -33,7 +33,7 @@ Examples of such entities:
 ### Safeguarding mechanism
 
 If the “one” side has a persistent property that represents some kind of aggregation of the “many” side, it can be used for synchronisation of the “many” side.
-To activate such synchronisation, it is necessary to turn the automatic conflict resolution off for such persistent property by setting the `autoConflictResolution` parameter to `false` for the `@MapTo` annotation:
+To activate such synchronisation, it is necessary to turn automatic conflict resolution off for such persistent property by setting `autoConflictResolution = false` in `@MapTo`:
 
 ```java
 public class WorkActivity ...
@@ -47,12 +47,14 @@ public class WorkActivity ...
 It is also important that the instance of the “one” side, which needs to be modified as the result of saving the “many” side, must be retrieved **before** saving the “many” side:
 
 ```java
-public WorkActivityRepairPeriod save(final WorkActivityRepairPeriod repairPeriod) {
+public class WorkActivityRepairPeriodDao ...
+
+    public WorkActivityRepairPeriod save(final WorkActivityRepairPeriod repairPeriod) {
 
         ... // misc validation and processing
 
-        // To safeguard against concurrent modifications, it is necessary to re-fetch an instrumented instance of master WorkActivity first, before saving this instance of repairPeriod. 
-        // This instrumented instance will then be passed into recalcWaDuration() to be updated.
+        // To safeguard against concurrent modifications, it is necessary to re-fetch an instrumented instance of master WorkActivity first, before saving `repairPeriod`. 
+        // recalcWaDuration() will then update the instrumented WorkActivity instance.
         final WorkActivity wa$ = co$(WorkActivity.class).findByEntityAndFetch(WorkActivityCo.FETCH_MODEL_FOR_EDITING, repairPeriod.getWorkActivity());
 
         final var savedPeriod = super.save(repairPeriod);
@@ -60,7 +62,7 @@ public WorkActivityRepairPeriod save(final WorkActivityRepairPeriod repairPeriod
         recalcWaActualDuration(wa$); // Recalculates and updates WorkActivity.actualDuration
 
         return savedPeriod;
-}
+    }
 ```
 
 For the complete implementation, please refer to [RMS Issue-#599](https://github.com/fieldenms/rms/tree/Issue-%23599) if it still exists, otherwise `develop`.
@@ -68,14 +70,14 @@ For the complete implementation, please refer to [RMS Issue-#599](https://github
 If the “one” side has a property that represents some kind of aggregation of the “many” side, but it is a `@Calculated` property, it will need to be converted into a persistent property, similar to `WorkActivity.actualDuration` illustrated above. 
 Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Care should be taken to make sure that **all overridden** `batchDelete*` methods are adjusted to perform recalculation in each.
 
-In a rare case where the “one” side does not already have a property that represents some kind of aggregation of the “many” side, it will need a separate property added just for synchronisation purposes. 
+In the rare case where the “one” side does not already have a property that represents some kind of aggregation of the “many” side, it will need a separate property added just for synchronisation purposes. 
 This property could be a simple `Integer` version counter:
 
-```
-    @MapTo(autoConflictResolution = false)
-    private Integer manySideVersion;
+```java
+@MapTo(autoConflictResolution = false)
+private Integer manySideVersion;
 ```
 
-It will only need to be updated on save of the “many” side, not the deletion. 
+It will only need to be updated on save of the “many” side, not deletion. 
 
-In the unlikely extreme case where many such helper properties are required, a separate one-2-one synchronisation entity `WorkActivitySync` should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
+In the unlikely extreme case where many such helper properties are required, a separate one-2-one synchronisation entity, such as `WorkActivitySync`, should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
