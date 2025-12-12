@@ -32,51 +32,104 @@ Examples of such entities:
 
 ### Safeguarding mechanism
 
-If the “one” side has a persistent property that represents some kind of aggregation of the “many” side, it can be used for synchronisation of the “many” side.
-To activate such synchronisation, it is necessary to turn automatic conflict resolution off for such persistent property by setting `autoConflictResolution = false` in `@MapTo`:
+Safeguarding against concurrent modifications consists of two elements:
+
+1. A persistent _monitor_.
+
+2. Guarding vulnerable operations with the monitor.
+
+#### 1. A persistent monitor
+
+The essence of a monitor is that its value cannot be changed concurrently.
+A monitor must be persisted so that we can leverage TG's existing support for detecting concurrent modifications.
+
+A persistent property of the "one" side is frequently used as a monitor.
+
+Common choices include:
+
+* A persistent property that represents some kind of aggregation of the “many” side.
+
+  To make such a property act as a monitor, it is necessary to turn automatic conflict resolution off by setting `autoConflictResolution = false` in `@MapTo`.
+
+  If such a property exists, but is calculated, it may be converted into a persistent one, but will also need to be carefully recalculated upon saving and deletion.
+  Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Care should be taken to make sure that **all overridden** `batchDelete*` methods are adjusted to perform recalculation in each.
+
+* A system property, introduced solely to act as a monitor.
+
+  This property could be a simple `Integer` version counter:
+
+  ```java
+  @MapTo(autoConflictResolution = false)
+  private Integer manySideVersion;
+  ```
+
+  It will only need to be updated on save of the “many” side, not deletion. (TODO: Why?)
+
+  In the unlikely extreme case where many such system properties are required, a separate one-2-one synchronisation entity, such as `WorkActivitySync`, should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
+
+#### 2. Guarding vulnerable operations with the monitor
+
+"Vulnerable" here means "vulnerable to concurrent modification".
+
+To guard an operation with a monitor is to enclose it between two operations: **retrieval of the monitor object** and **saving of the updated monitor object**.
+
+For example, when a persistent property is used as a monitor:
+
+* **Retrieval of the monitor object** -- retrieval of the entity that has the monitor property.
+
+* **Saving of the updated monitor object**  -- saving of the retrieved entity with an updated value of the monitor property.
+
+Note that the value of the monitor property may be updated at any point between these two events.
+For simplicity and consistency, it is recommended to update it right after the retrieval.
+
+Having defined the boundaries of _guarded scope_, it should be clear by now that vulnerable operations should be executed within that scope.
+
+For example, consider the one-to-many association between `MeterReading` and `Equipment`.
+The saving of the "many" side, `MeterReading`, is a vulnerable operation, as it includes the following:
+1. Ensure that this reading is greater than the previous one and less than the next.
+2. Recalculate the total readings (update `MeterReading.totalReading` for all later readings).
+
+Therefore, the whole operation should be executed within guarded scope.
+
+In this example, persistent property `Equipment.readingChangeCounter` acts as the monitor.
 
 ```java
-public class WorkActivity ...
-
-    ...
-
-    @MapTo(autoConflictResolution = false)
-    private BigDecimal actualDuration;
+@IsProperty
+@Readonly
+@Required
+@MapTo(autoConflictResolution = false)
+@Title(value = "Reading Change Counter", desc = "Prevents concurrent operations on meter readings.")
+private Integer readingChangeCounter;
 ```
 
-It is also important that the instance of the “one” side, which needs to be modified as the result of saving the “many” side, must be retrieved **before** validating and saving the “many” side:
-
 ```java
-public class WorkActivityRepairPeriodDao ...
+public class MeterReadingDao ...
 
-    public WorkActivityRepairPeriod save(final WorkActivityRepairPeriod repairPeriod) {
-        // To safeguard against concurrent modifications, it is necessary to re-fetch an instrumented instance of master WorkActivity first, before saving `repairPeriod`. 
-        // recalcWaDuration() will then update the instrumented WorkActivity instance.
-        final WorkActivity wa$ = co$(WorkActivity.class).findByEntityAndFetch(WorkActivityCo.FETCH_MODEL_FOR_EDITING, repairPeriod.getWorkActivity());
+    public MeterReading save(final MeterReading reading) {
+        // Begin guarded scope.
+        final var equipment$ = co$(Equipment.class).findByEntityAndFetch(
+            EquipmentCo.FETCH_MODEL.with("readingChangeCounter"),
+            reading.getEquipment());
+        equipment$.incReadingChangeCounter();
 
-        ... // misc validation and processing
+        // Validation.
+        validateReading(reading).ifFailure(Result::throwRuntime);
 
-        final var savedPeriod = super.save(repairPeriod);
+        // Update total readings.
+        ...
 
-        recalcWaActualDuration(wa$); // Recalculates and updates WorkActivity.actualDuration
+        // Save the reading.
+        final var savedReading = super.save(reading);
+
+        // End guarded scope.
+        // save() will throw if there was a concurrent modification.
+        // (This could be wrapped with try/catch to show a user-friendly message.)
+        co$(Equipment.class).save(equipment$);
 
         return savedPeriod;
     }
 ```
 
-For the complete implementation, please refer to [RMS Issue-#599](https://github.com/fieldenms/rms/tree/Issue-%23599) if it still exists, otherwise `develop`.
+For the complete implementation, please refer to `MeterReadingDao.save` in `ports`.
+(There, `MeterCapable` is used instead of `Equipment`, and thus the implementation is a bit more complex.)
 
-If the “one” side has a property that represents some kind of aggregation of the “many” side, but it is a `@Calculated` property, it will need to be converted into a persistent property, similar to `WorkActivity.actualDuration` illustrated above. 
-Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Care should be taken to make sure that **all overridden** `batchDelete*` methods are adjusted to perform recalculation in each.
-
-In the rare case where the “one” side does not already have a property that represents some kind of aggregation of the “many” side, it will need a separate property added just for synchronisation purposes. 
-This property could be a simple `Integer` version counter:
-
-```java
-@MapTo(autoConflictResolution = false)
-private Integer manySideVersion;
-```
-
-It will only need to be updated on save of the “many” side, not deletion. 
-
-In the unlikely extreme case where many such helper properties are required, a separate one-2-one synchronisation entity, such as `WorkActivitySync`, should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
