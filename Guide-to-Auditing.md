@@ -18,7 +18,7 @@
 
 ## Overview of auditing
 
-Annotating an entity type with `@Audited` makes the platform recognise it as such, which enables automatic auditing for that entity (but see [Auditing Modes](#auditing-modes) below).
+Annotating an entity type with `@Audited` makes the platform recognise it as such, which enables automatic auditing for that entity (see also [Auditing Modes](#auditing-modes)).
 Saving an audited entity instance creates an audit record, which is represented by an instance of a corresponding audit-entity type and one or more instances of an audit-prop type.
 
 This procedure is comprised of the following steps:
