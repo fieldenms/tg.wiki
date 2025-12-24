@@ -12,7 +12,7 @@ We need to always remember _"In which time-zone?"_ question before making these 
 
 If all users are in the same time-zone as a server (as specified explicitly in `-Duser.timezone`) its okay to not pass actual time-zone everywhere (e.g. use `new Date()` and `new DateTime(...)` without time-zone, meaning it will be created in server time-zone). However, things get more messy if the user makes request in different time-zone. For example, their _day start_ would not be the same as for the users in server time-zone.
 
-It is important to run IDE tests, maven tests (`...-[dao/web-server]/pom.xml` ), `PopulateDb`, `Server` and `Vulcanize` (!) in the intended server time-zone.
+It is important to run IDE tests, maven tests (`...-[dao/web-server]/pom.xml` ), `PopulateDb` and `Server` in the intended server time-zone.
 
 ### Special Considerations
 
