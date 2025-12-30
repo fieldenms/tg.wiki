@@ -129,7 +129,8 @@ To satisfy the requirements of union, "holes" are filled in with empty values --
 
 Audit-entity types should evolve along their audited entity types.
 
-**The responsibility for this lies with application developers.**
+> [!IMPORTANT]
+> The responsibility for evolving audit-entity types lies with application developers.
 
 For a TG application to be in a correct state, each audit-entity type's structure should accurately reflect that of its corresponding audited entity type.
 Therefore, when an audited entity type's structure is changed, the structure of its audit-entity types should be synchronised.
