@@ -99,7 +99,7 @@ Persistent audit-entity types form a hierarchy, where the latest audit-entity ty
 
 For an audited entity type `E` with `n` audit type versions, its persistent audit-entity types satisfy `AE_n <: ... <: AE_1`, where `B <: A` means "`A` is a superclass of `B`" or "`B` is a subclass of `A`".
 
-To support removal of properties, an audit-entity type declares the removed property as inactive, effectively hiding the inherited active one.
+To support removal of properties, an audit-entity type declares the removed property as inactive (annotated with `@InactiveAuditProperty`), effectively hiding the inherited active one.
 
 When speaking of audit-entity types of some entity `E`, the term "current audit-entity type" or "latest audit-entity type" may be used to denote the audit-entity type with the greatest version, but one may also simply say "audit-entity type".
 The term "prior" should be used to refer to audit type versions that are less than the latest one.
