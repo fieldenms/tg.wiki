@@ -123,7 +123,7 @@ The nature of union requires structural differences between versions of persiste
 
 An example of a structural difference is when a new audit-entity type is generated with a new property, meaning that the new property is absent in all prior audit-entity types.
 
-To satisfy the requirements of union, "holes" are filled in with empty values -- typically, `null`, but for `boolean` properties -- `false`.
+To satisfy the requirements of union, "holes" are filled in with empty values — typically, `null`, but for `boolean` properties — `false`.
 
 ### Evolution of audit-entity types (type versions)
 
@@ -349,7 +349,7 @@ public class GenAudit {
 }
 ```
 
-The example `GenAudit` uses a separate configuration -- `AuditGenerationConfig`, which sould be created alongside (`DataPopulationConfig` may be used as a reference).
+The example `GenAudit` uses a separate configuration — `AuditGenerationConfig`, which sould be created alongside (`DataPopulationConfig` may be used as a reference).
 
 ```java
 package fielden.dev_mod.util;
