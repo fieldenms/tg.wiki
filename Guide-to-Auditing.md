@@ -97,7 +97,7 @@ The following rules are used to determine whether a property is auditable:
 
 Persistent audit-entity types form a hierarchy, where the latest audit-entity type (with the greatest version) is at the bottom (is the most specific type).
 
-For an audited entity type `E` with `n` audit type versions, its persistent audit-entity types satisfy `AE_1 > ... > AE_n`, where `a > b` means "`a` is a superclass of `b`".
+For an audited entity type `E` with `n` audit type versions, its persistent audit-entity types satisfy `AE_n <: ... <: AE_1`, where `B <: A` means "`A` is a superclass of `B`" or "`B` is a subclass of `A`".
 
 To support removal of properties, an audit-entity type declares the removed property as inactive, effectively hiding the inherited active one.
 
