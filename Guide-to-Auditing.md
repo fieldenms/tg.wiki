@@ -141,10 +141,10 @@ For example, if `Vehicle` is audited and its property `checkupDate` is removed, 
 This challenge is addressed by having multiple versions of an audit-entity type exist simultaneously.
 This model also introduces the concept of a *current audit-entity type*, which is an audit-entity type with the greatest (current) version.
 
-For each audited entity type, its current audit-entity type must accurately reflects its structure.
+For each audited entity type, its current audit-entity type must accurately reflect its structure.
 
 In practice, this means that in most cases application developers should generate a new audit-entity type when the structure of a corresponding audited entity type is changed.
-However, in some cases the change may be insignificant, and it may be more practical to modify existing audit types.
+However, in some cases the change may be insignificant, and it may be more practical to modify the latest audit-entity type.
 
 Evolution of audit types may occur in several forms:
 
