@@ -173,7 +173,8 @@ AliasedYield = yield YieldOperand YieldAlias;
 YieldOperand = SingleOperand
              | YieldOperandExpr
              | countAll
-             | YieldOperandFunction;
+             | YieldOperandFunction
+             | YieldOperandConcatOf;
 
 YieldOperandFunctionName = maxOf
                          | minOf
@@ -183,6 +184,10 @@ YieldOperandFunctionName = maxOf
                          | sumOfDistinct
                          | countOfDistinct
                          | avgOfDistinct;
+
+YieldOperandConcatOfSeparator = val(<CharSequence>)
+                              | param(<CharSequence>)
+                              | param(<Enum>);
 
 YieldAlias = as(<CharSequence>)
            | as(<Enum>)
@@ -298,6 +303,8 @@ YieldManyTail = YieldAlias {AliasedYield}* YieldManyModel;
 YieldOperandFunction = YieldOperandFunctionName SingleOperand;
 
 YieldOperandExpr = beginExpr YieldOperand {ArithmeticalOperator YieldOperand}* endExpr;
+
+YieldOperandConcatOf = concatOf SingleOperand separator YieldOperandConcatOfSeparator;
 
 AndStandaloneCondition = StandaloneCondition and StandaloneCondition;
 
