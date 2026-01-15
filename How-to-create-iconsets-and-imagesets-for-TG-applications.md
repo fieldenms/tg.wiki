@@ -1,7 +1,7 @@
 Often during development of new application functionality some specific icons are required.
 
 The following steps explain how to use newly created icons.
-1. All required icons should be optimized (https://jakearchibald.github.io/svgomg/ + add id="iconname") and put into one folder. It is better to change every icon id to some meaningful name by editing an icon file and correcting the id which is at the beginning.
+1. All icons should be optimised (https://jakearchibald.github.io/svgomg/ + add `id="iconname"`) and plcaed into one folder. It is better to change every icon id to some meaningful name by editing an icon file and correcting the id which is at the beginning.
 2. Copy the icon folder to `src/main/resources` (the `*-web-ui` project).
 3. Combine all icons into one iconset using `IronIconsetUtility`. 
 
@@ -29,4 +29,5 @@ import '/resources/my-icons.js';
 ```
 
 Finally, icons are ready to be used in application code.
+
 Each icon can be referenced like so: `iconset-id:iconId`.
