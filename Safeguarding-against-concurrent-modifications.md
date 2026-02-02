@@ -87,7 +87,7 @@ For simplicity and consistency, it is recommended to update it right after the r
 
 Having defined the boundaries of _guarded scope_, it should be clear by now that vulnerable operations should be executed within that scope.
 
-For example, consider the one-to-many association between `MeterReading` and `Equipment`.
+For example, consider the one-2-many association between `MeterReading` and `Equipment`.
 The saving of the "many" side, `MeterReading`, is a vulnerable operation, as it includes the following:
 1. Ensure that this reading is greater than the previous one and less than the next.
 2. Recalculate the total readings (update `MeterReading.totalReading` for all later readings).
