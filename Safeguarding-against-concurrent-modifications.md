@@ -42,7 +42,7 @@ Safeguarding against concurrent modifications consists of two elements:
 
 The essence of a monitor is that its value cannot be changed concurrently.
 
-A monitor must be persisted so that we can leverage TG's existing support for detecting concurrent modifications, and it must have **monotonically increasing** values.
+A monitor must be persisted so that we can leverage TG's existing support for detecting concurrent modifications, and it must have **strictly increasing** values.
 
 A persistent property of the "one" side is frequently used as a monitor.
 
@@ -55,7 +55,7 @@ Common choices include:
   If such a property exists, but is calculated, it may be converted into a persistent one, but will also need to be carefully recalculated upon saving and deletion.
   Care should be taken to recalculate the value both upon `save()` and `batchDelete()`. Care should be taken to make sure that **all overridden** `batchDelete*` methods are adjusted to perform recalculation in each.
 
-  Make sure the values for such property are monotonically increasing. If not, there could be a situation where one change decreases the value, another increases by the same amount, which would result in the failure to recognise that concurrent modification.
+  Make sure the values for such property are strictly increasing. If not, there could be a situation where one change decreases the value, another increases by the same amount, which would result in the failure to recognise that concurrent modification.
 
 * A system property, introduced solely to act as a monitor.
 
@@ -66,7 +66,7 @@ Common choices include:
   private Integer manySideVersion;
   ```
 
-  This property will need to be incremented on save of the “many” side entity to ensure monotonically increasing value. Generally speaking, there is no need to increment the monitor upon deletion (if deletion is supported for the "many" side entity). The removal of a record should not lead to data integrity violations, and it seems unreasonable to require incrementing the monitor upon deletion for every one-2-many association. However, it is possible that in some circumstances this might be necessary.
+  This property will need to be incremented on save of the “many” side entity to ensure strictly increasing value. Generally speaking, there is no need to increment the monitor upon deletion (if deletion is supported for the "many" side entity). The removal of a record should not lead to data integrity violations, and it seems unreasonable to require incrementing the monitor upon deletion for every one-2-many association. However, it is possible that in some circumstances this might be necessary.
 
   In the unlikely extreme case where many such monitor properties are required, a separate one-2-one synchronisation entity, such as `WorkActivitySync`, should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
 
