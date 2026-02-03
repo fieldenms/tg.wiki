@@ -66,7 +66,7 @@ Common choices include:
 
   This property will need to be incremented on save of the “many” side entity. Generally speaking, there is no need to increment the monitor upon deletion (if deletion is supported for the "many" side entity). The removal of a record should not lead to data integrity violations, and it seems unreasonable to require incrementing the monitor upon deletion for every one-2-many association. However, it is possible that in some circumstances this might be necessary.
 
-  In the unlikely extreme case where many such monitor properties are required, a separate one-2-one synchronisation entity, such as `WorkActivitySync`, should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity. 
+**Note:** _in the unlikely extreme case where many such monitor properties are required, a separate one-2-one synchronisation entity, such as `WorkActivitySync`, should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity._
 
 #### 2. Guarding vulnerable operations with the monitor
 
