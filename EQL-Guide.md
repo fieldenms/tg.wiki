@@ -388,7 +388,7 @@ select(VehicleModel.class).where().prop("id").in().model(query).model();
 
 External `orderBy` is not affected by this, but has its own disadvantages.
 
-**Example 2**: The subtlety of an external `orderBy` in foreign id-only queries:
+**Example 2**: The subtlety of external `orderBy` in foreign id-only queries:
 ```java
 var query = select(Vehicle.class)
            .yield().prop("model")
