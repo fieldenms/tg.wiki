@@ -1,17 +1,16 @@
-## Table of Contents
-
-1. [Table of Contents](#table-of-contents) 
-   1. [Resolution of component-typed properties](#resolution-of-component-typed-properties) 
-   1. [Yielding component-typed properties](#yielding-component-typed-properties) 
-      1. [TG version 2.0.0](#tg-version-2.0.0) 
-   1. [Source queries](#source-queries) 
-   1. [Values and parameters](#values-and-parameters) 
-      1. [Interpretation of nulls](#interpretation-of-nulls) 
-         1. [Example](#example) 
-   1. [(Order by | Group by) `key`](#order-by--group-by-key) 
-      1. [Order by](#order-by) 
-      1. [Group by](#group-by) 
-   1. [Other topics](#other-topics) 
+1. [Resolution of component-typed properties](#resolution-of-component-typed-properties) 
+1. [Yielding component-typed properties](#yielding-component-typed-properties) 
+   1. [TG version 2.0.0](#tg-version-2.0.0) 
+1. [Source queries](#source-queries) 
+1. [Values and parameters](#values-and-parameters) 
+   1. [Interpretation of nulls](#interpretation-of-nulls) 
+      1. [Example](#example) 
+1. [(Order by | Group by) `key`](#order-by--group-by-key) 
+   1. [Order by](#order-by) 
+   1. [Group by](#group-by) 
+1. [Id-only queries](#id-only-queries) 
+   1. [Ordering in id-only queries](#ordering-in-id-only-queries) 
+1. [Other topics](#other-topics) 
 
 
 ### Resolution of component-typed properties
@@ -352,6 +351,7 @@ There are 2 kinds of id-only queries:
         .groupBy() ... // Optionally
         .model())
      .with(fetchIdOnly(Vehicle.class))
+     .model()
    ```
 
    This query has no explicit yields, hence an implicit `yieldAll` is assumed, which is then narrowed down to just `id` due to the fetch model.
@@ -420,6 +420,10 @@ select(TgVehicleModel.class).as("m")
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).
 * [Auto-escaping of special characters in `like` clauses](https://github.com/fieldenms/tg/issues/2377).
+
+
+
+
 
 
 
