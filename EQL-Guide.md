@@ -374,8 +374,6 @@ There are 2 kinds of id-only queries:
 
 ## Ordering in id-only queries
 
-It is advisable to always use an external (standalone) `orderBy` in foreign id-only queries.
-
 Ordering in foreign id-only queries is inherently unreliable due to certain internal transformationis performed by EQL.
 
 **Example 1**: Unreliability of internal `orderBy` in foreign id-only queries:
@@ -388,7 +386,7 @@ var query = select(Vehicle.class)
 select(VehicleModel.class).where().prop("id").in().model(query).model();
 ```
 
-External `orderBy` is not affected by this, as illustrated in the example below:
+External `orderBy` is not affected by this, but has its own disadvantages.
 
 **Example 2**: The subtlety of an external `orderBy` in foreign id-only queries:
 ```java
@@ -404,7 +402,7 @@ from(select(VehicleModel.class).where().prop("id").in().model(query).model())
   .model();
 ```
 
-Please note that the external `orderBy` above becomes invalid after transformation, as it attempts to use `Vehicle.key`, but the source of the transformed query is `VehicleModel`.
+Note that the external `orderBy` above becomes invalid after transformation, as it attempts to use `Vehicle.key`, but the source of the transformed query is `VehicleModel`.
 This is a limitation of EQL, which can only be overcome by manually transforming the original query.
 
 **Example 3**: Foreign id-only query transformed into a join with a reliable ordering.
