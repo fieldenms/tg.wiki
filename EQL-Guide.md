@@ -332,6 +332,90 @@ For example:
 | SU       | 1750318210583                             | SU 19/06/2025 10:30:10    |
 | SU       | 1750318210612                             | SU 19/06/2025 10:30:10   |
 
+### Id-only queries
+
+An _id-only_ query is a top-level query where:
+1. the result is a persistent entity type;
+2. there is a single yield which is either unaliased or has alias `id`.
+
+There are 2 kinds of id-only queries:
+
+1. *Local id-only query*.
+
+   This is a query whose single yield is *the property* `id`.
+
+   The most common form is illustrated by the following example:
+   ```java
+   from(select(Vehicle.class)
+        .where() ... // Optionally
+        .orderBy() ... // Optionally
+        .groupBy() ... // Optionally
+        .model())
+     .with(fetchIdOnly(Vehicle.class))
+   ```
+
+   This query has no explicit yields, hence an implicit `yieldAll` is assumed, which is then narrowed down to just `id` due to the fetch model.
+
+2. *Foreign id-only query*.
+
+   This is a query whose single explicit yield is an entity-typed property.
+
+   The most common form is illustrated by the following example:
+   ```java
+   select(Vehicle.class)
+        .where() ... // Optionally
+        .orderBy() ... // Optionally
+        .groupBy() ... // Optionally
+        .yield().prop("model)
+        .modelAsEntity(VehicleModel.class)
+   ```
+
+   Here, `Vehicle.model : VehicleModel`.
+
+#### Ordering in id-only queries
+
+It is advisable to always use an external (standalone) `orderBy` in foreign id-only queries.
+
+Ordering in foreign id-only queries is inherently unreliable due to certain internal transformationis performed by EQL.
+
+**Example 1**: Unreliability of internal `orderBy` in foreign id-only queries:
+```java
+var query = select(Vehicle.class)
+           .orderBy().prop("key").desc()
+           .yield().prop("model")
+           .modelAsEntity(VehicleModel.class);
+// Transforms into:
+select(VehicleModel.class).where().prop("id").in().model(query).model();
+```
+
+External `orderBy` is not affected by this, as illustrated in the example below:
+
+**Example 2**: The subtlety of an external `orderBy` in foreign id-only queries:
+```java
+var query = select(Vehicle.class)
+           .yield().prop("model")
+           .modelAsEntity(VehicleModel.class);
+var orderBy = orderBy().prop("key").desc().model();
+
+from(query).with(orderBy).model()
+// Transforms into:
+from(select(VehicleModel.class).where().prop("id").in().model(query).model())
+  .with(orderBy)
+  .model();
+```
+
+Please note that the external `orderBy` above becomes invalid after transformation, as it attempts to use `Vehicle.key`, but the source of the transformed query is `VehicleModel`.
+This is a limitation of EQL, which can only be overcome by manually transforming the original query.
+
+**Example 3**: Foreign id-only query transformed into a join with a reliable ordering.
+```java
+select(TgVehicleModel.class).as("m")
+  .join(TgVehicle.class).as("v")
+  .on().prop("m.id").eq().prop("v.model")
+  .orderBy().prop("v.key").desc()
+  .model()
+```
+
 ### Other topics
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).
