@@ -13,7 +13,7 @@
 1. [Other topics](#other-topics) 
 
 
-### Resolution of component-typed properties
+# Resolution of component-typed properties
 
 When a component-typed property is used as an operand (e.g., comparison condition, yield operand), it has to be resolved against the source of the query.
 Since a property is a single-valued (scalar) operand, and a component type may have multiple components, a component-typed property implicitly represents one of its components.
@@ -29,13 +29,13 @@ yield().prop("price") // implicitly resolved to "price.amount"
 yield().prop("price.amount")
 ```
 
-### Yielding component-typed properties
+# Yielding component-typed properties
 
 This section describes how to use component-typed properties in yields, both as yield operands and aliases.
 
 The treatment of component-typed properties as yield operands is the same as in other contexts. Refer to the section about resolution of component-typed properties.
 
-#### TG version 2.0.0
+## TG version 2.0.0
 
 Support for component-typed properties in yield aliases is limited.
 Such properties can be used standalone as a yield alias **only in a source query**.
@@ -104,7 +104,7 @@ The top-level query `q`, on the other hand, must specify the full component sub-
 This limited form of support is useful for working with synthetic entities. 
 **Synthetic entity models are always interpreted as source queries**, enabling the use of alias shortcuts described in this section.
 
-### Source queries
+# Source queries
 
 A source query is a query that is used as a source of another query.
 
@@ -158,7 +158,7 @@ A query that contains source queries is subject to the following constraints:
      )
      ```
 
-### Values and parameters
+# Values and parameters
 
 EQL queries can contain values (`val()`) and parameters (`param()`).
 
@@ -168,7 +168,7 @@ The following rules to apply to component types:
 * `Money` -- expanded to `amount`.
 * `RichText` -- cannot be used. One of its components should be used instead.
 
-#### Interpretation of nulls
+## Interpretation of nulls
 
 There are two ways of specying a literal value in a query: `val` and `iVal`.
 They differ in their interpretation of `null` values.
@@ -221,7 +221,7 @@ The same rules apply to parameters, which can be specified with `param` and `iPa
 
 EQL does not provide an operator with the semantics of PostgreSQL's `IS [NOT] DISTINCT FROM`.
 
-##### Example
+### Example
 
 Here is an example where `iVal` is useful:
 
@@ -246,7 +246,7 @@ select(WorkActivity.class).where()
   ...
 ```
 
-### (Order by | Group by) `key`
+# (Order by | Group by) `key`
 
 The `orderBy` and `groupBy` clauses have special interpretation of composite keys.
 Recall that EQL interprets a composite key as a string -- concatenation of key members.
@@ -281,7 +281,7 @@ A transformation of similar nature applies to `groupBy`.
 
 This transformation also applies to property paths that end with a composite key.
 
-#### Order by
+## Order by
 
 This transformation enables preservation of ordering semantics for composite keys.
 The semantics of ordering by each key member is different from that of ordering by a concatenated representation.
@@ -317,7 +317,7 @@ This is because the order is based on a string representation (`02 < 12`).
 Note that a specific date format was used, but its choice is arbitrary.
 What is important is that the date format affects the ordering.
 
-#### Group by
+## Group by
 
 The expanded form of `groupBy` is equivalent to the original form if and only if the concatenated representation of a composite key preserves its uniqueness property.
 
@@ -331,7 +331,7 @@ For example:
 | SU       | 1750318210583                             | SU 19/06/2025 10:30:10    |
 | SU       | 1750318210612                             | SU 19/06/2025 10:30:10   |
 
-### Id-only queries
+# Id-only queries
 
 An _id-only_ query is a top-level query where:
 1. the result is a persistent entity type;
@@ -372,7 +372,7 @@ There are 2 kinds of id-only queries:
 
    Here, `Vehicle.model : VehicleModel`.
 
-#### Ordering in id-only queries
+## Ordering in id-only queries
 
 It is advisable to always use an external (standalone) `orderBy` in foreign id-only queries.
 
@@ -416,7 +416,7 @@ select(TgVehicleModel.class).as("m")
   .model()
 ```
 
-### Other topics
+# Other topics
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).
 * [Auto-escaping of special characters in `like` clauses](https://github.com/fieldenms/tg/issues/2377).
