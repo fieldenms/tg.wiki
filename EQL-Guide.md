@@ -366,7 +366,7 @@ There are 2 kinds of id-only queries:
         .where() ... // Optionally
         .orderBy() ... // Optionally
         .groupBy() ... // Optionally
-        .yield().prop("model)
+        .yield().prop("model")
         .modelAsEntity(VehicleModel.class)
    ```
 
