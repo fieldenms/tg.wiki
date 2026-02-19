@@ -15,7 +15,7 @@
 
 # Resolution of component-typed properties
 
-When a component-typed property is used as an operand (e.g., comparison condition, yield operand), it has to be resolved against the source of the query.
+When a [component](https://github.com/fieldenms/tg/wiki/Property-definitions#component)-typed property is used as an operand (e.g., comparison condition, yield operand), it has to be resolved against the source of the query.
 Since a property is a single-valued (scalar) operand, and a component type may have multiple components, a component-typed property implicitly represents one of its components.
 
 As of TG version 2.0.0, the following implicit representations are used:
