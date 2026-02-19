@@ -56,8 +56,8 @@ Component types represent values that have internal structure, but are not entit
 A component type is composed of one or more components.
 
 For example, type `Money` may be defined with 2 components:
-  * `amount : BigDecimal` 
-  * `currency : Currency`
+* `amount : BigDecimal` 
+* `currency : Currency`
 
 Component types provided by the platform are:
 * `Money`
@@ -66,20 +66,19 @@ Component types provided by the platform are:
   Rich text  cannot be used as a part of an entity key as it is not designed to have identity.
 
 ### Special types
-The are helper types. And there are currently only 2:
-1. `DynamicEntityKey` – a special type to represent composite `key` with one or more key members.
-2. `NoKey` – a special type to represent property `key` for action-entities that do have any practical use for a key.
+
+1. `DynamicEntityKey` – represents property `key` for entity types with a composite key (i.e., with one or more key members).
+2. `NoKey` – represents property `key` for action-entities that do have any practical use for a key.
 
 ## Collectional properties
 
 Apart from the set of supported collection element types, the following rules apply
 to definitions of collectional properties:
-1. The field must be declared using the `final` modifier.
+1. The field must be declared `final`.
 
 ## Accessors (getters) and setters
 
-Entity definition must include a pair of accessor and setter methods for every
-declared property.
+Entity definition must include a pair of accessor and setter methods for every declared property.
 
 ### Accessors
 
