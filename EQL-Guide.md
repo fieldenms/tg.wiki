@@ -249,7 +249,7 @@ select(WorkActivity.class).where()
 # (Order by | Group by) `key`
 
 The `orderBy` and `groupBy` clauses have special interpretation of composite keys.
-Recall that EQL interprets a composite key as a string -- concatenation of key members.
+Recall that EQL interprets a composite key as a string -- a concatenation of its key members.
 In these clauses, however, a composite key is recursively expanded into its key members.
 
 For example, consider the following entity type:
@@ -268,11 +268,11 @@ class User
 The special interpretation of composite keys would result in the following transformation:
 
 ```
-select(Request.class).
-orderBy().prop("key").asc()
+select(Request.class)
+.orderBy().prop("key").asc()
 =>
-select(Request.class).
-orderBy().prop("user.key").asc().prop("date").asc()
+select(Request.class)
+.orderBy().prop("user.key").asc().prop("date").asc()
 ```
 
 The ascending/descending order is inherited by each key member.
