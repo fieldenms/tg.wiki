@@ -380,9 +380,8 @@ public final class AuditGenerationConfig implements IDomainDrivenTestCaseConfigu
     private final Injector injector;
 
     public AuditGenerationConfig(final Properties props) {
-        // Application properties
-        // ...
-        props.setProperty(AUDIT_PATH, "../ttgams-pojo-bl/target/classes");
+        // If the application properties file used for running GenAudit is configured correctly,
+        // then the only property that needs to be overridden is AUDIT_MODE to set it to GENERATION.
         props.setProperty(AUDIT_MODE, GENERATION.name());
 
         final var module = new WebApplicationServerIocModule(
