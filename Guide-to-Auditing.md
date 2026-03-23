@@ -318,11 +318,10 @@ import java.util.Set;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.joining;
 import static org.apache.logging.log4j.LogManager.getLogger;
-import static ua.com.fielden.platform.audit.IAuditEntityGenerator.VersionStrategy.NEW;
+import static ua.com.fielden.platform.audit.IAuditEntityGenerator.VersionStrategy;
 
-/**
- * This is a helper class that generates audit sources.
- */
+/// This is a helper class that generates audit sources.
+/// 
 public class GenAudit {
     private static final Logger LOGGER = getLogger();
 
@@ -342,14 +341,17 @@ public class GenAudit {
         final var result = generator.generate(Set.of(WorkActivity.class),
                                               // Location of audit sources
                                               Path.of("../ttgams-pojo-bl/src/audit/java"),
-                                              IAuditEntityGenerator.VersionStrategy.NEW);
+                                              VersionStrategy.NEW);
         LOGGER.info(format("Generated audit-entities:\n%s", 
                            result.stream().map(p -> p.toAbsolutePath().normalize().toString()).collect(joining("\n"))));
     }
 }
 ```
 
-The example `GenAudit` uses a separate configuration — `AuditGenerationConfig`, which sould be created alongside (`DataPopulationConfig` may be used as a reference).
+`VersionStrategy` defines whether new audit entities will be generated for the specified audited entity, or existing ones regenerated.
+Use `VersionStrategy.NEW` to generate new audit entities and `VersionStrategy.OVERWRITE_LAST` to override the latest version if exist.
+
+The example `GenAudit` uses a separate configuration — `AuditGenerationConfig`, which should be created alongside (`DataPopulationConfig` may be used as a reference).
 
 ```java
 package fielden.dev_mod.util;
