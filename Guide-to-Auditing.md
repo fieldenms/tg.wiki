@@ -353,6 +353,10 @@ Use `VersionStrategy.NEW` to generate new audit entities and `VersionStrategy.OV
 
 The example `GenAudit` uses a separate configuration — `AuditGenerationConfig`, which should be created alongside (`DataPopulationConfig` may be used as a reference).
 
+>[!WARNING]
+>If you copy/paste `GenAudit` into your project, make sure to create `AuditGenerationConfig` first.
+>Otherwise, the IDE may automatically import class `AuditGenerationConfig` from TG, used for testing.
+
 ```java
 package fielden.dev_mod.util;
 
