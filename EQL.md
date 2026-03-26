@@ -189,6 +189,11 @@ YieldOperandConcatOfSeparator = val(<CharSequence>)
                               | param(<CharSequence>)
                               | param(<Enum>);
 
+YieldOperandConcatOfOrderBy = orderBy {YieldOperandConcatOfOrderByOperand}+;
+
+YieldOperandConcatOfOrderByOperand = YieldOperandConcatOfOrderByOperand_Single
+                                   | YieldOperandConcatOfOrderByOperand_OrderingModel;
+
 YieldAlias = as(<CharSequence>)
            | as(<Enum>)
            | asRequired(<CharSequence>)
@@ -304,7 +309,7 @@ YieldOperandFunction = YieldOperandFunctionName SingleOperand;
 
 YieldOperandExpr = beginExpr YieldOperand {ArithmeticalOperator YieldOperand}* endExpr;
 
-YieldOperandConcatOf = concatOf SingleOperand separator YieldOperandConcatOfSeparator;
+YieldOperandConcatOf = concatOf SingleOperand {YieldOperandConcatOfOrderBy}? separator YieldOperandConcatOfSeparator;
 
 AndStandaloneCondition = StandaloneCondition and StandaloneCondition;
 
@@ -315,6 +320,10 @@ OrderByOperand_Single = SingleOperand Order;
 OrderByOperand_Yield = yield(<CharSequence>) Order;
 
 OrderByOperand_OrderingModel = order(<OrderingModel>);
+
+YieldOperandConcatOfOrderByOperand_Single = SingleOperand Order;
+
+YieldOperandConcatOfOrderByOperand_OrderingModel = order(<OrderingModel>);
 
 Limit = limit(<long>)
       | limit(<Limit>);
