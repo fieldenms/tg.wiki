@@ -108,3 +108,27 @@ Either<Long, Entity> updateLast(Entity entity, Optional<fetch<Entity>> maybeFetc
 }
 ```
 
+## Overriding ordinary `save`
+
+In some cases, when overriding the ordinary `save` is necessary, it should be annotated with `@SkipVerification` to suppress verification errors.
+
+When overriding the ordinary `save` is necessary:
+
+1. For JMC Job entities (e.g., `DfaEscalationJob`), the ordinary `save` *must be overridden*, as it is annotated with `@JobLifecycleParams` which can be applied only to the ordinary save.
+
+2. To avoid creating a session when `save(entity)` is called.
+
+   ```java
+   @Override
+   @SkipVerification // Overridden to remove @SessionRequired.
+   public Entity save(Entity entity) {
+       return super.save(entity);
+   }
+
+   @Override
+   // @SessionRequired, but not here
+   public Either<Long, Entity> save(Entity entity, Optional<fetch<Entity>> maybeFetch) {
+     ...
+   }
+   ```
+
