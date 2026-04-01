@@ -38,6 +38,7 @@
   * [Streaming data](https://github.com/fieldenms/tg/wiki/streaming-data)
   * [Synthetic entities](https://github.com/fieldenms/tg/wiki/Synthetic-entities)
   * [Activatable entities](https://github.com/fieldenms/tg/wiki/Activatable-entities)
+  * [Save with fetch](https://github.com/fieldenms/tg/wiki/Save-with-fetch)
   * [Jasper Reports](https://github.com/fieldenms/tg/wiki/Jasper-reports)
   * [Opening Compound Master from another Compound Master](https://github.com/fieldenms/tg/wiki/Opening-a-Compound-Master-from-another-Compound-Master)
   * [Window management test plan](https://github.com/fieldenms/tg/wiki/Window-management-test-plan)
