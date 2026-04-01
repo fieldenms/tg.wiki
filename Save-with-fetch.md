@@ -1,11 +1,11 @@
 _Save-with-fetch_ is an entity companion method for saving entities using an explicit refetching strategy.
-It is a more flexible alternative to the ordinary save method.
+It is a flexible alternative to the ordinary save method.
 
 In [Issue #2612](https://github.com/fieldenms/tg/issues/2612), save-with-fetch has become public API.
 Any companion that supports save-with-fetch should implement interface `ISaveWithFetch`.
 
 ```java
-interface ISaveWithFetch {
+interface ISaveWithFetch<T extends AbstractEntity<?>> {
     Either<Long, T> save(T entity, Optional<fetch<T>> maybeFetch);
 }
 ```
@@ -17,7 +17,7 @@ There are several approaches to implementing save-with-fetch.
 The simplest approach is to view save-with-fetch as an additive extension to the ordinary save.
 To adopt this view it is helpful to understand the following:
 
-1. **Within the implementation of save-with-fetch, `CommonEntityDao.save(entity)` must not be used (i.e., the ordinary `super.save`), because such a call will lead to non-termination.**
+1\. **Within the implementation of save-with-fetch, `CommonEntityDao.save(entity)` must not be used (i.e., the ordinary `super.save`), because such a call will lead to non-termination.**
 
 ```java
 Entity save(Entity entity, Optional<fetch<Entity>> maybeFetch) {
@@ -28,7 +28,7 @@ Entity save(Entity entity, Optional<fetch<Entity>> maybeFetch) {
 }
 ```
 
-**Converting from an ordinary save**
+**Converting from ordinary save**
 
 ```java
 // Replace each intermediate save
@@ -43,12 +43,12 @@ The simplest of companions do not use any intermediate save operations, while mo
 To reiterate, the only exception to this conversion rule is when the result of `super.save` is returned from the `save` method.
 In that case, `maybeFetch` must be used to abide by the contract of save-with-fetch.
 
-2. **Within the implementation of save-with-fetch, return an entity by refetching it with `maybeFetch` (or a wider fetch model)**.
+2\. **Save-with-fetch must return an entity by refetching it with `maybeFetch` (or a wider fetch model)**.
 
-Specifically, if `maybeFetch` is present, it is the lower bound for a fetch model that must be used for refetching the returned entity.
-If `maybeFetch` is absent, only entity ID must be returned.
+If `maybeFetch` is present, it is the lower bound for a fetch model that must be used for refetching the entity before returning it.
+If `maybeFetch` is absent, only the entity ID must be returned.
 
-**Converting from an ordinary save**
+**Converting from ordinary save**
 
 ```java
 // Replace
@@ -60,7 +60,7 @@ return super.save(entity, maybeFetch);
 Note that `entity` may be any entity-typed expression, not strictly a local variable.
 
 This conversion rule is simple and correct, but not always the best in terms of performance.
-It is sub-optimal if `return super.save(entity, maybeFetch)` is preceded by another save operation, because it will save and refetch an unmodified entity that has just been saved.
+It is sub-optimal if `return super.save(entity, maybeFetch)` is preceded by another, intermediate save operation, because it will save and refetch an unmodified entity that has just been saved.
 
 ```java
 Entity save(Entity entity, Optional<fetch<Entity>> maybeFetch) {
@@ -90,7 +90,7 @@ Either<Long, Entity> updateTotals(Entity entity, Optional<fetch<Entity>> maybeFe
 
 With the optimisation applied, the entity is saved and refetched only once.
 
-In general, there may be multiple save operations within a save-with-fetch method.
+In general, there may be multiple intermediate save operations within a save-with-fetch method.
 The above example could have more methods like `updateTotals` that save `entity`.
 If that were so, the tail fetching optimisation would have to be applied only to the last such method call, hence "tail" in the name.
 
