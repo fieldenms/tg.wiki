@@ -74,10 +74,6 @@ Entity updateTotals(Entity entity) {
 }
 ```
 
-> [!CAUTION]
-> Fetch model reconstruction should be performed only after all the mutations have been performed.
-> For example, rewriting method `updateTotals` by inlining the mutation like `return super.save(entity.setTotal(...), Optional.of(FetchModelReconstructor.reconstruct(entity))).asRight().value();` could produce a different fetch model, because it is performed on `entity` **before** it had the total set.
-
 In the example above, the save method performs 2 save operations: one in `updateTotals` and another one in `return` from save-with-fetch.
 This could be optimised by performing a "tail fetching optimisation" by merging the two fetching operations into one.
 
