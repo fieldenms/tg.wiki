@@ -279,6 +279,23 @@ Any modification to `license` (e.g., renaming) must be performed in all 3 audit 
 
    For deployed applications, the value of this property should be set to the path to a corresponding JAR file, similarly to `tokens.path`.
 
+3. If domain metadata is being persisted by the application, modify `ApplicationConfiguration` to include audit entities.
+   
+   ```java
+   // Let's now populate entity metadata in hopes of improved performance immediately after startup.
+   // Use the static application domain (without dynamically registered audit types),
+   // since for most audit types (all except synthetic ones) this kind of metadata is not needed.
+   EntityMetadata.build(appDomain);
+
+   // Will include audit types, which should have been registered dynamically.
+   final var appDomainProvider = injector.getInstance(IApplicationDomainProvider.class);
+
+   // Let's now persist domain metadata.
+   PersistDomainMetadataModel.persist(appDomainProvider.entityTypes(),
+                                      injector.getInstance(IDomainMetadata.class),
+                                      injector.getInstance(TransactionalExecution.class));
+   ```
+
 ### Auditing Modes
 
 TG applications can be launched in one of the auditing modes defined in `AuditingMode`. The default mode enables auditing.
