@@ -4,3 +4,22 @@
 ```javascript
 export { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 ```
+
+3. Register in `rollup.config.js`
+
+
+
+```javascript
+export default {
+    input: [
+        // Polymer, its elements and Google elements.
+        'build-polymer.js',
+
+        // Our other libraries.
+        ...
+        'node_modules/lib/pdfjs-lib.js',
+        ...
+    ],
+    ...
+};
+```
