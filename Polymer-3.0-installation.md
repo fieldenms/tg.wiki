@@ -51,9 +51,14 @@ Install them by running `npm install -g rollup@2.x`, `npm install -g rollup-plug
 
 ### Update vulcanisation tools
 
+It is recommended to update vulcanisation tools to support newer JavaScript features, such as [Optional chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining), [Import attributes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with) etc.
+
+To update
 1. Check current versions: `npm list -g rollup terser rollup-plugin-root-import --depth=0`.
 2. Update: `npm install -g rollup@^2 terser rollup-plugin-root-import`.
 3. Check current versions again: `npm list -g rollup terser rollup-plugin-root-import --depth=0`.
+
+Please note, that currently Rollup 2.x is used for vulcanisation. The migration to 4.x is on the [roadmap](https://github.com/fieldenms/tg/issues/2350) (68.).
 
 ### Running vulcaniser
 In order to run vulcanise, two environment variables need to be specified as parameters to the Java process:
