@@ -45,8 +45,15 @@ In order to install polymer on windows please follow this [Instruction in sectio
 In order to install or update Polymer and its components to use them in TG application one may `cd` to `platform-web-ui/src/main/resources` directory and run `install-polymer.sh` (for linux) or `install-polymer.bat` (for Windows) script.
 
 ### Install vulcanisation tools
+
 Three node components are required: `rollup`, `rollup-plugin-root-import` and `terser`. 
 Install them by running `npm install -g rollup@2.x`, `npm install -g rollup-plugin-root-import` and `npm install -g terser`.
+
+### Update vulcanisation tools
+
+1. Check current versions: `npm list -g rollup terser rollup-plugin-root-import --depth=0`.
+2. Update: `npm install -g rollup@^2 terser rollup-plugin-root-import`.
+3. Check current versions again: `npm list -g rollup terser rollup-plugin-root-import --depth=0`.
 
 ### Running vulcaniser
 In order to run vulcanise, two environment variables need to be specified as parameters to the Java process:
