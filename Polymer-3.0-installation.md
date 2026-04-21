@@ -40,16 +40,16 @@ replacing `$GLOBAL_NPM_PATH` with the path received by the previous command.
 
 In order to install polymer on windows please follow this [Instruction in section: Installing Polymer CLI pre-requisites on Windows 10](https://polymer-library.polymer-project.org/3.0/docs/tools/polymer-cli)
 
-### Install Polymer components
+### Install / Update Polymer components and other dependencies
 
-In order to install or update Polymer and its components to use them in TG application one may `cd` to `platform-web-ui/src/main/resources` directory and run `install-polymer.sh` (for linux) or `install-polymer.sh1` (for Windows) script.
+In order to install or update Polymer and its components and all other Javascript dependencies `cd` to `platform-web-ui/src/main/resources` directory and run `install-polymer.sh` (for linux) or `install-polymer.sh1` (for Windows) script.
 
 Install the following tools, which are required: `npm install -g @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css`.
 
 To update
-1. Check current versions: `npm list -g @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css --depth=0`.
-2. Update: `npm install -g @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css`.
-3. Check current versions again: `npm list -g @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css --depth=0`.
+1. Check current versions: `npm list -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css --depth=0`.
+2. Update: `npm install -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css`.
+3. Check current versions again: `npm list -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css --depth=0`.
 
 
 ### Install vulcanisation tools
