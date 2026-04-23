@@ -269,6 +269,16 @@ During EQL model generation, a yield for this property will be inserted, which w
   For example, entity `Equipment` might have single composite key member `name: String`, while entity `Vehicle` has key member `number: String`. 
   The spec-entity type could then declare a single composite key member `number: String`, and yield `name` as `number` in the EQL submodel for `Equipment` and `number` as `number` in the EQL submodel for `Vehicle`.
 
+## Limitations
+
+* Meta-models cannot be used in `@Extends.Entity.exclude`.
+  
+  For example, the following code will fail to compile during a clean rebuild because the referenced meta-model gets generated only after the multi-inheritance entity.
+
+  ```java
+  @Extends.Entity(value = Building.class, exclude = { BuildingMetaModel.workshop_ })
+  ```
+
 ## Configuration 
 
 The processor is packaged alongside other processors in `platform-annotation-processors`.
