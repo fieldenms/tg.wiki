@@ -52,9 +52,9 @@ The new API enables developers to simply write:
 
 `critCondition` is responsible for expanding the query automatically, taking into account values and mnemonics entered by users or specified by execution parameters programatically (see further below).
 
-This operator applicable to `@CritOnly` properties of any Type (attribute `value`) -- `SINGLE`, `MULTI` and `RANGE`, any Mnemonics (attribute `mnemonics`) -- `WITH` and `WITHOUT`, and any property type.
+`critCondition` is applicable to `@CritOnly` properties of any type (attribute `value`) -- `SINGLE`, `MULTI` and `RANGE`, any mnemonics (attribute `mnemonics`) -- `WITH` and `WITHOUT`, and any property type.
 
-EQL models that use operator `critCondition` should be executed `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
+EQL models that use operator `critCondition` should be executed using `.with(queryParams)`, where `queryParams` are obtained via the following transformation of `params` passed into `gen()`:
 
 ```java
 Map<String, Object> queryParams = EntityQueryUtils.extractExactParams(params);
