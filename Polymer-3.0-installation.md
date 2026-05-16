@@ -44,9 +44,12 @@ In order to install polymer on windows please follow this [Instruction in sectio
 
 In order to install or update Polymer and its components and all other Javascript dependencies `cd` to `platform-web-ui/src/main/resources` directory and run `install-polymer.sh` (for linux) or `install-polymer.sh1` (for Windows) script.
 
+### Install building tools
+
 Install the following tools, which are required: `npm install -g @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css`.
 
-To update
+### Update building tools
+
 1. Check current versions: `npm list -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css --depth=0`.
 2. Update: `npm install -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css`.
 3. Check current versions again: `npm list -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css --depth=0`.
