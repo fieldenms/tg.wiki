@@ -51,6 +51,14 @@ To update
 2. Update: `npm install -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css`.
 3. Check current versions again: `npm list -g npm @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-json rollup-plugin-import-css --depth=0`.
 
+The following versions were checked (at the time of #2739):
+```
+├── @rollup/plugin-commonjs@29.0.2
+├── @rollup/plugin-json@6.1.0
+├── @rollup/plugin-node-resolve@16.0.3
+├── npm@11.14.1
+└── rollup-plugin-import-css@4.2.1
+```
 
 ### Install vulcanisation tools
 
@@ -67,6 +75,13 @@ To update
 3. Check current versions again: `npm list -g rollup terser rollup-plugin-root-import --depth=0`.
 
 Please note, that currently Rollup 2.x is used for vulcanisation. The migration to 4.x is on the [roadmap](https://github.com/fieldenms/tg/issues/2350) (68.).
+
+The following versions were checked (at the time of #2739):
+```
+├── rollup-plugin-root-import@1.0.0
+├── rollup@2.80.0
+└── terser@5.47.1
+```
 
 ### Running vulcaniser
 In order to run vulcanise, two environment variables need to be specified as parameters to the Java process:
