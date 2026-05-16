@@ -55,7 +55,7 @@ To update
 ### Install vulcanisation tools
 
 Three node components are required: `rollup`, `rollup-plugin-root-import` and `terser`. 
-Install them by running `npm install -g rollup@2.x`, `npm install -g rollup-plugin-root-import` and `npm install -g terser`.
+Install them by running `npm install -g rollup@^2 terser rollup-plugin-root-import`.
 
 ### Update vulcanisation tools
 
