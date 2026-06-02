@@ -1,5 +1,25 @@
 # Domain-Driven Testing
 
+1. [Domain-Driven Testing](#domain-driven-testing) 
+   1. [The system](#the-system) 
+   1. [Test class lifecycle](#test-class-lifecycle) 
+   1. [Two population modes](#two-population-modes) 
+      1. [1. Cached Mode](#1-cached-mode) 
+      1. [2. Uncached Mode](#2-uncached-mode) 
+   1. [Layers of IDs](#layers-of-ids) 
+   1. [The invariant that prevents ID conflicts](#the-invariant-that-prevents-id-conflicts) 
+      1. [Rules](#rules) 
+   1. [How the framework enforces the invariant](#how-the-framework-enforces-the-invariant) 
+      1. [Cached Mode](#cached-mode) 
+         1. [Phase 1 — Establishing the seed ID](#phase-1--establishing-the-seed-id) 
+         1. [Phase 2 — Test class data population](#phase-2--test-class-data-population) 
+      1. [Uncached Mode](#uncached-mode) 
+         1. [Option A — `saveDataPopulationScriptToFile = true`](#option-a--savedatapopulationscripttofile--true) 
+         1. [Option B — `useSavedDataPopulationScript = true`](#option-b--usesaveddatapopulationscript--true) 
+   1. [What the model assumes](#what-the-model-assumes) 
+      1. [A convention for `useSavedDataPopulationScript`](#a-convention-for-usesaveddatapopulationscript) 
+
+
 ## The system
 
 Tests run against a relational database.
