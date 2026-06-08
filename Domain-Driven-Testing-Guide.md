@@ -2,7 +2,7 @@
 
 1. [Links](#links) 
 1. [Introduction](#introduction) 
-1. [Library dependencies](#library-dependencies) 
+1. [Dependencies](#dependencies) 
 1. [Application-level `AbstractDaoTestCase`](#application-level-abstractdaotestcase) 
    1. [IoC binding](#ioc-binding) 
    1. [Worked example](#worked-example) 
@@ -44,7 +44,7 @@ What a TG-based application provides:
 
 The framework provides the rest: the database lifecycle (DDL, truncation), the `@EnsureData` interceptor that turns `populate*` calls into recorded scripts, entity ID uniqueness, and support for Cached / Uncached Mode.
 
-## Library dependencies
+## Dependencies
 
 Maven artefacts:
 
