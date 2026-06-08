@@ -27,7 +27,7 @@
 
 ## Links
 
-* [Entity ID Conflicts](Domain-Driven-Testing-Entity-ID-Conflicts)
+* [Domain-Driven Testing: Entity ID Conflicts](Domain-Driven-Testing-Entity-ID-Conflicts)
 
 ## Introduction
 
@@ -36,7 +36,7 @@ Test data is described in Java (a set of `populate*` methods), recorded once as 
 replayed before every test method to give each test a clean, identical starting state.
 
 This page is the developer-facing how-to: what classes to extend, what methods to implement, what annotations to use, how to configure Maven, how to iterate locally.
-For the framework's internal model — ID layers, the invariant that prevents primary-key conflicts, the rules each mode enforces — see [Domain-Driven Testing](Domain-Driven-Testing).
+For the framework's internal model — ID layers, the invariant that prevents primary-key conflicts, the rules each mode enforces — see [Domain-Driven Testing: Entity ID Conflicts](Domain-Driven-Testing-Entity-ID-Conflicts).
 
 What a TG-based application provides:
 1. An application-level `AbstractDaoTestCase` extending the platform's `AbstractDomainDrivenTestCase`.
@@ -545,7 +545,7 @@ In this example, the SQL script will be generated at `src/test/resources/db/data
 
 The framework is designed to prevent entity ID conflicts.
 If it happens anyway, the cause is likely outside the framework's reach: a stale script, or test code explicitly restarting the ID sequence (via `DbUtils.resetSequenceGenerator`) to a value that overlaps existing data.
-See [Domain-Driven Testing](Domain-Driven-Testing) for the model and the rules each mode enforces.
+See [Domain-Driven Testing: Entity ID Conflicts](Domain-Driven-Testing-Entity-ID-Conflicts) for the model and the rules each mode enforces.
 
 
 
