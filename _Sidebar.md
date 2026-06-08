@@ -19,7 +19,7 @@
 * [TG Development Guidelines](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Guidelines)
   * [TG Releases](https://github.com/fieldenms/tg/wiki/TG-Releases)
   * [Domain-Driven Testing](https://github.com/fieldenms/tg/wiki/Domain-Driven-Testing)
-  * [Domain-Driven Testing Developer Guide](https://github.com/fieldenms/tg/wiki/Domain-Driven-Testing)
+  * [Domain-Driven Testing Developer Guide](https://github.com/fieldenms/tg/wiki/Domain-Driven-Testing-Developer-Guide)
   * [TLS and HAProxy for development](https://github.com/fieldenms/tg/wiki/TLS-and-HAProxy-for-development)
   * [TG Development Checklist](https://github.com/fieldenms/tg/wiki/TG-Consultancy-Checklist)
   * [Entity](https://github.com/fieldenms/tg/wiki/Entity)
