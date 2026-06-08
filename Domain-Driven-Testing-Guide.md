@@ -31,7 +31,7 @@
 
 ## Introduction
 
-The domain-driven testing framework enables a TG-based application drive tests against a real relational database.
+The domain-driven testing framework enables a TG-based application to drive tests against a real relational database.
 Test data is described in Java (a set of `populate*` methods), recorded once as SQL scripts, then
 replayed before every test method to give each test a clean, identical starting state.
 
