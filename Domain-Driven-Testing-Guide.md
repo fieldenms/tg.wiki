@@ -27,7 +27,7 @@
 
 ## Links
 
-* [Entity ID Conflicts](Entity-ID-Conflicts)
+* [Entity ID Conflicts](Domain-Driven-Testing-Entity-ID-Conflicts)
 
 ## Introduction
 
