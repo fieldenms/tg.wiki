@@ -1,5 +1,6 @@
 # Domain-Driven Testing Guide
 
+1. [Links](#links) 
 1. [Introduction](#introduction) 
 1. [Library dependencies](#library-dependencies) 
 1. [Application-level `AbstractDaoTestCase`](#application-level-abstractdaotestcase) 
@@ -545,6 +546,7 @@ In this example, the SQL script will be generated at `src/test/resources/db/data
 The framework is designed to prevent entity ID conflicts.
 If it happens anyway, the cause is likely outside the framework's reach: a stale script, or test code explicitly restarting the ID sequence (via `DbUtils.resetSequenceGenerator`) to a value that overlaps existing data.
 See [Domain-Driven Testing](Domain-Driven-Testing) for the model and the rules each mode enforces.
+
 
 
 
