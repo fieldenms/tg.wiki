@@ -181,8 +181,8 @@ The non-obvious bits:
 
 ## `IDomainData` and `@EnsureData`
 
-`IDomainData` is a Java interface, declared in applications, holding `populate*` methods as
-`default` methods, plus shared constants used by both the populate methods and the tests that consume their data.
+`IDomainData` is a Java interface, declared in applications, declaring `populate*` methods as
+`default` methods, and shared constants used by both the populate methods and the actual tests.
 The application-level `AbstractDaoTestCase` implements this interface, so every test class inherits the populate methods and the constants.
 
 ### Why `@EnsureData({})` matters
