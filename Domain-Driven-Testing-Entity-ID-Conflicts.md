@@ -1,4 +1,4 @@
-# Domain-Driven Testing
+# Domain-Driven Testing: Entity ID Conflicts
 
 1. [The system](#the-system) 
 1. [Test class lifecycle](#test-class-lifecycle) 

@@ -24,6 +24,10 @@
 1. [Troubleshooting](#troubleshooting) 
    1. [Entity ID conflict during a test](#entity-id-conflict-during-a-test) 
 
+## Links
+
+* [Entity ID Conflicts](Entity-ID-Conflicts)
+
 ## Introduction
 
 The domain-driven testing framework enables a TG-based application drive tests against a real relational database.
