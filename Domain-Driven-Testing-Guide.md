@@ -3,27 +3,26 @@
 1. [Introduction](#introduction) 
 1. [Library dependencies](#library-dependencies) 
 1. [Application-level `AbstractDaoTestCase`](#application-level-abstractdaotestcase) 
-  1. [IoC binding](#ioc-binding) 
-  1. [Worked example](#worked-example) 
-1. [`IDomainData` and `@EnsureData`](#idomaindata-and-@ensuredata) 
-  1. [Why `@EnsureData({})` matters](#why-@ensuredata{}-matters) 
-  1. [Dependencies and execution order](#dependencies-and-execution-order) 
-  1. [Sessions](#sessions) 
-  1. [The self-check idiom](#the-self-check-idiom) 
-  1. [Calling `populate*` from tests](#calling-populate*-from-tests) 
+   1. [IoC binding](#ioc-binding) 
+   1. [Worked example](#worked-example) 
+1. [`IDomainData` and `@EnsureData`](#idomaindata-and-ensuredata) 
+   1. [Why `@EnsureData({})` matters](#why-ensuredata-matters) 
+   1. [Dependencies and execution order](#dependencies-and-execution-order) 
+   1. [Sessions](#sessions) 
+   1. [The self-check idiom](#the-self-check-idiom) 
+   1. [Calling `populate*` from tests](#calling-populate*-from-tests) 
 1. [Two population modes](#two-population-modes) 
-  1. [Cached Mode](#cached-mode) 
-  1. [Uncached Mode](#uncached-mode) 
-  1. [Choosing between modes](#choosing-between-modes) 
+   1. [Cached Mode](#cached-mode) 
+   1. [Uncached Mode](#uncached-mode) 
+   1. [Choosing between modes](#choosing-between-modes) 
 1. [Cached Mode setup: two-phase Maven configuration](#cached-mode-setup:-two-phase-maven-configuration) 
 1. [System properties](#system-properties) 
 1. [Writing a new test](#writing-a-new-test) 
-  1. [Tests dependent on the continuous flow of time](#tests-dependent-on-the-continuous-flow-of-time) 
+   1. [Tests dependent on the continuous flow of time](#tests-dependent-on-the-continuous-flow-of-time) 
 1. [Adding a new pre-population method](#adding-a-new-pre-population-method) 
 1. [Running a test class in Uncached Mode](#running-a-test-class-in-uncached-mode) 
 1. [Troubleshooting](#troubleshooting) 
-  1. [Entity ID conflict during a test](#entity-id-conflict-during-a-test) 
-
+   1. [Entity ID conflict during a test](#entity-id-conflict-during-a-test) 
 
 ## Introduction
 
@@ -542,5 +541,7 @@ In this example, the SQL script will be generated at `src/test/resources/db/data
 The framework is designed to prevent entity ID conflicts.
 If it happens anyway, the cause is likely outside the framework's reach: a stale script, or test code explicitly restarting the ID sequence (via `DbUtils.resetSequenceGenerator`) to a value that overlaps existing data.
 See [Domain-Driven Testing](Domain-Driven-Testing) for the model and the rules each mode enforces.
+
+
 
 
