@@ -1,4 +1,4 @@
-# Domain-Driven Testing Developer Guide
+# Domain-Driven Testing Guide
 
 1. [Introduction](#introduction) 
 1. [Library dependencies](#library-dependencies) 
