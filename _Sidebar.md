@@ -29,7 +29,6 @@
   * [EQL](https://github.com/fieldenms/tg/wiki/EQL)
       * [EQL Guide](https://github.com/fieldenms/tg/wiki/EQL-Guide)
       * [EQL Internals](https://github.com/fieldenms/tg/wiki/EQL-Internals)
-      * [EQL Insights](https://github.com/fieldenms/tg/wiki/EQL-insights)
       * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
       * [EQL critCondition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator)
       * [EQL Roadmap](https://github.com/fieldenms/tg/wiki/EQL-Roadmap)
