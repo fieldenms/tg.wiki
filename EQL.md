@@ -11,11 +11,11 @@ EQL is a Java DSL that compiles to SQL.
 EQL is an expression-based language -- everything is an expression.
 EQL expressions are written using a Fluent API.
 
-An EQL expression is represented by a *query model*, which is a sequence of tokens that represents a method call chain in the Fluent API.
+An EQL expression is represented by a *query model*, which is a sequence of tokens representing a method call chain in the Fluent API.
 A query model is the equivalent of the output of a *tokenizer* for a standalone programming language (e.g., SQL).
 
 Compilation to SQL is performed in stages.
-The input of the initial stage is a query model and the result of the last stage is: 
+The input of the initial stage is a query model and the result of the last stage is:
 * an SQL statement;
 * information required to transform the raw results of executing the SQL into meaningful results (entity instances).
 
