@@ -1,3 +1,10 @@
+1. [Grammar](#grammar) 
+1. [Reference](#reference) 
+   1. [`caseWhen`](#casewhen) 
+1. [Glossary](#glossary) 
+
+---
+
 **EQL** -- Entity Query Language.
 
 EQL is a Java DSL that compiles to SQL.
@@ -358,3 +365,4 @@ caseWhen().prop("amount").eq().val(54).then().val(null).endAsInt();
 * _Non-subchaining_ -- style of fluent API design that is the opposite _subchaining_ -- all methods must be called sequentially. 
 
   `select(X).where().prop("x").gt(5)`
+
