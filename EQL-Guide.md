@@ -159,7 +159,7 @@ A query that contains source queries is subject to the following constraints:
 
 # Values and parameters
 
-EQL queries can contain values (`val()`) and parameters (`param()`).
+EQL queries can contain literal values and parameters, expressed through the Fluent API methods `val` and `param`.
 
 The set of types that can be used for values and parameters is constrained.
 
@@ -172,7 +172,7 @@ The following rules to apply to component types:
 There are two ways of specying a literal value in a query: `val` and `iVal`.
 They differ in their interpretation of `null` values.
 * When `val(null)` is used, the result is determined by the rules of the enclosing predicate.
-* When `iVal(null)` is used, it informs EQL that this value can be ignored, implying that the enclosing predicate can be ignored as well.
+* When `iVal(null)` is used, it denotes that the value is to be ignored, and that the enclosing predicate is to be ignored as well.
 
 For example, consider the following comparison predicate:
 
@@ -180,7 +180,7 @@ For example, consider the following comparison predicate:
 prop("id").eq().val(null)
 ```
 
-The resulting SQL will be:
+It will produce the following SQL:
 
 ```sql
 id <> NULL
@@ -188,9 +188,9 @@ id <> NULL
 
 `<>` is a standard SQL equality operator, which evaluates to null if either of the operands is null (or both are null).
 This is also true when both operands are expressions other than `NULL` (e.g., `a <> b`, where both or one of the columns contains null).
-On the other hand, if `iVal` was used, the comparison predicate would be ignored alltogether, and no SQL would be generated for it.
+On the other hand, if `iVal` is used, the comparison predicate will be ignored alltogether as if the original expression never contained it.
 
-This kind of transformation (ignoring predicates when `iVal(null)` is used) applies to most types of predicates:
+This kind of transformation applies to most types of predicates:
 
 * `ComparisonPredicate = ComparisonOperand ComparisonOperator ComparisonOperand`
 
