@@ -7,6 +7,7 @@
    1. [Evolution of audit-entity types (type versions)](#evolution-of-audit-entity-types-type-versions) 
       1. [Evolutionary scenarios](#evolutionary-scenarios) 
          1. [An edge case](#an-edge-case) 
+1. [Deleting audited entities](#deleting-audited-entities) 
 1. [Application configuration](#application-configuration) 
    1. [Auditing Modes](#auditing-modes) 
 1. [Generating audit sources](#generating-audit-sources) 
@@ -230,6 +231,34 @@ In the resulting audit-entity types, there are 3 separate properties named `lice
 3. `Vehicle_a3t_3.license` represents a new property, effectively hiding the previous one.
 
 Any modification to `license` (e.g., renaming) must be performed in all 3 audit entity-types.
+
+## Deleting audited entities
+
+An audit record references the audited record it describes through property `auditedEntity`.
+This is an ordinary reference, backed by a foreign key at the database level.
+As a result, an audited record cannot be deleted while audit records that reference it exist.
+
+To keep audited records deletable, the platform's delete operation **cascades deletion to a record's own audit records**.
+When an audited record is deleted, the platform first deletes all of its own audit records — audit-prop records first, then audit-entity records (the former reference the latter) — across *all* audit type versions, and only then deletes the audited record itself.
+All of this occurs within a single transaction.
+
+This behaviour is automatic and applies to every way of deleting an audited entity: deletion of a single instance, deletion by a query, and all forms of batch deletion.
+Cascade deletion applies under the same condition that governs the *creation* of audit records — it takes effect only while auditing is enabled (see [Auditing Modes](#auditing-modes)).
+
+> [!IMPORTANT]
+> Audit companions **do not support deletion** on their own.
+> Audit records are removed only as a side effect of deleting the audited record they describe.
+> This coupling of deletion at the model level prevents manipulation of an entity's audit trail — audit records cannot be selectively deleted, edited, or created independently of the record they describe.
+
+> [!WARNING]
+> Disabling auditing does **not** remove existing audit records — it only stops new ones from being created and disables cascade deletion.
+> If a database already contains audit records for an entity, deleting that entity while auditing is disabled fails on the foreign key from its audit records, reported as *"Deletion was unsuccessful due to existing dependencies."*
+> In other words, disabling auditing makes previously audited entities **undeletable**.
+
+Because deletion is transactional, an audited entity can be deleted only when it is referenced *solely* by its own audit records.
+Cascade deletion removes only the audit records created for the entity being deleted; no other reference to it is cascaded.
+Therefore, if the audited entity is referenced by anything else — by another (non-audit) domain entity, or by the audit trail of a *different* audited entity (e.g., entity `User` appears as `auditUser`) — deletion of that audited entity will fail, even when that reference is only historical.
+The whole transaction, including deletion of the audit records, is then rolled back, leaving the audited entity and all of its audit records intact.
 
 ## Application configuration
 
