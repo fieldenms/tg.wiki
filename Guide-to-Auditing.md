@@ -243,16 +243,22 @@ When an audited record is deleted, the platform first deletes all of its own aud
 All of this occurs within a single transaction.
 
 This behaviour is automatic and applies to every way of deleting an audited entity: deletion of a single instance, deletion by a query, and all forms of batch deletion.
-It takes effect only when auditing is enabled (see [Auditing Modes](#auditing-modes)); with auditing disabled, no audit records exist to be deleted.
+Cascade deletion applies under the same condition that governs the *creation* of audit records — it takes effect only while auditing is enabled (see [Auditing Modes](#auditing-modes)).
 
 > [!IMPORTANT]
 > Audit companions **do not support deletion** on their own.
 > Audit records are removed only as a side effect of deleting the audited record they describe.
 > This coupling of deletion at the model level prevents manipulation of an entity's audit trail — audit records cannot be selectively deleted, edited, or created independently of the record they describe.
 
-Because deletion is transactional, an audited record can be deleted only when it is referenced *solely* by its own audit records.
-Therefore, if the audited record is referenced by anything else — for example, by another domain entity, or by audit records of that domain entity — deletion of the audited record fails.
-The whole transaction, including deletion of the audit records, is then rolled back, leaving the audited record and all of its audit records intact.
+> [!WARNING]
+> Disabling auditing does **not** remove existing audit records — it only stops new ones from being created and disables cascade deletion.
+> If a database already contains audit records for an entity, deleting that entity while auditing is disabled fails on the foreign key from its audit records, reported as *"Deletion was unsuccessful due to existing dependencies."*
+> In other words, disabling auditing makes previously audited entities **undeletable**.
+
+Because deletion is transactional, an audited entity can be deleted only when it is referenced *solely* by its own audit records.
+Cascade deletion removes only the audit records created for the entity being deleted; no other reference to it is cascaded.
+Therefore, if the audited entity is referenced by anything else — by another (non-audit) domain entity, or by the audit trail of a *different* audited entity (e.g., entity `User` appears as `auditUser`) — deletion of that audited entity will fail, even when that reference is only historical.
+The whole transaction, including deletion of the audit records, is then rolled back, leaving the audited entity and all of its audit records intact.
 
 ## Application configuration
 
