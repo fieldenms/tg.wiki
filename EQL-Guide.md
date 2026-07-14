@@ -134,7 +134,8 @@ Yielding a primitive expression into a primitive target is a trivial case and is
 
 The yielded expression and the target are both entity-typed.
 
-**Top-level query.**
+### Top-level query
+
 Modelled as an entity, the target property receives the yielded entity:
 
 ```java
@@ -158,7 +159,7 @@ A query whose *single* yield is an entity returns those referenced entities — 
 select(Vehicle.class).yield().prop("model").modelAsEntity(VehicleModel.class)
 ```
 
-**Source query.**
+### Source query
 
 In an aggregate-modelled source query, the yield target inherits the type of the yielded expression.
 Enclosing queries can then reference entity-typed properties of the source query.
@@ -190,7 +191,8 @@ select(srcQry) ...
 The yielded expression is entity-typed but the target has a primitive type (only `Long` makes sense).
 Validity of this form of yields depends on the query kind and shape.
 
-**Top-level query.**
+### Top-level query
+
 In top-level queries, yielding an entity-typed expression into a primitive property is valid only in [id-only queries](#id-only-queries).
 
 If an entity ID is truly desired, it must be yielded explicitly:
@@ -199,7 +201,8 @@ If an entity ID is truly desired, it must be yielded explicitly:
 yield.prop("model.id").as("x")
 ```
 
-**Source query.**
+### Source query
+
 When the yield target has a primitve type, the yielded expression is interpreted as an entity `id`:
 
 ```java
@@ -227,7 +230,8 @@ In an aggregate-modelled source query, yield `prop("model.id")` to expose the `i
 The yielded expression is a primitive and the target is entity-typed. 
 Only an `id` (a `Long`) is meaningful — it is interpreted as an entity whose type is that of the yield target.
 
-**Top-level query.**
+### Top-level query
+
 In top-level queries, yielding a primitive-typed expression into an entity-typed property is invalid.
 
 If you only have an `id` but know the desired entity type, use a subquery that selects by that `id`.
@@ -241,7 +245,8 @@ select(Vehicle.class)
   .modelAsEntity(Vehicle.class)
 ```
 
-**Source query.**
+### Source query
+
 In contrast to top-level queries, it is permitted to yield a primitive `id` into an entity-typed property.
 
 The following all yield a `VehicleModel` reference into the entity-typed `model`:
@@ -273,7 +278,6 @@ The yield is ignored — only the presence of matching rows matters, so no yield
 
 ## Special case: Scalar subqueries
 
-**Scalar subquery.**
 A scalar subquery is an expression, and its type is determined as follows:
 * If the subquery has an explicit result type, specified by `modelAsEntity(T)`, then its type is `T`.
 * Otherwise `modelAsPrimitive()` is used, and its type is equal to that of the first yield.
