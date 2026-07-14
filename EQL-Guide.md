@@ -1,6 +1,12 @@
 1. [Resolution of component-typed properties](#resolution-of-component-typed-properties) 
 1. [Yielding component-typed properties](#yielding-component-typed-properties) 
    1. [TG version 2.0.0](#tg-version-200) 
+1. [Entity-typed yields](#entity-typed-yields) 
+   1. [Entity-typed into entity-typed](#entity-typed-into-entity-typed) 
+   1. [Entity-typed into primitive](#entity-typed-into-primitive) 
+   1. [Primitive into entity-typed](#primitive-into-entity-typed) 
+   1. [Special case: Existence subqueries](#special-case-existence-subqueries) 
+   1. [Special case: Scalar subqueries](#special-case-scalar-subqueries) 
 1. [Source queries](#source-queries) 
 1. [Values and parameters](#values-and-parameters) 
    1. [Interpretation of nulls](#interpretation-of-nulls) 
@@ -102,6 +108,190 @@ The top-level query `q`, on the other hand, must specify the full component sub-
 
 This limited form of support is useful for working with synthetic entities. 
 **Synthetic entity models are always interpreted as source queries**, enabling the use of alias shortcuts described in this section.
+
+# Entity-typed yields
+
+Some properties are typed as entities — for example, `Vehicle.model` is typed as `VehicleModel`.
+In the object model such a property **represents an entity**, while in the database it is represented as a column that stores that entity's `id`.
+EQL unifies these two views: an entity-typed expression can act either as the entity it represents or as the underlying `id`, depending on context.
+
+An **entity-typed yield** is a yield that:
+* uses an entity-typed expression (e.g., `select(Vehicle.class).yield().prop("model")`).
+* OR has a target that is an entity-typed property (e.g., `.yield() ... .as("model").modelAsEntity(Vehicle.class)`).
+
+An entity-typed property can be yielded in two ways, which differ only in *type*:
+
+```java
+yield().prop("model")     // entity-typed — represents a VehicleModel
+yield().prop("model.id")  // primitive    — its id, a Long
+```
+
+What EQL does with an entity-typed yield depends on **the type of the yield target** and **the kind of query**.
+The sub-sections below enumerate the combinations that matter, across all query kinds: a **top-level query**, a **source query**, a **scalar sub-query**, and an **existence sub-query** (`exists` / `notExists`).
+Yielding a primitive expression into a primitive target is a trivial case and is not covered here.
+
+## Entity-typed into entity-typed
+
+The yielded expression and the target are both entity-typed.
+
+**Top-level query.**
+Modelled as an entity, the target property receives the yielded entity:
+
+```java
+select(Vehicle.class)
+  .yield().prop("model").as("model")
+  .yield().prop("replacedBy").as("replacedBy")
+  .modelAsEntity(Vehicle.class)
+```
+
+Modelled as an aggregate, the yielded entity appears under its alias as an entity instance:
+
+```java
+// Each result row exposes `x` as a VehicleModel:
+select(Vehicle.class).yield().prop("model").as("x").modelAsAggregate()
+```
+
+A query whose *single* yield is an entity returns those referenced entities — see [Id-only queries](#id-only-queries):
+
+```java
+// The models of all vehicles, as VehicleModel entities:
+select(Vehicle.class).yield().prop("model").modelAsEntity(VehicleModel.class)
+```
+
+**Source query.**
+
+In an aggregate-modelled source query, the yield target inherits the type of the yielded expression.
+Enclosing queries can then reference entity-typed properties of the source query.
+
+```java
+// Vehicle.model : VehicleModel => srcQry.m : VehicleModel
+var srcQry = select(Vehicle.class).yield().prop("model").as("m").modelAsAggregate();
+
+select(srcQry)
+  .where().prop("m.make").isNotNull()   // navigate through the yielded entity
+  .yield().prop("m").as("m")            // or yield it as a whole
+  .modelAsAggregate()
+```
+
+For a source query whose result type is an entity type, each entity-typed yielded expression must match the declared type of the yield's target.
+
+```java
+var srcQry = select(Vehicle.class)
+  .yield().prop("model").as("model")        // Valid: VehicleModel -> VehicleModel
+  // Vehicle.replacedBy : Vehicle
+  .yield().prop("model").as("replacedBy")   // Invalid: VehicleModel -> Vehicle
+  .modelAsEntity(Vehicle.class);
+
+select(srcQry) ...
+```
+
+## Entity-typed into primitive
+
+The yielded expression is entity-typed but the target has a primitive type (only `Long` makes sense).
+Validity of this form of yields depends on the query kind and shape.
+
+**Top-level query.**
+In top-level queries, yielding an entity-typed expression into a primitive property is valid only in [id-only queries](#id-only-queries).
+
+If an entity ID is truly desired, it must be yielded explicitly:
+
+```java
+yield.prop("model.id").as("x")
+```
+
+**Source query.**
+When the yield target has a primitve type, the yielded expression is interpreted as an entity `id`:
+
+```java
+class Container extends AbstractEntity<...> {
+  @IsProperty
+  Long modelId;
+}
+
+var srcQry = select(...)
+            .yield().prop("model").as("modelId")
+            .modelAsEntity(Container.class)
+
+select(srcQry) ...
+```
+
+In an aggregate-modelled source query, yield `prop("model.id")` to expose the `id` as a number.
+
+```java
+.yield().prop("model.id").as("x")
+.modelAsAggregate()
+```
+
+## Primitive into entity-typed
+
+The yielded expression is a primitive and the target is entity-typed. 
+Only an `id` (a `Long`) is meaningful — it is interpreted as an entity whose type is that of the yield target.
+
+**Top-level query.**
+In top-level queries, yielding a primitive-typed expression into an entity-typed property is invalid.
+
+If you only have an `id` but know the desired entity type, use a subquery that selects by that `id`.
+
+```java
+select(Vehicle.class)
+  // Invalid: primitive -> entity-typed
+  .yield().prop("id").as("replacedBy")
+  // Valid: entity-typed -> entity-typed
+  .yield().model(select(TgVehicle.class).where().prop("id").eq().extProp("id").model()).as("replacedBy")
+  .modelAsEntity(Vehicle.class)
+```
+
+**Source query.**
+In contrast to top-level queries, it is permitted to yield a primitive `id` into an entity-typed property.
+
+The following all yield a `VehicleModel` reference into the entity-typed `model`:
+
+```java
+var srcQry = select(...)
+            .yield().prop("model").as("model")     // Type: VehicleModel
+            .yield().prop("model.id").as("model")  // Type: VehicleModel
+            .yield().val(someModelId).as("model")  // Type: VehicleModel
+            .modelAsEntity(Vehicle.class)
+
+select(srcQry) ...
+```
+
+An aggregate-modelled source query has no declared entity-typed target, so a yielded number stays a number.
+
+```java
+.yield().prop("model.id").as("model") // Type: Long
+.modelAsAggregate()
+```
+
+## Special case: Existence subqueries
+
+The yield is ignored — only the presence of matching rows matters, so no yield is needed:
+
+```java
+.where().exists(select(Vehicle.class) ... .model())
+```
+
+## Special case: Scalar subqueries
+
+**Scalar subquery.**
+A scalar subquery is an expression, and its type is determined as follows:
+* If the subquery has an explicit result type, specified by `modelAsEntity(T)`, then its type is `T`.
+* Otherwise `modelAsPrimitive()` is used, and its type is equal to that of the first yield.
+
+```java
+// Type: VehicleModel
+var subQry = select(Vehicle.class).where() ... .yield().prop("model").modelAsEntity(VehicleModel.class);
+
+...where().prop("model").eq().model(subQry) // Can be compared with entity-typed expressions
+...where().prop("id").eq().model(subQry)    // Can be compared with primitive-typed expressions
+...yield().model(subQry).as("model")        // Can be yielded into an entity-typed property
+
+// Type: VehicleModel
+select(Vehicle.class).where() ... .yield().prop("model").modelAsPrimitive();
+
+// Type: String
+select(Vehicle.class).where() ... .yield().prop("key").modelAsPrimitive();
+```
 
 # Source queries
 
