@@ -30,7 +30,7 @@
       * [EQL Guide](https://github.com/fieldenms/tg/wiki/EQL-Guide)
       * [EQL Internals](https://github.com/fieldenms/tg/wiki/EQL-Internals)
       * [EQL How To](https://github.com/fieldenms/tg/wiki/EQL-How-To)
-      * [EQL Anti-Patterns](EQL-Anti--Patterns)
+      * [EQL Anti-Patterns](EQL-Anti%E2%80%90Patterns)
       * [EQL critCondition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator)
       * [EQL Roadmap](https://github.com/fieldenms/tg/wiki/EQL-Roadmap)
   * [Tooltip How To](https://github.com/fieldenms/tg/wiki/How-to-tooltip)
