@@ -3,8 +3,14 @@
    1. [TG version 2.0.0](#tg-version-200) 
 1. [Entity-typed yields](#entity-typed-yields) 
    1. [Entity-typed into entity-typed](#entity-typed-into-entity-typed) 
+      1. [Top-level query](#top-level-query) 
+      1. [Source query](#source-query) 
    1. [Entity-typed into primitive](#entity-typed-into-primitive) 
+      1. [Top-level query](#top-level-query) 
+      1. [Source query](#source-query) 
    1. [Primitive into entity-typed](#primitive-into-entity-typed) 
+      1. [Top-level query](#top-level-query) 
+      1. [Source query](#source-query) 
    1. [Special case: Existence subqueries](#special-case-existence-subqueries) 
    1. [Special case: Scalar subqueries](#special-case-scalar-subqueries) 
 1. [Source queries](#source-queries) 
@@ -16,6 +22,8 @@
    1. [Group by](#group-by) 
 1. [Id-only queries](#id-only-queries) 
    1. [Ordering in id-only queries](#ordering-in-id-only-queries) 
+1. [`caseWhen`](#casewhen) 
+   1. [Specify an explicit type for `caseWhen` with null in all branches](#specify-an-explicit-type-for-casewhen-with-null-in-all-branches) 
 1. [Other topics](#other-topics) 
 
 # Resolution of component-typed properties
