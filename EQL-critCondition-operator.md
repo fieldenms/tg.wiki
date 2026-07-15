@@ -1,30 +1,32 @@
 ## Abstract
 
-This wiki discusses how EQL operator `critCondition` (issue [#947](https://github.com/fieldenms/tg/issues/947)) can and should be used, where is it applicable and what advantages does it provide to developers and end users.
+This document describes how EQL operator `critCondition` ([tg/947](https://github.com/fieldenms/tg/issues/947)) can and should be used, where it is applicable and the advantages it provides to developers and end users.
 
 ## Table of contents
 
-1. [Mnemonics for @CritOnly properties](#mnemonics-for-critonly-properties)
-1. [Generated entities](#generated-entities)
-1. [Usage](#Usage)
-1. [Synthetic entities](#synthetic-entities)
-   1. [With @CritOnly properties](#with-critonly-properties)
-      1. [In application to non-collectional properties](#in-application-to-non-collectional-properties)
-      1. [In application to non-collectional properties for one-2-many associations](#in-application-to-non-collectional-properties-for-one-2-many-associations)
-   1. [Without @CritOnly properties](#without-critonly-properties)
-      1. [Using @CritOnly properties of master entity](#using-critonly-properties-of-master-entity)
-      1. [Using regular properties of master entity](#using-regular-properties-of-master-entity)
-1. [Value matchers](#value-matchers)
-   1. [Using @CritOnly properties](#using-critonly-properties)
-   1. [Using regular properties](#using-regular-properties)
+1. [Abstract](#abstract) 
+1. [Table of contents](#table-of-contents) 
+1. [Mnemonics for `@CritOnly` properties](#mnemonics-for-critonly-properties) 
+1. [Generated entities](#generated-entities) 
+1. [Usage](#usage) 
+   1. [Entity-typed criteria](#entity-typed-criteria) 
+1. [Synthetic entities](#synthetic-entities) 
+   1. [With @CritOnly properties](#with-critonly-properties) 
+      1. [In application to non-collectional properties](#in-application-to-non-collectional-properties) 
+      1. [In application to non-collectional properties for one-2-many associations](#in-application-to-non-collectional-properties-for-one-2-many-associations) 
+   1. [Without @CritOnly properties](#without-critonly-properties) 
+      1. [Using @CritOnly properties of master entity](#using-critonly-properties-of-master-entity) 
+      1. [Using regular properties of master entity](#using-regular-properties-of-master-entity) 
+1. [Value matchers](#value-matchers) 
+   1. [Using @CritOnly properties](#using-critonly-properties) 
+   1. [Using regular properties](#using-regular-properties) 
 
-## Mnemonics for @CritOnly properties
+## Mnemonics for `@CritOnly` properties
 
-Mnemonics were not previously supported for `@CritOnly` properties.
-However, following the implementation of #947 mnemonics are supported for `@CritOnly` properties and their sub-properties.
+Since [tg/947](https://github.com/fieldenms/tg/issues/947) mnemonics are supported for `@CritOnly` properties and their sub-properties.
 
 By default, `@CritOnly` properties of type `RANGE` and `MULTI` have mnemonics enabled, while `SINGLE` -- disabled.
-These defaults can be overridden using `mnemonics` attribute, e.g.
+These defaults can be overridden using the `mnemonics` attribute.
 
 ```java
 @IsProperty
@@ -32,7 +34,7 @@ These defaults can be overridden using `mnemonics` attribute, e.g.
 String searchWord;
 ```
 
-Attributes of `@CritOnly` are applied in cases where subproperties are of a `@CritOnly` property are used. This includes configurations `WITH` / `WITHOUT`. The use of subproperties can be very convenient for providing additional selection criteria without actually creating additional `@CritOnly` properties.
+Attributes of `@CritOnly` are applied in cases where subproperties of a `@CritOnly` property are used. This includes configurations `WITH` / `WITHOUT`. The use of subproperties can be convenient for providing additional selection criteria without actually creating additional `@CritOnly` properties.
 
 ## Generated entities
 
@@ -42,7 +44,7 @@ Entity generation logic was previously using `@CritOnly` properties in the follo
 .where().prop("workActivity.waType.key").iLike().anyOfIParams("waTypeCrit")
 ```
 
-This was an imperative approach that required developers to express condition explicitly and did not have the ability to take into account any mnemonics.
+This imperative approach required developers to express conditions explicitly and did not take mnemonics into account.
 
 The new API enables developers to simply write:
 
