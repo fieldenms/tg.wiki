@@ -1,6 +1,4 @@
 1. [Grammar](#grammar) 
-1. [Reference](#reference) 
-   1. [`caseWhen`](#casewhen) 
 1. [Glossary](#glossary) 
 
 ---
@@ -336,24 +334,6 @@ Limit = limit(<long>)
       | limit(<Limit>);
 
 Offset = offset(<long>);
-```
-
-## Reference
-
-### `caseWhen`
-
-If all clauses return `val(null)`, then one of `endAs*` constructs must be used. 
-It is illegal to use `end()` in such an expression, otherwise EQL would have to guess which data type the user intended.
-
-Example:
-
-```java
-// illegal!
-caseWhen().prop("amount").eq().val(54).then().val(null).otherwise().val(null).end();
-// illegal!
-caseWhen().prop("amount").eq().val(54).then().val(null).end();
-// good
-caseWhen().prop("amount").eq().val(54).then().val(null).endAsInt();
 ```
 
 ## Glossary

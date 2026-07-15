@@ -607,6 +607,25 @@ select(TgVehicleModel.class).as("m")
   .model()
 ```
 
+# `caseWhen`
+
+## Specify an explicit type for `caseWhen` with null in all branches
+
+If all branches may return null, one of `endAs*` constructs should be used to indicate the desired type of the `caseWhen` expression.
+Plain `end()` should not be used, as EQL will then attribute the null type to the `caseWhen` expression, which may result in an error during SQL execution.
+
+```java
+// Always null type
+caseWhen().prop("amount").eq().val(54).then().val(null).otherwise().val(null).end();
+// Null type if `x` is null
+caseWhen().prop("amount").eq().val(54).then().val(x).otherwise().val(null).end();
+// Null type if the parameter value is null
+caseWhen().prop("amount").eq().val(54).then().param(p1).end();
+
+// Integer type
+caseWhen().prop("amount").eq().val(54).then().param(p1).endAsInt();
+```
+
 # Other topics
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).
