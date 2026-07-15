@@ -33,15 +33,6 @@ EQL expression (fluent API)
        SQL
 ```
 
-### Yielding in entity queries
-
-An entity query with a single yield which is either unaliased or targets property `id` is equivalent
-to an entity query that selects all entities of that type whose `id` is contained[^1] in the yielded
-value.
-
-[^1]: if the yielded value is a scalar, equality is used; in case of a set, membership test is used.
-
-
 ### Discussion
 
 * Parameterised entities
