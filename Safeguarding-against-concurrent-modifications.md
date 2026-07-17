@@ -95,29 +95,27 @@ private Integer readingChangeCounter;
 ```java
 public class MeterReadingDao ...
 
-    public MeterReading save(final MeterReading reading) {
-        // Begin guarded scope.
-        final var equipment$ = co$(Equipment.class).findByEntityAndFetch(
-            EquipmentCo.FETCH_MODEL.with("readingChangeCounter"),
-            reading.getEquipment());
-        equipment$.incReadingChangeCounter();
+  public MeterReading save(final MeterReading reading) {
+    // Begin guarded scope: retrieve the monitor and update the monitor property.
+    final var equipment$ = co$(Equipment.class).findByEntityAndFetch(EquipmentCo.FETCH_MODEL, reading.getEquipment());
+    equipment$.incReadingChangeCounter();
 
-        // Validation.
-        validateReading(reading).ifFailure(Result::throwRuntime);
+    // Validation.
+    validateReading(reading).ifFailure(Result::throwRuntime);
 
-        // Update total readings.
-        ...
+    // Update total readings.
+    ...
 
-        // Save the reading.
-        final var savedReading = super.save(reading);
+    // Save the reading.
+    final var savedReading = super.save(reading);
 
-        // End guarded scope.
-        // save() will throw if there was a concurrent modification.
-        // (This could be wrapped with try/catch to show a user-friendly message.)
-        co$(Equipment.class).save(equipment$);
+    // End guarded scope.
+    // save() will throw if there was a concurrent modification.
+    // (This could be wrapped with try/catch to show a user-friendly message.)
+    co$(Equipment.class).save(equipment$);
 
-        return savedReading;
-    }
+    return savedReading;
+  }
 ```
 
 For the complete implementation, please refer to `MeterReadingDao.save` in `ports`.
@@ -133,37 +131,46 @@ For example, saving or deleting a `MeterReading` must also update persistent pro
 This follows from the shape of a guarded scope, which already ends by saving the retrieved monitor instance.
 If `F`'s modification is applied to that instance, the closing save persists both the monitor update and `F`'s change together -- in a single operation, under a single conflict check.
 
-In contrast, retrieving a _separate_ instance of `E` to modify and save on its own within `F` is incorrect:
+In contrast, retrieving a _separate_ instance of `E` to modify and save on its own within `F` is incorrect.
+`E` will be saved twice, resulting in a self-inflicted conflict. 
 
-* `E` will be saved twice within the same transaction. 
-  The second save (of a monitor instance) works off a version that the first save (within `F`) has already superseded, and so fails with a self-inflicted conflict.
+The following operation sequence illustrates the problem:
+1. Let `E` be a persisted entity record that will be used as a monitor. Let `N` be its version.
+2. Begin guarded scope: retrieve `E` as an instance `e1`, and modify it (e.g., increment a counter property).
+3. Perform operation `F`, which retrieves `E` as its own, separate instance `e2`, modifies and saves it.
+   The persisted version of `E` becomes `N+1`.
+4. End guarded scope: save `e1`.
+   This results in a conflict: the persisted version of `E` is `N+1`, while `e1.version = N`.
 
-Extending the earlier example (the added lines are marked with `(+)`):
+The conflict could have been avoided if `e1` was shared throughout (i.e., if `F` used `e1` instead of its own `e2`).
+
+Extending the previous example of `MeterReading`, the following illustrates the correct approach (added lines are marked with `(+)`):
 
 ```java
 public MeterReading save(final MeterReading reading) {
-    // Begin guarded scope: retrieve the monitor and update the monitor property.
-    final var equipment$ = co$(Equipment.class).findByEntityAndFetch(EquipmentCo.FETCH_MODEL, reading.getEquipment());
-    equipment$.incReadingChangeCounter();
+  // Begin guarded scope: retrieve the monitor and update the monitor property.
+  final var equipment$ = co$(Equipment.class).findByEntityAndFetch(EquipmentCo.FETCH_MODEL, reading.getEquipment());
+  equipment$.incReadingChangeCounter();
 
-    // Validation.
-    validateReading(reading).ifFailure(Result::throwRuntime);
+  // Validation.
+  validateReading(reading).ifFailure(Result::throwRuntime);
 
-    // Update total readings.
-    ...
+  // Update total readings.
+  ...
 
-    // Save the reading.
-    final var savedReading = super.save(reading);
+  // Save the reading.
+  final var savedReading = super.save(reading);
 
-    // (+) F modifies E: recompute lastMeterReading on the SAME instance used as the monitor.
-    final var lastReading = findLastReadingForEquipment(equipment$);
-    equipment$.setLastMeterReading(lastReading);
+  // (+) F modifies E: recompute lastMeterReading on the SAME instance used as the monitor.
+  final var lastReading = findLastReadingForEquipment(equipment$);
+  equipment$.setLastMeterReading(lastReading);
 
-    // End guarded scope: a single save now persists BOTH the counter bump and lastMeterReading.
-    // save() will throw if there was a concurrent modification.
-    co$(Equipment.class).save(equipment$);
+  // End guarded scope: a single save now persists BOTH the counter bump and lastMeterReading.
+  // save() will throw if there was a concurrent modification.
+  // (This could be wrapped with try/catch to show a user-friendly message.)
+  co$(Equipment.class).save(equipment$);
 
-    return savedReading;
+  return savedReading;
 }
 ```
 
@@ -173,28 +180,49 @@ If several vulnerable operations share this pattern, it is worth factoring the g
 
 ```java
 <R> R callWithMonitors(final List<MeterReading> readings, final Function<List<Equipment>, R> fn) {
-    // Retrieve equipments associated with the readings.
-    // Each equipment acts as a monitor to protect against concurrent modification of readings.
-    final List<Equipment> equipments = ...;
-    equipments.forEach(Equipment::incReadingChangeCounter)
+  // Retrieve equipments associated with the readings.
+  // Each equipment acts as a monitor to protect against concurrent modification of readings.
+  final List<Equipment> equipments = ...;
+  equipments.forEach(Equipment::incReadingChangeCounter)
 
-    // Pass equipments to the function so that it can modify them if necessary.
-    final var result = fn.apply(equipments);
+  // Pass equipments to the function so that it can modify them if necessary.
+  final var result = fn.apply(equipments);
 
-    final var co$Equipment = co$(Equipment.class);
+  final var co$Equipment = co$(Equipment.class);
+  equipments.forEach(equipment -> {
+    // Save the equipment, which will fail if there were concurrent changes to readings.
+    try {
+      co$Equipment.save(equipment);
+    } catch (final EntityCompanionException ex) {
+      if (ex.getMessage().startsWith(PersistentEntitySaver.ERR_COULD_NOT_RESOLVE_CONFLICTING_CHANGES)) {
+        throw Modules.EQUIPMENT.newException(ERR_CONCURRENT_CHANGES_TO_METER_READINGS.formatted(equipment));
+      }
+      throw ex;
+    }
+  });
+
+  return result;
+}
+
+public MeterReading save(final MeterReading reading) {
+  return callWithMonitors(List.of(reading), equipments -> {
+    // Validation.
+    validateReading(reading).ifFailure(Result::throwRuntime);
+
+    // Update total readings.
+    ...
+
+    // Save the reading.
+    final var savedReading = super.save(reading);
+
+    // Recompute lastMeterReading on the SAME instance used as the monitor.
     equipments.forEach(equipment -> {
-        // Save the equipment, which will fail if there were concurrent changes to readings.
-        try {
-            co$Equipment.save(equipment);
-        } catch (final EntityCompanionException ex) {
-            if (ex.getMessage().startsWith(PersistentEntitySaver.ERR_COULD_NOT_RESOLVE_CONFLICTING_CHANGES)) {
-                throw Modules.EQUIPMENT.newException(ERR_CONCURRENT_CHANGES_TO_METER_READINGS.formatted(equipment));
-            }
-            throw ex;
-        }
+      final var lastReading = findLastReadingForEquipment(equipment);
+      equipment.setLastMeterReading(lastReading);
     });
 
-    return result;
+    return savedReading;
+  });
 }
 ```
 
