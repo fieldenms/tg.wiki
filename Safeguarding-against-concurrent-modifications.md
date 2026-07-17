@@ -134,3 +134,78 @@ public class MeterReadingDao ...
 For the complete implementation, please refer to `MeterReadingDao.save` in `ports`.
 (There, `MeterCapable` is used instead of `Equipment`, and thus the implementation is a bit more complex.)
 
+### When the guarded operation modifies the monitor entity
+
+Sometimes the vulnerable operation itself must modify the monitor entity, beyond merely updating the monitor property.
+For example, saving or deleting a `MeterReading` must also update persistent property `Equipment.lastMeterReading` on the "one" side to the most recent reading.
+
+**Rule:** if entity `E` is used as the monitor for operation `F`, and `F` needs to modify `E`, then `F` must modify the _same instance_ of `E` that is used as the monitor.
+
+This follows from the shape of a guarded scope, which already ends by saving the retrieved monitor instance.
+If `F`'s modification is applied to that instance, the closing save persists both the monitor update and `F`'s change together -- in a single operation, under a single conflict check.
+
+In contrast, retrieving a _separate_ instance of `E` to modify and save on its own within `F` is incorrect:
+
+* `E` will be saved twice within the same transaction. 
+  The second save (of a monitor instance) works off a version that the first save (within `F`) has already superseded, and so fails with a self-inflicted conflict.
+
+Extending the earlier example (the added lines are marked with `(+)`):
+
+```java
+public MeterReading save(final MeterReading reading) {
+    // Begin guarded scope: retrieve the monitor and update the monitor property.
+    final var equipment$ = co$(Equipment.class).findByEntityAndFetch(EquipmentCo.FETCH_MODEL, reading.getEquipment());
+    equipment$.incReadingChangeCounter();
+
+    // Validation.
+    validateReading(reading).ifFailure(Result::throwRuntime);
+
+    // Update total readings.
+    ...
+
+    // Save the reading.
+    final var savedReading = super.save(reading);
+
+    // (+) F modifies E: recompute lastMeterReading on the SAME instance used as the monitor.
+    final var lastReading = findLastReadingForEquipment(equipment$);
+    equipment$.setLastMeterReading(lastReading);
+
+    // End guarded scope: a single save now persists BOTH the counter bump and lastMeterReading.
+    // save() will throw if there was a concurrent modification.
+    co$(Equipment.class).save(equipment$);
+
+    return savedReading;
+}
+```
+
+Because `readingChangeCounter` and `lastMeterReading` are both set on `equipment$`, the closing `save(equipment$)` writes them in one operation and one version check.
+
+If several vulnerable operations share this pattern, it is worth factoring the guarded scope into a helper that retrieves and increments the monitors, runs the operation, and saves the monitors -- passing the retrieved monitor instances into the operation so that it can apply its modifications to them.
+
+```java
+<R> R callWithMonitors(final List<MeterReading> readings, final Function<List<Equipment>, R> fn) {
+    // Retrieve equipments associated with the readings.
+    // Each equipment acts as a monitor to protect against concurrent modification of readings.
+    final List<Equipment> equipments = ...;
+    equipments.forEach(Equipment::incReadingChangeCounter)
+
+    // Pass equipments to the function so that it can modify them if necessary.
+    final var result = fn.apply(equipments);
+
+    final var co$Equipment = co$(Equipment.class);
+    equipments.forEach(equipment -> {
+        // Save the equipment, which will fail if there were concurrent changes to readings.
+        try {
+            co$Equipment.save(equipment);
+        } catch (final EntityCompanionException ex) {
+            if (ex.getMessage().startsWith(PersistentEntitySaver.ERR_COULD_NOT_RESOLVE_CONFLICTING_CHANGES)) {
+                throw Modules.EQUIPMENT.newException(ERR_CONCURRENT_CHANGES_TO_METER_READINGS.formatted(equipment));
+            }
+            throw ex;
+        }
+    });
+
+    return result;
+}
+```
+
