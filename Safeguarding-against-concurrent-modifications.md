@@ -5,21 +5,21 @@
    1. [2. Guarding vulnerable operations with the monitor](#2-guarding-vulnerable-operations-with-the-monitor) 
 1. [When the guarded operation modifies the monitor entity](#when-the-guarded-operation-modifies-the-monitor-entity) 
 
-### Overview
+# Overview
 
 This document provides guidance on managing concurrent modifications of entities.
 It covers **one-2-many** entity relationships, and specifically concurrent modifications of the “many” side which affect either the “one” side or each other.
 It does not apply to concurrent modifications of any single entity.
 This aspect is already well handled by the TG platform automatically through versioning and the standard conflict resolution mechanism.
 
-### Potentially vulnerable entities
+# Potentially vulnerable entities
 
 Entities, which contain neither a `Date` property nor an auto-generated number, GUID or something similar as one of their key members, are typically not vulnerable to concurrent modifications.
 In those cases, concurrency issues are prevented by the business key.
 
 The need for safeguarding against concurrent modifications, therefore, should be carefully considered for entities which include a `Date` property, a `User` property, or other automatically assigned value as one of their key members.
 
-### Safeguarding mechanism
+# Safeguarding mechanism
 
 Safeguarding against concurrent modifications consists of two elements:
 
@@ -27,7 +27,7 @@ Safeguarding against concurrent modifications consists of two elements:
 
 2. Guarding vulnerable operations with the monitor.
 
-#### 1. A persistent monitor
+## 1. A persistent monitor
 
 The essence of a monitor is that its value cannot be changed concurrently.
 
@@ -57,7 +57,7 @@ Common choices include:
 
 **Note:** _in the unlikely extreme case where many such monitor properties are required, a separate one-2-one synchronisation entity, such as `WorkActivitySync`, should be introduced to contain all these helper properties and thus avoid polluting the “one” side entity._
 
-#### 2. Guarding vulnerable operations with the monitor
+## 2. Guarding vulnerable operations with the monitor
 
 "Vulnerable" here means "vulnerable to concurrent modification".
 
@@ -123,7 +123,7 @@ public class MeterReadingDao ...
 For the complete implementation, please refer to `MeterReadingDao.save` in `ports`.
 (There, `MeterCapable` is used instead of `Equipment`, and thus the implementation is a bit more complex.)
 
-### When the guarded operation modifies the monitor entity
+# When the guarded operation modifies the monitor entity
 
 Sometimes the vulnerable operation itself must modify the monitor entity, beyond merely updating the monitor property.
 For example, saving or deleting a `MeterReading` must also update persistent property `Equipment.lastMeterReading` on the "one" side to the most recent reading.
