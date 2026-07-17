@@ -1,34 +1,23 @@
+1. [Overview](#overview) 
+1. [Potentially vulnerable entities](#potentially-vulnerable-entities) 
+1. [Safeguarding mechanism](#safeguarding-mechanism) 
+   1. [1. A persistent monitor](#1-a-persistent-monitor) 
+   1. [2. Guarding vulnerable operations with the monitor](#2-guarding-vulnerable-operations-with-the-monitor) 
+1. [When the guarded operation modifies the monitor entity](#when-the-guarded-operation-modifies-the-monitor-entity) 
+
 ### Overview
 
-This wiki does not apply to concurrent modifications of any single entity. This aspect is already well handled by the TG platform automatically through versioning and the conflict resolution mechanism.
-
-This wiki covers one-2-many entity relationships, and specifically the concurrent modifications of the “many” side of the relationship which affect either the “one” side or each other.
+This document provides guidance on managing concurrent modifications of entities.
+It covers **one-2-many** entity relationships, and specifically concurrent modifications of the “many” side which affect either the “one” side or each other.
+It does not apply to concurrent modifications of any single entity.
+This aspect is already well handled by the TG platform automatically through versioning and the standard conflict resolution mechanism.
 
 ### Potentially vulnerable entities
 
 Entities, which contain neither a `Date` property nor an auto-generated number, GUID or something similar as one of their key members, are typically not vulnerable to concurrent modifications.
-
-Examples of such entities:
-
-  - `PmXref` or `PmTimeXref`
-
-  - `InventorySupplier`
-
-  - `WorkActivityExpendable`
-
-In all these cases, concurrency issues are prevented by the model, specifically — by the business key.
+In those cases, concurrency issues are prevented by the business key.
 
 The need for safeguarding against concurrent modifications, therefore, should be carefully considered for entities which include a `Date` property, a `User` property, or other automatically assigned value as one of their key members.
-
-Examples of such entities:
-
-  - `InventoryIssue` -- `transactionDate` is auto-assigned 
-
-  - `<R extends AbstractReceipt<R, ?>>`
-
-  - `PositionAllocation`
-
-  - `LocationSubsystemTimeline`
 
 ### Safeguarding mechanism
 
