@@ -24,6 +24,7 @@
    1. [Ordering in id-only queries](#ordering-in-id-only-queries) 
 1. [`caseWhen`](#casewhen) 
    1. [Specify an explicit type for `caseWhen` with null in all branches](#specify-an-explicit-type-for-casewhen-with-null-in-all-branches) 
+1. [Specifying a limit](#specifying-a-limit) 
 1. [Other topics](#other-topics) 
 
 # Resolution of component-typed properties
