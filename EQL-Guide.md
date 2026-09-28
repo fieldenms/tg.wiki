@@ -634,6 +634,29 @@ caseWhen().prop("amount").eq().val(54).then().param(p1).end();
 caseWhen().prop("amount").eq().val(54).then().param(p1).endAsInt();
 ```
 
+# Specifying a limit
+
+In EQL there are 2 ways to specify that a query should return at most N records (i.e., to specify a limit).
+
+1. By specifying `limit` within a query (DSL level).
+
+   ```
+   select(WorkOrder.class)
+   .where() ...
+   .orderBy().prop("key").asc()
+   .limit(1)
+   ```
+
+2. By using a parameter of an API call for entity retrieval.
+   For example, method `getFirstEntities(query, numberOfEntities)` is present on every entity companion, and its second argument specifies a limit.
+
+> [!IMPORTANT]
+> The two ways of specifying a limit can not be combined.
+> It is an error to use an API with a "limit" parameter when the query itself specifies one.
+
+Also note that specifying a limit for a subquery is possible only through the DSL's `limit`.
+This matters for calculated properties, as their expressions are always nested in another query.
+
 # Other topics
 
 * [EQL crit-condition](https://github.com/fieldenms/tg/wiki/EQL-critCondition-operator).
