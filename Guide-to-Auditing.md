@@ -30,7 +30,7 @@ This procedure is comprised of the following steps:
 The source code for audit types should be generated as described in this document.
 
 > [!NOTE]
-> Abbreviation `a3t` means "audit" (3 characters between `a` and `t`) to designated audit entities and their properties.
+> Abbreviation `a3t` means "audit" (3 characters between `a` and `t`) to designate audit entities and their properties.
 
 For each audited entity type, there are the following _audit types_:
 
