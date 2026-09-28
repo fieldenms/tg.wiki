@@ -652,7 +652,7 @@ In EQL there are 2 ways to specify that a query should return at most N records 
    For example, method `getFirstEntities(query, numberOfEntities)` is present on every entity companion, and its second argument specifies a limit.
 
 > [!IMPORTANT]
-> The two ways of specifying a limit can not be combined.
+> The two ways of specifying a limit cannot be combined.
 > It is an error to use an API with a "limit" parameter when the query itself specifies one.
 
 Also note that specifying a limit for a subquery is possible only through the DSL's `limit`.
