@@ -6,7 +6,14 @@ Everything in TG is modelled by means of fractal objects -- an entity and its co
   1. [Simple Entity Master](#simple-entity-master)
   2. [Compound Entity Master](#compound-entity-master)
   3. [Multistep Entity Master](#multistep-entity-master)
-2. [Entity Master Actions](#entity-master-actions)
+2. [Master Components](#master-components)
+  1. [Declaring components](#declaring-components)
+  2. [Blocking while the entity is unsaved](#blocking-while-the-entity-is-unsaved)
+  3. [Refreshing](#refreshing)
+  4. [Layout and focus](#layout-and-focus)
+  5. [Platform components](#platform-components)
+  6. [Application components](#application-components)
+3. [Entity Master Actions](#entity-master-actions)
   1. [Property action affordance](#property-action-affordance)
   2. [Entity action affordance](#entity-action-affordance)
   3. [When actions should not be executed?](#when-actions-should-not-be-executed)
@@ -24,6 +31,8 @@ For example, a majority of table code entities have no dependent entities and ca
 At the same time, simple dependent entities can also be represented using Simple Entity Masters. 
 For example, `WaDirectCharge` is an entity that attains its meaning strictly in the context of some `WorkActivity`, has no dependent entities, and can be conveniently represented as a Simple Entity Master. 
 However, in this case the master carries information about a corresponding master entity (`Work Activity`), which is critical for both validation and persistence of dependent entities.
+
+Besides editors of properties, a Simple Entity Master can contain read-only components, such as a chart, a map or an embedded entity centre, which are described in [Master Components](#master-components).
 
 Simple Entity Masters could be displayed either in a modal or normal way. 
 The modal way usually has a very specific purpose of either providing a quick preview of some entity or create a simple entity ad-hoc, or provide data for some action (and thus execute that action). 
@@ -53,6 +62,120 @@ The Multistep Entity Masters should represent a *wizard like* approach to data e
 1. Multi entity approach where each page has a separate entity behind (persistent or most likely functional) with its own web-resource and a companion object. Pressing button `Next` should result in a POST request to a corresponding web-resource to "execute" (save) a presented entity instance. If such execution is successful, the client navigates to the next page, which gets associated with a returned entity instance of a different type. Otherwise an error is presented to the user and the current page does not change. The process continues until the last page results in a successful POST request.
 
 2. Single entity approach where a single entity instance get its properties populated at different steps of the Multistep Entity Master (i.e. on different pages). Actuation of the `Next` button on every page should result in a POST request to the same entity specific web-resource. But, each time the entity instance would have more of its properties populated. Basically, is page in the Multistep Entity Master represents a set of logically grouped properties of the same entity instance that should be entered at the same time. 
+
+## Master Components
+
+A Simple Entity Master can contain read-only web components next to the editors of its properties, such as a chart, a map, or an entity centre whose data depends on the master entity.
+Components display data and invoke actions, but do not change property values.
+A component is bound to the fully-fledged entity of the master, and whatever else it needs is declared through attributes.
+Components were introduced in issue [#2846](https://github.com/fieldenms/tg/issues/2846), whose change overview has more details.
+
+### Declaring components
+
+There are two forms of a component in the Entity Master DSL:
+
+* `addProp(prop).asComponent(importPath)` -- a component in place of an editor of a property, which may be dot-notated; it has the title and description of the property, and property actions as editors do.
+* `addComponent(importPath)` -- a component bound to the entity rather than to a property, placed next to the editors; it has no title unless declared, and its action is invoked by the component itself.
+
+The import path is resolved as `/resources/<importPath>.js`, and the element name is the last segment of the path, unless declared with `withElementName`.
+
+```java
+final IMaster<Location> masterConfig = new SimpleMasterBuilder<Location>()
+    .forEntity(Location.class)
+    .addProp(Location_.key()).asSinglelineText().also()
+    .addProp(Location_.desc()).asMultilineText().also()
+    // a map in place of an editor of the GIS information of the location
+    .addProp(Location_.gisInfo()).asComponent("gis/tg-map-component")
+        .withAttr("gis-component-uri", "gis/location/tg-location-gis-master-component")
+        .withAttr("gis-component-name", "LocationGisMasterComponent")
+        .skipBlockingWhenUnsaved()
+        .withAction(editGisInfoAction)
+        .also()
+    // an entity centre of the work orders of the location
+    .addComponent("centre/tg-centre-component")
+        .withTitle("Active Work Orders by Status")
+        .withHeight(300)
+        .withAttr("mi-type", MiLocationMaster_ActiveWorkOrders.class.getName())
+        .refreshWhen(LocationStatusChanged.class)
+        .also()
+    .addAction(MasterActions.REFRESH)
+    .addAction(MasterActions.SAVE)
+    .setLayoutFor(Device.DESKTOP, Optional.empty(), layout)
+    .done();
+```
+
+Both forms have the same options, each of them optional, declared in this order:
+
+| Method | Purpose |
+|---|---|
+| `withTitle` / `withDesc` | The title and its tooltip. |
+| `withElementName` | The element name, in place of the last segment of the import path. |
+| `withHeight` | Makes the component resizable by the user, keeping the declared height, or the height set by the user, at least. |
+| `withMinHeight` | The least height of the component. |
+| `withAttr` / `withPropAttr` | An attribute with a static value or a binding expression over the master, such as `[[centreUuid]]`, or bound to the value of a property of the master entity. |
+| `skipBlockingWhenUnsaved` | Keeps the component interactive while the entity is unsaved. |
+| `refreshWhen` | The condition for refreshing the component after a change of the entity. |
+| `withAction` / `withMultiAction` | The action of the component. |
+
+The data that a component displays must be fetched with the master entity, including the property that it represents and the properties bound with `withPropAttr`.
+The configuration is validated when the master is constructed, and errors are reported with `EntityMasterConfigurationException`.
+
+### Blocking while the entity is unsaved
+
+A component is visible as soon as the master is loaded, so, unlike a section of a compound master, nothing would prevent interaction with it while the entity is unsaved.
+Therefore, by default, a component is blocked while the master entity is an instance of a persistent type that is new or has changes that are not yet saved, including edits in progress.
+A pane covers the component with a message to save or cancel the changes, and neither the component nor its actions can be used, including through shortcuts.
+`skipBlockingWhenUnsaved()` opts out, for components that display values of the master entity itself, which remain consistent with it while it is unsaved.
+
+### Refreshing
+
+The master asks its components to refresh whenever it retrieves the entity, such as when the master is opened or its changes are cancelled, and whenever it saves the entity.
+Between these, a component in place of an editor is refreshed whenever the value of its property changes, whether by the user or by a definer, while a component bound to the entity is not refreshed.
+`refreshWhen` replaces this default with a condition, which the server evaluates after each validation of a change made by the user:
+
+```java
+public class LocationStatusChanged implements IComponentRefreshCondition<Location> {
+    @Override
+    public boolean shouldRefresh(final ComponentRefreshContext<Location> context) {
+        return context.isChanged(Location_.status());
+    }
+}
+```
+
+What refreshing means is up to the component, such as running an embedded centre again.
+A refresh requested while the component is blocked takes place once it gets unblocked.
+
+### Layout and focus
+
+A component takes a cell in the master layout in the order of declaration, as an editor does, and fills the height of its cell.
+In a flexible row, such as `FLEXIBLE_ROW` of `LayoutComposer`, a component grows and shrinks with the master, down to the height that it keeps at least.
+The height set by the user by resizing a component is remembered, and a double tap on the resizer restores the declared height.
+
+A component takes part in the focus traversal of the master in its place among the editors, and is focused as a whole, as a rich text editor is.
+Enter moves the focus into the content of the component, where Tab and Shift+Tab cycle, and Esc moves it back.
+The master focuses a component when it shows the entity, as it focuses an editor.
+
+### Platform components
+
+* `centre/tg-centre-component` embeds the entity centre of menu item type `mi-type`.
+  It is the most universal of the components, as besides the grid, the centre can present its data in alternative views, declared with `addAlternativeView`, such as a chart, a map or any other representation, and an alternative view made preferred with `makePreferred()` is shown in place of the grid.
+  Therefore, it should be considered first, before developing an application component.
+  The context of the centre includes the master entity with its unsaved changes, so a query enhancer with `context().withMasterEntity()` can restrict the query by it.
+  The centre runs whenever the component is refreshed, and has its own uuid, so that its actions do not refresh the master.
+  Its grid always fits to the height of the component.
+* `gis/tg-map-component` draws the value of its property, an entity or a collection of entities, or the master entity itself when bound to the entity.
+  The entities are drawn by a GIS component of the application, a subclass of `MasterGisComponent` that is exported as `gis-component-name` from module `gis-component-uri`.
+  Attribute `labels-toggle` adds a toggle of the labels of map features, and property actions reach the map as `action.mapComponent`.
+
+### Application components
+
+An application component is a Polymer element that mixes in `TgMasterComponentBehavior` (`master/tg-master-component-behavior.js`), which implements the contract of a component:
+
+* the entity, the title and description, and the property name of a component in place of an editor;
+* the visibility of property actions, which the component places with `<slot name="property-action"></slot>`;
+* blocking, resizing, and the common styles, such as the vertical margins of editors;
+* `refresh()`, which the component implements to refresh its data, and `masterEntityContext()`, which returns the master entity with its unsaved changes as a context for requests to the server;
+* `component()`, which returns the element at which the component is focused as a whole, the component itself by default.
 
 ## Entity Master Actions
 
