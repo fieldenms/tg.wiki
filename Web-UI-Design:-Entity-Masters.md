@@ -169,13 +169,132 @@ The master focuses a component when it shows the entity, as it focuses an editor
 
 ### Application components
 
-An application component is a Polymer element that mixes in `TgMasterComponentBehavior` (`master/tg-master-component-behavior.js`), which implements the contract of a component:
+An application introduces its own component where its data needs a presentation that neither an embedded centre nor a map provides, such as a gauge of a value of the master entity.
+An application component is a Polymer element that mixes in `TgMasterComponentBehavior` (`master/tg-master-component-behavior.js`), which implements the contract of a component, so that the element itself only presents its data.
+Introducing a component takes three steps.
 
-* the entity, the title and description, and the property name of a component in place of an editor;
-* the visibility of property actions, which the component places with `<slot name="property-action"></slot>`;
-* blocking, resizing, and the common styles, such as the vertical margins of editors;
-* `refresh()`, which the component implements to refresh its data, and `masterEntityContext()`, which returns the master entity with its unsaved changes as a context for requests to the server;
-* `component()`, which returns the element at which the component is focused as a whole, the component itself by default.
+#### 1. Create the element
+
+The module of the element is placed among the web resources of the application, in its web UI module, such as `src/main/web/fielden/components/tg-gauge-component.js`, from where it is served as `/resources/components/tg-gauge-component.js`.
+The element name is the name of the module, unless declared otherwise with `withElementName`.
+
+```js
+import { html, PolymerElement } from '/resources/polymer/@polymer/polymer/polymer-element.js';
+import { mixinBehaviors } from '/resources/polymer/@polymer/polymer/lib/legacy/class.js';
+import { TgMasterComponentBehavior } from '/resources/master/tg-master-component-behavior.js';
+
+const template = html`
+    <style>
+        :host {
+            display: flex;
+            flex-direction: column;
+        }
+        #content {
+            flex: 1;
+        }
+    </style>
+    <div class="tg-component-title" hidden$="[[!propTitle]]" tooltip-text$="[[propDesc]]">[[propTitle]]</div>
+    <div id="content" tabindex="0">
+        <div class="gauge" style$="[[_gaugeStyle(_value, max)]]"></div>
+    </div>
+    <slot name="property-action"></slot>
+`;
+
+class TgGaugeComponent extends mixinBehaviors([TgMasterComponentBehavior], PolymerElement) {
+
+    static get template() {
+        return template;
+    }
+
+    static get properties() {
+        return {
+            // declared with withAttr("max", "100") in the Entity Master DSL
+            max: {
+                type: Number,
+                value: 100
+            },
+            // the default least height, unless declared with withMinHeight
+            minHeight: {
+                type: String,
+                value: '120px'
+            },
+            // the value that the gauge shows, taken from the entity at each refresh
+            _value: {
+                type: Number,
+                value: 0
+            }
+        };
+    }
+
+    // the element at which the component is focused as a whole
+    component() {
+        return this.$.content;
+    }
+
+    // called as the master asks, with the entity in place, and never while the component is blocked
+    refresh() {
+        this._value = this.entity.get(this.propertyName) || 0;
+    }
+
+    _gaugeStyle(value, max) {
+        return `width: ${Math.min(100, 100 * value / max)}%;`;
+    }
+}
+
+customElements.define('tg-gauge-component', TgGaugeComponent);
+```
+
+The behaviour provides the following, so the element implements only what is specific to it:
+
+* `entity`, the fully-fledged entity of the master, `propertyName` for a component in place of an editor, and `propTitle` and `propDesc`, the title and description of the property or those declared for the component; the element with class `tg-component-title` is the title, which looks as the title of a focused editor while the focus is within the component.
+* Property actions, which are the children of the element in slot `property-action`; the element places them with `<slot name="property-action"></slot>`, such as next to its title or in its toolbar, and the behaviour shows only the action for the entity, which the master selects as for editors.
+* Blocking while the entity is unsaved, resizing with the remembered height, and the vertical margins of editors, `8px` above and below, which the element may change in its own styles; attribute `resizable` is set while the component is resizable, so that the element can keep its content clear of the resizer.
+* Focus: the component is focused as a whole at `component()`, the element itself by default, which needs `tabindex="0"`; without `tabindex`, the focusable elements of the component take part in the focus traversal of the master in their place among the editors.
+
+#### 2. Implement `refresh()`
+
+`refresh()` is where a component loads or presents its data for the master entity.
+The behaviour implements it as doing nothing, and a component overrides it, as the gauge above does.
+
+The master asks for a refresh by calling `requestRefresh()` of the component, as described in [Refreshing](#refreshing):
+
+* whenever it retrieves the entity, such as when the master is opened or its changes are cancelled, and whenever it saves the entity;
+* after each validation of a change made by the user for which the condition declared with `refreshWhen` holds;
+* for a component in place of an editor without `refreshWhen`, whenever the value of its property changes, whether by the user or by a definer, as compared with the value for which the component was last refreshed, with values compared as values of properties are, such as entities by their keys.
+
+The behaviour calls `refresh()` with `entity` in place, so `refresh()` reads what it needs from `this.entity`.
+It is never called while the component is blocked: a refresh asked for while the component is blocked takes place once it gets unblocked.
+It is called at microtask timing, so that refreshes asked for at once, such as when a save also unblocks the component, result in a single call.
+A component may also call `requestRefresh()` itself, such as from a button of its own, to refresh on the same terms.
+
+A component that runs something for the master entity on the server does so in `refresh()`, with the master entity from `masterEntityContext()`, including its unsaved changes, as the context, in the form in which the contexts of the master carry it, as for property and entity actions.
+For example, `tg-centre-component` gives its embedded centre a new function that provides the master entity at each refresh, which loads the centre the first time and runs it again afterwards:
+
+```js
+refresh() {
+    this._getMasterEntity = () => this.masterEntityContext();
+}
+```
+
+An element can also bind to `entity` directly, as `tg-map-component` does, as `entity` follows every change of the master entity, including each validation of a change made by the user.
+A binding suits a component that presents every change of the entity at once, while `refresh()` suits work that takes place only when the master asks for it, such as a request to the server.
+
+The values that a component reads from the entity must be fetched with the master entity.
+A component that only presents values of the entity is usually declared with `skipBlockingWhenUnsaved()`, as its values remain consistent with the unsaved entity.
+
+#### 3. Declare it in the master
+
+The component is declared in the Entity Master DSL with its import path, as the platform components are, with its attributes declared with `withAttr` or `withPropAttr`:
+
+```java
+.addProp(Location_.capacityUsage()).asComponent("components/tg-gauge-component")
+    .withHeight(160)
+    .withAttr("max", "100")
+    .skipBlockingWhenUnsaved()
+    .also()
+```
+
+Declared in place of an editor of `capacityUsage` without `refreshWhen`, the gauge is refreshed whenever the value of the property changes, as well as whenever the master retrieves or saves the entity.
 
 ## Entity Master Actions
 
