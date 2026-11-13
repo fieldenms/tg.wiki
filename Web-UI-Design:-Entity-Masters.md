@@ -167,7 +167,7 @@ The master focuses a component when it shows the entity, as it focuses an editor
   Therefore, it should be considered first, before developing an application component.
   The context of the centre includes the master entity with its unsaved changes, so a query enhancer with `context().withMasterEntity()` can restrict the query by it.
   The centre runs whenever the component is refreshed, and has its own uuid, so that its actions do not refresh the master.
-  Its grid always fits to the height of the component.
+  Its grid fills the component if the centre declares `fitToHeight()`, and otherwise has the height of its rows, which leaves room for insertion points of the centre.
 * `gis/tg-map-component` draws the value of its property, an entity or a collection of entities, or the master entity itself when bound to the entity.
   The entities are drawn by a GIS component of the application, a subclass of `MasterGisComponent` that is exported as `gis-component-name` from module `gis-component-uri`.
   Attribute `labels-toggle` adds a toggle of the labels of map features, and property actions reach the map as `action.mapComponent`.
