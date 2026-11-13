@@ -157,7 +157,7 @@ In a flexible row, such as `FLEXIBLE_ROW` of `LayoutComposer`, a component grows
 The height set by the user by resizing a component is remembered, and a double tap on the resizer restores the declared height.
 
 A component takes part in the focus traversal of the master in its place among the editors, and is focused as a whole, as a rich text editor is.
-Enter moves the focus into the content of the component, where Tab and Shift+Tab cycle, and Esc moves it back.
+Enter moves the focus into the content of the component, where Tab and Shift+Tab cycle, and Esc moves it back; an Esc that closes a list opened from the content, such as the result list of an autocompleter, closes only the list.
 The master focuses a component when it shows the entity, as it focuses an editor, unless the component is blocked.
 
 ### Platform components
