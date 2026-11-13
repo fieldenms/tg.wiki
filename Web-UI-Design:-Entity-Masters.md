@@ -75,7 +75,7 @@ Components were introduced in issue [#2846](https://github.com/fieldenms/tg/issu
 There are two forms of a component in the Entity Master DSL:
 
 * `addProp(prop).asComponent(importPath)` -- a component in place of an editor of a property, which may be dot-notated; it has the title and description of the property, and property actions as editors do.
-* `addComponent(importPath)` -- a component bound to the entity rather than to a property, placed next to the editors; it has no title unless declared, and its action is invoked by the component itself.
+* `addComponent(importPath)` -- a component bound to the entity rather than to a property, placed next to the editors; it has no title unless declared, and its action is shown where the component places it, as property actions are.
 
 The import path is resolved as `/resources/<importPath>.js`, and the element name is the last segment of the path, unless declared with `withElementName`.
 
@@ -96,6 +96,8 @@ final IMaster<Location> masterConfig = new SimpleMasterBuilder<Location>()
         .withTitle("Active Work Orders by Status")
         .withHeight(300)
         .withAttr("mi-type", MiLocationMaster_ActiveWorkOrders.class.getName())
+        // the centre follows the status of the location as the user changes it, before the location is saved
+        .skipBlockingWhenUnsaved()
         .refreshWhen(LocationStatusChanged.class)
         .also()
     .addAction(MasterActions.REFRESH)
@@ -114,7 +116,7 @@ Both forms have the same options, each of them optional, declared in this order:
 | `withMinHeight` | The least height of the component. |
 | `withAttr` / `withPropAttr` | An attribute with a static value or a binding expression over the master, such as `[[centreUuid]]`, or bound to the value of a property of the master entity. |
 | `skipBlockingWhenUnsaved` | Keeps the component interactive while the entity is unsaved. |
-| `refreshWhen` | The condition for refreshing the component after a change of the entity. |
+| `refreshWhen` | The condition for refreshing the component after each validation of a change made by the user. |
 | `withAction` / `withMultiAction` | The action of the component. |
 
 The data that a component displays must be fetched with the master entity, including the property that it represents and the properties bound with `withPropAttr`.
@@ -125,7 +127,7 @@ The configuration is validated when the master is constructed, and errors are re
 A component is visible as soon as the master is loaded, so, unlike a section of a compound master, nothing would prevent interaction with it while the entity is unsaved.
 Therefore, by default, a component is blocked while the master entity is an instance of a persistent type that is new or has changes that are not yet saved, including edits in progress.
 A pane covers the component with a message to save or cancel the changes, and neither the component nor its actions can be used, including through shortcuts.
-`skipBlockingWhenUnsaved()` opts out, for components that display values of the master entity itself, which remain consistent with it while it is unsaved.
+`skipBlockingWhenUnsaved()` opts out, for components that display values of the master entity itself, or data that depends on them, such as an embedded centre restricted by a property of the entity, which remain consistent with the entity while it is unsaved.
 
 ### Refreshing
 
@@ -145,6 +147,9 @@ public class LocationStatusChanged implements IComponentRefreshCondition<Locatio
 What refreshing means is up to the component, such as running an embedded centre again.
 A refresh requested while the component is blocked takes place once it gets unblocked.
 
+A component that is blocked while the entity is unsaved is blocked whenever the user has changed the entity, and gets unblocked when the changes are saved or cancelled, which refreshes all components anyway.
+So `refreshWhen`, and the refresh of a component in place of an editor whenever the value of its property changes, take effect for components declared with `skipBlockingWhenUnsaved()`, such as the embedded centre in the example above, which follows the status of the location as the user changes it, and in masters of entities that are not persistent.
+
 ### Layout and focus
 
 A component takes a cell in the master layout in the order of declaration, as an editor does, and fills the height of its cell.
@@ -153,7 +158,7 @@ The height set by the user by resizing a component is remembered, and a double t
 
 A component takes part in the focus traversal of the master in its place among the editors, and is focused as a whole, as a rich text editor is.
 Enter moves the focus into the content of the component, where Tab and Shift+Tab cycle, and Esc moves it back.
-The master focuses a component when it shows the entity, as it focuses an editor.
+The master focuses a component when it shows the entity, as it focuses an editor, unless the component is blocked.
 
 ### Platform components
 
@@ -191,6 +196,10 @@ const template = html`
         }
         #content {
             flex: 1;
+        }
+        .gauge {
+            height: 24px;
+            background-color: #03a9f4;
         }
     </style>
     <div class="tg-component-title" hidden$="[[!propTitle]]" tooltip-text$="[[propDesc]]">[[propTitle]]</div>
@@ -231,7 +240,7 @@ class TgGaugeComponent extends mixinBehaviors([TgMasterComponentBehavior], Polym
         return this.$.content;
     }
 
-    // called as the master asks, with the entity in place, and never while the component is blocked
+    // called with the entity in place whenever the master retrieves or saves the entity, and whenever the value of the property changes
     refresh() {
         this._value = this.entity.get(this.propertyName) || 0;
     }
@@ -256,14 +265,17 @@ The behaviour provides the following, so the element implements only what is spe
 `refresh()` is where a component loads or presents its data for the master entity.
 The behaviour implements it as doing nothing, and a component overrides it, as the gauge above does.
 
-The master asks for a refresh by calling `requestRefresh()` of the component, as described in [Refreshing](#refreshing):
+A refresh takes place:
 
-* whenever it retrieves the entity, such as when the master is opened or its changes are cancelled, and whenever it saves the entity;
+* whenever the master retrieves the entity, such as when the master is opened or its changes are cancelled, and whenever it saves the entity;
 * after each validation of a change made by the user for which the condition declared with `refreshWhen` holds;
 * for a component in place of an editor without `refreshWhen`, whenever the value of its property changes, whether by the user or by a definer, as compared with the value for which the component was last refreshed, with values compared as values of properties are, such as entities by their keys.
 
+The master asks for the first two by calling `requestRefresh()` of the component, as described in [Refreshing](#refreshing), and the behaviour follows the value of the property for the third.
+
 The behaviour calls `refresh()` with `entity` in place, so `refresh()` reads what it needs from `this.entity`.
 It is never called while the component is blocked: a refresh asked for while the component is blocked takes place once it gets unblocked.
+As a component that is blocked while the entity is unsaved gets unblocked when the changes are saved or cancelled, which refreshes all components anyway, the last two kinds of refresh take effect for a component declared with `skipBlockingWhenUnsaved()`, as the gauge is, and in masters of entities that are not persistent.
 It is called at microtask timing, so that refreshes asked for at once, such as when a save also unblocks the component, result in a single call.
 A component may also call `requestRefresh()` itself, such as from a button of its own, to refresh on the same terms.
 
@@ -277,7 +289,7 @@ refresh() {
 ```
 
 An element can also bind to `entity` directly, as `tg-map-component` does, as `entity` follows every change of the master entity, including each validation of a change made by the user.
-A binding suits a component that presents every change of the entity at once, while `refresh()` suits work that takes place only when the master asks for it, such as a request to the server.
+A binding follows every change of the entity, while `refresh()` takes place only at the moments above, which suits work such as a request to the server, or presenting the value of the property of the component, as the gauge does.
 
 The values that a component reads from the entity must be fetched with the master entity.
 A component that only presents values of the entity is usually declared with `skipBlockingWhenUnsaved()`, as its values remain consistent with the unsaved entity.
