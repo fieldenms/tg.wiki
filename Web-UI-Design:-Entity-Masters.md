@@ -155,6 +155,7 @@ So `refreshWhen`, and the refresh of a component in place of an editor whenever 
 A component takes a cell in the master layout in the order of declaration, as an editor does, and fills the height of its cell.
 In a flexible row, such as `FLEXIBLE_ROW` of `LayoutComposer`, a component grows and shrinks with the master, down to the height that it keeps at least.
 The height set by the user by resizing a component is remembered, and a double tap on the resizer restores the declared height.
+For a component declared with `addComponent`, the height is remembered by the position of the component among such components, so once they are added, removed or reordered in the master, a remembered height applies to the component that takes that position, until the user restores it with a double tap.
 
 A component takes part in the focus traversal of the master in its place among the editors, and is focused as a whole, as a rich text editor is.
 Enter moves the focus into the content of the component, where Tab and Shift+Tab cycle, and Esc moves it back; an Esc that closes a list opened from the content, such as the result list of an autocompleter, closes only the list.
