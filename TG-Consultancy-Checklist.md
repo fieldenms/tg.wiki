@@ -233,7 +233,14 @@ Although some of the entries refer specifically to TG Air (`TTGAMS`), the docume
 
    1. Do not include unused icons in the iconsets.
 
-   1. Access to entities with only simple masters is still primarily controlled via web menu invisibility.
+   1. _From TG 2.6.0._ Access to menu items is granted per role with security tokens, which the platform generates for the items of the main menu.
+
+      A new menu item is visible to nobody until its token is granted, so for any new menu item, include an SQL script into the release that grants its token to roles, e.g. those that have access to a related menu item.
+      See [Main Menu Item Token](https://github.com/fieldenms/tg/wiki/Security-Tokens#main-menu-item-token) for an example.
+
+      The token of a menu item with an entity centre is enough to run the centre, so grant it only to roles that may read the entity.
+
+   1. _Before TG 2.6.0._ Access to entities with only simple masters is primarily controlled via web menu invisibility.
 
       Note that menu invisibility is per user, not per base user (since the implementation of https://github.com/fieldenms/tg/issues/1734).
 

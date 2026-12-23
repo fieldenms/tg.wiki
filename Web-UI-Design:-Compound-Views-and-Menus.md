@@ -38,9 +38,10 @@ Switching between menu items is governed by two factors:
 
 2. Security settings for current user.
 
-   Access to menu items should be controlled by a `base-user` of the currently logged in user. As part of Swing UI, inaccessible menu items would not even be presented to the user (i.e. they where invisible). 
-
-   Such approach was deemed to be very convenient as it provided a way to customise application menu for different groups of users that share the same `base-user`.
+   From TG 2.6.0, access to menu items is controlled by security tokens, which are granted to the roles of users.
+   Inaccessible items of the main menu are not presented to the user.
+   See [Security Tokens](https://github.com/fieldenms/tg/wiki/Security-Tokens#main-menu-item-token).
+   In earlier versions, menu items are made invisible to users instead.
 
 ## Scope and naming
 

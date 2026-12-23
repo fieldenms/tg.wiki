@@ -234,7 +234,7 @@ An action supplier should be used in such cases. As usual, the master for this e
 # Tile Actions
 [[actions_wiki_images/tile.png]]
 
-Tile actions are located on the main menu directly. They should be added during app-specific `IWebApp` implementation to some module tile (left top corner, as on the image before), for example:
+Tile actions are located on the tiles of the main menu in the classic navigation. In the new navigation, which is available from TG 2.6.0, they are in the header of the module's panel and on Home. From that version, they can also be found with the palette (F3) in both. They should be added during app-specific `IWebApp` implementation to some module tile (left top corner, as on the image before), for example:
 ```java
   @Override
     public void initConfiguration() {
